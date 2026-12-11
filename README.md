@@ -1,1 +1,34 @@
-# Helldiver-survivor
+# Gordinho Helldiver — Pro Player do Humor 🎮
+
+Jogo de sobrevivência no navegador, feito para celular e PC. Você é o Gordinho: desça no planeta, destrua os ninhos, colete amostras, monte sua build e extraia antes que a horda te engula — pela democracia gerenciada e pelo humor.
+
+## Como jogar
+
+Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). No celular, use o joystick virtual e os botões de estratagema; no PC, WASD/setas e as teclas de estratagema mostradas na tela.
+
+- **Objetivo:** destruir os ninhos, coletar amostras e chamar a extração
+- **Armas:** Liberator, Breaker, Tesla e Lança-Granadas, com cards de level-up
+- **Estratagemas:** Ataque Aéreo, Sentinela, Minas e Orbital
+- **Meta progressão:** amostras viram saldo permanente para melhorias entre partidas
+- **Planetas:** Veridiana Prime, Rubra Desolata (vermelho, estilo Marte) e Glaciem Eterna (congelado), desbloqueados a cada extração
+- **Dificuldades:** Normal, Difícil e Inferno Democrático, com bônus de amostras nos modos mais puxados
+
+## Histórico de versões
+
+- **v0.1** — jogo original
+- **v0.2** — Arena Expandida (arena maior, câmera e minimapa)
+- **v0.3** — Arsenal & Builds (armas novas, ninhos, suprimentos)
+- **v0.4** — correção da tela cortada no celular
+- **v0.5** — pacote de melhorias + meta progressão (inimigos novos, Rei dos Insetos, recordes, loja de melhorias)
+- **v0.6** — visual guerra espacial sombria com neon amarelo
+- **v0.7** — sprites exclusivos gerados com IA
+- **v0.8** — custos da meta progressão, imagens das armas no level-up e barra de vida visível
+- **v0.9** — som completo: tiros por arma, insetos, explosões, trilha dinâmica e volume
+- **v0.10** — botão de sair, cards compactos, correção do layout dos estratagemas e seletor de dificuldade
+- **v0.11** — correção das imagens das armas no HTML baixado e animação de extração com nave de resgate
+- **v0.12** — Novos Planetas: Rubra Desolata e Glaciem Eterna desbloqueáveis após extrações
+
+## Estrutura
+
+- `index.html` — o jogo inteiro (HTML, CSS e JavaScript)
+- `assets/` — sprites do soldado, insetos, Rei, props e armas
