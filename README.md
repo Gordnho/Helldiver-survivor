@@ -1,4 +1,4 @@
-# Gordinho Helldiver — Pro Player do Humor 🎮
+# Helldiver Survivor — Pro Player do Humor 🎮
 
 Jogo de sobrevivência no navegador, feito para celular e PC. Você é o Gordinho: desça no planeta, destrua os ninhos, colete amostras, monte sua build e extraia antes que a horda te engula — pela democracia gerenciada e pelo humor.
 
@@ -32,3 +32,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 
 - `index.html` — o jogo inteiro (HTML, CSS e JavaScript)
 - `assets/` — sprites do soldado, insetos, Rei, props e armas
+- **v0.13 — Biodiversidade & Objetivos:** fauna e boss próprios por planeta, objetivo de destruir os 6 ninhos (boss no 3º), fase de 5 minutos, itens de personagem no level-up, armas diferenciadas e tela inicial nova com logo oficial.
