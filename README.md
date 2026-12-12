@@ -37,3 +37,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.21.3 — Arsenal, Meta de Armas, 3+3 Slots & Poderes por Abates:** versão completa com correções de abertura e de navegação do menu no celular.
 - **v0.21.4 — Tela limpa na gameplay:** barra superior recolhe durante a missão, HUD mínimo translúcido e arena em tela cheia.
 - **v0.21.5 — Level-up sem barra no caminho:** barra superior só no menu e na pausa; level-up e telas de fim em tela cheia.
+- **v0.21.6 — Botões de estratagema de verdade:** D-pad de setas removido; grade 2x2 com artes exclusivas e toque direto.
