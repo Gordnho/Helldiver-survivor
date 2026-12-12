@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.21.3 — Arsenal, Meta de Armas, 3+3 Slots & Poderes por Abates</title>
+  <title>Helldiver Survivor v0.21.4 — Arsenal, Meta de Armas, 3+3 Slots & Poderes por Abates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -289,10 +289,56 @@
       #btnStart { padding: 12px 26px; font-size: 16px; }
       .boss-bar { width: min(340px, calc(100% - 130px)); }
     }
+    /* v0.21.4: a barra superior (chrome) some durante a gameplay — recolhe com transição
+       e o canvas cresce de verdade; sobre o canvas fica só um HUD mínimo translúcido */
+    .chrome { display: flex; flex-direction: column; overflow: hidden; max-height: 340px; opacity: 1; visibility: visible; transition: max-height 0.34s ease, opacity 0.26s ease, visibility 0s; }
+    body.hud-min .chrome { max-height: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: max-height 0.34s ease, opacity 0.26s ease, visibility 0s 0.34s; }
+    .mini-hud {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: min(560px, calc(100% - 196px)); min-width: 230px;
+      display: none; align-items: center; gap: 10px; z-index: 7; pointer-events: none;
+      background: rgba(5, 8, 4, 0.55); border: 1px solid rgba(255, 214, 10, 0.35); border-radius: 6px;
+      padding: 5px 10px;
+    }
+    body.hud-min .mini-hud { display: flex; animation: miniHudIn 0.3s ease; }
+    @keyframes miniHudIn { from { opacity: 0; transform: translateX(-50%) translateY(-6px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    @keyframes miniFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .mini-hp { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .mini-hp-track { position: relative; flex: 1; min-width: 64px; height: 13px; background: rgba(10, 16, 8, 0.85); border: 1px solid #51cf66; border-radius: 3px; overflow: hidden; }
+    .mini-hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #2b8a3e, #51cf66 55%, #b2f2bb); transition: width 0.15s linear; }
+    .mini-hp-fill.mid { background: linear-gradient(90deg, #e8890c, #ffd43b 60%, #ffec99); }
+    .mini-hp-fill.low { background: linear-gradient(90deg, #c92a2a, #ff5252 60%, #ffa8a8); animation: hpPulse 0.7s ease-in-out infinite alternate; }
+    .mini-hp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; color: #ffffff; text-shadow: 0 1px 2px #000, 0 0 4px #000; pointer-events: none; white-space: nowrap; }
+    .mini-shield { font-size: 11.5px; font-weight: 700; color: #9be7ff; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+    .mini-timer { font-size: 13.5px; font-weight: 700; letter-spacing: 0.8px; color: #ffe45e; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+    .mini-timer.danger { color: #ff6b6b; }
+    .mini-obj { font-size: 12.5px; font-weight: 700; color: #f2f0e2; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+    .mini-pause {
+      position: absolute; top: 8px; right: 10px; z-index: 9; display: none;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 214, 10, 0.65);
+      background: rgba(10, 11, 6, 0.72); color: #ffd60a; font-size: 15px; cursor: pointer;
+      align-items: center; justify-content: center; pointer-events: auto; font-family: inherit;
+    }
+    body.hud-min .mini-pause { display: flex; animation: miniFadeIn 0.3s ease; }
+    .mini-pause:active { background: #ffd60a; color: #0a0a05; }
+    body.hud-min .boss-bar { top: 54px; }
+    @media (max-width: 640px) {
+      .mini-hud { left: 148px; right: 58px; width: auto; min-width: 0; transform: none; flex-wrap: wrap; justify-content: center; row-gap: 3px; column-gap: 7px; padding: 4px 7px; }
+      body.hud-min .mini-hud { animation: miniFadeIn 0.3s ease; }
+      .mini-hp { flex: 1 1 100%; }
+      .mini-obj { font-size: 11.5px; }
+      .mini-timer { font-size: 12.5px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      .mini-hud { left: 124px; right: 58px; width: auto; min-width: 0; transform: none; }
+      body.hud-min .mini-hud { animation: miniFadeIn 0.3s ease; }
+    }
+    @media (prefers-reduced-motion: reduce) { .chrome { transition: none; } body.hud-min .mini-hud, body.hud-min .mini-pause { animation: none; } }
   </style>
 </head>
 <body>
 <div class="app">
+  <div class="chrome" id="chrome">
   <div class="topbar">
     <div><span class="brand-tag">GORDINHO GAMER</span><span id="stats">Nv 1 | HP: 100 | Ninhos: 6 | 0s</span></div>
     <div class="topbar-right">
@@ -327,12 +373,22 @@
       <div id="stratStatus">Extração: 120s</div>
     </div>
   </div>
+  </div><!-- /chrome -->
 
   <div class="canvas-wrap">
     <canvas id="game"></canvas>
     <canvas class="minimap" id="minimap" width="132" height="96"></canvas>
     <div class="boss-bar" id="bossBar"><div class="boss-name" id="bossName">👑 REI DOS INSETOS</div><div class="boss-track"><div class="boss-fill" id="bossFill"></div></div></div>
     <div class="boss-banner" id="bossBanner"><div class="bb-title" id="bbTitle"></div><div class="bb-sub" id="bbSub"></div></div>
+    <div class="mini-hud" id="miniHud">
+      <div class="mini-hp">
+        <div class="mini-hp-track"><div class="mini-hp-fill" id="miniHpFill"></div><div class="mini-hp-text" id="miniHpText">HP 100/100</div></div>
+        <div class="mini-shield" id="miniShield">🛡 0</div>
+      </div>
+      <div class="mini-timer" id="miniTimer">⏱ 10:00</div>
+      <div class="mini-obj" id="miniObj">🎯 Ninhos 0/6</div>
+    </div>
+    <button class="mini-pause" id="btnMiniPause" type="button" aria-label="Pausar">⏸</button>
 
     <div class="controls">
       <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
@@ -363,7 +419,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.21.3</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.21.4</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <p class="obj">🎯 <b>BRIEFING DA MISSÃO:</b> destrua os <b>6 ninhos</b> — HP em dobro e <b>posições novas a cada run</b>; ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b>, surge o <b>BOSS FINAL</b> gigante — e a fase só acaba quando ele cair (vale <b>tempo extra</b>).<br/>Você tem <b>⏱ 10 minutos</b> e <b>UMA vida só</b>! Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. <b>Torretas</b> espalhadas pelo mapa ativam com a sua presença (2,5s) e seguram a horda. Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto...</p>
@@ -374,7 +430,7 @@
         <button class="secondary-btn menu-wide" id="btnGoMeta" type="button">🧪 META PROGRESSÃO</button>
         <button class="secondary-btn menu-wide" id="btnGoOptions" type="button">⚙ OPÇÕES</button>
       </div>
-      <div class="changelog"><b>Novidades da v0.21 — Menu de Armas, Meta de Armas, 3+3 Slots &amp; Poderes por Abates:</b> novo <b>Menu de Armas</b> com meta-progressão individual · <b>Carabina</b> padrão + armas dos power-ups evoluindo até <b>Nv 6</b> · limite de <b>3 armas</b> e <b>3 melhorias</b> combináveis por run · itens de <b>Escudo</b>, <b>Seringa de Regeneração</b>, <b>Seringa de Velocidade</b> e <b>Seringa de DPS</b> · poderes táticos liberados por marcos de abates (<b>500 Bombardeio</b>, <b>750 Minas</b>, <b>1000 Orbital</b>, <b>1500 Sentinela</b>) · <b>v0.20:</b> sprite blindado exclusivo da nave de extração com 4 propulsores ciano, feixe de resgate, aura e cinemática de pouso/decolagem · artes exclusivas nas cartas e no HUD para o canhão de energia <b>JokerM</b> e para o <b>Martelo de Okylih</b> · <b>v0.19:</b> nave de extração com aura/propulsão animada e estabilização cinemática · nova arma <b>JokerM</b> (bolas vermelhas de energia com perfuração e evolução Sobrecarga) · 1ª arma corpo a corpo <b>Martelo de Okylih</b> (impacto em arco, empurrão pesado e fissura sísmica) · <b>v0.18:</b> ao surgir o <b>Boss Final</b> da fase, todos os spawns param (hordas, enxames, ninhos e lacaios) — ficam apenas os inimigos que já estavam em campo até sobrar só o chefe e ele ser derrotado · <b>v0.17:</b> grade espacial para colisões em hordas grandes, limpeza de cache no reset, leitura/escrita segura de <code>localStorage</code> e guarda contra câmera não inicializada · <b>Base v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
+      <div class="changelog"><b>Novidades da v0.21.4 — Tela limpa na gameplay:</b> a <b>barra superior some durante a missão</b> — fica só um HUD mínimo e translúcido sobre a arena (vida, escudo, relógio, ninhos e botão de pausa) e o jogo ocupa a tela toda. A barra completa volta sozinha na <b>pausa</b>, no <b>level-up</b> e no <b>fim de partida</b>; no menu em telas baixas ela também recolhe pra não empurrar os botões.<br/><br/><b>Novidades da v0.21 — Menu de Armas, Meta de Armas, 3+3 Slots &amp; Poderes por Abates:</b> novo <b>Menu de Armas</b> com meta-progressão individual · <b>Carabina</b> padrão + armas dos power-ups evoluindo até <b>Nv 6</b> · limite de <b>3 armas</b> e <b>3 melhorias</b> combináveis por run · itens de <b>Escudo</b>, <b>Seringa de Regeneração</b>, <b>Seringa de Velocidade</b> e <b>Seringa de DPS</b> · poderes táticos liberados por marcos de abates (<b>500 Bombardeio</b>, <b>750 Minas</b>, <b>1000 Orbital</b>, <b>1500 Sentinela</b>) · <b>v0.20:</b> sprite blindado exclusivo da nave de extração com 4 propulsores ciano, feixe de resgate, aura e cinemática de pouso/decolagem · artes exclusivas nas cartas e no HUD para o canhão de energia <b>JokerM</b> e para o <b>Martelo de Okylih</b> · <b>v0.19:</b> nave de extração com aura/propulsão animada e estabilização cinemática · nova arma <b>JokerM</b> (bolas vermelhas de energia com perfuração e evolução Sobrecarga) · 1ª arma corpo a corpo <b>Martelo de Okylih</b> (impacto em arco, empurrão pesado e fissura sísmica) · <b>v0.18:</b> ao surgir o <b>Boss Final</b> da fase, todos os spawns param (hordas, enxames, ninhos e lacaios) — ficam apenas os inimigos que já estavam em campo até sobrar só o chefe e ele ser derrotado · <b>v0.17:</b> grade espacial para colisões em hordas grandes, limpeza de cache no reset, leitura/escrita segura de <code>localStorage</code> e guarda contra câmera não inicializada · <b>Base v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
       <p class="hint">PC: WASD move · Shift + setas = estratagemas · P/Esc pausa &nbsp;·&nbsp; Mobile: joystick + D-Pad</p>
       </div>
       <div class="menu-view" id="viewSetup">
@@ -516,7 +572,7 @@
 </div>
 
 <script>
-const VERSION = "v0.21"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.21.4"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 const MISSION_TIME = 600; // v0.14: a fase dura 10 minutos — com o BOSS FINAL em campo, vale tempo extra até ele cair
 const MINI_BOSS_TIME = 300; // v0.14: mini-boss aos 5 minutos (ou no 3º ninho, o que vier primeiro)
 const EXTRACTION_DURATION = 12; // v0.13: segundos segurando a zona na extração final
@@ -1148,6 +1204,12 @@ const bossBarEl = document.getElementById("bossBar");
 const bossFillEl = document.getElementById("bossFill");
 const bossNameEl = document.getElementById("bossName");
 const missionTimerEl = document.getElementById("missionTimer");
+const miniHpFillEl = document.getElementById("miniHpFill");
+const miniHpTextEl = document.getElementById("miniHpText");
+const miniShieldEl = document.getElementById("miniShield");
+const miniTimerEl = document.getElementById("miniTimer");
+const miniObjEl = document.getElementById("miniObj");
+let lastMiniObj = "";
 const shopListEl = document.getElementById("shopList");
 const metaBalanceEl = document.getElementById("metaBalance");
 const startRecordsEl = document.getElementById("startRecords");
@@ -1687,6 +1749,24 @@ window.addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = fal
 
 function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; if (manualPause) renderSynergyLists(); pauseBox.classList.toggle("show", manualPause); }
 document.getElementById("btnPause").addEventListener("click", togglePause);
+// v0.21.4: chrome (barra superior) recolhe durante a gameplay; syncChrome observa as telas
+// (menu/pausa/level-up/vitória/derrota/sair) e decide quando mostrar a barra completa ou o HUD mínimo
+const chromeOverlayEls = [startBox, levelupBox, pauseBox, victoryBox, gameoverBox, exitBox];
+function syncChrome() {
+  try {
+    const overlayOpen = chromeOverlayEls.some(el => el && el.classList.contains("show"));
+    const menuLow = startBox.classList.contains("show") && window.innerHeight <= 540;
+    document.body.classList.toggle("hud-min", (started && !overlayOpen) || menuLow);
+  } catch (e) {}
+}
+if (window.MutationObserver) {
+  const chromeObs = new MutationObserver(syncChrome);
+  chromeOverlayEls.forEach(el => { if (el) chromeObs.observe(el, { attributes: true, attributeFilter: ["class"] }); });
+}
+window.addEventListener("resize", syncChrome);
+const btnMiniPauseEl = document.getElementById("btnMiniPause");
+if (btnMiniPauseEl) btnMiniPauseEl.addEventListener("click", togglePause);
+syncChrome();
 document.getElementById("btnResume").addEventListener("click", togglePause);
 document.getElementById("btnSkin").addEventListener("click", () => { do { skinIndex = (skinIndex + 1) % SKINS.length; } while (SKINS[skinIndex].name === "Neon" && !meta.up.skin); document.getElementById("btnSkin").textContent = `Skin: ${SKINS[skinIndex].name}`; });
 document.getElementById("btnAudio").addEventListener("click", () => { ensureAudio(); setSoundEnabled(!soundEnabled); if (soundEnabled) sfx.click(); });
@@ -4212,6 +4292,9 @@ function draw() {
     hpFillEl.className = `hp-fill${hpPct <= 0.25 ? " low" : hpPct <= 0.5 ? " mid" : ""}`;
     hpTextEl.textContent = `HP ${Math.max(0, Math.ceil(player.hp))}/${player.maxHp}`;
     hpReinfEl.textContent = `🛡 Escudo: ${player.shield}`;
+    if (miniHpFillEl) { miniHpFillEl.style.width = `${hpPct * 100}%`; miniHpFillEl.className = `mini-hp-fill${hpPct <= 0.25 ? " low" : hpPct <= 0.5 ? " mid" : ""}`; }
+    if (miniHpTextEl) miniHpTextEl.textContent = hpTextEl.textContent;
+    if (miniShieldEl) miniShieldEl.textContent = `🛡 ${player.shield}`;
   }
   statsEl.textContent = `${planet().icon} ${planet().short} · Nv ${player.level} · 🎯 Ninhos ${nestsDown}/${nests.length}${finalBossDefeated ? " · ☠✔" : finalBossActive ? " · ☠💥" : bossDefeated ? " · 👑✔" : bossActive ? " · 👑💥" : ""} · ⚠${threatLevel} · Abates ${kills}${combo >= 3 ? ` x${combo}` : ""} · 🧪 ${runSamples}`;
   // v0.14: relógio da missão no HUD — 10 min; com o BOSS FINAL em campo, vira TEMPO EXTRA (sem derrota pelo relógio)
@@ -4221,8 +4304,10 @@ function draw() {
     const label = extraction.endless ? "⏱ ∞" : objectivesDone ? "⏱ ✔" : overtime ? "⏱ TEMPO EXTRA — BOSS!" : `⏱ ${Math.floor(secT / 60)}:${String(secT % 60).padStart(2, "0")}`;
     if (label !== lastTimerLabel) { lastTimerLabel = label; missionTimerEl.textContent = label; }
     missionTimerEl.classList.toggle("danger", started && !objectivesDone && !extraction.endless && (overtime || MISSION_TIME - elapsed <= 60));
+    if (miniTimerEl) { if (miniTimerEl.textContent !== label) miniTimerEl.textContent = label; miniTimerEl.classList.toggle("danger", started && !objectivesDone && !extraction.endless && (overtime || MISSION_TIME - elapsed <= 60)); }
   }
   cooldownsEl.textContent = Object.values(STRATAGEMS).map(s => `${s.name.slice(0,3)}:${s.timer > 0 ? s.timer.toFixed(0)+"s" : "OK"}`).join(" ");
+  if (miniObjEl) { const moLabel = `🎯 Ninhos ${nestsDown}/${nests.length}`; if (moLabel !== lastMiniObj) { lastMiniObj = moLabel; miniObjEl.textContent = moLabel; } }
 
   if (activeStratKey) {
     const active = STRATAGEMS[activeStratKey];
