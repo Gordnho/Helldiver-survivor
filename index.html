@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.13 — Biodiversidade & Objetivos</title>
+  <title>Helldiver Survivor v0.14 — Boss Final & Torretas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -233,6 +233,38 @@
     #btnStart { font-size: 19px; padding: 16px 36px; letter-spacing: 2px; animation: startPulse 1.7s ease-in-out infinite alternate; }
     @keyframes startPulse { from { box-shadow: 0 0 14px rgba(255, 214, 10, 0.35); } to { box-shadow: 0 0 32px rgba(255, 214, 10, 0.8); } }
     @media (prefers-reduced-motion: reduce) { #btnStart { animation: none; } .boss-banner.show { animation-duration: 0.2s; } }
+    /* v0.14: menu principal em telas (Iniciar / Preparar / Meta / Opções) + painel de estatísticas do fim de partida */
+    .menu-view { display: none; width: 100%; max-width: 450px; flex-direction: column; gap: 12px; align-items: center; }
+    .menu-view.show { display: flex; }
+    .menu-view > h3 { color: #ffd43b; letter-spacing: 2px; text-transform: uppercase; }
+    .menu-nav { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .menu-wide { width: 100%; }
+    .opt-row { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+    .opt-row .secondary-btn { flex: 1; padding: 10px 8px; font-size: 13px; }
+    .end-stats { text-align: left; font-size: 13.5px; line-height: 1.6; color: #dfe5cf; background: rgba(13, 14, 7, 0.92); border: 1px solid rgba(255, 214, 10, 0.35); border-radius: 3px; padding: 10px 12px; max-width: 450px; width: 100%; }
+    .end-stats b { color: #ffd60a; }
+    .es-title { color: #ffd60a; font-weight: 700; letter-spacing: 1.2px; font-size: 12.5px; margin-top: 6px; }
+    .es-title:first-child { margin-top: 0; }
+    .es-weapon { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+    .card { position: relative; }
+    .banish-x { position: absolute; top: 4px; right: 6px; font-size: 12px; line-height: 1; padding: 3px 5px; border: 1px solid rgba(255, 107, 107, 0.65); border-radius: 3px; background: rgba(24, 8, 8, 0.9); cursor: pointer; z-index: 2; }
+    /* v0.14: paisagem mobile — HUD compacto, controles ergonômicos (joystick à esquerda, estratagemas à direita) */
+    @media (orientation: landscape) and (max-height: 540px) {
+      .topbar { padding: 3px 8px; font-size: 11px; }
+      .hp-wrap { padding: 3px 8px; }
+      .hp-track { height: 15px; }
+      .hp-text { font-size: 12px; }
+      .radio-bar { padding: 2px 8px; font-size: 11px; }
+      .joy-zone { width: 104px; height: 104px; left: 12px; bottom: 12px; }
+      .joy-knob { width: 44px; height: 44px; margin-left: -22px; margin-top: -22px; }
+      .minimap { width: 104px; height: 76px; left: 10px; top: 10px; }
+      .dpad { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px; }
+      .strat-controls { right: 10px; bottom: 10px; gap: 6px; }
+      .game-logo { width: min(168px, 34vw); }
+      .hero-sprite { width: 52px; }
+      #btnStart { padding: 12px 26px; font-size: 16px; }
+      .boss-bar { width: min(340px, calc(100% - 130px)); }
+    }
   </style>
 </head>
 <body>
@@ -252,8 +284,8 @@
   <div class="hp-wrap">
     <div class="hp-label">❤️ VIDA</div>
     <div class="hp-track"><div class="hp-fill" id="hpFill"></div><div class="hp-text" id="hpText">HP 100/100</div></div>
-    <div class="hp-reinf" id="hpReinf">🪂 Reforços: 3</div>
-    <div class="mission-timer" id="missionTimer">⏱ 5:00</div>
+    <div class="hp-reinf" id="hpReinf">🛡 Escudo: 0</div>
+    <div class="mission-timer" id="missionTimer">⏱ 10:00</div>
   </div>
   <div class="radio-bar">
     <div class="radio-msg" id="radioMsg">📡 "Arsenal aberto! Monte uma build insana."</div>
@@ -305,10 +337,21 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.13</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.14</div>
       </div>
-      <p class="obj">🎯 <b>BRIEFING DA MISSÃO:</b> destrua os <b>6 ninhos</b> e derrote o <b>boss do planeta</b> — tudo em <b>⏱ 5 minutos</b>!<br/>No <b>3º ninho</b>, o chefão acorda (e os enxames rareiam a cada ninho caído). Ninhos são <b>blindados</b>: tiro fraco rende pouco — use armas pesadas e estratagemas. Cada planeta tem <b>fauna própria</b> e um <b>boss próprio</b>.</p>
+      <div class="menu-view show" id="viewMain">
+      <p class="obj">🎯 <b>BRIEFING DA MISSÃO:</b> destrua os <b>6 ninhos</b> — HP em dobro e <b>posições novas a cada run</b>; ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b>, surge o <b>BOSS FINAL</b> gigante — e a fase só acaba quando ele cair (vale <b>tempo extra</b>).<br/>Você tem <b>⏱ 10 minutos</b> e <b>UMA vida só</b>! Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. <b>Torretas</b> espalhadas pelo mapa ativam com a sua presença (2,5s) e seguram a horda. Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto...</p>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
+      <div class="menu-nav">
+        <button class="restart-btn big menu-wide" id="btnGoSetup" type="button">▶ INICIAR MISSÃO</button>
+        <button class="secondary-btn menu-wide" id="btnGoMeta" type="button">🧪 META PROGRESSÃO</button>
+        <button class="secondary-btn menu-wide" id="btnGoOptions" type="button">⚙ OPÇÕES</button>
+      </div>
+      <div class="changelog"><b>Novidades da v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
+      <p class="hint">PC: WASD move · Shift + setas = estratagemas · P/Esc pausa &nbsp;·&nbsp; Mobile: joystick + D-Pad</p>
+      </div>
+      <div class="menu-view" id="viewSetup">
+      <h3>⚙ Preparar missão</h3>
       <div class="planet-box">
         <div class="planet-head">🪐 PLANETA DA MISSÃO <span class="meta-sub">— complete os objetivos (ninhos + boss) para desbloquear o próximo mundo</span></div>
         <div class="planet-grid" id="planetGrid"></div>
@@ -319,10 +362,18 @@
         <div class="diff-row" id="diffRow"></div>
       </div>
       <button class="restart-btn big" id="btnStart" type="button">▶ COMEÇAR MISSÃO</button>
+      <button class="secondary-btn menu-wide" id="btnBackSetup" type="button">← VOLTAR AO MENU</button>
+      </div>
+      <div class="menu-view" id="viewMeta">
+      <h3>🧪 Meta progressão</h3>
       <div class="meta-box">
-        <div class="meta-head">🧪 Amostras: <b id="metaBalance">0</b> <span class="meta-sub">— gaste em melhorias permanentes, que valem pra toda missão</span></div>
+        <div class="meta-head">🧪 Amostras: <b id="metaBalance">0</b> · 💜 Raras: <b id="metaRare">0</b> <span class="meta-sub">— melhorias permanentes, valem pra toda missão. Na v0.14 as amostras ficaram escassas de propósito: cada melhoria leva algumas runs. As 💜 <b>raras</b> só caem de ninhos, elites e bosses — e só em Difícil/Inferno — e os itens caros da loja pedem as duas. Quem tinha comprado "Reforço Extra" agora tem o <b>Escudo de Emergência</b> no mesmo nível (uma vida por run, sem respawn).</span></div>
         <div class="shop-list" id="shopList"></div>
       </div>
+      <button class="secondary-btn menu-wide" id="btnBackMeta" type="button">← VOLTAR AO MENU</button>
+      </div>
+      <div class="menu-view" id="viewOptions">
+      <h3>⚙ Opções</h3>
       <div class="audio-box">
         <div class="audio-row">
           <span class="audio-label">🔊 VOLUME</span>
@@ -332,14 +383,42 @@
         </div>
         <div class="audio-hint">O som liga no primeiro toque. Botão <b>Som</b> no topo também muta na hora — sua preferência fica salva neste aparelho.</div>
       </div>
-      <div class="changelog"><b>Novidades da v0.13 — Biodiversidade &amp; Objetivos 🪐:</b> cada planeta ganhou <b>fauna própria</b> — em <b>Rubra</b>: <b>Escavador</b> (surge da areia telegrafado!), <b>Bruto de Lava</b> (lento, parrudo e com rastro de fogo) e <b>Cuspidor de Brasas</b> (o cuspe incendeia o chão); em <b>Glaciem</b>: <b>Patinador</b> (rápido e escorregadio), <b>Cuspidor de Gelo</b> (te deixa lento!) e <b>Bruto Glacial</b> (morre explodindo em estilhaços) · <b>boss por planeta</b>: Rei dos Insetos 👑, Imperador Rubro 🔥 e Monarca Glacial ❄️ · o objetivo ficou claro: <b>destrua os 6 ninhos</b> — bem mais resistentes e <b>blindados</b> contra tiro fraco — e no <b>3º ninho o boss aparece</b>; cada ninho caído <b>rareia os enxames</b> · <b>relógio de 5 minutos</b> no HUD: estourou sem completar, a fase acaba (amostras e recordes salvos) · level-up com <b>cartas de item de personagem</b> garantidas na mistura (vida, velocidade, dano, cadência, ímã, regeneração e armadura) · <b>armas diferenciadas de verdade</b>: projétil, dano, cadência e alcance próprios, <b>stats nas cartas</b> pra comparar — e a granada agora machuca se explodir colada em você.</div>
-      <p class="hint">PC: WASD move · Shift + setas = estratagemas · P/Esc pausa &nbsp;·&nbsp; Mobile: joystick + D-Pad</p>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🎨 APARÊNCIA &amp; TELA</span></div>
+        <div class="opt-row">
+          <button class="secondary-btn" id="btnSkinMenu" type="button">🖌 Skin: trocar</button>
+          <button class="secondary-btn" id="btnFullMenu" type="button">⛶ Tela cheia</button>
+        </div>
+        <div class="audio-hint">As mesmas opções ficam acessíveis no topo da tela durante a missão.</div>
+      </div>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">📱 ORIENTAÇÃO DA TELA</span></div>
+        <div class="diff-row" style="margin-top:8px;">
+          <button class="diff-btn" id="btnOrientAuto" type="button">Automática<span>segue o aparelho</span></button>
+          <button class="diff-btn" id="btnOrientLand" type="button">Paisagem<span>horizontal</span></button>
+          <button class="diff-btn" id="btnOrientPort" type="button">Retrato<span>vertical</span></button>
+        </div>
+        <div class="audio-hint">Onde o navegador permite, o jogo entra em tela cheia e trava na orientação escolhida ao iniciar a missão. Se não permitir (ex.: iPhone), é só girar o aparelho — o layout se adapta sozinho, nas duas orientações. Dá pra mudar quando quiser: nunca fica preso.</div>
+      </div>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🤝 SINERGIAS (COMBOS DA RUN)</span></div>
+        <div id="synergyListMenu" style="text-align:left;font-size:12.5px;line-height:1.55;color:#ccd2ba;margin-top:6px;"></div>
+      </div>
+      <button class="secondary-btn menu-wide" id="btnBackOptions" type="button">← VOLTAR AO MENU</button>
+      </div>
     </div>
 
     <div class="overlay scrollable" id="levelupBox">
-      <h3 style="color:#ffd43b;">REQUISIÇÃO APROVADA — NÍVEL <span id="lvlNum">2</span></h3>
+      <h3 style="color:#ffd43b;"><span id="lvlPrefix">REQUISIÇÃO APROVADA — NÍVEL</span> <span id="lvlNum">2</span></h3>
       <p style="font-size:12px;color:#b8c4d6;">Escolha arma, item de personagem ou build com risco — compare os números:</p>
       <div class="cards" id="upgradeCards"></div>
+      <div id="levelupTools" style="width:100%;max-width:450px;">
+        <div class="btn-row">
+          <button class="secondary-btn" id="btnReroll" type="button">🔄 Reroll (1)</button>
+          <button class="secondary-btn" id="btnSkipUp" type="button">⏭ Pular (+12 XP · +3 🧪)</button>
+        </div>
+        <p class="hint" style="margin-top:8px;">🚫 no canto de uma carta = <b>banir</b> ela desta run (cargas: <span id="banishCount">1</span>). Cargas extras de reroll/banish: na Meta Progressão.</p>
+      </div>
     </div>
 
     <div class="overlay" id="pauseBox">
@@ -353,28 +432,41 @@
           <button class="btn-mini" id="btnMutePause" type="button">Som: ON</button>
         </div>
       </div>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🤝 SINERGIAS DA RUN</span></div>
+        <div id="synergyListPause" style="text-align:left;font-size:12.5px;line-height:1.55;color:#ccd2ba;margin-top:6px;"></div>
+      </div>
+      <div class="btn-row">
+        <button class="secondary-btn" id="btnOrientPause" type="button">📱 Orientação: Automática</button>
+      </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnResume" type="button">Continuar</button>
-        <button class="restart-btn" id="btnRestartPause" type="button">Reiniciar</button>
+        <button class="restart-btn" id="btnRestartPause" type="button">↻ Reiniciar missão</button>
+        <button class="secondary-btn" id="btnMenuPause" type="button">Menu principal</button>
         <button class="danger-btn" id="btnExitPause" type="button">✕ Encerrar missão</button>
       </div>
     </div>
 
-    <div class="overlay" id="victoryBox">
+    <div class="overlay scrollable" id="victoryBox">
       <h2 style="color:#51cf66;" id="victoryTitle">🏆 MISSÃO CUMPRIDA!</h2>
       <p id="victorySummary"></p>
       <div class="unlock-banner" id="unlockBanner"></div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnContinue" type="button">Modo Infinito</button>
         <button class="restart-btn" id="btnNextPlanet" type="button" style="display:none;">🪐 Próxima missão</button>
-        <button class="restart-btn" id="btnRestartWin" type="button">Nova missão</button>
+        <button class="restart-btn" id="btnRestartWin" type="button">↻ Jogar de novo</button>
+        <button class="secondary-btn" id="btnMenuWin" type="button">Menu principal</button>
       </div>
     </div>
 
-    <div class="overlay" id="gameoverBox">
+    <div class="overlay scrollable" id="gameoverBox">
       <h2 style="color:#ff6b6b;" id="gameoverTitle">ESQUADRÃO PERDIDO</h2>
       <p id="finalSummary"></p>
-      <button class="restart-btn" id="btnRestart" type="button">Jogar novamente</button>
+      <p class="hint" id="defeatTip" style="max-width:430px;"></p>
+      <div class="btn-row">
+        <button class="restart-btn" id="btnRestart" type="button">↻ Jogar de novo</button>
+        <button class="secondary-btn" id="btnMenuOver" type="button">Menu principal</button>
+      </div>
     </div>
 
     <div class="overlay" id="exitBox">
@@ -389,13 +481,14 @@
 </div>
 
 <script>
-const VERSION = "v0.13"; // Numeração das atualizações: incremente a cada nova versão (v0.14, v0.15...)
-const MISSION_TIME = 300; // v0.13: a fase dura no máximo 5 minutos — completar os objetivos ou perder pelo relógio
+const VERSION = "v0.14"; // Numeração das atualizações: incremente a cada nova versão (v0.15, v0.16...)
+const MISSION_TIME = 600; // v0.14: a fase dura 10 minutos — com o BOSS FINAL em campo, vale tempo extra até ele cair
+const MINI_BOSS_TIME = 300; // v0.14: mini-boss aos 5 minutos (ou no 3º ninho, o que vier primeiro)
 const EXTRACTION_START = 120; // (legado v0.12) a extração agora é a celebração depois dos objetivos cumpridos
 const EXTRACTION_DURATION = 12; // v0.13: segundos segurando a zona na extração final
 const SHIP_DESCENT = 2.6; // v0.11: tempo (s) da descida da nave de resgate
-const ARENA_W = 2200;
-const ARENA_H = 1600;
+const ARENA_W = 3100; // v0.14: mapa com o dobro da área (2200×1600 → 3100×2250)
+const ARENA_H = 2250;
 
 // ============================================================
 // ÁUDIO v0.9 — motor procedural WebAudio (nenhum arquivo externo)
@@ -784,16 +877,19 @@ function loadJson(key, dflt) { try { const v = JSON.parse(localStorage.getItem(k
 function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 let records = Object.assign({ bestTime: 0, bestKills: 0, bestLevel: 0 }, loadJson(REC_KEY, {}));
 const META_UPGRADES = [
-  { id: "hp", name: "Blindagem Extra", desc: "+15 de HP máximo no início da missão", max: 5, costs: [150, 320, 560, 880, 1350] },
-  { id: "speed", name: "Pernas Turbinadas", desc: "+6% de velocidade de movimento", max: 4, costs: [140, 310, 560, 920] },
-  { id: "dmg", name: "Munição Democrática", desc: "+8% de dano de todas as armas", max: 5, costs: [190, 400, 680, 1050, 1550] },
-  { id: "reinf", name: "Reforço Extra", desc: "+1 reforço por missão", max: 2, costs: [420, 1000] },
-  { id: "weapon", name: "Breaker de Fábrica", desc: "Começa a missão com a Escopeta Breaker Nv 1", max: 1, costs: [900] },
-  { id: "skin", name: "Skin Neon", desc: "Desbloqueia a skin Neon do Gordinho", max: 1, costs: [600] }
+  { id: "hp", name: "Blindagem Extra", desc: "+15 de HP máximo no início da missão", max: 5, costs: [200, 420, 720, 1150, 1750], rareCosts: [0, 0, 0, 2, 4] },
+  { id: "speed", name: "Pernas Turbinadas", desc: "+6% de velocidade de movimento", max: 4, costs: [180, 400, 720, 1200], rareCosts: [0, 0, 2, 4] },
+  { id: "dmg", name: "Munição Democrática", desc: "+8% de dano de todas as armas", max: 5, costs: [250, 520, 880, 1350, 2000], rareCosts: [0, 0, 0, 3, 5] },
+  { id: "reinf", name: "Escudo de Emergência", desc: "Um escudo te salva de um golpe fatal por nível (volta com 30% de HP). Era o antigo 'Reforço Extra' — quem comprou mantém o nível", max: 2, costs: [550, 1300], rareCosts: [0, 4] },
+  { id: "weapon", name: "Breaker de Fábrica", desc: "Começa a missão com a Escopeta Breaker Nv 1", max: 1, costs: [1200], rareCosts: [6] },
+  { id: "skin", name: "Skin Neon", desc: "Desbloqueia a skin Neon do Gordinho", max: 1, costs: [800], rareCosts: [2] },
+  { id: "reroll", name: "Requisição Extra", desc: "+1 carga de Reroll nos level-ups de cada run", max: 2, costs: [300, 700], rareCosts: [2, 4] },
+  { id: "banish", name: "Lista Negra", desc: "+1 carga de Banish (remover carta do pool) por run", max: 2, costs: [300, 700], rareCosts: [2, 4] }
 ];
 let meta = loadJson(META_KEY, { samples: 0, up: {} });
 if (typeof meta.samples !== "number") meta.samples = 0;
-meta.up = Object.assign({ hp: 0, speed: 0, dmg: 0, reinf: 0, weapon: 0, skin: 0 }, meta.up || {});
+if (typeof meta.rareSamples !== "number") meta.rareSamples = 0; // v0.14: amostras raras começam em 0 — saldo comum preservado
+meta.up = Object.assign({ hp: 0, speed: 0, dmg: 0, reinf: 0, weapon: 0, skin: 0, reroll: 0, banish: 0 }, meta.up || {});
 
 // --- Dificuldade (v0.10): seletor na tela inicial, escolha salva no aparelho ---
 const DIFF_KEY = "gh_diff_v1";
@@ -805,9 +901,9 @@ const DIFFICULTIES = {
 let diffKey = "hard"; // padrão: Difícil (a v0.9 estava fácil demais)
 try { const savedDiff = localStorage.getItem(DIFF_KEY); if (savedDiff && DIFFICULTIES[savedDiff]) diffKey = savedDiff; } catch (e) {}
 function diff() { return DIFFICULTIES[diffKey]; }
-// Progressão dentro da missão: 0 no início → 1 aos 300s (fim do relógio da fase, v0.13)
+// Progressão dentro da missão: 0 no início → 1 aos 600s (fim do relógio da fase, v0.14)
 function timeScale() { return Math.min(1, Math.max(0, (typeof elapsed === "number" ? elapsed : 0) / MISSION_TIME)); }
-function enemyHpMult() { return diff().hp * planet().hpMult * (1 + 1.0 * timeScale()); }   // HP dos insetos até dobra no fim da missão (+ planeta)
+function enemyHpMult() { return diff().hp * planet().hpMult * (1 + 1.0 * timeScale()) * (1 + 0.10 * (typeof threatLevel === "number" ? threatLevel : 0)); }   // HP dos insetos até dobra no fim da missão (+ planeta + ameaça v0.14)
 function enemySpdMult() { return diff().spd * (1 + 0.25 * timeScale()); } // +25% de velocidade no fim
 function enemyDmgMult() { return diff().dmg * planet().dmgMult * (1 + 0.5 * timeScale()); }  // +50% de dano no fim (+ planeta)
 function renderDiff() {
@@ -838,7 +934,7 @@ const PLANETS = {
     samples: 1.0, multLabel: "×1", hpMult: 1.00, spawnMult: 1.00, dmgMult: 1.00,
     bg: "#04050a", ambient: "rgba(80,255,150,0.03)", tint: null, tintAlpha: 0,
     fog: "190,195,205", particle: "motes", slippery: false,
-    boss: { name: "REI DOS INSETOS", icon: "👑", hpMult: 1.00, spdMult: 1.00, brood: ["bug", "runner"] }
+    boss: { name: "REI DOS INSETOS", icon: "👑", hpMult: 1.00, spdMult: 1.00, brood: ["bug", "runner"], finalName: "TITÃ DEVORADOR", finalIcon: "👹" }
   },
   mars: {
     id: "mars", name: "Rubra Desolata", short: "Rubra", icon: "🔴",
@@ -847,7 +943,7 @@ const PLANETS = {
     samples: 1.5, multLabel: "×1,5", hpMult: 1.15, spawnMult: 1.12, dmgMult: 1.08,
     bg: "#170803", ambient: "rgba(255,110,40,0.07)", tint: "#ff5a26", tintAlpha: 0.26,
     fog: "255,170,110", particle: "dust", slippery: false,
-    boss: { name: "IMPERADOR RUBRO", icon: "🔥", hpMult: 1.35, spdMult: 0.85, brood: ["spitter", "brute"] }
+    boss: { name: "IMPERADOR RUBRO", icon: "🔥", hpMult: 1.35, spdMult: 0.85, brood: ["spitter", "brute"], finalName: "COLOSSO ÍGNEO", finalIcon: "🌋" }
   },
   frozen: {
     id: "frozen", name: "Glaciem Eterna", short: "Glaciem", icon: "🥶",
@@ -856,7 +952,7 @@ const PLANETS = {
     samples: 2.2, multLabel: "×2,2", hpMult: 1.30, spawnMult: 1.22, dmgMult: 1.15,
     bg: "#060d18", ambient: "rgba(120,200,255,0.07)", tint: "#57b6ff", tintAlpha: 0.26,
     fog: "190,225,255", particle: "snow", slippery: true,
-    boss: { name: "MONARCA GLACIAL", icon: "❄️", hpMult: 1.15, spdMult: 0.90, brood: ["runner", "bug"] }
+    boss: { name: "MONARCA GLACIAL", icon: "❄️", hpMult: 1.15, spdMult: 0.90, brood: ["runner", "bug"], finalName: "LEVIATÃ GLACIAL", finalIcon: "🐲" }
   }
 };
 let planetState = loadJson(PLANET_KEY, null);
@@ -1212,12 +1308,13 @@ function spawnSmoke(x, y, count = 5, spread = 60) {
 function addDmg(x, y, dmg) { if (floatingTexts.length > 46) return; floatingTexts.push({ x: x + (Math.random() - 0.5) * 10, y: y - 4, text: String(Math.max(1, Math.round(dmg))), color: "#ffe066", life: 0.5, small: true }); }
 // v0.13: explosões causam DANO (não mais morte instantânea em área) — o boss e os parrudos aguentam o tranco
 const pendingBlasts = []; // explosões adiadas (ex.: Bruto Glacial morrendo) processadas num ponto seguro do update
-function aoeDamage(x, y, r, dmg) {
+function aoeDamage(x, y, r, dmg, source) {
   for (let j = enemies.length - 1; j >= 0; j--) {
     const en = enemies[j];
     if (en.type === "digger" && en.state === "burrow") continue;
     if (Math.hypot(en.x - x, en.y - y) <= r + en.r * 0.5) {
       en.hp -= dmg; en.hitFlash = 0.09; addDmg(en.x, en.y - en.r, dmg);
+      if (source) { en.lastHitBy = source; if (weaponStats && weaponStats[source]) weaponStats[source].dmg += dmg; }
       if (en.hp <= 0) { registerKill(en); enemies.splice(j, 1); }
     }
   }
@@ -1235,15 +1332,97 @@ let camera, player, enemies, nests, supplies, bullets, grenades, arcs, turrets, 
 let kills, combo, comboTimer, elapsed, spawnTimer, gameOver, extraction, shotSfxCd, shakeTimer, shakeMag, muzzleFlash, bossActive, runSamples, bankedSamples, lastExtBeep = 99, swarmTimer = 30;
 // v0.13: estado dos objetivos da fase (ninhos → boss → extração) e perigos de terreno (fogo)
 let hazards = [], bossSpawned = false, bossDefeated = false, objectivesDone = false, nestsDown = 0, seenTypes = new Set(), endNote = "", lastTimerSec = -1;
+// v0.14: boss final, ameaça crescente, torretas do mapa, pisões telegrafados e estatísticas da run
+let finalBossSpawned = false, finalBossActive = false, finalBossDefeated = false;
+let threatLevel = 0, threatTimer = 0, maxThreat = 0, lastTimerLabel = "";
+let bossSlams = [], mapTurrets = [], weaponStats = null, killsByType = {}, picksHistory = [];
+// v0.14 (inspirações de gênero): evoluções, reroll/banish, amostras raras, elite, objetivo secundário e inseto dourado
+let runRare = 0, bankedRare = 0, runRerolls = 0, runBanish = 0, banishedKeys = new Set(), choiceMode = "level";
+let pendingChest = false, pendingCrate = false, elitesSpawned = 0, lastEliteAt = -999;
+let objective = null, looterTimer = 0, looterSpawned = false;
 
 function createInitialNests() {
-  const coords = [[420, 340], [1760, 360], [450, 1260], [1740, 1250], [1100, 260], [1120, 1340]];
-  const nestHp = Math.round(540 * diff().hp * planet().hpMult); // v0.13: ninhos MUITO mais parrudos — eles são O objetivo da fase
-  return coords.map(([x, y]) => ({ x, y, r: 28, hp: nestHp, maxHp: nestHp, alive: true, spawnCd: 2.2, hitFlash: 0 }));
+  // v0.14: posições ALEATÓRIAS a cada run (longe do spawn e entre si) e HP em dobro, variando por ninho
+  const hpBase = 1080 * diff().hp * planet().hpMult; // dobro dos 540 da v0.13
+  const pts = []; let guard = 0;
+  while (pts.length < 6 && guard++ < 900) {
+    const x = 190 + Math.random() * (ARENA_W - 380), y = 190 + Math.random() * (ARENA_H - 380);
+    if (Math.hypot(x - ARENA_W / 2, y - ARENA_H / 2) < 580) continue; // longe do pouso inicial
+    if (pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 660)) continue; // espalhados pelo mapa
+    pts.push([x, y]);
+  }
+  while (pts.length < 6) pts.push([240 + pts.length * 430, 240 + ((pts.length * 390) % (ARENA_H - 480))]); // reserva improvável
+  return pts.map(([x, y]) => {
+    const hp = Math.round(hpBase * (0.8 + Math.random() * 0.45)); // cada ninho com resistência própria (barra mostra o HP)
+    return { x, y, r: 28, hp, maxHp: hp, alive: true, spawnCd: 2.2, hitFlash: 0 };
+  });
 }
 function createInitialSupplies() {
-  const coords = [[680, 800], [1520, 800], [1100, 520], [1100, 1080]];
-  return coords.map(([x, y]) => ({ x, y, r: 16, available: true, respawnTimer: 0 }));
+  // v0.14: pontos de suprimento (vida) também aleatórios a cada run — continuam marcados no minimapa
+  const pts = []; let guard = 0;
+  while (pts.length < 4 && guard++ < 700) {
+    const x = 170 + Math.random() * (ARENA_W - 340), y = 170 + Math.random() * (ARENA_H - 340);
+    if (Math.hypot(x - ARENA_W / 2, y - ARENA_H / 2) < 300) continue;
+    if (pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 540)) continue;
+    if (typeof nests !== "undefined" && nests && nests.some(n => Math.hypot(n.x - x, n.y - y) < 280)) continue;
+    pts.push([x, y]);
+  }
+  while (pts.length < 4) pts.push([300 + pts.length * 620, 320 + ((pts.length * 480) % (ARENA_H - 640))]);
+  return pts.map(([x, y]) => ({ x, y, r: 16, available: true, respawnTimer: 0 }));
+}
+// v0.14: torretas fixas do mapa — nascem desligadas; o jogador ativa ficando ao lado (anel de progresso)
+function createMapTurrets() {
+  const pts = []; let guard = 0;
+  while (pts.length < 4 && guard++ < 700) {
+    const x = 210 + Math.random() * (ARENA_W - 420), y = 210 + Math.random() * (ARENA_H - 420);
+    if (Math.hypot(x - ARENA_W / 2, y - ARENA_H / 2) < 500) continue;
+    if (pts.some(p => Math.hypot(p.x - x, p.y - y) < 700)) continue;
+    if (typeof nests !== "undefined" && nests && nests.some(n => Math.hypot(n.x - x, n.y - y) < 320)) continue;
+    pts.push({ x, y });
+  }
+  while (pts.length < 4) pts.push({ x: 400 + pts.length * 700, y: 420 + ((pts.length * 520) % (ARENA_H - 840)) });
+  return pts.map(p => ({ x: p.x, y: p.y, r: 16, state: "off", charge: 0, hp: 240, maxHp: 240, activeT: 0, fireCd: 0.2, angle: 0 }));
+}
+function damageTurret(mt, dmg) {
+  if (mt.state === "dead") return;
+  mt.hp -= dmg;
+  if (mt.hp <= 0) {
+    mt.state = "dead"; mt.charge = 0;
+    sfx.explosion(0.8, panFor(mt.x)); spawnBurst(mt.x, mt.y, "#ff922b", 14, 170); spawnRing(mt.x, mt.y, 54, "#ff922b"); spawnSmoke(mt.x, mt.y, 5, 40);
+    shakeTimer = Math.max(shakeTimer, 0.15); shakeMag = Math.max(shakeMag, 5);
+    announce('💥 "Uma torreta foi DESTRUÍDA pelos insetos! Elas aguentam bastante, mas não são eternas..."', 5);
+  }
+}
+function updateMapTurrets(dt) {
+  for (const mt of mapTurrets) {
+    if (mt.state === "dead") continue;
+    if (mt.state === "active") {
+      mt.activeT -= dt;
+      if (mt.activeT <= 0) { mt.state = "off"; mt.charge = 0; announce('🔧 "Torreta desligou (tempo esgotado) — reative ficando ao lado dela de novo."', 4.5); continue; }
+      mt.fireCd -= dt;
+      if (mt.fireCd <= 0) {
+        let best = null, bd = 400;
+        for (const en of enemies) { if (en.type === "digger" && en.state === "burrow") continue; const d = Math.hypot(en.x - mt.x, en.y - mt.y); if (d < bd) { bd = d; best = en; } }
+        if (best) {
+          mt.angle = Math.atan2(best.y - mt.y, best.x - mt.x);
+          bullets.push({ x: mt.x, y: mt.y, vx: Math.cos(mt.angle) * 560, vy: Math.sin(mt.angle) * 560, dmg: 20, friendlyFire: false, life: 1.0, kb: 0, kind: "turret", weapon: null });
+          sfx.turret(panFor(mt.x)); mt.fireCd = 0.26;
+        } else mt.fireCd = 0.15;
+      }
+    } else {
+      const near = Math.hypot(player.x - mt.x, player.y - mt.y) <= 76;
+      if (near) {
+        mt.state = "charging"; mt.charge += dt;
+        if (mt.charge >= 2.5) {
+          mt.state = "active"; mt.activeT = 45; mt.charge = 0; mt.fireCd = 0.2;
+          if (objective && objective.id === "turrets" && !objective.done) { objective.progress++; trackObjective(); }
+          sfx.supply(); spawnRing(mt.x, mt.y, 62, "#51cf66", 3);
+          addText(mt.x, mt.y - 34, "🔫 TORRETA ATIVA!", "#51cf66");
+          announce('🔫 "Torreta ATIVA por 45s! Ela atrai e segura a horda — mas os insetos podem destruí-la."', 5.5);
+        }
+      } else { mt.charge = Math.max(0, mt.charge - dt * 0.7); if (mt.charge <= 0) mt.state = "off"; else mt.state = "charging"; }
+    }
+  }
 }
 
 function resetGame() {
@@ -1252,10 +1431,10 @@ function resetGame() {
     x: ARENA_W / 2, y: ARENA_H / 2, r: 15, hp: 100, maxHp: 100, reinforcements: 3,
     moveSpeed: 225, pickupRange: 72, invuln: 0, level: 1, xp: 0, xpNext: 45,
     aimAngle: 0, walkPhase: 0, moving: false, recoil: 0, vx: 0, vy: 0,
-    drones: 0, droneAngle: 0, regen: 0, armorMult: 1, slowT: 0,
+    drones: 0, droneAngle: 0, regen: 0, armorMult: 1, slowT: 0, shield: 0, aimNest: null, itemCounts: {}, synergies: [],
     stratCdMult: 1, stratRadiusMult: 1, ffMult: 1, weaponDmgMult: 1, weaponRateMult: 1,
     weapons: {
-      liberator: { lvl: 1, max: 5, cd: 0, interval: 0.30, dmg: 15, projectiles: 1 },
+      liberator: { lvl: 1, max: 5, cd: 0, interval: 0.16, dmg: 9, projectiles: 1 },
       breaker:   { lvl: 0, max: 5, cd: 0, interval: 1.05, dmg: 22, pellets: 5, knockback: 185 },
       tesla:     { lvl: 0, max: 5, cd: 0, interval: 1.35, dmg: 26, chains: 3 },
       grenade:   { lvl: 0, max: 5, cd: 0, interval: 1.90, dmg: 55, radius: 68 }
@@ -1265,16 +1444,32 @@ function resetGame() {
   player.maxHp = 100 + 15 * meta.up.hp; player.hp = player.maxHp;
   player.moveSpeed = Math.round(225 * (1 + 0.06 * meta.up.speed));
   player.weaponDmgMult = 1 + 0.08 * meta.up.dmg;
-  player.reinforcements = 3 + meta.up.reinf;
+  player.reinforcements = 0; // v0.14: UMA vida por run — sem respawn
+  player.shield = meta.up.reinf || 0; // v0.14: quem comprou "Reforço Extra" agora tem Escudos de Emergência no mesmo nível
   if (meta.up.weapon > 0) player.weapons.breaker.lvl = 1;
   camera = { x: player.x - viewW / 2, y: player.y - viewH / 2 };
   enemies = []; bullets = []; grenades = []; arcs = []; turrets = []; mines = []; strikes = []; pods = []; samples = []; spitBalls = [];
   decals = []; particles = []; casings = []; floatingTexts = []; rings = []; damageFlash = 0; cineParticles.length = 0;
   nests = createInitialNests();
   supplies = createInitialSupplies();
+  mapTurrets = createMapTurrets();
   kills = 0; combo = 0; comboTimer = 0; elapsed = 0; spawnTimer = 0; swarmTimer = 26; shotSfxCd = 0; shakeTimer = 0; shakeMag = 0; muzzleFlash = 0;
   bossActive = false; bossSpawned = false; bossDefeated = false; objectivesDone = false; nestsDown = 0; seenTypes = new Set(); endNote = ""; hazards = []; pendingBlasts.length = 0; runSamples = 0; bankedSamples = 0; lastExtBeep = 99; lastTimerSec = -1;
-  if (missionTimerEl) { missionTimerEl.textContent = "⏱ 5:00"; missionTimerEl.classList.remove("danger"); }
+  finalBossSpawned = false; finalBossActive = false; finalBossDefeated = false;
+  threatLevel = 0; threatTimer = 0; maxThreat = 0; lastTimerLabel = ""; bossSlams = [];
+  weaponStats = { liberator: { dmg: 0, kills: 0 }, breaker: { dmg: 0, kills: 0 }, tesla: { dmg: 0, kills: 0 }, grenade: { dmg: 0, kills: 0 } };
+  killsByType = {}; picksHistory = [];
+  runRare = 0; bankedRare = 0; runRerolls = 1 + (meta.up.reroll || 0); runBanish = 1 + (meta.up.banish || 0); banishedKeys = new Set();
+  pendingChest = false; pendingCrate = false; elitesSpawned = 0; lastEliteAt = -999;
+  looterSpawned = false; looterTimer = 150 + Math.random() * 240; // inseto dourado aparece uma vez, em momento aleatório da run
+  const objPool = [
+    { id: "turrets", text: "Ative 2 torretas do mapa", target: 2 },
+    { id: "samples", text: "Colete 150 amostras comuns", target: 150 },
+    { id: "kills", text: "Faça 150 abates", target: 150 }
+  ];
+  objective = Object.assign({ progress: 0, done: false }, objPool[Math.floor(Math.random() * objPool.length)]);
+  if (missionTimerEl) { missionTimerEl.textContent = "⏱ 10:00"; missionTimerEl.classList.remove("danger"); }
+  if (hpReinfEl) hpReinfEl.textContent = `🛡 Escudo: ${player.shield}`; lastHpPct = -1;
   hideBossBanner();
   gameOver = false; pausedForLevel = false; manualPause = false;
   activeStratKey = null; seqProgress = 0; seqError = false;
@@ -1291,26 +1486,26 @@ function buildUpgradePool() {
   const dps = (dmg, iv, mult = 1) => Math.max(1, Math.round(dmg * mult / iv));
   // v0.13: cada arma com identidade própria — projétil, dano, cadência e alcance distintos, e stats na carta pra comparar
   if (w.liberator.lvl < w.liberator.max) {
-    pool.push({ kind: "weapon", weapon: "liberator", title: `Rifle Liberator (Nv ${w.liberator.lvl + 1})`, desc: "+1 projétil em leque, +6 de dano e cadência um pouco maior. O confiável de sempre.", stats: `Dano ${w.liberator.dmg}/tiro · cadência ${w.liberator.interval.toFixed(2)}s · ${w.liberator.projectiles} projétil(is) fino(s) · alcance LONGO · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { w.liberator.lvl++; w.liberator.projectiles++; w.liberator.dmg += 6; w.liberator.interval = Math.max(0.16, w.liberator.interval * 0.94); } });
+    pool.push({ kind: "weapon", weapon: "liberator", title: `Rifle Liberator (Nv ${w.liberator.lvl + 1})`, desc: "+1 tracer em leque e +3 de dano. Chuva de tracers finos amarelos: DPS constante de longe, sem empurrão.", stats: `Dano ${w.liberator.dmg}/tiro · cadência ALTÍSSIMA ${w.liberator.interval.toFixed(2)}s · ${w.liberator.projectiles} tracer(s) fino(s) · alcance LONGO · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { w.liberator.lvl++; w.liberator.projectiles++; w.liberator.dmg += 3; w.liberator.interval = Math.max(0.10, w.liberator.interval * 0.95); } });
   }
   if (w.breaker.lvl < w.breaker.max) {
-    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 projéteis no leque, +7 de dano e mais empurrão. Devastadora de perto.", stats: `Dano ${w.breaker.dmg} × ${w.breaker.pellets} projéteis · cadência ${w.breaker.interval.toFixed(2)}s · alcance CURTO · empurrão forte · DPS de perto ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { w.breaker.lvl++; w.breaker.pellets += 2; w.breaker.dmg += 7; w.breaker.knockback += 30; w.breaker.interval = Math.max(0.7, w.breaker.interval * 0.96); } });
+    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 projéteis no leque, +7 de dano e mais empurrão. Cole no alvo: o dano CAI com a distância.", stats: `Dano ${w.breaker.dmg} × ${w.breaker.pellets} projéteis grossos · cadência LENTA ${w.breaker.interval.toFixed(2)}s · alcance CURTO · dano cai c/ a distância · empurrão forte · DPS colado ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { w.breaker.lvl++; w.breaker.pellets += 2; w.breaker.dmg += 7; w.breaker.knockback += 30; w.breaker.interval = Math.max(0.7, w.breaker.interval * 0.96); } });
   }
   if (w.tesla.lvl < w.tesla.max) {
-    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+1 salto em cadeia e +10 de dano por salto. Limpa horda agrupada.", stats: `Dano ${w.tesla.dmg}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${w.tesla.interval.toFixed(2)}s · alcance MÉDIO · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { w.tesla.lvl++; w.tesla.chains += 1; w.tesla.dmg += 10; } });
+    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+1 salto em cadeia e +10 de dano por salto. O raio azul salta entre os insetos e DESACELERA todos que toca.", stats: `Dano ${w.tesla.dmg}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${w.tesla.interval.toFixed(2)}s · alcance MÉDIO · lentidão de 0,9s nos atingidos · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { w.tesla.lvl++; w.tesla.chains += 1; w.tesla.dmg += 10; } });
   }
   if (w.grenade.lvl < w.grenade.max) {
-    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+18 de dano e +12 de raio. A melhor amiga contra ninhos blindados.", stats: `Dano ${w.grenade.dmg} em ÁREA (raio ${w.grenade.radius}) · projétil lento em arco · cadência ${w.grenade.interval.toFixed(2)}s · ⚠ explosão colada em você também te machuca`, apply: () => { w.grenade.lvl++; w.grenade.dmg += 18; w.grenade.radius += 12; } });
+    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+18 de dano e +12 de raio. Granada em arco com o pouso marcado no chão — a melhor contra ninhos blindados.", stats: `Dano ${w.grenade.dmg} em ÁREA (raio ${w.grenade.radius}) · projétil em arco, pouso marcado · cadência ${w.grenade.interval.toFixed(2)}s · ✔ a explosão NÃO machuca você`, apply: () => { w.grenade.lvl++; w.grenade.dmg += 18; w.grenade.radius += 12; } });
   }
   // v0.13: itens de personagem — atributos do Gordinho (vida, velocidade, dano, cadência, coleta, regeneração, armadura)
   pool.push(
-    { kind: "item", icon: "❤️", title: "Blindagem Vital", desc: "+25 de HP máximo e cura 25 na hora.", apply: () => { player.maxHp += 25; player.hp = Math.min(player.maxHp, player.hp + 25); } },
-    { kind: "item", icon: "👢", title: "Propulsores de Combate", desc: "+10% de velocidade de movimento.", apply: () => { player.moveSpeed = Math.round(player.moveSpeed * 1.10); } },
-    { kind: "item", icon: "🎯", title: "Munição Pesada", desc: "+12% de dano de todas as armas.", apply: () => { player.weaponDmgMult *= 1.12; } },
-    { kind: "item", icon: "⚡", title: "Gatilho Veloz", desc: "+10% de cadência de todas as armas.", apply: () => { player.weaponRateMult *= 1.10; } },
-    { kind: "item", icon: "🧲", title: "Ímã de Amostras+", desc: "+35% de alcance de coleta de amostras.", apply: () => { player.pickupRange *= 1.35; } },
-    { kind: "item", icon: "💉", title: "Nanobots Regenerativos", desc: "Regenera +0,8 de HP por segundo, o tempo todo.", apply: () => { player.regen += 0.8; } },
-    { kind: "item", icon: "🛡️", title: "Placas de Armadura", desc: "-10% de dano recebido dos insetos.", apply: () => { player.armorMult *= 0.90; } }
+    { kind: "item", key: "vit", icon: "❤️", title: "Blindagem Vital", desc: "+25 de HP máximo e cura 25 na hora.", apply: () => { player.maxHp += 25; player.hp = Math.min(player.maxHp, player.hp + 25); } },
+    { kind: "item", key: "boots", icon: "👢", title: "Propulsores de Combate", desc: "+10% de velocidade de movimento.", apply: () => { player.moveSpeed = Math.round(player.moveSpeed * 1.10); } },
+    { kind: "item", key: "dmg", icon: "🎯", title: "Munição Pesada", desc: "+12% de dano de todas as armas.", apply: () => { player.weaponDmgMult *= 1.12; } },
+    { kind: "item", key: "rate", icon: "⚡", title: "Gatilho Veloz", desc: "+10% de cadência de todas as armas.", apply: () => { player.weaponRateMult *= 1.10; } },
+    { kind: "item", key: "magnet", icon: "🧲", title: "Ímã de Amostras+", desc: "+35% de alcance de coleta de amostras.", apply: () => { player.pickupRange *= 1.35; } },
+    { kind: "item", key: "regen", icon: "💉", title: "Nanobots Regenerativos", desc: "Regenera +0,8 de HP por segundo, o tempo todo.", apply: () => { player.regen += 0.8; } },
+    { kind: "item", key: "armor", icon: "🛡️", title: "Placas de Armadura", desc: "-10% de dano recebido dos insetos.", apply: () => { player.armorMult *= 0.90; } }
   );
   pool.push(
     { kind: "normal", title: "Drone Guarda-Costas", desc: "Adiciona drone orbital (sinergia com Arco Tesla!).", apply: () => { player.drones++; } },
@@ -1376,7 +1571,7 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = false; keys.delete(e.code); });
 
-function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; pauseBox.classList.toggle("show", manualPause); }
+function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; if (manualPause) renderSynergyLists(); pauseBox.classList.toggle("show", manualPause); }
 document.getElementById("btnPause").addEventListener("click", togglePause);
 document.getElementById("btnResume").addEventListener("click", togglePause);
 document.getElementById("btnSkin").addEventListener("click", () => { do { skinIndex = (skinIndex + 1) % SKINS.length; } while (SKINS[skinIndex].name === "Neon" && !meta.up.skin); document.getElementById("btnSkin").textContent = `Skin: ${SKINS[skinIndex].name}`; });
@@ -1398,20 +1593,44 @@ function spawnCasing(x, y, ang) { const eject = ang + Math.PI / 2 + (Math.random
 function addText(x, y, text, color = "#ffd43b") { if (floatingTexts.length > 60) floatingTexts.shift(); floatingTexts.push({ x, y, text, color, life: 0.85 }); }
 function registerKill(en) {
   kills++; combo++; comboTimer = 2.4;
+  // v0.14: estatísticas da run — abates por espécie e crédito da arma que deu o golpe final
+  killsByType[en.type] = (killsByType[en.type] || 0) + 1;
+  if (en.lastHitBy && weaponStats && weaponStats[en.lastHitBy]) weaponStats[en.lastHitBy].kills++;
+  trackObjective();
+  // v0.14: elite derrubado abre a caixa de suprimentos (escolha 1 de 3); inseto dourado explode em amostras
+  if (en.elite) { pendingCrate = true; addText(en.x, en.y - 34, "📦 CAIXA DO ELITE!", "#ffd60a"); }
+  if (en.type === "looter") {
+    for (let i = 0; i < 5; i++) { const la = (i / 5) * Math.PI * 2 + 0.5; samples.push({ x: en.x + Math.cos(la) * 26, y: en.y + Math.sin(la) * 26, value: 15, rare: true, r: 7 }); }
+    if (diffKey !== "normal") for (let i = 0; i < 2; i++) samples.push({ x: en.x + (i ? 18 : -18), y: en.y - 10, value: 1, isRare: true, rare: true, r: 7 });
+    addText(en.x, en.y - 30, "✨ TESOURO DO DOURADO!", "#ffd60a");
+  }
   sfx.bugDie(en.type, panFor(en.x));
   const x = en.x, y = en.y;
   if (combo === 10 || combo === 25 || combo === 50) addText(x, y - 22, `COMBO x${combo}!`, "#b197fc");
-  const table = { boss: 150, brute: 25, lavabrute: 45, glacier: 40, spitter: 16, emberspit: 18, frostspit: 18, runner: 12, digger: 14, skater: 14, bug: 8 };
+  // v0.14: amostras bem mais raras — a meta progressão ficou longa de propósito
+  const table = { boss: 60, brute: 12, lavabrute: 20, glacier: 18, spitter: 7, emberspit: 8, frostspit: 8, runner: 5, digger: 6, skater: 6, bug: 4 };
   const rare = en.type === "brute" || en.type === "boss" || en.type === "lavabrute" || en.type === "glacier";
   samples.push({ x, y, value: table[en.type] || 8, rare, r: rare ? 7 : 5 });
   addDecal(x, y, en.type === "boss" ? 34 : rare ? 15 : 9, rare ? "rgba(240,101,149,0.22)" : "rgba(148,216,45,0.18)");
   spawnBurst(x, y, en.type === "spitter" ? "#9775fa" : en.type === "frostspit" ? "#a5d8ff" : en.type === "emberspit" ? "#ff922b" : en.type === "glacier" ? "#a5d8ff" : (en.type === "runner" || en.type === "skater" || en.type === "digger") ? "#ffa94d" : rare ? "#f06595" : "#94d82d", en.type === "boss" ? 30 : 6, en.type === "boss" ? 240 : 95);
   if (en.type === "boss") {
-    bossActive = false; bossDefeated = true; sfx.victory(); shakeTimer = 0.4; shakeMag = 12;
-    spawnRing(x, y, 150, "#ffd60a", 4); spawnSmoke(x, y, 10, 90); spawnBurst(x, y, "#ffd60a", 18, 260);
-    addText(x, y - 52, `${planet().boss.icon} ${planet().boss.name} DERROTADO!`, "#ffd43b");
-    announce(`${planet().boss.icon} "${planet().boss.name} caiu, Gordinho! ${nestsDown >= nests.length ? "Era o último objetivo!" : `Faltam ${nests.length - nestsDown} ninho(s) pra fechar a fase!`}"`);
-    for (let i = 0; i < 4; i++) { const ang = (i / 4) * Math.PI * 2 + 0.4; samples.push({ x: x + Math.cos(ang) * 30, y: y + Math.sin(ang) * 30, value: 25, rare: true, r: 8 }); }
+    sfx.victory(); shakeTimer = 0.4; shakeMag = 12;
+    spawnRing(x, y, en.isFinal ? 330 : 150, "#ffd60a", 4); spawnSmoke(x, y, 10, 90); spawnBurst(x, y, "#ffd60a", 18, 260);
+    if (en.isFinal) {
+      // v0.14: BOSS FINAL derrotado — era o último objetivo da fase
+      finalBossActive = false; finalBossDefeated = true;
+      addText(x, y - 150, `${planet().boss.finalIcon} ${planet().boss.finalName} DERROTADO!`, "#ffd43b");
+      announce(`${planet().boss.finalIcon} "O BOSS FINAL CAIU, Gordinho! Missão cumprida — a nave já vem te buscar!"`, 8);
+      for (let i = 0; i < 6; i++) { const ang = (i / 6) * Math.PI * 2 + 0.4; samples.push({ x: x + Math.cos(ang) * 48, y: y + Math.sin(ang) * 48, value: 12, rare: true, r: 8 }); }
+      if (diffKey !== "normal") for (let i = 0; i < 10; i++) samples.push({ x: x + Math.cos(i * 2.4) * 60, y: y + Math.sin(i * 2.4) * 60, value: 1, isRare: true, rare: true, r: 7 });
+    } else {
+      bossActive = false; bossDefeated = true;
+      pendingChest = true; // v0.14: o mini-boss derrubado abre o BAÚ (evolução de arma, se houver, ou suprimentos)
+      addText(x, y - 52, `${planet().boss.icon} ${planet().boss.name} DERROTADO!`, "#ffd43b");
+      announce(`${planet().boss.icon} "Mini-boss ${planet().boss.name} caiu, Gordinho! ${nestsDown >= nests.length ? "Agora segura: o BOSS FINAL vem aí..." : `Faltam ${nests.length - nestsDown} ninho(s) — e no último, o BOSS FINAL acorda!`}"`);
+      for (let i = 0; i < 4; i++) { const ang = (i / 4) * Math.PI * 2 + 0.4; samples.push({ x: x + Math.cos(ang) * 30, y: y + Math.sin(ang) * 30, value: 10, rare: true, r: 8 }); }
+      if (diffKey !== "normal") for (let i = 0; i < 4; i++) samples.push({ x: x + Math.cos(i * 1.7 + 1) * 44, y: y + Math.sin(i * 1.7 + 1) * 44, value: 1, isRare: true, rare: true, r: 7 });
+    }
     checkObjectives();
   }
   // v0.13: mortes com identidade — Bruto Glacial explode em estilhaços (dano em área, adiada p/ ponto seguro) e Bruto de Lava deixa poça de fogo
@@ -1435,20 +1654,23 @@ function damageNest(nest, dmg, light = false) {
   nest.hp -= dmg; nest.hitFlash = 0.08; sfx.nestHit(panFor(nest.x));
   if (nest.hp <= 0) {
     nest.alive = false; nestsDown++; sfx.nestDown(panFor(nest.x)); shakeTimer = 0.32; shakeMag = 10;
+    threatLevel = Math.max(0, threatLevel - 1); threatTimer = 0; // v0.14: ninho caído ALIVIA a ameaça
     addDecal(nest.x, nest.y, 58, "rgba(20,20,24,0.65)"); spawnBurst(nest.x, nest.y, "#ff922b", 26, 230);
     spawnRing(nest.x, nest.y, 95, "#ff922b"); spawnSmoke(nest.x, nest.y, 7, 60);
     addText(nest.x, nest.y - 26, `NINHO DESTRUÍDO! (${nestsDown}/${nests.length})`, "#51cf66");
-    for (let i = 0; i < 3; i++) { const ang = (i / 3) * Math.PI * 2; samples.push({ x: nest.x + Math.cos(ang) * 20, y: nest.y + Math.sin(ang) * 20, value: 25, rare: true, r: 8 }); }
-    // v0.13: a colônia enfraquece a cada ninho caído — e no 3º, o chefão do planeta acorda
+    for (let i = 0; i < 3; i++) { const ang = (i / 3) * Math.PI * 2; samples.push({ x: nest.x + Math.cos(ang) * 20, y: nest.y + Math.sin(ang) * 20, value: 12, rare: true, r: 8 }); }
+    if (diffKey !== "normal") for (let i = 0; i < 2; i++) samples.push({ x: nest.x + (i ? 26 : -26), y: nest.y - 14, value: 1, isRare: true, rare: true, r: 7 }); // v0.14: ninhos guardam amostras raras (Difícil/Inferno)
+    // v0.14: no 3º ninho, o MINI-BOSS do planeta acorda (ou aos 5:00, o que vier primeiro)
     if (nestsDown === 3 && !bossSpawned) { spawnBoss(); }
-    else if (!bossDefeated) announce(`💥 "Ninho destruído! ${nestsDown} de ${nests.length} — a horda está rareando!${nestsDown < 3 ? ` Faltam ${3 - nestsDown} pro chefão acordar...` : ""}"`);
+    else if (!bossDefeated && nestsDown < nests.length) announce(`💥 "Ninho destruído! ${nestsDown} de ${nests.length} — a horda está rareando e a ameaça caiu!${nestsDown < 3 ? ` Faltam ${3 - nestsDown} pro mini-boss acordar (ou ele vem aos 5:00)...` : ""}"`);
     checkObjectives();
   }
 }
-// v0.13: vitória da fase = todos os ninhos destruídos + boss derrotado → a nave vem buscar o Gordinho onde ele estiver
+// v0.14: fluxo da fase — todos os ninhos caídos chamam o BOSS FINAL; só com ele derrotado a nave vem buscar o Gordinho
 function checkObjectives() {
   if (objectivesDone || gameOver) return;
-  if (bossDefeated && nests.length > 0 && nests.every(n => !n.alive)) {
+  if (!finalBossSpawned && nests.length > 0 && nests.every(n => !n.alive)) { spawnFinalBoss(); return; }
+  if (finalBossDefeated) {
     objectivesDone = true;
     extraction.x = Math.max(120, Math.min(ARENA_W - 120, player.x));
     extraction.y = Math.max(120, Math.min(ARENA_H - 120, player.y));
@@ -1473,11 +1695,85 @@ function triggerStratagem(key) {
   }
 }
 
-function openLevelUp() {
-  pausedForLevel = true; sfx.levelup(); sayRadio("levelup"); addText(player.x, player.y - 30, "LEVEL UP!", "#ffd43b");
-  lvlNumEl.textContent = player.level;
-  // Seleção dos cards (v0.13): até 2 armas + pelo menos 1 item de personagem garantido + completa com os demais
-  const poolAll = buildUpgradePool();
+// ============================================================
+// v0.14: EVOLUÇÕES de arma (nível máximo + item parceiro), SINERGIAS nomeadas,
+// reroll/banish no level-up e baús de escolha (mini-boss e elite)
+// ============================================================
+const EVOLUTIONS = {
+  liberator: { partner: "rate", partnerName: "Gatilho Veloz", name: "Liberator Ricochete", desc: "Cada tracer que acerta ricocheteia para um segundo inseto próximo, com 60% do dano." },
+  breaker: { partner: "dmg", partnerName: "Munição Pesada", name: "Breaker Incendiária", desc: "Os projéteis ATRAVESSAM os insetos e incendeiam cada um que tocam (dano por segundo)." },
+  tesla: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Tesla Tempestade", desc: "O arco elétrico salta para +3 alvos em cadeia." },
+  grenade: { partner: "dmg", partnerName: "Munição Pesada", name: "Granada em Cacho", desc: "Cada explosão solta 3 mini-granadas que explodem logo em seguida." }
+};
+function availableEvolutions() {
+  return Object.keys(EVOLUTIONS).filter(k => player.weapons[k].lvl >= player.weapons[k].max && !player.weapons[k].evolved && (player.itemCounts[EVOLUTIONS[k].partner] || 0) > 0);
+}
+function itemCnt(k) { return (player && player.itemCounts) ? (player.itemCounts[k] || 0) : 0; }
+const SYNERGIES = [
+  { id: "tanque", name: "Tanque Patriótico", req: "Placas de Armadura + Nanobots", test: () => itemCnt("armor") > 0 && itemCnt("regen") > 0, apply: () => { player.armorMult *= 0.92; } },
+  { id: "chuva", name: "Chuva Democrática", req: "Lança-Granadas Nv 3+ + Munição Pesada", test: () => player.weapons.grenade.lvl >= 3 && itemCnt("dmg") > 0, apply: () => { player.weapons.grenade.radius = Math.round(player.weapons.grenade.radius * 1.25); } },
+  { id: "coletor", name: "Coletor Relâmpago", req: "Propulsores + Ímã de Amostras", test: () => itemCnt("boots") > 0 && itemCnt("magnet") > 0, apply: () => { player.moveSpeed = Math.round(player.moveSpeed * 1.08); player.pickupRange *= 1.2; } },
+  { id: "tempestade", name: "Tempestade Perpétua", req: "Arco Tesla Nv 3+ + Gatilho Veloz", test: () => player.weapons.tesla.lvl >= 3 && itemCnt("rate") > 0, apply: () => { player.weapons.tesla.interval *= 0.85; } },
+  { id: "muralha", name: "Muralha Viva", req: "Blindagem Vital + Placas de Armadura", test: () => itemCnt("vit") > 0 && itemCnt("armor") > 0, apply: () => { player.maxHp += 20; player.hp = Math.min(player.maxHp, player.hp + 20); } },
+  { id: "perto", name: "Democracia de Perto", req: "Breaker Nv 3+ + Munição Pesada", test: () => player.weapons.breaker.lvl >= 3 && itemCnt("dmg") > 0, apply: () => { player.weapons.breaker.knockback = Math.round(player.weapons.breaker.knockback * 1.4); player.weapons.breaker.dmg += 2; } },
+  { id: "tracers", name: "Chuva de Tracers", req: "Liberator Nv 3+ + Gatilho Veloz", test: () => player.weapons.liberator.lvl >= 3 && itemCnt("rate") > 0, apply: () => { player.weapons.liberator.projectiles += 1; } },
+  { id: "enxame", name: "Enxame Elétrico", req: "2+ Drones Guarda-Costas + Arco Tesla", test: () => player.drones >= 2 && player.weapons.tesla.lvl >= 1, apply: () => { player.drones += 1; } }
+];
+function checkSynergies() {
+  for (const sy of SYNERGIES) {
+    if (!player.synergies.includes(sy.id) && sy.test()) {
+      player.synergies.push(sy.id); sy.apply();
+      showBossBanner(`🤝 SINERGIA — ${sy.name}`, sy.req);
+      announce(`🤝 "SINERGIA FECHADA: ${sy.name}! (${sy.req}) — bônus ativo pelo resto da run!"`, 6.5);
+      sfx.levelup();
+    }
+  }
+}
+function renderSynergyLists() {
+  const html = SYNERGIES.map(sy => {
+    const active = (typeof player !== "undefined" && player && player.synergies) ? player.synergies.includes(sy.id) : false;
+    return `${active ? "✔" : "▸"} <b style="color:${active ? "#51cf66" : "#ffd60a"}">${sy.name}</b> — ${sy.req}${active ? " (ATIVA)" : ""}`;
+  }).join("<br/>");
+  for (const id of ["synergyListPause", "synergyListMenu"]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+}
+function upBkey(up) { return up.weapon ? "w:" + up.weapon : up.key ? "i:" + up.key : "t:" + up.title; }
+function buildCardButton(up, withBanish) {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = `card ${up.kind || (up.weapon ? "weapon" : "item")}`;
+  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}</div>`;
+  if (up.icon) {
+    const frame = document.createElement("div"); frame.className = "card-item-frame";
+    frame.innerHTML = `<span aria-hidden="true">${up.icon}</span>`;
+    btn.insertBefore(frame, btn.firstChild);
+  }
+  if (up.weapon && WEAPON_IMG[up.weapon]) {
+    const frame = document.createElement("div"); frame.className = "card-weapon-frame";
+    const tag = document.createElement("span"); tag.className = "card-weapon-tag"; tag.textContent = up.tag || "ARMA";
+    frame.appendChild(tag); frame.appendChild(weaponImgNode(up.weapon, "card-weapon-img", up.title));
+    btn.insertBefore(frame, btn.firstChild);
+  }
+  if (withBanish) {
+    const bx = document.createElement("span");
+    bx.className = "banish-x"; bx.textContent = "🚫"; bx.title = "Banir esta carta pelo resto da run";
+    bx.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (runBanish > 0) { runBanish--; banishedKeys.add(upBkey(up)); sfx.deny(); renderUpgradeCards(); }
+      else sfx.error();
+    });
+    btn.appendChild(bx);
+  }
+  btn.addEventListener("click", () => {
+    picksHistory.push(up.title);
+    if (up.key) player.itemCounts[up.key] = (player.itemCounts[up.key] || 0) + 1;
+    up.apply();
+    if (choiceMode === "level") checkSynergies();
+    sfx.card(); pausedForLevel = false; levelupBox.classList.remove("show");
+  });
+  return btn;
+}
+function renderUpgradeCards() {
+  // Seleção dos cards: até 2 armas + pelo menos 1 item de personagem garantido + completa com os demais (sem os banidos)
+  const poolAll = buildUpgradePool().filter(u => !banishedKeys.has(upBkey(u)));
   const shuffled = (arr) => arr.sort(() => Math.random() - 0.5);
   const weaponPicks = shuffled(poolAll.filter(u => u.kind === "weapon"));
   const itemPicks = shuffled(poolAll.filter(u => u.kind === "item"));
@@ -1490,29 +1786,77 @@ function openLevelUp() {
   while (picks.length < 3 && weaponPicks.length) picks.push(weaponPicks.shift());
   picks.sort(() => Math.random() - 0.5);
   upgradeCardsEl.innerHTML = "";
-  for (const up of picks) {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = `card ${up.kind}`;
-    btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}</div>`;
-    if (up.icon) {
-      const frame = document.createElement("div"); frame.className = "card-item-frame";
-      frame.innerHTML = `<span aria-hidden="true">${up.icon}</span>`;
-      btn.insertBefore(frame, btn.firstChild);
-    }
-    if (up.weapon && WEAPON_IMG[up.weapon]) {
-      // v0.11: clona o <img> estático já resolvido (wpnSrc-*) — funciona também no HTML exportado de arquivo único
-      const frame = document.createElement("div"); frame.className = "card-weapon-frame";
-      const tag = document.createElement("span"); tag.className = "card-weapon-tag"; tag.textContent = "ARMA";
-      frame.appendChild(tag); frame.appendChild(weaponImgNode(up.weapon, "card-weapon-img", up.title));
-      btn.insertBefore(frame, btn.firstChild);
-    }
-    btn.addEventListener("click", () => { up.apply(); sfx.card(); pausedForLevel = false; levelupBox.classList.remove("show"); });
-    upgradeCardsEl.appendChild(btn);
-  }
+  for (const up of picks) upgradeCardsEl.appendChild(buildCardButton(up, true));
+  const rb = document.getElementById("btnReroll");
+  if (rb) { rb.textContent = `🔄 Reroll (${runRerolls})`; rb.disabled = runRerolls <= 0; }
+  const bc = document.getElementById("banishCount");
+  if (bc) bc.textContent = runBanish;
+}
+function openLevelUp() {
+  choiceMode = "level";
+  pausedForLevel = true; sfx.levelup(); sayRadio("levelup"); addText(player.x, player.y - 30, "LEVEL UP!", "#ffd43b");
+  document.getElementById("lvlPrefix").textContent = "REQUISIÇÃO APROVADA — NÍVEL";
+  lvlNumEl.textContent = player.level;
+  document.getElementById("levelupTools").style.display = "";
+  renderUpgradeCards();
   levelupBox.classList.add("show");
 }
+function openChoiceBox(mode, title, cards) {
+  choiceMode = mode; pausedForLevel = true;
+  document.getElementById("lvlPrefix").textContent = title;
+  lvlNumEl.textContent = "";
+  document.getElementById("levelupTools").style.display = "none";
+  upgradeCardsEl.innerHTML = "";
+  for (const c of cards) upgradeCardsEl.appendChild(buildCardButton(c, false));
+  levelupBox.classList.add("show");
+}
+function openEvoChest() {
+  const evos = availableEvolutions();
+  let cards;
+  if (evos.length) {
+    cards = evos.map(k => ({ weapon: k, tag: "EVOLUÇÃO", title: `⭐ EVOLUÇÃO: ${EVOLUTIONS[k].name}`, desc: `${EVOLUTIONS[k].desc} (arma no nível máximo + ${EVOLUTIONS[k].partnerName})`, apply: () => { player.weapons[k].evolved = true; showBossBanner("⭐ EVOLUÇÃO!", EVOLUTIONS[k].name); announce(`⭐ "EVOLUÇÃO DESBLOQUEADA: ${EVOLUTIONS[k].name}! O comportamento da arma mudou!"`, 7); sfx.levelup(); } }));
+    cards.push({ icon: "🧪", title: "Pegar as amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } });
+  } else {
+    cards = [
+      { icon: "❤️", title: "Cura de emergência", desc: "Recupera 60 de HP agora.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 60); sfx.supply(); } },
+      { icon: "⚡", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
+      { icon: "🧪", title: "Amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } }
+    ];
+  }
+  openChoiceBox("chest", "🎁 BAÚ DO MINI-BOSS — ESCOLHA", cards);
+  sfx.shopOpen();
+}
+function openCrateChoice() {
+  openChoiceBox("crate", "📦 CAIXA DO ELITE — ESCOLHA 1", [
+    { icon: "❤️", title: "Cura forte", desc: "Recupera 60 de HP agora.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 60); sfx.supply(); } },
+    { icon: "⚡", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
+    { icon: "💜", title: "Amostras raras", desc: "+5 💜 amostras raras pra meta progressão.", apply: () => { runRare += 5; sfx.pickup(); } }
+  ]);
+  sfx.shopOpen();
+}
+document.getElementById("btnReroll").addEventListener("click", () => { if (choiceMode !== "level" || runRerolls <= 0) return; runRerolls--; sfx.arrow(); renderUpgradeCards(); });
+document.getElementById("btnSkipUp").addEventListener("click", () => { if (choiceMode !== "level") return; runSamples += 3; sfx.pickup(); pausedForLevel = false; levelupBox.classList.remove("show"); gainXp(12); });
 
-function gainXp(amount) { player.xp += amount; while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.42 + 12); openLevelUp(); break; } }
+function gainXp(amount) { player.xp += amount; while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.48 + 16); openLevelUp(); break; } } // v0.14: curva de XP mais íngreme — teto prático de nível numa run de 10 min
+
+// v0.14: objetivo secundário sorteado por run — progresso e recompensa
+function objProgressVal() {
+  if (!objective) return 0;
+  if (objective.id === "samples") return Math.min(runSamples, objective.target);
+  if (objective.id === "kills") return Math.min(kills, objective.target);
+  return objective.progress;
+}
+function trackObjective() {
+  if (!objective || objective.done) return;
+  if (objProgressVal() >= objective.target) {
+    objective.done = true;
+    runSamples += 25;
+    if (diffKey !== "normal") runRare += 3;
+    announce(`📋 "OBJETIVO SECUNDÁRIO CUMPRIDO: ${objective.text}! Bônus de +25 🧪${diffKey !== "normal" ? " e +3 💜" : ""}!"`, 6.5);
+    addText(player.x, player.y - 46, "📋 OBJETIVO BÔNUS ✔", "#51cf66");
+    sfx.supply();
+  }
+}
 
 // v0.13: BIODIVERSIDADE — a horda rola um "papel" (comum/rápido/cuspidor/parrudo) e cada planeta veste o papel com a sua fauna
 const TYPE_INTRO = {
@@ -1561,7 +1905,7 @@ function spawnEnemyAt(x, y, forceRole = null) {
   }
   const pace = Math.min(82, elapsed * 0.45); // rampa de velocidade pensada pra fase de 300s
   const hpM = enemyHpMult(), spdM = enemySpdMult();
-  const base = { x, y, type, brute: type === "brute" || type === "lavabrute" || type === "glacier", phase: Math.random() * 6, hitFlash: 0, kx: 0, ky: 0, vx: 0, vy: 0, faceAng: 0 };
+  const base = { x, y, type, brute: type === "brute" || type === "lavabrute" || type === "glacier", phase: Math.random() * 6, hitFlash: 0, kx: 0, ky: 0, vx: 0, vy: 0, faceAng: 0, slowT: 0 };
   if (type === "brute") Object.assign(base, { r: 17, hp: Math.round(65 * hpM), maxHp: Math.round(65 * hpM), speed: (45 + pace * 0.5) * spdM });
   else if (type === "lavabrute") Object.assign(base, { r: 19, hp: Math.round(150 * hpM), maxHp: Math.round(150 * hpM), speed: 37 * spdM, trailT: 0.3 });
   else if (type === "glacier") Object.assign(base, { r: 18, hp: Math.round(105 * hpM), maxHp: Math.round(105 * hpM), speed: 45 * spdM });
@@ -1581,18 +1925,50 @@ function spawnBoss() {
   const ang = Math.random() * Math.PI * 2;
   const bx = Math.max(80, Math.min(ARENA_W - 80, player.x + Math.cos(ang) * 380));
   const by = Math.max(80, Math.min(ARENA_H - 80, player.y + Math.sin(ang) * 380));
-  const bossHp = Math.round(2000 * diff().hp * planet().hpMult * def.hpMult); // v0.13: chefão parrudo de verdade, cada planeta com o seu
-  enemies.push({ x: bx, y: by, r: 44, hp: bossHp, maxHp: bossHp, speed: Math.round(46 * diff().spd * def.spdMult), type: "boss", brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, spawnCd: 4, trailT: 0, frostCd: 5, novaT: 0 });
+  const bossHp = Math.round(1350 * diff().hp * planet().hpMult * def.hpMult); // v0.14: agora ele é o MINI-BOSS — o chefão de verdade é o BOSS FINAL do último ninho
+  enemies.push({ x: bx, y: by, r: 44, hp: bossHp, maxHp: bossHp, speed: Math.round(46 * diff().spd * def.spdMult), type: "boss", brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, spawnCd: 4, trailT: 0, frostCd: 5, novaT: 0, state: "chase", chargeCd: 6, windupT: 0, dashT: 0, dashVx: 0, dashVy: 0 });
   bossActive = true; bossSpawned = true;
-  if (bossNameEl) bossNameEl.textContent = `${def.icon} ${def.name}`;
-  showBossBanner(`${def.icon} ${def.name}`, planetKey === "mars" ? "O chão treme — o Imperador despertou!" : planetKey === "frozen" ? "A nevasca traz o Monarca!" : "O Rei acordou — e veio cobrar a conta!");
-  announce(`${def.icon} "${def.name} DESPERTOU, Gordinho! Com os ninhos caindo, os enxames vão rarear — foco no chefão e nos ninhos restantes!"`, 7);
+  if (bossNameEl) bossNameEl.textContent = `${def.icon} ${def.name} · MINI-BOSS`;
+  showBossBanner(`⚠ MINI-BOSS — ${def.name}`, planetKey === "mars" ? "O chão treme — o Imperador despertou!" : planetKey === "frozen" ? "A nevasca traz o Monarca!" : "O Rei acordou — e veio cobrar a conta!");
+  announce(`${def.icon} "MINI-BOSS ${def.name} DESPERTOU, Gordinho! Derrube ele e siga pros ninhos — o BOSS FINAL só acorda no último!"`, 7);
   addText(bx, by - 70, `${def.icon} ${def.name} CHEGOU!`, "#ffa8c5");
   shakeTimer = 0.5; shakeMag = 14; sfx.bossRoar(); sfx.explosion(0.8, panFor(bx));
 }
+// v0.14: BOSS FINAL — gigante (o sprite ocupa ~metade da tela), surge quando o ÚLTIMO ninho cai.
+// Ataques: investida telegrafada, nova de projéteis do elemento do planeta, pisão marcado no chão e invocação de lacaios.
+function spawnFinalBoss() {
+  const def = planet().boss;
+  const ang = Math.random() * Math.PI * 2;
+  const bx = Math.max(170, Math.min(ARENA_W - 170, player.x + Math.cos(ang) * 540));
+  const by = Math.max(170, Math.min(ARENA_H - 170, player.y + Math.sin(ang) * 540));
+  const fHp = Math.round(8500 * diff().hp * planet().hpMult * def.hpMult);
+  enemies.push({ x: bx, y: by, r: 118, hp: fHp, maxHp: fHp, speed: Math.round(30 * diff().spd * def.spdMult), type: "boss", isFinal: true, brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, spawnCd: 5, trailT: 0, novaCd: 4, chargeCd: 5, slamCd: 3.5, state: "chase", windupT: 0, dashT: 0, dashVx: 0, dashVy: 0 });
+  finalBossSpawned = true; finalBossActive = true;
+  if (bossNameEl) bossNameEl.textContent = `${def.finalIcon} ${def.finalName} — BOSS FINAL`;
+  showBossBanner(`${def.finalIcon} ${def.finalName}`, "BOSS FINAL — a fase só termina quando ELE cair. Tempo extra liberado!");
+  announce(`${def.finalIcon} "${def.finalName} emergiu, Gordinho! Todos os ninhos caíram — agora é ele ou você. O relógio virou TEMPO EXTRA: sem pressa, mas sem piedade. Cuidado com a investida e o pisão marcado no chão!"`, 9);
+  addText(bx, by - 160, `${def.finalIcon} BOSS FINAL!`, "#ff5252");
+  shakeTimer = 0.7; shakeMag = 16; sfx.bossRoar(); sfx.explosion(1.2, panFor(bx));
+}
+const ELITE_NAMES = ["Bruto Alfa", "Matriarca Sombria", "O Devorador", "Vetor Prime", "Rainha Menor"];
+function makeElite(en) {
+  elitesSpawned++; lastEliteAt = elapsed;
+  en.elite = true;
+  en.eliteName = ELITE_NAMES[Math.floor(Math.random() * ELITE_NAMES.length)];
+  en.hp = en.maxHp = Math.round(en.hp * 6);
+  en.r = Math.round(en.r * 1.35);
+  announce(`⭐ "ELITE ${en.eliteName} detectado! Contorno dourado, vida de sobra — e uma CAIXA de suprimentos garantida se cair!"`, 6.5);
+  sfx.extractionWarn();
+}
 function spawnEnemy() {
   const ang = Math.random() * Math.PI * 2, dist = Math.max(viewW, viewH) * 0.62 + 60;
+  const before = enemies.length;
   spawnEnemyAt(Math.max(20, Math.min(ARENA_W - 20, player.x + Math.cos(ang) * dist)), Math.max(20, Math.min(ARENA_H - 20, player.y + Math.sin(ang) * dist)));
+  // v0.14: elite ocasional nomeado (1-2 por run, com intervalo mínimo entre eles)
+  if (enemies.length > before && elapsed > 90 && elitesSpawned < 2 && elapsed - lastEliteAt > 120 && Math.random() < 0.03) {
+    const en = enemies[enemies.length - 1];
+    if (en.type !== "boss" && en.type !== "looter") makeElite(en);
+  }
 }
 
 function damagePlayer(dmg, ff = false) {
@@ -1602,18 +1978,24 @@ function damagePlayer(dmg, ff = false) {
   if (ff) { sfx.ff(); sayRadio("ff"); } else sfx.hurt();
   addText(player.x, player.y - 18, ff ? `FF -${finalDmg}` : `-${finalDmg}`, "#ff6b6b");
   if (player.hp <= 0) {
-    if (player.reinforcements > 0) {
-      player.reinforcements--; player.hp = player.maxHp; player.invuln = 1.2;
+    if (player.shield > 0) {
+      // v0.14: UMA vida por run — o Escudo de Emergência (meta) é a única segunda chance
+      player.shield--; player.hp = Math.round(player.maxHp * 0.3); player.invuln = 1.6;
       pods.push({ x: player.x, y: player.y, timer: 0.45 });
-      enemies = enemies.filter(en => Math.hypot(en.x - player.x, en.y - player.y) > 95);
-      sfx.pod(); sayRadio("pod"); shakeTimer = 0.28; shakeMag = 9;
+      enemies = enemies.filter(en => en.type === "boss" || Math.hypot(en.x - player.x, en.y - player.y) > 95);
+      sfx.pod(); shakeTimer = 0.3; shakeMag = 10;
+      addText(player.x, player.y - 42, "🛡 ESCUDO DE EMERGÊNCIA!", "#74c0fc");
+      announce('🛡️ "O ESCUDO DE EMERGÊNCIA te salvou, Gordinho! Era a última chance — nesta run, é UMA vida só!"', 6.5);
     } else { gameOver = true; showGameOver(); }
   }
 }
 
 function bankRun() {
   const gain = runSamples - bankedSamples;
-  if (gain > 0) { meta.samples += gain; bankedSamples = runSamples; saveJson(META_KEY, meta); }
+  const gainR = runRare - bankedRare;
+  if (gain > 0) { meta.samples += gain; bankedSamples = runSamples; }
+  if (gainR > 0) { meta.rareSamples += gainR; bankedRare = runRare; }
+  if (gain > 0 || gainR > 0) saveJson(META_KEY, meta);
   return gain;
 }
 function updateRecords() {
@@ -1628,9 +2010,27 @@ function updateRecords() {
   saveJson(REC_KEY, records);
   return beaten;
 }
+const TYPE_NAMES = { bug: "Comuns", runner: "Corredores", spitter: "Cuspidores", brute: "Brutamontes", digger: "Escavadores", lavabrute: "Brutos de Lava", emberspit: "Cuspidores de Brasas", skater: "Patinadores", frostspit: "Cuspidores de Gelo", glacier: "Brutos Glaciais", boss: "Bosses" };
+const WEAPON_NAMES = { liberator: "Rifle Liberator", breaker: "Escopeta Breaker", tesla: "Arco Tesla", grenade: "Lança-Granadas" };
 function endSummaryHtml(beaten) {
   const badge = beaten.length ? `<br/><span class="rec-badge">🏆 NOVO RECORDE: ${beaten.join(" · ")}!</span>` : "";
-  return `🪐 Missão em <b>${planet().name}</b><br/>🎯 Ninhos destruídos: <b>${nestsDown}/${nests.length}</b> · Boss ${planet().boss.name}: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "escapou" : "nem acordou"}</b><br/>Nível ${player.level} · Abates: ${kills} · Tempo: ${Math.floor(elapsed)}s<br/>🧪 Amostras da run: <b>+${runSamples}</b> · Saldo total: <b>${meta.samples}</b><br/>⚔️ Dificuldade: <b>${diff().name}</b> · bônus dificuldade ${diff().multLabel} · bônus planeta ${planet().multLabel}<br/><span class="rec-line">Recordes — Tempo: ${records.bestTime}s · Abates: ${records.bestKills} · Nível: ${records.bestLevel}</span>${badge}${endNote}`;
+  // v0.14: relatório completo da run — abates por espécie, arma mais eficaz e o personagem depois de toda a evolução
+  const typeLine = Object.entries(killsByType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${TYPE_NAMES[t] || t}: <b>${n}</b>`).join(" · ") || "nenhum abate";
+  let bestKey = null, bestDmg = -1;
+  for (const [k, s] of Object.entries(weaponStats || {})) if (s.dmg > bestDmg) { bestDmg = s.dmg; bestKey = k; }
+  const bestHtml = bestKey && bestDmg > 0
+    ? `<div class="es-weapon"><img class="arsenal-img" src="${weaponResolvedSrc(bestKey)}" alt="" onerror="this.style.display='none'"/><span><b>${WEAPON_NAMES[bestKey]}</b> — ${Math.round(bestDmg)} de dano · ${weaponStats[bestKey].kills} golpe(s) final(is)</span></div>`
+    : "— nenhuma arma registrou dano";
+  const pickCounts = {};
+  for (const t of picksHistory) pickCounts[t] = (pickCounts[t] || 0) + 1;
+  const picksLine = Object.entries(pickCounts).map(([t, n]) => n > 1 ? `${t} ×${n}` : t).join(" · ") || "nenhuma escolha registrada";
+  const w = player.weapons;
+  const armasLine = [`Liberator Nv ${w.liberator.lvl}`, w.breaker.lvl ? `Breaker Nv ${w.breaker.lvl}` : null, w.tesla.lvl ? `Tesla Nv ${w.tesla.lvl}` : null, w.grenade.lvl ? `Granadas Nv ${w.grenade.lvl}` : null].filter(Boolean).join(" · ");
+  return `🪐 Missão em <b>${planet().name}</b> · ⚔️ <b>${diff().name}</b> (bônus ${diff().multLabel} · planeta ${planet().multLabel})<br/>🎯 Ninhos: <b>${nestsDown}/${nests.length}</b> · Mini-boss: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "sobreviveu" : "nem apareceu"}</b> · Boss final ${planet().boss.finalName}: <b>${finalBossDefeated ? "DERROTADO ✔" : finalBossSpawned ? "sobreviveu" : "não surgiu"}</b><br/>⏱ Tempo: <b>${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, "0")}</b> · ⚠ Ameaça máxima: <b>${maxThreat}</b> · 🧪 Amostras da run: <b>+${runSamples}</b> (saldo: <b>${meta.samples}</b>) · 💜 Raras: <b>+${runRare}</b> (saldo: <b>${meta.rareSamples}</b>)<br/>📋 Objetivo secundário: <b>${objective ? `${objective.text} — ${objective.done ? "CUMPRIDO ✔ (bônus aplicado)" : "não cumprido"}` : "—"}</b>${player.synergies.length ? `<br/>🤝 Sinergias fechadas: <b>${player.synergies.map(id => (SYNERGIES.find(s2 => s2.id === id) || {}).name || id).join(" · ")}</b>` : ""}${Object.keys(EVOLUTIONS).some(k => player.weapons[k].evolved) ? `<br/>⭐ Evoluções: <b>${Object.keys(EVOLUTIONS).filter(k => player.weapons[k].evolved).map(k => EVOLUTIONS[k].name).join(" · ")}</b>` : ""}` +
+  `<div class="end-stats"><div class="es-title">💀 ABATES — ${kills} NO TOTAL</div>${typeLine}` +
+  `<div class="es-title">🔫 ARMA MAIS EFICAZ</div>${bestHtml}` +
+  `<div class="es-title">🧍 GORDINHO AO FIM DA RUN — NÍVEL ${player.level}</div>❤️ HP máx <b>${player.maxHp}</b> · 🏃 Velocidade <b>${player.moveSpeed}</b> · 🎯 Dano <b>×${player.weaponDmgMult.toFixed(2)}</b> · ⚡ Cadência <b>×${player.weaponRateMult.toFixed(2)}</b> · 🛡 Dano recebido <b>×${player.armorMult.toFixed(2)}</b> · 🧲 Coleta <b>${Math.round(player.pickupRange)}</b> · 💉 Regen <b>${player.regen.toFixed(1)}/s</b><br/>Armas: ${armasLine}<br/>Evolução escolhida: ${picksLine}</div>` +
+  `<span class="rec-line">Recordes — Tempo: ${records.bestTime}s · Abates: ${records.bestKills} · Nível: ${records.bestLevel}</span>${badge}${endNote}`;
 }
 function showVictory() {
   endNote = "";
@@ -1659,21 +2059,27 @@ function showGameOver(reason) {
   const gt = document.getElementById("gameoverTitle");
   if (reason === "time") {
     if (gt) gt.textContent = "⏰ TEMPO ESGOTADO";
-    endNote = `<br/><span class="err">⏰ Os 5 minutos acabaram com objetivos pendentes — a horda venceu no relógio desta vez. Amostras e recordes foram salvos normalmente.</span>`;
+    endNote = `<br/><span class="err">⏰ Os 10 minutos acabaram com objetivos pendentes — a horda venceu no relógio desta vez. Amostras e recordes foram salvos normalmente.</span>`;
   } else {
     if (gt) gt.textContent = "ESQUADRÃO PERDIDO";
     endNote = "";
   }
+  const tip = document.getElementById("defeatTip");
+  if (tip) tip.textContent = reason === "time"
+    ? "💡 Dica: foque nos ninhos desde cedo (a ameaça sobe a cada minuto sem ninho caído), ative as torretas pelo caminho e guarde o Orbital pros ninhos — ele mira neles sozinho."
+    : "💡 Dica: ative as torretas pra segurar a horda, cole a Breaker nos parrudos, desvie da investida do boss final e considere o Escudo de Emergência na meta progressão — é sua única segunda chance.";
   finalSummaryEl.innerHTML = endSummaryHtml(beaten); gameoverBox.classList.add("show");
 }
 
 function renderShop() {
   metaBalanceEl.textContent = meta.samples;
+  const mrEl = document.getElementById("metaRare"); if (mrEl) mrEl.textContent = meta.rareSamples;
   shopListEl.innerHTML = "";
   for (const up of META_UPGRADES) {
     const lvl = meta.up[up.id] || 0;
     const maxed = lvl >= up.max;
     const cost = maxed ? null : up.costs[lvl];
+    const rcost = maxed ? 0 : (up.rareCosts ? up.rareCosts[lvl] || 0 : 0); // v0.14: itens caros pedem amostras raras também
     const row = document.createElement("div");
     row.className = "shop-row";
     row.innerHTML = `<div class="shop-info"><div class="shop-name">${up.name} <span class="pips">${"●".repeat(lvl)}${"○".repeat(up.max - lvl)}</span></div><div class="shop-desc">${up.desc}</div></div>`;
@@ -1681,8 +2087,9 @@ function renderShop() {
     btn.type = "button"; btn.className = "buy-btn";
     if (maxed) { btn.textContent = "MAX"; btn.disabled = true; }
     else {
-      btn.textContent = `🧪 ${cost}`; btn.disabled = meta.samples < cost;
-      btn.addEventListener("click", () => { if (meta.samples < cost) { sfx.deny(); return; } meta.samples -= cost; meta.up[up.id] = lvl + 1; saveJson(META_KEY, meta); sfx.buy(); renderShop(); });
+      btn.textContent = rcost > 0 ? `🧪 ${cost} + 💜 ${rcost}` : `🧪 ${cost}`;
+      btn.disabled = meta.samples < cost || meta.rareSamples < rcost;
+      btn.addEventListener("click", () => { if (meta.samples < cost || meta.rareSamples < rcost) { sfx.deny(); return; } meta.samples -= cost; meta.rareSamples -= rcost; meta.up[up.id] = lvl + 1; saveJson(META_KEY, meta); sfx.buy(); renderShop(); });
     }
     row.appendChild(btn);
     shopListEl.appendChild(row);
@@ -1694,7 +2101,22 @@ function renderStartRecords() {
     : "🏆 Sem recordes ainda — faça história, Gordinho!";
 }
 function openHub() { resetGame(); started = false; sfx.shopOpen(); document.getElementById("versionBadge").textContent = `Helldiver Survivor ${VERSION}`;
-renderShop(); renderStartRecords(); renderDiff(); renderPlanets(); startBox.classList.add("show"); }
+renderShop(); renderStartRecords(); renderDiff(); renderPlanets(); showMenuView("Main"); startBox.classList.add("show"); }
+// v0.14: navegação do menu principal — telas separadas (Principal / Preparar / Meta / Opções), voltar sempre visível
+function showMenuView(name) {
+  for (const v of document.querySelectorAll(".menu-view")) v.classList.toggle("show", v.id === "view" + name);
+  if (startBox) startBox.scrollTop = 0;
+}
+// v0.14: começar uma run (usado pelo COMEÇAR MISSÃO e pelos "jogar de novo" das telas de fim)
+function startRun() {
+  ensureAudio(); resetGame(); started = true;
+  startBox.classList.remove("show"); victoryBox.classList.remove("show"); gameoverBox.classList.remove("show");
+  pauseBox.classList.remove("show"); manualPause = false;
+  document.getElementById("radioMsg").textContent = `🪐 "Missão em ${planet().name}! Destrua os 6 ninhos, aguente o mini-boss e derrube o ${planet().boss.finalName} — 10 minutos e UMA vida, Gordinho! 📋 Objetivo bônus da run: ${objective ? objective.text : "—"}."`;
+  radioTimer = 10;
+  applyPlanetAmbience();
+  if (orientPref !== "auto") applyOrientationPref(true); // v0.14: aplica a orientação salva ao entrar na missão
+}
 
 // --- Sair do jogo (v0.10): encerra a missão salvando amostras e recordes, igual ao fim de partida ---
 function requestExit() { ensureAudio(); if (!started || gameOver || exitOpen) return; exitOpen = true; exitBox.classList.add("show"); }
@@ -1705,9 +2127,12 @@ document.getElementById("btnExitPause").addEventListener("click", requestExit);
 document.getElementById("btnExitYes").addEventListener("click", confirmExit);
 document.getElementById("btnExitNo").addEventListener("click", cancelExit);
 
-document.getElementById("btnRestart").addEventListener("click", openHub);
-document.getElementById("btnRestartWin").addEventListener("click", openHub);
-document.getElementById("btnRestartPause").addEventListener("click", openHub);
+document.getElementById("btnRestart").addEventListener("click", startRun);
+document.getElementById("btnRestartWin").addEventListener("click", startRun);
+document.getElementById("btnRestartPause").addEventListener("click", startRun);
+document.getElementById("btnMenuOver").addEventListener("click", openHub);
+document.getElementById("btnMenuWin").addEventListener("click", openHub);
+document.getElementById("btnMenuPause").addEventListener("click", () => { manualPause = false; pauseBox.classList.remove("show"); bankRun(); updateRecords(); openHub(); });
 document.getElementById("btnContinue").addEventListener("click", () => { extraction.endless = true; victoryBox.classList.remove("show"); });
 document.getElementById("btnNextPlanet").addEventListener("click", () => {
   if (!lastUnlockedPlanet || !planetState.unlocked[lastUnlockedPlanet]) return;
@@ -1717,7 +2142,56 @@ document.getElementById("btnNextPlanet").addEventListener("click", () => {
   document.getElementById("radioMsg").textContent = `🪐 "Missão em ${planet().name}! ${planet().desc}"`;
   applyPlanetAmbience();
 });
-document.getElementById("btnStart").addEventListener("click", () => { ensureAudio(); resetGame(); started = true; startBox.classList.remove("show"); sayRadio("start"); document.getElementById("radioMsg").textContent = `🪐 "Missão em ${planet().name}! Destrua os 6 ninhos e derrote o ${planet().boss.name} — em 5 minutos, Gordinho!"`; applyPlanetAmbience(); });
+document.getElementById("btnStart").addEventListener("click", startRun);
+document.getElementById("btnGoSetup").addEventListener("click", () => { showMenuView("Setup"); });
+document.getElementById("btnGoMeta").addEventListener("click", () => { renderShop(); showMenuView("Meta"); });
+document.getElementById("btnGoOptions").addEventListener("click", () => { renderSynergyLists(); syncOrientUI(); showMenuView("Options"); });
+document.getElementById("btnBackSetup").addEventListener("click", () => { showMenuView("Main"); });
+document.getElementById("btnBackMeta").addEventListener("click", () => { showMenuView("Main"); });
+document.getElementById("btnBackOptions").addEventListener("click", () => { showMenuView("Main"); });
+document.getElementById("btnSkinMenu").addEventListener("click", () => { document.getElementById("btnSkin").click(); document.getElementById("btnSkinMenu").textContent = `🖌 Skin: ${SKINS[skinIndex].name} (trocar)`; });
+document.getElementById("btnFullMenu").addEventListener("click", () => { document.getElementById("btnFull").click(); });
+
+// ============================================================
+// v0.14: ORIENTAÇÃO DA TELA — preferência salva (automática/paisagem/retrato),
+// fullscreen + screen.orientation.lock onde o navegador permite, com fallback
+// gracioso (girar o aparelho; o layout se adapta sozinho). Nunca prende o jogador.
+// ============================================================
+const ORIENT_KEY = "gh_orient_v1";
+let orientPref = "auto";
+try { const v = localStorage.getItem(ORIENT_KEY); if (v === "landscape" || v === "portrait" || v === "auto") orientPref = v; } catch (e) {}
+function orientLabel() { return orientPref === "landscape" ? "Paisagem" : orientPref === "portrait" ? "Retrato" : "Automática"; }
+function syncOrientUI() {
+  const bp = document.getElementById("btnOrientPause");
+  if (bp) bp.textContent = `📱 Orientação: ${orientLabel()}`;
+  for (const [id, val] of [["btnOrientAuto", "auto"], ["btnOrientLand", "landscape"], ["btnOrientPort", "portrait"]]) {
+    const b = document.getElementById(id);
+    if (b) b.classList.toggle("active", orientPref === val);
+  }
+}
+function applyOrientationPref(silent) {
+  const fail = () => { if (!silent) announce('📱 "Seu navegador não trava a tela sozinho — gire o aparelho manualmente que o jogo se adapta à nova orientação, sem travar nada."', 7); };
+  try {
+    if (orientPref === "auto") { if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} } syncOrientUI(); return; }
+    if (!screen.orientation || !screen.orientation.lock) { fail(); syncOrientUI(); return; }
+    const tryLock = () => { try { const pr = screen.orientation.lock(orientPref); if (pr && pr.catch) pr.catch(fail); } catch (e) { fail(); } };
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      try { const p = document.documentElement.requestFullscreen(); if (p && p.then) p.then(tryLock).catch(tryLock); else tryLock(); }
+      catch (e) { tryLock(); }
+    } else tryLock();
+  } catch (e) { fail(); }
+  syncOrientUI();
+}
+function setOrientPref(v) { orientPref = v; try { localStorage.setItem(ORIENT_KEY, v); } catch (e) {} applyOrientationPref(false); }
+document.getElementById("btnOrientAuto").addEventListener("click", () => setOrientPref("auto"));
+document.getElementById("btnOrientLand").addEventListener("click", () => setOrientPref("landscape"));
+document.getElementById("btnOrientPort").addEventListener("click", () => setOrientPref("portrait"));
+document.getElementById("btnOrientPause").addEventListener("click", () => {
+  const next = orientPref === "auto" ? "landscape" : orientPref === "landscape" ? "portrait" : "auto";
+  setOrientPref(next);
+  announce(`📱 "Orientação: ${orientLabel()}. ${next === "auto" ? "A tela segue o aparelho." : "Aplicada agora e salva pras próximas missões."}"`, 5);
+});
+syncOrientUI();
 document.getElementById("btnFull").addEventListener("click", () => {
   try {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -1729,8 +2203,14 @@ document.addEventListener("visibilitychange", () => {
 });
 bindAudioUI();
 document.addEventListener("pointerdown", (e) => { if (e.target && e.target.closest && e.target.closest("button")) sfx.click(); });
-renderShop(); renderStartRecords(); renderDiff(); renderPlanets();
+renderShop(); renderStartRecords(); renderDiff(); renderPlanets(); renderSynergyLists();
 
+function findPlayerTarget(range = 430) {
+  // v0.14: ao se aproximar de um ninho, o Gordinho FOCA nele — ninho dentro do alcance vira o alvo principal da mira
+  let bestNest = null, bd = range;
+  for (const nest of nests) { if (nest.alive) { const d = Math.hypot(nest.x - player.x, nest.y - player.y); if (d < bd) { bd = d; bestNest = nest; } } }
+  return bestNest || findNearestTarget(range);
+}
 function findNearestTarget(range = 420) {
   let target = null, best = range;
   for (const en of enemies) { if (en.type === "digger" && en.state === "burrow") continue; const d = Math.hypot(en.x - player.x, en.y - player.y); if (d < best) { best = d; target = en; } }
@@ -1742,7 +2222,24 @@ function findNearestTarget(range = 420) {
 
 function update(dt) {
   if (!started || gameOver || pausedForLevel || manualPause || exitOpen || (extraction.completed && !extraction.endless)) return;
+  // v0.14: baús pendentes (mini-boss/elite) abrem assim que o combate respira
+  if (pendingChest) { pendingChest = false; openEvoChest(); return; }
+  if (pendingCrate) { pendingCrate = false; openCrateChoice(); return; }
   elapsed += dt;
+  // v0.14: o inseto dourado saqueador aparece uma vez por run, em momento aleatório
+  if (!looterSpawned) {
+    looterTimer -= dt;
+    if (looterTimer <= 0) {
+      looterSpawned = true;
+      const la = Math.random() * Math.PI * 2;
+      const lx = Math.max(40, Math.min(ARENA_W - 40, player.x + Math.cos(la) * 520));
+      const ly = Math.max(40, Math.min(ARENA_H - 40, player.y + Math.sin(la) * 520));
+      const lHp = Math.round(130 * enemyHpMult());
+      enemies.push({ x: lx, y: ly, r: 12, hp: lHp, maxHp: lHp, speed: 208, type: "looter", brute: false, phase: Math.random() * 6, hitFlash: 0, kx: 0, ky: 0, vx: 0, vy: 0, faceAng: 0, slowT: 0, despawnT: 20 });
+      announce('✨ "INSETO DOURADO avistado! Ele foge e some em 20s — pegue ele e o TESOURO é seu!"', 6.5);
+      sfx.levelup();
+    }
+  }
   if (shotSfxCd > 0) shotSfxCd -= dt;
   if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
   if (muzzleFlash > 0) muzzleFlash = Math.max(0, muzzleFlash - dt);
@@ -1750,8 +2247,17 @@ function update(dt) {
   if (player.recoil > 0) player.recoil = Math.max(0, player.recoil - dt * 28);
   if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
   if (radioTimer > 0) { radioTimer -= dt; if (radioTimer <= 0) sayRadio("start"); }
-  // v0.13: nada de extração automática — quem manda é o relógio de 5 min e os objetivos (ninhos + boss)
-  if (!objectivesDone && !extraction.endless && elapsed >= MISSION_TIME) { gameOver = true; showGameOver("time"); return; }
+  // v0.14: mini-boss aos 5 minutos (ou no 3º ninho, o que vier primeiro)
+  if (!bossSpawned && elapsed >= MINI_BOSS_TIME) spawnBoss();
+  // v0.14: relógio de 10 min — mas com o BOSS FINAL em campo, a fase pode exceder (tempo extra até ele cair)
+  if (!objectivesDone && !extraction.endless && !finalBossSpawned && elapsed >= MISSION_TIME) { gameOver = true; showGameOver("time"); return; }
+  // v0.14: pressão crescente — a cada minuto sem destruir um ninho, a AMEAÇA sobe (mais horda e insetos mais fortes); ninho caído alivia
+  threatTimer += dt;
+  if (threatTimer >= 60 && threatLevel < 5 && !objectivesDone) {
+    threatLevel++; maxThreat = Math.max(maxThreat, threatLevel); threatTimer = 0;
+    announce(`⚠️ "AMEAÇA NÍVEL ${threatLevel}! A colônia está furiosa com a demora — destrua um ninho pra aliviar a pressão!"`, 6);
+    sfx.extractionWarn();
+  }
   if (player.slowT > 0) player.slowT -= dt;
   if (player.regen > 0) player.hp = Math.min(player.maxHp, player.hp + player.regen * dt);
 
@@ -1805,6 +2311,8 @@ function update(dt) {
     }
   }
 
+  updateMapTurrets(dt);
+
   if (extraction.active && !extraction.completed) {
     // v0.11: nave de resgate descendo + ambiente da zona
     extraction.shipT += dt;
@@ -1846,7 +2354,7 @@ function update(dt) {
         const en = enemies[j];
         if (en.type === "digger" && en.state === "burrow") continue;
         if (Math.hypot(dx - en.x, dy - en.y) <= en.r + 9 * teslaBonus) {
-          en.hp -= 58 * teslaBonus * dt; en.hitFlash = 0.06;
+          en.hp -= 58 * teslaBonus * dt; en.hitFlash = 0.06; en.lastHitBy = "outros";
           if (en.hp <= 0) { registerKill(en); enemies.splice(j, 1); }
         }
       }
@@ -1857,14 +2365,14 @@ function update(dt) {
   spawnTimer -= dt;
   // v0.13: a colônia enfraquece — cada ninho destruído rareia a horda; com o boss à solta o foco é ele; pós-objetivos, só pressão leve
   const baseRate = Math.max(0.34, 1.12 - elapsed * 0.0026) / (diff().spawn * planet().spawnMult);
-  const hordeFactor = (1 + 0.22 * nestsDown) * (bossSpawned && !bossDefeated ? 1.2 : 1) * (objectivesDone ? 1.5 : 1);
+  const hordeFactor = (1 + 0.22 * nestsDown) * (bossSpawned && !bossDefeated ? 1.2 : 1) * (objectivesDone ? 1.5 : 1) * (finalBossActive ? 0.85 : 1) / (1 + 0.16 * threatLevel); // v0.14: ameaça acelera a horda
   if (spawnTimer <= 0) { spawnEnemy(); spawnTimer = baseRate * hordeFactor; }
 
   // Enxames periódicos (v0.10): anel de insetos cercando o jogador, cada vez maior e mais frequente
   swarmTimer -= dt;
   if (swarmTimer <= 0 && elapsed > 35 && enemies.length < 170) {
     swarmTimer = Math.max(16, 36 - elapsed * 0.08) / (diff().spawn * planet().spawnMult);
-    const swarmCount = Math.max(2, Math.round(Math.min(9, 4 + Math.floor(elapsed / 45) + (diffKey === "inferno" ? 2 : diffKey === "hard" ? 1 : 0)) * (bossSpawned ? 0.5 : 1))); // v0.13: enxames bem menores depois que o boss acorda
+    const swarmCount = Math.max(2, Math.round(Math.min(11, 4 + Math.floor(elapsed / 45) + Math.floor(threatLevel / 2) + (diffKey === "inferno" ? 2 : diffKey === "hard" ? 1 : 0)) * (bossSpawned ? 0.5 : 1))); // enxames menores com boss em campo; ameaça engorda o enxame
     for (let i = 0; i < swarmCount; i++) {
       const sAng = (i / swarmCount) * Math.PI * 2 + Math.random() * 0.5;
       const sDist = Math.max(viewW, viewH) * 0.55 + 40;
@@ -1875,7 +2383,8 @@ function update(dt) {
 
   // --- Armas Automáticas ---
   const w = player.weapons;
-  const target = findNearestTarget(420);
+  const target = findPlayerTarget(430);
+  player.aimNest = (target && nests.indexOf(target) >= 0) ? target : null; // v0.14: ninho em foco ganha mira travada desenhada na tela
   if (target) player.aimAngle = Math.atan2(target.y - player.y, target.x - player.x);
 
   // 1. Liberator
@@ -1884,7 +2393,7 @@ function update(dt) {
     player.recoil = 5; muzzleFlash = 0.06; spawnCasing(player.x, player.y, player.aimAngle);
     for (let p = 0; p < w.liberator.projectiles; p++) {
       const ang = player.aimAngle + (p - (w.liberator.projectiles - 1) / 2) * 0.14;
-      bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460, dmg: w.liberator.dmg * player.weaponDmgMult, friendlyFire: false, life: 1.35, kb: 30, kind: "lib", light: true });
+      bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 580, vy: Math.sin(ang) * 580, dmg: w.liberator.dmg * player.weaponDmgMult, friendlyFire: false, life: 1.15, kb: 16, kind: "lib", light: true, weapon: "liberator" });
     }
     if (shotSfxCd <= 0) { sfx.liberator(panFor(target.x)); shotSfxCd = 0.14; }
     w.liberator.cd = w.liberator.interval / player.weaponRateMult;
@@ -1897,7 +2406,7 @@ function update(dt) {
       player.recoil = 8; muzzleFlash = 0.08;
       for (let i = 0; i < w.breaker.pellets; i++) {
         const ang = player.aimAngle + (Math.random() - 0.5) * 0.65;
-        bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 390, vy: Math.sin(ang) * 390, dmg: w.breaker.dmg * player.weaponDmgMult, friendlyFire: false, life: 0.45, kb: w.breaker.knockback, kind: "pellet" });
+        bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 430, vy: Math.sin(ang) * 430, dmg: w.breaker.dmg * player.weaponDmgMult, friendlyFire: false, life: 0.42, life0: 0.42, kb: w.breaker.knockback, kind: "pellet", weapon: "breaker", pierce: !!w.breaker.evolved, hitSet: w.breaker.evolved ? new Set() : null });
       }
       sfx.breaker(panFor(player.x)); w.breaker.cd = w.breaker.interval / player.weaponRateMult;
     }
@@ -1909,7 +2418,8 @@ function update(dt) {
     if (w.tesla.cd <= 0 && enemies.length > 0) {
       let curr = { x: player.x, y: player.y };
       const used = new Set();
-      for (let c = 0; c < w.tesla.chains; c++) {
+      const chainN = w.tesla.chains + (w.tesla.evolved ? 3 : 0); // Tesla Tempestade: +3 saltos
+      for (let c = 0; c < chainN; c++) {
         let bestEn = null, bestIdx = -1, bestD = 180;
         for (let j = 0; j < enemies.length; j++) {
           if (used.has(j)) continue;
@@ -1920,7 +2430,10 @@ function update(dt) {
         if (!bestEn) break;
         used.add(bestIdx);
         arcs.push({ x1: curr.x, y1: curr.y, x2: bestEn.x, y2: bestEn.y, life: 0.16 });
-        bestEn.hp -= w.tesla.dmg * player.weaponDmgMult; bestEn.hitFlash = 0.09; addDmg(bestEn.x, bestEn.y - bestEn.r, w.tesla.dmg * player.weaponDmgMult);
+        const teslaDmg = w.tesla.dmg * player.weaponDmgMult;
+        bestEn.hp -= teslaDmg; bestEn.hitFlash = 0.09; addDmg(bestEn.x, bestEn.y - bestEn.r, teslaDmg);
+        bestEn.slowT = Math.max(bestEn.slowT || 0, 0.9); // v0.14: o arco Tesla DESACELERA quem ele toca
+        bestEn.lastHitBy = "tesla"; if (weaponStats) weaponStats.tesla.dmg += teslaDmg;
         curr = bestEn;
       }
       for (let j = enemies.length - 1; j >= 0; j--) if (enemies[j].hp <= 0) { registerKill(enemies[j]); enemies.splice(j, 1); }
@@ -1933,7 +2446,10 @@ function update(dt) {
     w.grenade.cd -= dt;
     if (w.grenade.cd <= 0 && target) {
       const ang = Math.atan2(target.y - player.y, target.x - player.x);
-      grenades.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, timer: 0.78, dmg: w.grenade.dmg * player.weaponDmgMult, radius: w.grenade.radius });
+      // v0.14: prevê o ponto de pouso da granada (mesma física de voo) pra marcar a sombra no chão
+      let pvx = Math.cos(ang) * 280, pvy = Math.sin(ang) * 280, ppx = player.x, ppy = player.y;
+      for (let s = 0; s < 47; s++) { ppx += pvx / 60; ppy += pvy / 60; pvx *= 0.94; pvy *= 0.94; }
+      grenades.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, timer: 0.78, dur: 0.78, tx: ppx, ty: ppy, dmg: w.grenade.dmg * player.weaponDmgMult, radius: w.grenade.radius });
       sfx.grenadeLaunch(panFor(player.x));
       w.grenade.cd = w.grenade.interval / player.weaponRateMult;
     }
@@ -1944,9 +2460,17 @@ function update(dt) {
     const g = grenades[i]; g.x += g.vx * dt; g.y += g.vy * dt; g.vx *= 0.94; g.vy *= 0.94; g.timer -= dt;
     if (g.timer <= 0) {
       sfx.explosion(0.95, panFor(g.x)); spawnBurst(g.x, g.y, "#ffd43b", 14, 170); spawnRing(g.x, g.y, g.radius * 1.2, "#ffd60a"); spawnSmoke(g.x, g.y, 5, g.radius); addDecal(g.x, g.y, g.radius * 0.5, "rgba(20,20,24,0.45)");
-      aoeDamage(g.x, g.y, g.radius, g.dmg);
+      aoeDamage(g.x, g.y, g.radius, g.dmg, "grenade");
+      // v0.14: Granada em Cacho — a explosão principal solta 3 mini-granadas ao redor
+      if (!g.mini && player.weapons.grenade.evolved) {
+        for (let mI = 0; mI < 3; mI++) {
+          const ma = (mI / 3) * Math.PI * 2 + Math.random() * 0.8;
+          const mtx = g.x + Math.cos(ma) * g.radius * 0.8, mty = g.y + Math.sin(ma) * g.radius * 0.8;
+          grenades.push({ x: g.x, y: g.y, vx: Math.cos(ma) * 150, vy: Math.sin(ma) * 150, timer: 0.38, dur: 0.38, tx: mtx, ty: mty, dmg: g.dmg * 0.45, radius: Math.round(g.radius * 0.55), mini: true });
+        }
+      }
       for (const nest of nests) if (nest.alive && Math.hypot(nest.x - g.x, nest.y - g.y) <= g.radius + nest.r) damageNest(nest, g.dmg);
-      if (Math.hypot(player.x - g.x, player.y - g.y) <= g.radius * 0.8) damagePlayer(18, true); // v0.13: granada colada machuca o próprio Gordinho
+      // v0.14: a granada NÃO machuca mais o Gordinho — pode explodir colada nele sem medo
       grenades.splice(i, 1);
     }
   }
@@ -1977,7 +2501,7 @@ function update(dt) {
     if (!boom && Math.hypot(player.x - m.x, player.y - m.y) <= m.r + player.r) boom = true;
     if (boom) {
       sfx.explosion(0.85, panFor(m.x)); shakeTimer = 0.18; shakeMag = 7; addDecal(m.x, m.y, 34, "rgba(20,20,24,0.5)"); spawnBurst(m.x, m.y, "#ff922b", 14, 170); spawnRing(m.x, m.y, 62, "#ff922b"); spawnSmoke(m.x, m.y, 4, 40);
-      aoeDamage(m.x, m.y, 56, 120);
+      aoeDamage(m.x, m.y, 56, 120, "strat");
       for (const nest of nests) if (nest.alive && Math.hypot(nest.x - m.x, nest.y - m.y) <= 68) damageNest(nest, 90);
       if (Math.hypot(player.x - m.x, player.y - m.y) <= 56) damagePlayer(35, true);
       mines.splice(i, 1);
@@ -1990,7 +2514,7 @@ function update(dt) {
       st.exploded = true; sfx.explosion(st.orbital ? 1.45 : 1.15, panFor(st.x)); shakeTimer = 0.34; shakeMag = 11;
       addDecal(st.x, st.y, st.r * 0.85, "rgba(20,20,24,0.55)"); spawnBurst(st.x, st.y, st.orbital ? "#74c0fc" : "#ff922b", 24, 250);
       spawnRing(st.x, st.y, st.r * 1.25, st.orbital ? "#74c0fc" : "#ffd60a", 4); spawnSmoke(st.x, st.y, 8, st.r);
-      aoeDamage(st.x, st.y, st.r, st.orbital ? 320 : 260);
+      aoeDamage(st.x, st.y, st.r, st.orbital ? 320 : 260, "strat");
       for (const nest of nests) if (nest.alive && Math.hypot(nest.x - st.x, nest.y - st.y) <= st.r + nest.r) damageNest(nest, st.orbital ? 240 : 180);
       if (Math.hypot(player.x - st.x, player.y - st.y) <= st.r) damagePlayer(st.orbital ? 80 : 65, true);
       st.life = 0.38;
@@ -2003,14 +2527,27 @@ function update(dt) {
     for (let j = enemies.length - 1; j >= 0; j--) {
       const en = enemies[j];
       if (en.type === "digger" && en.state === "burrow") continue; // debaixo da terra, tiro não pega
+      if (b.hitSet && b.hitSet.has(en)) continue; // projétil perfurante (Breaker Incendiária) não acerta o mesmo inseto duas vezes
       if (Math.hypot(b.x - en.x, b.y - en.y) <= en.r + 4) {
-        en.hp -= b.dmg; en.hitFlash = 0.09; remove = true; sfx.hit(panFor(en.x)); spawnBurst(b.x, b.y, "#a9e34b", 3, 95); addDmg(en.x, en.y - en.r, b.dmg);
+        // v0.14: Breaker perde dano com a distância percorrida (brutal colada, fraca de longe); demais armas, dano cheio
+        const fall = b.kind === "pellet" ? (0.35 + 0.65 * Math.max(0, b.life / (b.life0 || b.life))) : 1;
+        const effDmg = b.dmg * fall;
+        en.hp -= effDmg; en.hitFlash = 0.09; remove = true; sfx.hit(panFor(en.x)); spawnBurst(b.x, b.y, "#a9e34b", 3, 95); addDmg(en.x, en.y - en.r, effDmg);
+        if (b.weapon) { en.lastHitBy = b.weapon; if (weaponStats && weaponStats[b.weapon]) weaponStats[b.weapon].dmg += effDmg; }
         if (b.kb) { const len = Math.hypot(b.vx, b.vy) || 1; en.kx += (b.vx / len) * b.kb; en.ky += (b.vy / len) * b.kb; }
+        if (b.kind === "pellet" && player.weapons.breaker.evolved) { en.burnT = 2.5; en.burnDps = 16 * player.weaponDmgMult; } // Breaker Incendiária
         if (en.hp <= 0) { registerKill(en); enemies.splice(j, 1); }
+        if (b.pierce) { b.hitSet.add(en); remove = false; continue; }
+        // v0.14: Liberator Ricochete — o tracer salta para um segundo inseto próximo com 60% do dano
+        if (b.kind === "lib" && !b.rico && player.weapons.liberator.evolved) {
+          let nb = null, nd = 230;
+          for (const o of enemies) { if (o !== en && !(o.type === "digger" && o.state === "burrow")) { const d = Math.hypot(o.x - en.x, o.y - en.y); if (d < nd) { nd = d; nb = o; } } }
+          if (nb) { const ra = Math.atan2(nb.y - en.y, nb.x - en.x); bullets.push({ x: en.x, y: en.y, vx: Math.cos(ra) * 580, vy: Math.sin(ra) * 580, dmg: b.dmg * 0.6, friendlyFire: false, life: 0.5, kb: 8, kind: "lib", light: true, weapon: "liberator", rico: true }); }
+        }
         break;
       }
     }
-    if (!remove) for (const nest of nests) if (nest.alive && Math.hypot(b.x - nest.x, b.y - nest.y) <= nest.r + 3) { damageNest(nest, b.dmg, !!b.light); remove = true; spawnBurst(b.x, b.y, "#ff922b", 4, 80); break; }
+    if (!remove) for (const nest of nests) if (nest.alive && Math.hypot(b.x - nest.x, b.y - nest.y) <= nest.r + 3) { const fallN = b.kind === "pellet" ? (0.35 + 0.65 * Math.max(0, b.life / (b.life0 || b.life))) : 1; damageNest(nest, b.dmg * fallN, !!b.light); remove = true; spawnBurst(b.x, b.y, "#ff922b", 4, 80); break; }
     if (!remove && b.friendlyFire && Math.hypot(b.x - player.x, b.y - player.y) <= player.r + 3) { damagePlayer(b.turret ? 9 : 18, true); remove = true; }
     if (remove) bullets.splice(i, 1);
   }
@@ -2030,14 +2567,26 @@ function update(dt) {
   for (let i = samples.length - 1; i >= 0; i--) {
     const s = samples[i], dist = Math.hypot(player.x - s.x, player.y - s.y);
     if (dist < player.pickupRange) { const ang = Math.atan2(player.y - s.y, player.x - s.x); s.x += Math.cos(ang) * 320 * dt; s.y += Math.sin(ang) * 320 * dt; }
-    if (dist <= player.r + s.r + 4) { runSamples += Math.round(s.value * diff().samples * planetSamplesMult()); gainXp(s.value); sfx.pickup(); samples.splice(i, 1); }
+    if (dist <= player.r + s.r + 4) {
+      if (s.isRare) { runRare += s.value; addText(player.x, player.y - 26, "+💜 RARA!", "#e599f7"); }
+      else { runSamples += Math.round(s.value * diff().samples * planetSamplesMult()); trackObjective(); }
+      gainXp(s.value); sfx.pickup(); samples.splice(i, 1);
+    }
   }
 
   for (const en of enemies) {
     if (en.hitFlash > 0) en.hitFlash -= dt; en.phase += dt * (en.brute ? 6 : 11);
     const distP = Math.hypot(player.x - en.x, player.y - en.y);
-    const ang = Math.atan2(player.y - en.y, player.x - en.x);
-    en.faceAng = ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
+    // v0.14: torreta ATIVA próxima atrai os insetos — ela "segura" a horda (e pode ser destruída)
+    let aimX = player.x, aimY = player.y;
+    if (en.type === "looter") { // o dourado FOGE do jogador (e some quando o tempo dele acaba)
+      aimX = en.x + (en.x - player.x); aimY = en.y + (en.y - player.y);
+      en.despawnT -= dt;
+      if (en.despawnT <= 0) { en.escaped = true; announce('✨ "O inseto dourado escapou... o tesouro fica pra próxima!"', 4.5); }
+    }
+    if (en.type !== "boss") for (const mt of mapTurrets) { if (mt.state === "active") { const dT = Math.hypot(mt.x - en.x, mt.y - en.y); if (dT < 300 && dT < distP) { aimX = mt.x; aimY = mt.y; break; } } }
+    const ang = Math.atan2(aimY - en.y, aimX - en.x);
+    en.faceAng = ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge") || (en.type === "boss" && en.state === "dash")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
       // v0.13: Escavador — telegrafado debaixo da terra, emerge e investe
@@ -2091,10 +2640,43 @@ function update(dt) {
       } else if (en.chargeCd <= 0 && distP < 260 && distP > 60) { en.state = "windup"; en.windupT = 0.38; mvx = 0; mvy = 0; }
     } else if (en.type === "boss") {
       en.spawnCd -= dt;
-      if (en.spawnCd <= 0) { en.spawnCd = Math.max(3.2, 6.5 / (diff().spawn * planet().spawnMult)); const brood = diffKey === "normal" ? 2 : 3; const roles = planet().boss.brood; for (let i = 0; i < brood; i++) spawnEnemyAt(en.x + (Math.random() - 0.5) * 80, en.y + (Math.random() - 0.5) * 80, roles[Math.floor(Math.random() * roles.length)]); }
+      if (en.spawnCd <= 0) { en.spawnCd = Math.max(3.2, 6.5 / (diff().spawn * planet().spawnMult)); const brood = (diffKey === "normal" ? 2 : 3) + (en.isFinal && en.hp <= en.maxHp * 0.6 ? 1 : 0); const roles = planet().boss.brood; for (let i = 0; i < brood; i++) spawnEnemyAt(en.x + (Math.random() - 0.5) * 80, en.y + (Math.random() - 0.5) * 80, roles[Math.floor(Math.random() * roles.length)]); }
+      if (en.isFinal) {
+        // v0.14: FASES do BOSS FINAL — F1 (100-60%): investidas · F2 (60-30%): + nova de projéteis e pisão · F3 (<30%): ENFURECIDO, tudo combinado e mais rápido
+        const bPhase = en.hp > en.maxHp * 0.6 ? 1 : en.hp > en.maxHp * 0.3 ? 2 : 3;
+        if (bPhase === 3 && !en.enraged) {
+          en.enraged = true; en.speed = Math.round(en.speed * 1.35);
+          showBossBanner("🔥 ENFURECIDO!", `${planet().boss.finalName} perdeu o controle — segure firme!`);
+          announce(`🔥 "${planet().boss.finalName} ENFURECEU (menos de 30% de vida)! Mais rápido, padrões combinados — mas ele está no fim!"`, 6);
+          sfx.bossRoar(); shakeTimer = Math.max(shakeTimer, 0.4); shakeMag = Math.max(shakeMag, 12);
+        }
+        if (bPhase >= 2) {
+          en.novaCd -= dt;
+          if (en.novaCd <= 0) {
+            en.novaCd = bPhase === 3 ? 4.5 : 6;
+            const nk = planetKey === "mars" ? "ember" : planetKey === "frozen" ? "frost" : "acid";
+            const nProj = bPhase === 3 ? 16 : 12;
+            for (let i = 0; i < nProj; i++) { const na = (i / nProj) * Math.PI * 2 + en.phase; spitBalls.push({ x: en.x, y: en.y, vx: Math.cos(na) * 250, vy: Math.sin(na) * 250, life: 1.6, kind: nk }); }
+            sfx.spit(panFor(en.x)); spawnRing(en.x, en.y, en.r * 1.7, "#ff922b", 3);
+          }
+          // pisão em área: marca o chão na posição do jogador — sair do círculo é questão de reflexo
+          en.slamCd -= dt;
+          if (en.slamCd <= 0 && distP < 215) { en.slamCd = bPhase === 3 ? 4 : 5; bossSlams.push({ x: player.x, y: player.y, r: 150, t: 0.9 }); sfx.deny(); }
+        }
+        // investida telegrafada: para, mira (linha vermelha na tela) e dispara pra cima do jogador — a janela de punição é logo depois dela
+        if (en.state === "windup") { en.windupT -= dt; mvx = 0; mvy = 0; if (en.windupT <= 0) { en.state = "dash"; en.dashT = 0.55; sfx.dig(panFor(en.x)); } }
+        else if (en.state === "dash") { en.dashT -= dt; mvx = en.dashVx; mvy = en.dashVy; if (en.dashT <= 0) { en.state = "chase"; en.chargeCd = bPhase === 3 ? 3.2 : bPhase === 2 ? 4.2 : 5.5; } }
+        else { en.chargeCd -= dt; if (en.chargeCd <= 0 && distP > 190 && distP < 680) { en.state = "windup"; en.windupT = 0.7; const ca = Math.atan2(player.y - en.y, player.x - en.x); en.dashVx = Math.cos(ca) * 470 * enemySpdMult(); en.dashVy = Math.sin(ca) * 470 * enemySpdMult(); } }
+      }
+      if (!en.isFinal) {
+        // v0.14: mini-boss com padrão simples telegrafado — investida avisada, em ritmo mais lento
+        if (en.state === "windup") { en.windupT -= dt; mvx = 0; mvy = 0; if (en.windupT <= 0) { en.state = "dash"; en.dashT = 0.5; sfx.dig(panFor(en.x)); } }
+        else if (en.state === "dash") { en.dashT -= dt; mvx = en.dashVx; mvy = en.dashVy; if (en.dashT <= 0) { en.state = "chase"; en.chargeCd = 7.5; } }
+        else { en.chargeCd = (typeof en.chargeCd === "number" ? en.chargeCd : 6) - dt; if (en.chargeCd <= 0 && distP > 170 && distP < 580) { en.state = "windup"; en.windupT = 0.8; const ca = Math.atan2(player.y - en.y, player.x - en.x); en.dashVx = Math.cos(ca) * 390 * enemySpdMult(); en.dashVy = Math.sin(ca) * 390 * enemySpdMult(); } }
+      }
       // v0.13: identidade do boss por planeta — Imperador Rubro pisa em fogo; Monarca Glacial solta nova de gelo telegrafada
       if (planetKey === "mars") { en.trailT -= dt; if (en.trailT <= 0) { en.trailT = 0.55; if (hazards.length < 60) hazards.push({ x: en.x, y: en.y, r: 30, t: 3, maxT: 3, kind: "fire" }); } }
-      if (planetKey === "frozen") {
+      if (planetKey === "frozen" && !en.isFinal) {
         if (en.novaT > 0) {
           en.novaT -= dt;
           if (en.novaT <= 0) {
@@ -2104,13 +2686,28 @@ function update(dt) {
         } else { en.frostCd -= dt; if (en.frostCd <= 0 && distP < 250) { en.frostCd = 5.5; en.novaT = 0.75; } }
       }
     }
-    en.x += (mvx + en.kx) * dt; en.y += (mvy + en.ky) * dt;
+    if (en.slowT > 0) en.slowT -= dt;
+    const slowF = en.slowT > 0 ? 0.62 : 1; // v0.14: lentidão do Arco Tesla
+    en.x += (mvx * slowF + en.kx) * dt; en.y += (mvy * slowF + en.ky) * dt;
     en.kx *= 0.85; en.ky *= 0.85;
     en.x = Math.max(en.r, Math.min(ARENA_W - en.r, en.x));
     en.y = Math.max(en.r, Math.min(ARENA_H - en.r, en.y));
-    if (!(en.type === "digger" && en.state === "burrow") && Math.hypot(en.x - player.x, en.y - player.y) <= en.r + player.r) {
-      const dmg = en.type === "boss" ? 30 : en.type === "lavabrute" ? 26 : en.type === "glacier" ? 24 : en.type === "brute" ? 22 : (en.type === "runner" && en.state === "dash") ? 18 : (en.type === "digger" && en.state === "charge") ? 16 : en.type === "skater" ? 12 : 13;
+    if (en.type !== "looter" && !(en.type === "digger" && en.state === "burrow") && Math.hypot(en.x - player.x, en.y - player.y) <= en.r + player.r) {
+      const dmg = en.isFinal ? 46 : en.type === "boss" ? 30 : en.type === "lavabrute" ? 26 : en.type === "glacier" ? 24 : en.type === "brute" ? 22 : (en.type === "runner" && en.state === "dash") ? 18 : (en.type === "digger" && en.state === "charge") ? 16 : en.type === "skater" ? 12 : 13;
       damagePlayer(Math.round(dmg * enemyDmgMult()), false);
+    }
+    // v0.14: insetos em contato mastigam a torreta (ativando ou ativa) até destruí-la
+    for (const mt of mapTurrets) if ((mt.state === "active" || mt.state === "charging") && Math.hypot(en.x - mt.x, en.y - mt.y) <= en.r + mt.r + 2) damageTurret(mt, 26 * dt);
+  }
+
+  // v0.14: inseto dourado que escapou some do mapa; queimadura da Breaker Incendiária consome os insetos
+  for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].escaped) { addText(enemies[i].x, enemies[i].y - 20, "✨ fugiu...", "#ffd60a"); enemies.splice(i, 1); }
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const en = enemies[i];
+    if (en.burnT > 0) {
+      en.burnT -= dt; en.hp -= (en.burnDps || 0) * dt; en.lastHitBy = "breaker";
+      if (Math.random() < 0.3 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r, y: en.y - 4, vx: 0, vy: -32, life: 0.35, maxLife: 0.35, color: "#ff922b", r: 2.4 });
+      if (en.hp <= 0) { registerKill(en); enemies.splice(i, 1); }
     }
   }
 
@@ -2127,8 +2724,20 @@ function update(dt) {
     if (hz.t <= 0) { hazards.splice(i, 1); continue; }
     if (hz.kind === "fire" && Math.hypot(player.x - hz.x, player.y - hz.y) <= hz.r + player.r - 6) damagePlayer(7, false); // invuln do jogador dosifica o dano contínuo
   }
-  for (const pb of pendingBlasts) aoeDamage(pb.x, pb.y, pb.r, pb.dmg);
+  for (const pb of pendingBlasts) aoeDamage(pb.x, pb.y, pb.r, pb.dmg, pb.source);
   pendingBlasts.length = 0;
+
+  // v0.14: pisões do BOSS FINAL — o círculo fecha e o chão explode
+  for (let i = bossSlams.length - 1; i >= 0; i--) {
+    const s = bossSlams[i]; s.t -= dt;
+    if (s.t <= 0) {
+      spawnRing(s.x, s.y, s.r, "#ff5252", 4); spawnBurst(s.x, s.y, "#ff922b", 16, 220); spawnSmoke(s.x, s.y, 5, s.r * 0.6);
+      sfx.explosion(0.85, panFor(s.x)); shakeTimer = Math.max(shakeTimer, 0.3); shakeMag = Math.max(shakeMag, 10);
+      addDecal(s.x, s.y, s.r * 0.55, "rgba(20,20,24,0.5)");
+      if (Math.hypot(player.x - s.x, player.y - s.y) <= s.r) damagePlayer(Math.round(38 * enemyDmgMult()), false);
+      bossSlams.splice(i, 1);
+    }
+  }
 }
 
 function drawLegs(en, color, width, reach) {
@@ -2501,6 +3110,23 @@ function drawBoss(en) {
 }
 
 function drawBug(en) {
+  if (en.type === "looter") {
+    // v0.14: inseto dourado saqueador — brilho dourado, faíscas e anel com o tempo que falta pra ele fugir
+    ctx.save(); ctx.translate(en.x, en.y);
+    ctx.globalCompositeOperation = "lighter"; drawGlow(0, 0, 92, 0.3 + 0.12 * Math.sin(fxTime * 7)); ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(0,0,0,0.38)"; ctx.beginPath(); ctx.ellipse(0, en.r * 0.5, en.r * 1.1, en.r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+    if (!drawSpriteRot("bug", 0, 0, en.r * 4.8, en.faceAng || 0, 1, en.hitFlash > 0)) {
+      ctx.rotate(en.faceAng || 0);
+      ctx.fillStyle = "#ffd60a"; ctx.beginPath(); ctx.ellipse(0, 0, en.r * 0.85, en.r * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = `rgba(255,214,10,${0.6 + 0.3 * Math.sin(fxTime * 9)})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, en.r + 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, en.r + 6, -Math.PI / 2, -Math.PI / 2 + Math.max(0, en.despawnT / 20) * Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#ffd60a"; ctx.font = "bold 12px Rajdhani, system-ui"; ctx.textAlign = "center";
+    ctx.fillText("✨", 0, -en.r - 12);
+    ctx.restore(); return;
+  }
   if (en.type === "emberspit" || en.type === "frostspit") { drawSpitVariant(en); return; }
   if (en.type === "digger") { drawDigger(en); return; }
   if (en.type === "lavabrute") { drawLavaBrute(en); return; }
@@ -2508,7 +3134,33 @@ function drawBug(en) {
   if (en.type === "skater") { drawSkater(en); return; }
   if (en.type === "spitter") { drawSpitter(en); return; }
   if (en.type === "runner") { drawRunner(en); return; }
-  if (en.type === "boss") { drawBoss(en); return; }
+  if (en.type === "boss") {
+    if (en.isFinal) {
+      // v0.14: presença do BOSS FINAL — aura enorme, anel de perigo girando e telegrafia da investida
+      ctx.save(); ctx.translate(en.x, en.y);
+      ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.beginPath(); ctx.ellipse(0, en.r * 0.62, en.r * 1.3, en.r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = "lighter"; drawGlow(0, 0, en.r * 6.6, 0.16 + 0.05 * Math.sin(fxTime * 3)); ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = `rgba(255,82,82,${0.5 + 0.25 * Math.sin(fxTime * 4)})`; ctx.lineWidth = 3; ctx.setLineDash([26, 18]); ctx.lineDashOffset = -fxTime * 40;
+      ctx.beginPath(); ctx.arc(0, 0, en.r * 1.45, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      if (en.state === "windup") {
+        const wa = Math.atan2(en.dashVy, en.dashVx);
+        ctx.strokeStyle = "rgba(255,82,82,0.4)"; ctx.lineWidth = en.r * 1.05; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(wa) * 440, Math.sin(wa) * 440); ctx.stroke(); ctx.lineCap = "butt";
+        ctx.fillStyle = "#ff5252"; ctx.font = "bold 28px Rajdhani, system-ui"; ctx.textAlign = "center"; ctx.fillText("!", 0, -en.r - 30);
+      }
+      ctx.restore();
+    }
+    if (!en.isFinal && en.state === "windup") {
+      // mini-boss: telegrafia simples da investida
+      ctx.save(); ctx.translate(en.x, en.y);
+      const wa = Math.atan2(en.dashVy, en.dashVx);
+      ctx.strokeStyle = "rgba(255,82,82,0.4)"; ctx.lineWidth = en.r * 1.0; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(wa) * 300, Math.sin(wa) * 300); ctx.stroke(); ctx.lineCap = "butt";
+      ctx.fillStyle = "#ff5252"; ctx.font = "bold 20px Rajdhani, system-ui"; ctx.textAlign = "center"; ctx.fillText("!", 0, -en.r - 16);
+      ctx.restore();
+    }
+    drawBoss(en); return;
+  }
   const flash = en.hitFlash > 0, brute = en.brute;
   const sprName = brute ? "brute" : "bug";
   if (spriteReady(sprName)) {
@@ -2639,6 +3291,52 @@ function drawTurret(t) {
   ctx.restore();
 }
 
+// v0.14: torreta fixa do mapa — base própria + estados (desligada / ativando com anel / ativa / destruída)
+function drawMapTurret(mt) {
+  ctx.save(); ctx.translate(mt.x, mt.y);
+  if (mt.state === "dead") {
+    ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.beginPath(); ctx.ellipse(0, 5, 20, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#23262c"; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,82,82,0.55)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-7, -7); ctx.lineTo(7, 7); ctx.moveTo(7, -7); ctx.lineTo(-7, 7); ctx.stroke();
+    ctx.restore(); return;
+  }
+  // plataforma hexagonal
+  ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(0, 7, 21, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#191d26"; ctx.beginPath();
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; const px = Math.cos(a) * 19, py = Math.sin(a) * 19; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = mt.state === "active" ? "rgba(81,207,102,0.85)" : "rgba(255,214,10,0.5)"; ctx.lineWidth = 1.6; ctx.stroke();
+  if (mt.state === "active") {
+    ctx.restore();
+    drawTurret({ x: mt.x, y: mt.y, angle: mt.angle }); // canhão reaproveita o desenho da sentinela
+    ctx.save(); ctx.translate(mt.x, mt.y);
+    // anel do tempo restante de atividade
+    ctx.strokeStyle = "rgba(81,207,102,0.75)"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 25, -Math.PI / 2, -Math.PI / 2 + (mt.activeT / 45) * Math.PI * 2); ctx.stroke();
+  } else if (mt.state === "charging") {
+    // anel de progresso da ativação (permanência do jogador)
+    ctx.strokeStyle = "#ffd43b"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(0, 0, 26, -Math.PI / 2, -Math.PI / 2 + (mt.charge / 2.5) * Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#ffd43b"; ctx.font = "bold 10px Rajdhani, system-ui"; ctx.textAlign = "center";
+    ctx.fillText("ATIVANDO…", 0, -32);
+    ctx.fillStyle = "#5a6070"; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,214,10,0.6)"; ctx.lineWidth = 1.4; ctx.stroke();
+  } else {
+    ctx.fillStyle = "#3a4152"; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,214,10,0.45)"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = `rgba(255,212,59,${0.55 + 0.35 * Math.sin(fxTime * 3 + mt.x)})`; ctx.font = "bold 9.5px Rajdhani, system-ui"; ctx.textAlign = "center";
+    ctx.fillText("TORRETA — FIQUE AO LADO", 0, -30);
+  }
+  // barra de HP da torreta quando danificada
+  if (mt.hp < mt.maxHp) {
+    const bw = 40, pct = Math.max(0, mt.hp / mt.maxHp);
+    ctx.fillStyle = "rgba(0,0,0,0.7)"; ctx.fillRect(-bw / 2, 20, bw, 5);
+    ctx.fillStyle = pct > 0.4 ? "#51cf66" : "#ff5252"; ctx.fillRect(-bw / 2 + 1, 21, (bw - 2) * pct, 3);
+  }
+  ctx.restore();
+}
+
 // Barrinha de vida sobre o personagem — sempre visível, muda de cor conforme o HP
 function drawPlayerHpBar() {
   if (extraction && extraction.cine > 0) return; // v0.11: sem barrinha durante o embarque/decolagem
@@ -2657,9 +3355,15 @@ function drawMinimap() {
   miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
   miniCtx.strokeStyle = "rgba(255,214,10,0.55)"; miniCtx.strokeRect(0.5, 0.5, miniCanvas.width - 1, miniCanvas.height - 1);
   for (const sup of supplies) if (sup.available) { miniCtx.fillStyle = "#3bc9db"; miniCtx.fillRect(sup.x * sx - 2, sup.y * sy - 2, 4, 4); }
+  // v0.14: torretas do mapa no minimapa — losango colorido pelo estado
+  for (const mt of mapTurrets) {
+    miniCtx.fillStyle = mt.state === "dead" ? "#495057" : mt.state === "active" ? "#51cf66" : mt.state === "charging" ? "#ffd43b" : "#ced4da";
+    miniCtx.save(); miniCtx.translate(mt.x * sx, mt.y * sy); miniCtx.rotate(Math.PI / 4); miniCtx.fillRect(-2.4, -2.4, 4.8, 4.8); miniCtx.restore();
+  }
   for (const nest of nests) if (nest.alive) { miniCtx.fillStyle = "#ff6b6b"; miniCtx.beginPath(); miniCtx.arc(nest.x * sx, nest.y * sy, 3.2 + Math.sin(fxTime * 5) * 0.8, 0, Math.PI * 2); miniCtx.fill(); }
   for (const en of enemies) {
-    if (en.type === "boss") { miniCtx.fillStyle = "#f06595"; miniCtx.beginPath(); miniCtx.arc(en.x * sx, en.y * sy, 4, 0, Math.PI * 2); miniCtx.fill(); }
+    if (en.elite || en.type === "looter") { miniCtx.fillStyle = "#ffd60a"; miniCtx.beginPath(); miniCtx.arc(en.x * sx, en.y * sy, 3.6, 0, Math.PI * 2); miniCtx.fill(); }
+    else if (en.type === "boss") { miniCtx.fillStyle = "#f06595"; miniCtx.beginPath(); miniCtx.arc(en.x * sx, en.y * sy, 4, 0, Math.PI * 2); miniCtx.fill(); }
     else {
       const bigBug = en.type === "lavabrute" || en.type === "glacier" || en.type === "brute";
       miniCtx.fillStyle = en.type === "spitter" ? "#9775fa" : en.type === "emberspit" ? "#ff922b" : en.type === "frostspit" ? "#74c0fc" : en.type === "skater" ? "#a5d8ff" : en.type === "digger" ? "#e8b06a" : (en.type === "runner") ? "#ffa94d" : "rgba(148,216,45,0.65)";
@@ -2797,6 +3501,13 @@ function draw() {
     ctx.fillStyle = `rgba(255,240,190,${0.5 * fade})`;
     ctx.beginPath(); ctx.arc(hz.x + Math.sin(fxTime * 7 + hz.y) * 3, hz.y, hz.r * 0.3 * fl, 0, Math.PI * 2); ctx.fill();
   }
+  // v0.14: pisão do BOSS FINAL telegrafado — círculo vermelho que fecha antes de explodir
+  for (const s of bossSlams) {
+    const k = Math.max(0, 1 - s.t / 0.9);
+    ctx.fillStyle = `rgba(255,60,60,${0.08 + 0.13 * k})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#ff5252"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,200,200,0.85)"; ctx.beginPath(); ctx.arc(s.x, s.y, Math.max(4, s.r * k), 0, Math.PI * 2); ctx.stroke();
+  }
   for (const sup of supplies) drawSupply(sup);
   for (const nest of nests) drawNest(nest);
   for (const c of casings) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.fillStyle = "#ffd43b"; ctx.fillRect(-2.5, -1.2, 5, 2.4); ctx.restore(); }
@@ -2846,6 +3557,15 @@ function draw() {
 
   for (const s of samples) {
     const pulse = 0.5 + 0.5 * Math.sin(fxTime * 4 + s.x * 0.05 + s.y * 0.03);
+    if (s.isRare) {
+      // v0.14: amostra RARA — losango roxo brilhante, impossível de confundir com as comuns
+      ctx.save(); ctx.translate(s.x, s.y + Math.sin(fxTime * 3 + s.x * 0.05) * 2); ctx.rotate(Math.PI / 4 + fxTime * 1.5);
+      ctx.globalCompositeOperation = "lighter"; drawGlow(0, 0, 44, 0.22 + 0.12 * pulse); ctx.globalCompositeOperation = "source-over";
+      const hr = 8 * (0.9 + 0.2 * pulse);
+      ctx.fillStyle = "#b13fe0"; ctx.fillRect(-hr, -hr, hr * 2, hr * 2);
+      ctx.fillStyle = "#f3c6ff"; ctx.fillRect(-hr * 0.45, -hr * 0.45, hr * 0.9, hr * 0.9);
+      ctx.restore(); continue;
+    }
     if (spriteReady("crystal")) {
       const bobY = Math.sin(fxTime * 3 + s.x * 0.05) * 2;
       drawSpriteRot("crystal", s.x, s.y + bobY, (s.rare ? 30 : 22) * (0.92 + 0.16 * pulse), 0, 1, false);
@@ -2873,7 +3593,16 @@ function draw() {
   }
   for (const p of pods) { ctx.beginPath(); ctx.arc(p.x, p.y, 48 * (p.timer / 0.45), 0, Math.PI * 2); ctx.strokeStyle = "#ffd60a"; ctx.lineWidth = 3; ctx.stroke(); }
   for (const t of turrets) drawTurret(t);
-  for (const g of grenades) { ctx.fillStyle = "#1c1f26"; ctx.beginPath(); ctx.arc(g.x, g.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(255,214,10,0.6)"; ctx.lineWidth = 1.2; ctx.stroke(); ctx.fillStyle = Math.sin(fxTime * 14 + g.x) > 0 ? "#ff5252" : "#7a1f1f"; ctx.beginPath(); ctx.arc(g.x, g.y - 4.5, 2.1, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#ffd60a"; ctx.beginPath(); ctx.arc(g.x, g.y, 2.4, 0, Math.PI * 2); ctx.fill(); }
+  for (const mt of mapTurrets) drawMapTurret(mt);
+  for (const g of grenades) {
+    // v0.14: sombra no chão marca o ponto de pouso; o corpo voa em arco por cima dela
+    const gp = Math.max(0, Math.min(1, 1 - g.timer / (g.dur || 0.78)));
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(g.tx, g.ty, 10, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = `rgba(255,82,82,${0.45 + 0.4 * Math.sin(fxTime * 12)})`; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(g.tx, g.ty, 13 * (1 - gp) + 5, 0, Math.PI * 2); ctx.stroke();
+    const arcY = Math.sin(gp * Math.PI) * 44, gy = g.y - arcY;
+    ctx.fillStyle = "#1c1f26"; ctx.beginPath(); ctx.arc(g.x, gy, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(255,214,10,0.6)"; ctx.lineWidth = 1.2; ctx.stroke(); ctx.fillStyle = Math.sin(fxTime * 14 + g.x) > 0 ? "#ff5252" : "#7a1f1f"; ctx.beginPath(); ctx.arc(g.x, gy - 4.5, 2.1, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#ffd60a"; ctx.beginPath(); ctx.arc(g.x, gy, 2.4, 0, Math.PI * 2); ctx.fill();
+  }
   // v0.13: projéteis com identidade por arma — Liberator fino e amarelo, Breaker grosso e laranja, torreada vermelha
   ctx.lineCap = "round";
   for (const b of bullets) {
@@ -2912,6 +3641,19 @@ function draw() {
   ctx.globalAlpha = 1;
 
   for (const en of enemies) drawBug(en);
+  // v0.14: elite nomeado — contorno dourado girando, nome e barra de HP sempre visíveis
+  for (const en of enemies) {
+    if (!en.elite) continue;
+    ctx.save(); ctx.translate(en.x, en.y);
+    ctx.strokeStyle = `rgba(255,214,10,${0.65 + 0.3 * Math.sin(fxTime * 5)})`; ctx.lineWidth = 2.5; ctx.setLineDash([10, 7]); ctx.lineDashOffset = -fxTime * 26;
+    ctx.beginPath(); ctx.arc(0, 0, en.r + 7, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    const bw = 56, pct = Math.max(0, en.hp / en.maxHp);
+    ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(-bw / 2, -en.r - 24, bw, 6);
+    ctx.fillStyle = "#ffd60a"; ctx.fillRect(-bw / 2 + 1, -en.r - 23, (bw - 2) * pct, 4);
+    ctx.fillStyle = "#ffd60a"; ctx.font = "bold 11px Rajdhani, system-ui"; ctx.textAlign = "center";
+    ctx.fillText(`⭐ ${en.eliteName}`, 0, -en.r - 30);
+    ctx.restore();
+  }
 
   if (player.drones > 0) {
     const orbitR = 48;
@@ -2923,6 +3665,24 @@ function draw() {
       ctx.strokeStyle = "#74c0fc"; ctx.lineWidth = 1.3; ctx.stroke();
       ctx.fillStyle = "#ffd60a"; ctx.beginPath(); ctx.arc(dx, dy, 2, 0, Math.PI * 2); ctx.fill();
     }
+  }
+  // v0.14: mira travada no ninho em foco — linha tracejada + cantoneiras pulsantes
+  if (player.aimNest && player.aimNest.alive && started && !gameOver) {
+    const n = player.aimNest;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,146,43,0.38)"; ctx.lineWidth = 1.6; ctx.setLineDash([7, 9]); ctx.lineDashOffset = -fxTime * 30;
+    ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(n.x, n.y); ctx.stroke(); ctx.setLineDash([]);
+    const rr = n.r + 12 + Math.sin(fxTime * 5) * 2, L = 12;
+    ctx.strokeStyle = "#ff922b"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(n.x - rr, n.y - rr + L); ctx.lineTo(n.x - rr, n.y - rr); ctx.lineTo(n.x - rr + L, n.y - rr);
+    ctx.moveTo(n.x + rr - L, n.y - rr); ctx.lineTo(n.x + rr, n.y - rr); ctx.lineTo(n.x + rr, n.y - rr + L);
+    ctx.moveTo(n.x + rr, n.y + rr - L); ctx.lineTo(n.x + rr, n.y + rr); ctx.lineTo(n.x + rr - L, n.y + rr);
+    ctx.moveTo(n.x - rr + L, n.y + rr); ctx.lineTo(n.x - rr, n.y + rr); ctx.lineTo(n.x - rr, n.y + rr - L);
+    ctx.stroke();
+    ctx.fillStyle = "#ffa94d"; ctx.font = "bold 10px Rajdhani, system-ui"; ctx.textAlign = "center";
+    ctx.fillText("🎯 FOCO NO NINHO", n.x, n.y - rr - 8);
+    ctx.restore();
   }
   drawSoldier();
   // v0.13: anel de gelo visível enquanto o jogador está desacelerado
@@ -3038,7 +3798,7 @@ function draw() {
   }
   ctx.restore(); drawMinimap();
 
-  const boss = enemies.find(e => e.type === "boss");
+  const boss = enemies.find(e => e.isFinal) || enemies.find(e => e.type === "boss"); // v0.14: o BOSS FINAL tem prioridade na barra
   if (boss) { bossBarEl.classList.add("show"); bossFillEl.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`; }
   else bossBarEl.classList.remove("show");
 
@@ -3059,17 +3819,16 @@ function draw() {
     hpFillEl.style.width = `${hpPct * 100}%`;
     hpFillEl.className = `hp-fill${hpPct <= 0.25 ? " low" : hpPct <= 0.5 ? " mid" : ""}`;
     hpTextEl.textContent = `HP ${Math.max(0, Math.ceil(player.hp))}/${player.maxHp}`;
-    hpReinfEl.textContent = `🪂 Reforços: ${player.reinforcements}`;
+    hpReinfEl.textContent = `🛡 Escudo: ${player.shield}`;
   }
-  statsEl.textContent = `${planet().icon} ${planet().short} · Nv ${player.level} · 🎯 Ninhos ${nestsDown}/${nests.length}${bossDefeated ? " · 👑✔" : bossActive ? " · 👑💥" : ""} · Abates ${kills}${combo >= 3 ? ` x${combo}` : ""} · 🧪 ${runSamples}`;
-  // v0.13: relógio da missão no HUD (perigo no último minuto)
+  statsEl.textContent = `${planet().icon} ${planet().short} · Nv ${player.level} · 🎯 Ninhos ${nestsDown}/${nests.length}${finalBossDefeated ? " · ☠✔" : finalBossActive ? " · ☠💥" : bossDefeated ? " · 👑✔" : bossActive ? " · 👑💥" : ""} · ⚠${threatLevel} · Abates ${kills}${combo >= 3 ? ` x${combo}` : ""} · 🧪 ${runSamples}`;
+  // v0.14: relógio da missão no HUD — 10 min; com o BOSS FINAL em campo, vira TEMPO EXTRA (sem derrota pelo relógio)
   if (missionTimerEl) {
     const secT = Math.ceil(Math.max(0, MISSION_TIME - elapsed));
-    if (secT !== lastTimerSec) {
-      lastTimerSec = secT;
-      missionTimerEl.textContent = extraction.endless ? "⏱ ∞" : objectivesDone ? "⏱ ✔" : `⏱ ${Math.floor(secT / 60)}:${String(secT % 60).padStart(2, "0")}`;
-    }
-    missionTimerEl.classList.toggle("danger", started && !objectivesDone && !extraction.endless && MISSION_TIME - elapsed <= 60);
+    const overtime = finalBossSpawned && !objectivesDone && !extraction.endless;
+    const label = extraction.endless ? "⏱ ∞" : objectivesDone ? "⏱ ✔" : overtime ? "⏱ TEMPO EXTRA — BOSS!" : `⏱ ${Math.floor(secT / 60)}:${String(secT % 60).padStart(2, "0")}`;
+    if (label !== lastTimerLabel) { lastTimerLabel = label; missionTimerEl.textContent = label; }
+    missionTimerEl.classList.toggle("danger", started && !objectivesDone && !extraction.endless && (overtime || MISSION_TIME - elapsed <= 60));
   }
   cooldownsEl.textContent = Object.values(STRATAGEMS).map(s => `${s.name.slice(0,3)}:${s.timer > 0 ? s.timer.toFixed(0)+"s" : "OK"}`).join(" ");
 
@@ -3081,8 +3840,9 @@ function draw() {
   else if (extraction.active) stratStatusEl.innerHTML = `<span class="done">EXTRAÇÃO ${Math.ceil(EXTRACTION_DURATION - extraction.progress)}s — FIQUE NA ZONA</span>`;
   else if (extraction.endless) stratStatusEl.textContent = "Modo infinito";
   else if (objectivesDone) stratStatusEl.innerHTML = `<span class="done">🚀 Objetivos completos — embarque na nave!</span>`;
-  else if (bossActive) stratStatusEl.innerHTML = `<span class="err">${planet().boss.icon} ${planet().boss.name} À SOLTA!</span> Ninhos restantes: ${aliveNests}`;
-  else stratStatusEl.textContent = `🎯 Ninhos ${nestsDown}/${nests.length} · o boss acorda no 3º · ⏱ ${Math.max(0, Math.ceil(MISSION_TIME - elapsed))}s`;
+  else if (finalBossActive) stratStatusEl.innerHTML = `<span class="err">${planet().boss.finalIcon} BOSS FINAL ${planet().boss.finalName} — DERROTE ELE!</span>`;
+  else if (bossActive) stratStatusEl.innerHTML = `<span class="err">${planet().boss.icon} MINI-BOSS ${planet().boss.name} À SOLTA!</span> Ninhos restantes: ${aliveNests}`;
+  else stratStatusEl.textContent = `🎯 Ninhos ${nestsDown}/${nests.length} · 📋 ${objective ? (objective.done ? "objetivo ✔" : `${objProgressVal()}/${objective.target}`) : ""} · ⚠ ameaça ${threatLevel} · ⏱ ${Math.max(0, Math.ceil(MISSION_TIME - elapsed))}s`;
 }
 
 let last = performance.now();
