@@ -39,3 +39,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.21.5 — Level-up sem barra no caminho:** barra superior só no menu e na pausa; level-up e telas de fim em tela cheia.
 - **v0.21.6 — Botões de estratagema de verdade:** D-pad de setas removido; grade 2x2 com artes exclusivas e toque direto.
 - **v0.22.0 — Zoom & Balanceamento:** 3 distâncias de câmera, hierarquia de armas (Carabina inicial mais fraca; Joker e Martelo lendários no topo da meta) e economia de meta para ~25–30 runs.
+- **v0.22.1 — Sniper & Estratagemas em Progressão:** Liberator vira sniper (arte e tiro próprios); Aéreo desbloqueado com cooldown alto inicial e Minas/Sentinela/Orbital desbloqueáveis na meta, com espetáculo visual em cada estratagema.
