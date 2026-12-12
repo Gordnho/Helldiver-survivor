@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.21.6 — Botões de Estratagema com Arte Própria</title>
+  <title>Helldiver Survivor v0.22.0 — Zoom & Balanceamento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -364,6 +364,21 @@
     }
     body.hud-min .mini-pause { display: flex; animation: miniFadeIn 0.3s ease; }
     .mini-pause:active { background: #ffd60a; color: #0a0a05; }
+    /* v0.22: botão rápido de zoom — sob o minimapa, visível só na gameplay (hud-min) */
+    .mini-zoom {
+      position: absolute; top: 114px; left: 10px; z-index: 9; display: none;
+      height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255, 214, 10, 0.65);
+      background: rgba(10, 11, 6, 0.72); color: #ffd60a; font-size: 12px; font-weight: 700; cursor: pointer;
+      align-items: center; justify-content: center; pointer-events: auto; font-family: inherit; white-space: nowrap;
+    }
+    body.hud-min .mini-zoom { display: flex; animation: miniFadeIn 0.3s ease; }
+    .mini-zoom:active { background: #ffd60a; color: #0a0a05; }
+    /* v0.22: progresso geral da meta progressão (barra + próximo desbloqueio) */
+    .meta-prog { margin: 2px 0 10px; }
+    .meta-prog-head { font-size: 13px; color: #f2f0e2; margin-bottom: 4px; }
+    .meta-prog-track { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,214,10,0.35); overflow: hidden; }
+    .meta-prog-fill { height: 100%; background: linear-gradient(90deg, #94d82d, #ffd60a); border-radius: 5px; transition: width 0.4s ease; }
+    .meta-prog-next { font-size: 12px; color: #9be7ff; margin-top: 4px; line-height: 1.45; }
     body.hud-min .boss-bar { top: 54px; }
     @media (max-width: 640px) {
       .mini-hud { left: 148px; right: 58px; width: auto; min-width: 0; transform: none; flex-wrap: wrap; justify-content: center; row-gap: 3px; column-gap: 7px; padding: 4px 7px; }
@@ -432,6 +447,7 @@
       <div class="mini-obj" id="miniObj">🎯 Ninhos 0/6</div>
     </div>
     <button class="mini-pause" id="btnMiniPause" type="button" aria-label="Pausar">⏸</button>
+    <button class="mini-zoom" id="btnZoomHud" type="button" aria-label="Trocar o zoom da câmera">🔍 Normal</button>
 
     <div class="controls">
       <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
@@ -474,7 +490,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.21.6</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.22.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <p class="obj">🎯 <b>BRIEFING DA MISSÃO:</b> destrua os <b>6 ninhos</b> — HP em dobro e <b>posições novas a cada run</b>; ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b>, surge o <b>BOSS FINAL</b> gigante — e a fase só acaba quando ele cair (vale <b>tempo extra</b>).<br/>Você tem <b>⏱ 10 minutos</b> e <b>UMA vida só</b>! Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. <b>Torretas</b> espalhadas pelo mapa ativam com a sua presença (2,5s) e seguram a horda. Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto...</p>
@@ -485,7 +501,7 @@
         <button class="secondary-btn menu-wide" id="btnGoMeta" type="button">🧪 META PROGRESSÃO</button>
         <button class="secondary-btn menu-wide" id="btnGoOptions" type="button">⚙ OPÇÕES</button>
       </div>
-      <div class="changelog"><b>Novidades da v0.21.6 — Botões de estratagema de verdade:</b> o <b>D-pad de setas saiu da tela</b>! No lugar, uma grade compacta de <b>4 botões com arte exclusiva</b> no canto inferior direito — caça do <b>AÉREO</b>, mina das <b>MINAS</b>, satélite do <b>ORBITAL</b> e torreta da <b>SENTINELA</b> — cada um com nome e selo de custo. Agora é <b>tocar e disparar na hora</b>: botão pronto pulsa em neon, em cooldown mostra a varredura com os segundos, e bloqueado fica apagado com o custo em vermelho. Nada sobrepõe o joystick, o minimapa ou a pausa, em retrato e paisagem. No PC, o clique funciona igual e o Shift + setas segue como atalho opcional.<br/><br/><b>Novidades da v0.21.5 — Level-up sem barra no caminho:</b> corrigido o problema de a <b>barra superior expandir quando o level-up aparecia</b>, espremendo as cartas de melhoria no celular. Agora a barra completa volta <b>somente na pausa</b> (e no menu inicial): durante a missão, no <b>level-up</b>, nos <b>baús de escolha</b> e no <b>fim de partida</b> ela fica recolhida, e as cartas ocupam a tela toda, bem visíveis e roláveis.<br/><br/><b>Novidades da v0.21.4 — Tela limpa na gameplay:</b> a <b>barra superior some durante a missão</b> — fica só um HUD mínimo e translúcido sobre a arena (vida, escudo, relógio, ninhos e botão de pausa) e o jogo ocupa a tela toda. A barra completa volta sozinha na <b>pausa</b>; no menu em telas baixas ela também recolhe pra não empurrar os botões.<br/><br/><b>Novidades da v0.21 — Menu de Armas, Meta de Armas, 3+3 Slots &amp; Poderes por Abates:</b> novo <b>Menu de Armas</b> com meta-progressão individual · <b>Carabina</b> padrão + armas dos power-ups evoluindo até <b>Nv 6</b> · limite de <b>3 armas</b> e <b>3 melhorias</b> combináveis por run · itens de <b>Escudo</b>, <b>Seringa de Regeneração</b>, <b>Seringa de Velocidade</b> e <b>Seringa de DPS</b> · poderes táticos liberados por marcos de abates (<b>500 Bombardeio</b>, <b>750 Minas</b>, <b>1000 Orbital</b>, <b>1500 Sentinela</b>) · <b>v0.20:</b> sprite blindado exclusivo da nave de extração com 4 propulsores ciano, feixe de resgate, aura e cinemática de pouso/decolagem · artes exclusivas nas cartas e no HUD para o canhão de energia <b>JokerM</b> e para o <b>Martelo de Okylih</b> · <b>v0.19:</b> nave de extração com aura/propulsão animada e estabilização cinemática · nova arma <b>JokerM</b> (bolas vermelhas de energia com perfuração e evolução Sobrecarga) · 1ª arma corpo a corpo <b>Martelo de Okylih</b> (impacto em arco, empurrão pesado e fissura sísmica) · <b>v0.18:</b> ao surgir o <b>Boss Final</b> da fase, todos os spawns param (hordas, enxames, ninhos e lacaios) — ficam apenas os inimigos que já estavam em campo até sobrar só o chefe e ele ser derrotado · <b>v0.17:</b> grade espacial para colisões em hordas grandes, limpeza de cache no reset, leitura/escrita segura de <code>localStorage</code> e guarda contra câmera não inicializada · <b>Base v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
+      <div class="changelog"><b>Novidades da v0.22.0 — Zoom &amp; Balanceamento:</b> 📷 <b>ZOOM em 3 distâncias</b> — <b>Perto</b> (1,00, o enquadramento antigo), <b>Normal</b> (0,80, o <b>novo padrão</b>: o feedback era “perto demais”) e <b>Longe</b> (0,65, visão ampla, com contorno neon nos insetos pra não perder ninguém de vista). Troca suave, sem salto, nas <b>Opções</b>, na <b>pausa</b>, no botão <b>🔍</b> sob o minimapa ou na tecla <b>Z</b> — vale no meio da missão, em retrato e paisagem (na paisagem afasta ×0,85 a mais), e a preferência fica salva. É só visual: alcance e hitbox não mudam. ⚖️ <b>ARMAS REBALANCEADAS com hierarquia clara</b> (DPS relativo, Carabina máxima = 1,00): a <b>Carabina inicial</b> agora evolui na run, mas é a mais fraca do arsenal — 0,47 no Nv 1 → 1,00 no Nv 6 (com perfuração de presente no topo), e depois do minuto 3 ela só aparece como última carta. <b>Liberator</b> 0,66→1,45 · <b>Breaker</b> colada ≈1,54 (cai com a distância) · <b>Tesla</b> ≈1,66 multi-alvo (controle, não dano bruto) · <b>Granada</b> 0,68 por alvo — mas o raio cresce de 70 pra 160 e cada explosão pega 3+ insetos no enxame: DPS efetivo ≈2,0+, rainha dos ninhos. 🃏🔨 <b>JokerM e Martelo de Okylih viraram LENDÁRIAS</b>: só entram no jogo com <b>60% da meta progressão</b> (antes disso, silhueta ??? no Menu de Armas) e só atingem o teto (DPS ≈1,9–2,0) com a meta da arma no máximo — que por sua vez pede <b>90% da meta</b> e é o rank mais caro do jogo. O Joker agora tem <b>dano variável 0,5×–1,5× com 10% de crítico ×3</b>; o Martelo bate mais forte (150 base), mas é lento (1,65s), curto e cada golpe te desacelera um instante. 🧪 <b>ECONOMIA DA META REFEITA em curva</b> (cada rank ≈ ×2 o anterior): o 1º desbloqueio sai já na 1ª run (800 🧪), mas a meta completa soma ≈ <b>319 mil 🧪 + 148 💜</b> — umas <b>25–30 runs boas</b> de jornada, e nem uma vitória perfeita no Inferno paga mais que ~15% dela. 💜 raras agora são exigidas nos 2 últimos ranks de cada trilha e nas lendárias. A meta de arma soma no máximo +15% (Carabina), +25% (comuns) ou +30% (lendárias) — <b>a hierarquia nunca inverte</b>, e o alívio da meta completa é a recompensa (o desafio volta no Difícil/Inferno e nos planetas novos). 📈 As telas de Meta e de Armas mostram <b>progresso geral (%)</b> e o próximo desbloqueio. <b>Seu progresso salvo está intacto</b> — quem já comprou ranks mantém tudo; só os preços dos próximos mudaram. As cartas de level-up mostram o DPS comparável de cada arma pra você sentir a hierarquia na hora de escolher.<br/><br/><b>Novidades da v0.21.6 — Botões de estratagema de verdade:</b> o <b>D-pad de setas saiu da tela</b>! No lugar, uma grade compacta de <b>4 botões com arte exclusiva</b> no canto inferior direito — caça do <b>AÉREO</b>, mina das <b>MINAS</b>, satélite do <b>ORBITAL</b> e torreta da <b>SENTINELA</b> — cada um com nome e selo de custo. Agora é <b>tocar e disparar na hora</b>: botão pronto pulsa em neon, em cooldown mostra a varredura com os segundos, e bloqueado fica apagado com o custo em vermelho. Nada sobrepõe o joystick, o minimapa ou a pausa, em retrato e paisagem. No PC, o clique funciona igual e o Shift + setas segue como atalho opcional.<br/><br/><b>Novidades da v0.21.5 — Level-up sem barra no caminho:</b> corrigido o problema de a <b>barra superior expandir quando o level-up aparecia</b>, espremendo as cartas de melhoria no celular. Agora a barra completa volta <b>somente na pausa</b> (e no menu inicial): durante a missão, no <b>level-up</b>, nos <b>baús de escolha</b> e no <b>fim de partida</b> ela fica recolhida, e as cartas ocupam a tela toda, bem visíveis e roláveis.<br/><br/><b>Novidades da v0.21.4 — Tela limpa na gameplay:</b> a <b>barra superior some durante a missão</b> — fica só um HUD mínimo e translúcido sobre a arena (vida, escudo, relógio, ninhos e botão de pausa) e o jogo ocupa a tela toda. A barra completa volta sozinha na <b>pausa</b>; no menu em telas baixas ela também recolhe pra não empurrar os botões.<br/><br/><b>Novidades da v0.21 — Menu de Armas, Meta de Armas, 3+3 Slots &amp; Poderes por Abates:</b> novo <b>Menu de Armas</b> com meta-progressão individual · <b>Carabina</b> padrão + armas dos power-ups evoluindo até <b>Nv 6</b> · limite de <b>3 armas</b> e <b>3 melhorias</b> combináveis por run · itens de <b>Escudo</b>, <b>Seringa de Regeneração</b>, <b>Seringa de Velocidade</b> e <b>Seringa de DPS</b> · poderes táticos liberados por marcos de abates (<b>500 Bombardeio</b>, <b>750 Minas</b>, <b>1000 Orbital</b>, <b>1500 Sentinela</b>) · <b>v0.20:</b> sprite blindado exclusivo da nave de extração com 4 propulsores ciano, feixe de resgate, aura e cinemática de pouso/decolagem · artes exclusivas nas cartas e no HUD para o canhão de energia <b>JokerM</b> e para o <b>Martelo de Okylih</b> · <b>v0.19:</b> nave de extração com aura/propulsão animada e estabilização cinemática · nova arma <b>JokerM</b> (bolas vermelhas de energia com perfuração e evolução Sobrecarga) · 1ª arma corpo a corpo <b>Martelo de Okylih</b> (impacto em arco, empurrão pesado e fissura sísmica) · <b>v0.18:</b> ao surgir o <b>Boss Final</b> da fase, todos os spawns param (hordas, enxames, ninhos e lacaios) — ficam apenas os inimigos que já estavam em campo até sobrar só o chefe e ele ser derrotado · <b>v0.17:</b> grade espacial para colisões em hordas grandes, limpeza de cache no reset, leitura/escrita segura de <code>localStorage</code> e guarda contra câmera não inicializada · <b>Base v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
       <p class="hint">PC: WASD move · clique nos botões de estratagema (ou Shift + setas) · P/Esc pausa &nbsp;·&nbsp; Mobile: joystick + toque nos botões de poder</p>
       </div>
       <div class="menu-view" id="viewSetup">
@@ -506,6 +522,7 @@
       <h3>🧪 Meta progressão</h3>
       <div class="meta-box">
         <div class="meta-head">🧪 Amostras: <b id="metaBalance">0</b> · 💜 Raras: <b id="metaRare">0</b> <span class="meta-sub">— melhorias permanentes, valem pra toda missão. Na v0.14 as amostras ficaram escassas de propósito: cada melhoria leva algumas runs. As 💜 <b>raras</b> só caem de ninhos, elites e bosses — e só em Difícil/Inferno — e os itens caros da loja pedem as duas. Quem tinha comprado "Reforço Extra" agora tem o <b>Escudo de Emergência</b> no mesmo nível (uma vida por run, sem respawn).</span></div>
+        <div class="meta-prog" id="metaProgMain"></div>
         <div class="shop-list" id="shopList"></div>
       </div>
       <button class="secondary-btn menu-wide" id="btnBackMeta" type="button">← VOLTAR AO MENU</button>
@@ -514,6 +531,7 @@
       <h3>🔫 Menu de armas &amp; meta</h3>
       <div class="meta-box">
         <div class="meta-head">🧪 Amostras: <b id="wpnMetaBalance">0</b> · 💜 Raras: <b id="wpnMetaRare">0</b> <span class="meta-sub">— escolha sua <b>Carabina</b> padrão ou armas dos power-ups (até <b>3 armas</b> e <b>3 melhorias</b> na run, evolução até <b>Nv 6</b>) e evolua a meta de cada arma.</span></div>
+        <div class="meta-prog" id="metaProgWpn"></div>
         <div id="weaponMenuList"></div>
       </div>
       <button class="secondary-btn menu-wide" id="btnBackWeapons" type="button">← VOLTAR AO MENU</button>
@@ -545,6 +563,15 @@
           <button class="diff-btn" id="btnOrientPort" type="button">Retrato<span>vertical</span></button>
         </div>
         <div class="audio-hint">Onde o navegador permite, o jogo entra em tela cheia e trava na orientação escolhida ao iniciar a missão. Se não permitir (ex.: iPhone), é só girar o aparelho — o layout se adapta sozinho, nas duas orientações. Dá pra mudar quando quiser: nunca fica preso.</div>
+      </div>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🔍 ZOOM DA CÂMERA</span></div>
+        <div class="diff-row" style="margin-top:8px;">
+          <button class="diff-btn" id="btnZoomPerto" type="button">Perto<span>escala 1,00 · detalhes</span></button>
+          <button class="diff-btn" id="btnZoomNormal" type="button">Normal<span>escala 0,80 · novo padrão</span></button>
+          <button class="diff-btn" id="btnZoomLonge" type="button">Longe<span>escala 0,65 · visão ampla</span></button>
+        </div>
+        <div class="audio-hint">A câmera afastou — o feedback era de que estava perto demais, então o <b>Normal (0,80)</b> virou o padrão. O zoom é <b>só visual</b>: alcance das armas, hitbox e visão dos insetos não mudam. Em paisagem, a câmera afasta um tiquinho mais sozinha (×0,85). Dá pra trocar no meio da missão: botão <b>🔍</b> sob o minimapa, na pausa, ou tecla <b>Z</b> no PC — a troca é suave e a preferência fica salva neste aparelho.</div>
       </div>
       <div class="audio-box">
         <div class="audio-row"><span class="audio-label">🤝 SINERGIAS (COMBOS DA RUN)</span></div>
@@ -584,6 +611,7 @@
       </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnOrientPause" type="button">📱 Orientação: Automática</button>
+        <button class="secondary-btn" id="btnZoomPause" type="button">🔍 Zoom: Normal</button>
       </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnResume" type="button">Continuar</button>
@@ -627,7 +655,7 @@
 </div>
 
 <script>
-const VERSION = "v0.21.6"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.22.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 const MISSION_TIME = 600; // v0.14: a fase dura 10 minutos — com o BOSS FINAL em campo, vale tempo extra até ele cair
 const MINI_BOSS_TIME = 300; // v0.14: mini-boss aos 5 minutos (ou no 3º ninho, o que vier primeiro)
 const EXTRACTION_DURATION = 12; // v0.13: segundos segurando a zona na extração final
@@ -666,7 +694,7 @@ function haptic(ms = 14) {
 
 // v0.16: utilitários de desempenho ---------------------------------------
 function hyp(a, b) { return Math.sqrt(a * a + b * b); }                 // substitui Math.hypot (2 args), bem mais rápido
-function onScreen(x, y, m) { if (typeof camera === "undefined" || !camera || !viewW || !viewH) return true; return x > camera.x - m && x < camera.x + viewW + m && y > camera.y - m && y < camera.y + viewH + m; }
+function onScreen(x, y, m) { if (typeof camera === "undefined" || !camera || !viewW || !viewH) return true; const vw = (typeof viewWorldW === "function") ? viewWorldW() : viewW, vh = (typeof viewWorldH === "function") ? viewWorldH() : viewH; return x > camera.x - m && x < camera.x + vw + m && y > camera.y - m && y < camera.y + vh + m; }
 function rm(a, i) { const n = a.length - 1; if (i < 0 || i > n) return; for (let k = i; k < n; k++) a[k] = a[k + 1]; a.length = n; } // splice(i,1) sem alocar array
 // Grade espacial de inimigos: colisão bala×inseto deixa de ser O(balas × inimigos)
 const EG_CELL = 128; let egCols = 0, egRows = 0, egCells = [];
@@ -746,7 +774,7 @@ function setSoundEnabled(on) {
 // Pan estéreo simples a partir da posição no mundo -> posição na tela
 function panFor(wx) {
   if (typeof camera === "undefined" || !camera || !viewW) return 0;
-  const p = ((wx - camera.x) / viewW) * 2 - 1;
+  const p = ((wx - camera.x) / ((typeof viewWorldW === "function") ? viewWorldW() : viewW)) * 2 - 1;
   return Math.max(-0.85, Math.min(0.85, p));
 }
 function panNode(pan, dest) {
@@ -1056,14 +1084,17 @@ function loadJson(key, dflt) { try { const v = JSON.parse(safeStorageGet(key)); 
 function saveJson(key, val) { safeStorageSet(key, JSON.stringify(val)); }
 let records = Object.assign({ bestTime: 0, bestKills: 0, bestLevel: 0 }, loadJson(REC_KEY, {}));
 const META_UPGRADES = [
-  { id: "hp", name: "Blindagem Extra", desc: "+15 de HP máximo no início da missão", max: 5, costs: [200, 420, 720, 1150, 1750], rareCosts: [0, 0, 0, 2, 4] },
-  { id: "speed", name: "Pernas Turbinadas", desc: "+6% de velocidade de movimento", max: 4, costs: [180, 400, 720, 1200], rareCosts: [0, 0, 2, 4] },
-  { id: "dmg", name: "Munição Democrática", desc: "+8% de dano de todas as armas", max: 5, costs: [250, 520, 880, 1350, 2000], rareCosts: [0, 0, 0, 3, 5] },
-  { id: "reinf", name: "Escudo de Emergência", desc: "Um escudo te salva de um golpe fatal por nível (volta com 30% de HP). Era o antigo 'Reforço Extra' — quem comprou mantém o nível", max: 2, costs: [550, 1300], rareCosts: [0, 4] },
-  { id: "weapon", name: "Breaker de Fábrica", desc: "Começa a missão com a Escopeta Breaker Nv 1", max: 1, costs: [1200], rareCosts: [6] },
-  { id: "skin", name: "Skin Neon", desc: "Desbloqueia a skin Neon do Gordinho", max: 1, costs: [800], rareCosts: [2] },
-  { id: "reroll", name: "Requisição Extra", desc: "+1 carga de Reroll nos level-ups de cada run", max: 2, costs: [300, 700], rareCosts: [2, 4] },
-  { id: "banish", name: "Lista Negra", desc: "+1 carga de Banish (remover carta do pool) por run", max: 2, costs: [300, 700], rareCosts: [2, 4] }
+  // v0.22: economia recalibrada em curva (cada rank ≈ ×2 o anterior) — o 1º desbloqueio sai na
+  // 1ª run, mas a meta completa (≈319 mil 🧪 + 148 💜 somando a meta de armas) pede dezenas de
+  // runs; 💜 raras só nos ranks finais e nas armas topo. Quem já comprou mantém os ranks.
+  { id: "hp", name: "Blindagem Extra", desc: "+15 de HP máximo no início da missão", max: 5, costs: [900, 1800, 3600, 7200, 14000], rareCosts: [0, 0, 0, 3, 6] },
+  { id: "speed", name: "Pernas Turbinadas", desc: "+6% de velocidade de movimento", max: 4, costs: [800, 1600, 3200, 6400], rareCosts: [0, 0, 3, 6] },
+  { id: "dmg", name: "Munição Democrática", desc: "+8% de dano de todas as armas", max: 5, costs: [1000, 2000, 4000, 8000, 16000], rareCosts: [0, 0, 0, 4, 8] },
+  { id: "reinf", name: "Escudo de Emergência", desc: "Um escudo te salva de um golpe fatal por nível (volta com 30% de HP). Era o antigo 'Reforço Extra' — quem comprou mantém o nível", max: 2, costs: [2500, 7000], rareCosts: [0, 8] },
+  { id: "weapon", name: "Breaker de Fábrica", desc: "Começa a missão com a Escopeta Breaker Nv 1", max: 1, costs: [6000], rareCosts: [6] },
+  { id: "skin", name: "Skin Neon", desc: "Desbloqueia a skin Neon do Gordinho", max: 1, costs: [3500], rareCosts: [4] },
+  { id: "reroll", name: "Requisição Extra", desc: "+1 carga de Reroll nos level-ups de cada run", max: 2, costs: [1200, 3000], rareCosts: [0, 4] },
+  { id: "banish", name: "Lista Negra", desc: "+1 carga de Banish (remover carta do pool) por run", max: 2, costs: [1200, 3000], rareCosts: [0, 4] }
 ];
 let meta = loadJson(META_KEY, { samples: 0, up: {} });
 if (typeof meta.samples !== "number") meta.samples = 0;
@@ -1525,6 +1556,22 @@ function aoeDamage(x, y, r, dmg, source) {
 }
 
 let viewW = 900, viewH = 540;
+// ============================================================
+// v0.22: ZOOM DA CÂMERA — 3 distâncias (Perto 1,00 · Normal 0,80 = novo padrão ·
+// Longe 0,65), preferência salva no aparelho, fator automático ×0,85 em paisagem e
+// transição suave (~300ms). O zoom é SÓ visual: câmera, hitbox e alcances trabalham
+// em unidades de mundo — viewWorldW/H é a área de mundo visível na tela.
+// ============================================================
+const ZOOM_KEY = "gh_zoom_v1";
+const ZOOM_LEVELS = { perto: { label: "Perto", scale: 1.00 }, normal: { label: "Normal", scale: 0.80 }, longe: { label: "Longe", scale: 0.65 } };
+const ZOOM_ORDER = ["perto", "normal", "longe"];
+let zoomKey = safeStorageGet(ZOOM_KEY); if (!ZOOM_LEVELS[zoomKey]) zoomKey = "normal";
+let zoomScale = ZOOM_LEVELS[zoomKey].scale;
+function zoomTargetScale() { return ZOOM_LEVELS[zoomKey].scale * (viewW > viewH ? 0.85 : 1); }
+function viewWorldW() { return viewW / Math.max(0.4, zoomScale); }
+function viewWorldH() { return viewH / Math.max(0.4, zoomScale); }
+function w2sX(wx) { return (wx - camera.x - viewWorldW() / 2) * zoomScale + viewW / 2; }
+function w2sY(wy) { return (wy - camera.y - viewWorldH() / 2) * zoomScale + viewH / 2; }
 let joyTouchId = null, joyVec = { x: 0, y: 0 };
 const joyZone = document.getElementById("joyZone"), joyKnob = document.getElementById("joyKnob");
 const keys = new Set();
@@ -1633,18 +1680,21 @@ function resetGame() {
   buildTerrain(); buildSprites();
   player = {
     x: ARENA_W / 2, y: ARENA_H / 2, r: 15, hp: 100, maxHp: 100, reinforcements: 3,
-    moveSpeed: 225, pickupRange: 72, invuln: 0, level: 1, xp: 0, xpNext: 45,
+    moveSpeed: 225, pickupRange: 72, invuln: 0, hammerSlowT: 0, level: 1, xp: 0, xpNext: 45,
     aimAngle: 0, walkPhase: 0, moving: false, recoil: 0, vx: 0, vy: 0,
     drones: 0, droneAngle: 0, regen: 0, armorMult: 1, slowT: 0, shield: 0, aimNest: null, itemCounts: {}, synergies: [],
     stratCdMult: 1, stratRadiusMult: 1, ffMult: 1, weaponDmgMult: 1, weaponRateMult: 1,
     weapons: {
-      carbine:   { lvl: 0, max: 6, cd: 0, interval: 0.17, dmg: 12, projectiles: 1 },
-      liberator: { lvl: 0, max: 6, cd: 0, interval: 0.16, dmg: 10, projectiles: 1 },
-      breaker:   { lvl: 0, max: 6, cd: 0, interval: 1.02, dmg: 24, pellets: 5, knockback: 185 },
-      tesla:     { lvl: 0, max: 6, cd: 0, interval: 1.30, dmg: 28, chains: 3 },
-      grenade:   { lvl: 0, max: 6, cd: 0, interval: 1.82, dmg: 58, radius: 68 },
-      jokerm:    { lvl: 0, max: 6, cd: 0, interval: 0.70, dmg: 34, orbs: 1, pierce: 1 },
-      okylih:    { lvl: 0, max: 6, cd: 0, interval: 1.12, dmg: 48, radius: 94, knockback: 260 }
+      // v0.22: hierarquia de DPS (Carabina Nv 6 sem meta = 1,00): Carabina 0,47→1,00 ·
+      // Liberator 0,66→1,45 · Breaker ≈1,54 colada · Tesla ≈1,66 multi-alvo · Granada 0,68/alvo ·
+      // JokerM ≈1,52 e Martelo ≈1,47 na run — e ≈1,9–2,0 com a meta de arma no máximo.
+      carbine:   { lvl: 0, max: 6, cd: 0, interval: 0.24, dmg: 12, projectiles: 1, pierce: 0 },
+      liberator: { lvl: 0, max: 6, cd: 0, interval: 0.17, dmg: 12, projectiles: 1 },
+      breaker:   { lvl: 0, max: 6, cd: 0, interval: 1.05, dmg: 16, pellets: 5, knockback: 185 },
+      tesla:     { lvl: 0, max: 6, cd: 0, interval: 1.30, dmg: 26, chains: 3 },
+      grenade:   { lvl: 0, max: 6, cd: 0, interval: 1.85, dmg: 58, radius: 70 },
+      jokerm:    { lvl: 0, max: 6, cd: 0, interval: 0.42, dmg: 32, orbs: 1, pierce: 1 },
+      okylih:    { lvl: 0, max: 6, cd: 0, interval: 1.65, dmg: 150, radius: 100, knockback: 320 }
     }
   };
   // Melhorias permanentes (meta progressão)
@@ -1654,7 +1704,8 @@ function resetGame() {
   player.reinforcements = 0; // v0.14: UMA vida por run — sem respawn
   player.shield = meta.up.reinf || 0; // v0.14: quem comprou "Reforço Extra" agora tem Escudos de Emergência no mesmo nível
   if (meta.up.weapon > 0) player.weapons.breaker.lvl = 1;
-  camera = { x: player.x - viewW / 2, y: player.y - viewH / 2 };
+  zoomScale = zoomTargetScale(); // v0.22: cada run já nasce no zoom salvo (sem transição no spawn)
+  camera = { x: player.x - viewWorldW() / 2, y: player.y - viewWorldH() / 2 };
   clearEnemyGrid(); enemies = []; bullets = []; grenades = []; arcs = []; turrets = []; mines = []; strikes = []; pods = []; samples = []; spitBalls = [];
   decals = []; particles = []; casings = []; floatingTexts = []; rings = []; damageFlash = 0; cineParticles.length = 0;
   nests = createInitialNests();
@@ -1670,8 +1721,10 @@ function resetGame() {
   for (const [k, wObj] of Object.entries(player.weapons)) {
     const mLv = (wpnMeta && wpnMeta.levels && wpnMeta.levels[k]) || 0;
     if (mLv > 0) {
-      wObj.dmg = Math.round(wObj.dmg * (1 + 0.10 * mLv));
-      wObj.interval = Math.max(0.08, wObj.interval * Math.pow(0.95, mLv));
+      // v0.22: a meta de arma soma no máximo +15% de dano (Carabina), +25% (comuns e
+      // especialistas) ou +30% (lendárias) — poder permanente sem inverter a hierarquia.
+      const perLvl = k === "carbine" ? 0.03 : (k === "jokerm" || k === "okylih") ? 0.06 : 0.05;
+      wObj.dmg = Math.round(wObj.dmg * (1 + perLvl * mLv));
     }
   }
   killsByType = {}; picksHistory = [];
@@ -1705,23 +1758,29 @@ function buildUpgradePool() {
   const canAddNewItem = itemSlotsUsed < 3;
   const dps = (dmg, iv, mult = 1) => Math.max(1, Math.round(dmg * mult / iv));
   // v0.13: cada arma com identidade própria — projétil, dano, cadência e alcance distintos, e stats na carta pra comparar
+  // v0.22: a Carabina inicial agora evolui na run — mas segue a mais fraca do arsenal em
+  // qualquer nível: confiável do início ao fim, sem nunca passar das desbloqueáveis.
+  if (w.carbine.lvl > 0 && w.carbine.lvl < w.carbine.max) {
+    pool.push({ kind: "weapon", weapon: "carbine", title: `Carabina Padrão (Nv ${w.carbine.lvl + 1})`, desc: w.carbine.lvl + 1 >= w.carbine.max ? "+2 de dano, cadência maior e PERFURAÇÃO: no nível máximo, os tiros atravessam +1 inseto." : "+2 de dano e cadência maior. A fiel escudeira: precisa e rápida — e a mais fraca do arsenal. Quem carrega a run é o resto da build.", stats: `Dano ${w.carbine.dmg}/tiro · cadência ALTA ${w.carbine.interval.toFixed(2)}s · alcance LONGO · DPS ≈ ${dps(w.carbine.dmg, w.carbine.interval)}`, apply: () => { w.carbine.lvl++; w.carbine.dmg += 2; w.carbine.interval = Math.max(0.17, w.carbine.interval * 0.97); if (w.carbine.lvl >= w.carbine.max) w.carbine.pierce = 1; } });
+  }
   if (w.liberator.lvl < w.liberator.max && (w.liberator.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "liberator", title: `Rifle Liberator (Nv ${w.liberator.lvl + 1})`, desc: "+1 tracer em leque e +3 de dano. Chuva de tracers finos amarelos: DPS constante de longe, sem empurrão.", stats: `Dano ${w.liberator.dmg}/tiro · cadência ALTÍSSIMA ${w.liberator.interval.toFixed(2)}s · ${w.liberator.projectiles} tracer(s) fino(s) · alcance LONGO · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { w.liberator.lvl++; w.liberator.projectiles++; w.liberator.dmg += 3; w.liberator.interval = Math.max(0.10, w.liberator.interval * 0.95); } });
+    pool.push({ kind: "weapon", weapon: "liberator", title: w.liberator.lvl === 0 ? "Nova Arma: Rifle Liberator" : `Rifle Liberator (Nv ${w.liberator.lvl + 1})`, desc: "+2 de dano e cadência maior. Chuva de tracers finos amarelos: DPS constante de longe, sem empurrão — supera a Carabina em qualquer nível.", stats: `Dano ${w.liberator.dmg}/tiro · cadência ALTÍSSIMA ${w.liberator.interval.toFixed(2)}s · alcance LONGO · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { const owned = w.liberator.lvl > 0; w.liberator.lvl++; if (owned) { w.liberator.dmg += 2; w.liberator.interval = Math.max(0.12, w.liberator.interval * 0.965); } } });
   }
   if (w.breaker.lvl < w.breaker.max && (w.breaker.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 projéteis no leque, +7 de dano e mais empurrão. Cole no alvo: o dano CAI com a distância.", stats: `Dano ${w.breaker.dmg} × ${w.breaker.pellets} projéteis grossos · cadência LENTA ${w.breaker.interval.toFixed(2)}s · alcance CURTO · dano cai c/ a distância · empurrão forte · DPS colado ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { w.breaker.lvl++; w.breaker.pellets += 2; w.breaker.dmg += 7; w.breaker.knockback += 30; w.breaker.interval = Math.max(0.7, w.breaker.interval * 0.96); } });
+    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 de dano por projétil e mais empurrão (e +1 projétil no Nv 4). Cole no alvo: o dano CAI com a distância.", stats: `Dano ${w.breaker.dmg} × ${w.breaker.pellets} projéteis grossos · cadência LENTA ${w.breaker.interval.toFixed(2)}s · alcance CURTO · dano cai c/ a distância · empurrão forte · DPS colado ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { const owned = w.breaker.lvl > 0; w.breaker.lvl++; if (owned) { if (w.breaker.lvl === 4) w.breaker.pellets += 1; w.breaker.dmg += 2; w.breaker.knockback += 25; w.breaker.interval = Math.max(0.8, w.breaker.interval * 0.98); } } });
   }
   if (w.tesla.lvl < w.tesla.max && (w.tesla.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+1 salto em cadeia e +10 de dano por salto. O raio azul salta entre os insetos e DESACELERA todos que toca.", stats: `Dano ${w.tesla.dmg}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${w.tesla.interval.toFixed(2)}s · alcance MÉDIO · lentidão de 0,9s nos atingidos · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { w.tesla.lvl++; w.tesla.chains += 1; w.tesla.dmg += 10; } });
+    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+5 de dano por salto (e +1 salto no Nv 4). O raio azul salta entre os insetos e DESACELERA todos que toca — controle de horda, não dano bruto.", stats: `Dano ${w.tesla.dmg}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${w.tesla.interval.toFixed(2)}s · alcance MÉDIO · lentidão de 0,9s nos atingidos · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { const owned = w.tesla.lvl > 0; w.tesla.lvl++; if (owned) { if (w.tesla.lvl === 4) w.tesla.chains += 1; w.tesla.dmg += 5; w.tesla.interval = Math.max(1.0, w.tesla.interval * 0.975); } } });
   }
   if (w.grenade.lvl < w.grenade.max && (w.grenade.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+18 de dano e +12 de raio. Granada em arco com o pouso marcado no chão — a melhor contra ninhos blindados.", stats: `Dano ${w.grenade.dmg} em ÁREA (raio ${w.grenade.radius}) · projétil em arco, pouso marcado · cadência ${w.grenade.interval.toFixed(2)}s · ✔ a explosão NÃO machuca você`, apply: () => { w.grenade.lvl++; w.grenade.dmg += 18; w.grenade.radius += 12; } });
+    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+13 de dano e +10 de raio. Granada em arco com o pouso marcado no chão — a melhor contra ninhos blindados.", stats: `Dano ${w.grenade.dmg} em ÁREA (raio ${w.grenade.radius}) · projétil em arco, pouso marcado · cadência ${w.grenade.interval.toFixed(2)}s · DPS por alvo ≈ ${dps(w.grenade.dmg, w.grenade.interval)} · ✔ a explosão NÃO machuca você`, apply: () => { const owned = w.grenade.lvl > 0; w.grenade.lvl++; if (owned) { w.grenade.dmg += 13; w.grenade.radius += 10; w.grenade.interval = Math.max(1.45, w.grenade.interval * 0.982); } } });
   }
-  if (w.jokerm.lvl < w.jokerm.max && (w.jokerm.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "jokerm", title: w.jokerm.lvl === 0 ? "Nova Arma: JokerM" : `JokerM (Nv ${w.jokerm.lvl + 1})`, desc: "Dispara bolas vermelhas de energia com núcleo pulsante, perfuração e alto impacto.", stats: `Dano ${w.jokerm.dmg}/orbe · ${w.jokerm.orbs} bola(s) · perfura ${w.jokerm.pierce} alvo(s) · cadência ${w.jokerm.interval.toFixed(2)}s · DPS ≈ ${dps(w.jokerm.dmg, w.jokerm.interval, w.jokerm.orbs)}`, apply: () => { w.jokerm.lvl++; w.jokerm.dmg += 9; w.jokerm.orbs += (w.jokerm.lvl % 2 === 0 ? 1 : 0); w.jokerm.pierce += 1; w.jokerm.interval = Math.max(0.42, w.jokerm.interval * 0.95); } });
+  // v0.22: JokerM e Martelo são LENDÁRIAS — só entram no pool com 60%+ da meta progressão
+  if (topWeaponsUnlocked() && w.jokerm.lvl < w.jokerm.max && (w.jokerm.lvl > 0 || canAddNewWpn)) {
+    pool.push({ kind: "weapon", weapon: "jokerm", title: w.jokerm.lvl === 0 ? "Nova Arma LENDÁRIA: JokerM" : `JokerM (Nv ${w.jokerm.lvl + 1})`, desc: "Bolas vermelhas de energia perfurantes com dano VARIÁVEL (0,5×–1,5×, e 10% de chance de CRÍTICO ×3). Imprevisível — e devastadora com a meta da arma no máximo.", stats: `Dano base ${w.jokerm.dmg}/orbe (variável!) · ${w.jokerm.orbs} bola(s) · perfura ${w.jokerm.pierce} alvo(s) · cadência ${w.jokerm.interval.toFixed(2)}s · DPS médio ≈ ${dps(Math.round(w.jokerm.dmg * 1.24), w.jokerm.interval, w.jokerm.orbs)}`, apply: () => { const owned = w.jokerm.lvl > 0; w.jokerm.lvl++; if (owned) { w.jokerm.dmg += 3; if (w.jokerm.lvl === 3 || w.jokerm.lvl === 6) w.jokerm.pierce += 1; w.jokerm.interval = Math.max(0.34, w.jokerm.interval * 0.97); } } });
   }
-  if (w.okylih.lvl < w.okylih.max && (w.okylih.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "okylih", title: w.okylih.lvl === 0 ? "Nova Arma: Martelo de Okylih" : `Martelo de Okylih (Nv ${w.okylih.lvl + 1})`, desc: "1ª arma corpo a corpo do jogo: impacto sísmico em arco, empurrão pesado e bônus contra ninhos.", stats: `Dano ${w.okylih.dmg} corpo a corpo · raio ${w.okylih.radius} · empurrão ${w.okylih.knockback} · cadência ${w.okylih.interval.toFixed(2)}s`, apply: () => { w.okylih.lvl++; w.okylih.dmg += 14; w.okylih.radius += 10; w.okylih.knockback += 35; w.okylih.interval = Math.max(0.72, w.okylih.interval * 0.95); } });
+  if (topWeaponsUnlocked() && w.okylih.lvl < w.okylih.max && (w.okylih.lvl > 0 || canAddNewWpn)) {
+    pool.push({ kind: "weapon", weapon: "okylih", title: w.okylih.lvl === 0 ? "Nova Arma LENDÁRIA: Martelo de Okylih" : `Martelo de Okylih (Nv ${w.okylih.lvl + 1})`, desc: "Impacto sísmico em arco, empurrão pesado e bônus contra ninhos. Poder bruto — mas o arco é CURTO, a cadência é lenta e cada golpe desacelera o Gordinho por um instante.", stats: `Dano ${w.okylih.dmg} corpo a corpo · raio ${w.okylih.radius} · empurrão ${w.okylih.knockback} · cadência LENTA ${w.okylih.interval.toFixed(2)}s · DPS ≈ ${dps(w.okylih.dmg, w.okylih.interval)} (em arco: atinge vários de uma vez)`, apply: () => { const owned = w.okylih.lvl > 0; w.okylih.lvl++; if (owned) { w.okylih.dmg += 18; w.okylih.radius += 8; w.okylih.knockback += 30; w.okylih.interval = Math.max(1.45, w.okylih.interval * 0.985); } } });
   }
   // v0.13: itens de personagem — atributos do Gordinho (vida, velocidade, dano, cadência, coleta, regeneração, armadura)
   const itemCandidates = [
@@ -2079,6 +2138,9 @@ function renderUpgradeCards() {
   const poolAll = buildUpgradePool().filter(u => !banishedKeys.has(upBkey(u)));
   const shuffled = (arr) => arr.sort(() => Math.random() - 0.5);
   const weaponPicks = shuffled(poolAll.filter(u => u.kind === "weapon"));
+  // v0.22: depois do minuto 3, a carta da Carabina inicial só entra como última opção —
+  // ela nunca é a melhor carta com a run andando.
+  if (typeof elapsed === "number" && elapsed >= 180) { const ci = weaponPicks.findIndex(u => u.weapon === "carbine"); if (ci > 0) weaponPicks.push(weaponPicks.splice(ci, 1)[0]); }
   const itemPicks = shuffled(poolAll.filter(u => u.kind === "item"));
   const otherPicks = shuffled(poolAll.filter(u => u.kind !== "weapon" && u.kind !== "item"));
   const picks = [];
@@ -2265,7 +2327,7 @@ function makeElite(en) {
   sfx.extractionWarn();
 }
 function spawnEnemy() {
-  const ang = Math.random() * Math.PI * 2, dist = Math.max(viewW, viewH) * 0.62 + 60;
+  const ang = Math.random() * Math.PI * 2, dist = Math.max(viewWorldW(), viewWorldH()) * 0.62 + 60;
   const before = enemies.length;
   spawnEnemyAt(Math.max(20, Math.min(ARENA_W - 20, player.x + Math.cos(ang) * dist)), Math.max(20, Math.min(ARENA_H - 20, player.y + Math.sin(ang) * dist)));
   // v0.14: elite ocasional nomeado (1-2 por run, com intervalo mínimo entre eles)
@@ -2317,13 +2379,13 @@ function updateRecords() {
 const TYPE_NAMES = { bug: "Comuns", runner: "Corredores", spitter: "Cuspidores", brute: "Brutamontes", digger: "Escavadores", lavabrute: "Brutos de Lava", emberspit: "Cuspidores de Brasas", skater: "Patinadores", frostspit: "Cuspidores de Gelo", glacier: "Brutos Glaciais", boss: "Bosses" };
 
 const WEAPON_CATALOG = [
-  { key: "carbine",  name: "Carabina Padrão",    role: "Arma padrão · precisão & cadência", maxLvl: 6, baseCd: 0.17, baseDmg: 12, isStarter: true },
-  { key: "liberator",name: "Rifle Liberator",    role: "Rajada de tracers · alcance longo",   maxLvl: 6, baseCd: 0.16, baseDmg: 10 },
-  { key: "breaker",  name: "Escopeta Breaker",   role: "Leque curto · alto impacto",        maxLvl: 6, baseCd: 1.02, baseDmg: 24 },
-  { key: "tesla",    name: "Arco Tesla",         role: "Cadeia elétrica · desacelera",      maxLvl: 6, baseCd: 1.30, baseDmg: 28 },
-  { key: "grenade",  name: "Lança-Granadas",     role: "Explosão em área · anti-ninho",     maxLvl: 6, baseCd: 1.82, baseDmg: 58 },
-  { key: "jokerm",   name: "JokerM",             role: "Bolas vermelhas de energia",        maxLvl: 6, baseCd: 0.70, baseDmg: 34 },
-  { key: "okylih",   name: "Martelo de Okylih",  role: "Corpo a corpo · impacto sísmico",   maxLvl: 6, baseCd: 1.12, baseDmg: 48 }
+  { key: "carbine",  name: "Carabina Padrão",    role: "Arma inicial · a mais fraca do arsenal, mas confiável", maxLvl: 6, baseCd: 0.24, baseDmg: 12, isStarter: true },
+  { key: "liberator",name: "Rifle Liberator",    role: "Rajada de tracers · alcance longo",   maxLvl: 6, baseCd: 0.17, baseDmg: 12 },
+  { key: "breaker",  name: "Escopeta Breaker",   role: "Leque curto · alto impacto",        maxLvl: 6, baseCd: 1.05, baseDmg: 16 },
+  { key: "tesla",    name: "Arco Tesla",         role: "Cadeia elétrica · desacelera",      maxLvl: 6, baseCd: 1.30, baseDmg: 26 },
+  { key: "grenade",  name: "Lança-Granadas",     role: "Explosão em área · anti-ninho — DPS por alvo baixo (31), mas cada explosão acerta o grupo todo: em enxame supera 90 de DPS efetivo",     maxLvl: 6, baseCd: 1.85, baseDmg: 58 },
+  { key: "jokerm",   name: "JokerM",             role: "LENDÁRIA · energia vermelha de dano variável", maxLvl: 6, baseCd: 0.42, baseDmg: 32 },
+  { key: "okylih",   name: "Martelo de Okylih",  role: "LENDÁRIA · corpo a corpo sísmico, lento e brutal", maxLvl: 6, baseCd: 1.65, baseDmg: 150 }
 ];
 const WPN_META_KEY = "gh_wpn_meta_v1";
 let wpnMeta = Object.assign({ selected: "carbine", levels: {} }, loadJson(WPN_META_KEY, {}));
@@ -2333,9 +2395,45 @@ for (const w of WEAPON_CATALOG) {
   wpnMeta.levels[w.key] = (typeof lv === "number" && isFinite(lv)) ? Math.max(0, Math.min(5, Math.floor(lv))) : 0;
 }
 function saveWpnMeta() { saveJson(WPN_META_KEY, wpnMeta); }
+// v0.22: custos da meta de armas em curva (cada rank ≈ ×2 o anterior). Somando a meta
+// geral, a progressão completa passa de 300 mil 🧪 — dezenas de runs, nunca uma só.
+// Quem já comprou ranks mantém tudo; só os preços dos próximos ranks mudaram.
+const WPN_META_COSTS = {
+  carbine:   { costs: [600, 1200, 2400, 4800, 9000],     rares: [0, 0, 0, 0, 4] },
+  liberator: { costs: [900, 1800, 3600, 7200, 14000],    rares: [0, 0, 0, 3, 6] },
+  breaker:   { costs: [900, 1800, 3600, 7200, 14000],    rares: [0, 0, 0, 3, 6] },
+  tesla:     { costs: [900, 1800, 3600, 7200, 14000],    rares: [0, 0, 0, 3, 6] },
+  grenade:   { costs: [900, 1800, 3600, 7200, 14000],    rares: [0, 0, 0, 3, 6] },
+  jokerm:    { costs: [1500, 3000, 6000, 12000, 24000],  rares: [0, 0, 4, 8, 14] },
+  okylih:    { costs: [1500, 3000, 6000, 12000, 24000],  rares: [0, 0, 4, 8, 14] }
+};
 function wpnMetaCost(key) {
   const lv = wpnMeta.levels[key] || 0;
-  return { cost: 160 + lv * 190, rare: lv >= 3 ? (lv - 2) : 0, max: 5, lvl: lv };
+  const t = WPN_META_COSTS[key] || WPN_META_COSTS.liberator;
+  return { cost: lv >= 5 ? 0 : t.costs[lv], rare: lv >= 5 ? 0 : t.rares[lv], max: 5, lvl: lv };
+}
+// v0.22: progresso geral da meta (ranks comprados / total das duas árvores)
+function metaProgress() {
+  let got = 0, total = 0;
+  for (const u of META_UPGRADES) { got += meta.up[u.id] || 0; total += u.max; }
+  for (const w of WEAPON_CATALOG) { got += wpnMeta.levels[w.key] || 0; total += 5; }
+  return { got, total, pct: total > 0 ? got / total : 0 };
+}
+function topWeaponsUnlocked() { return metaProgress().pct >= 0.60; } // lendárias entram no jogo
+function topMetaMaxAllowed() { return metaProgress().pct >= 0.90; }  // Nv máximo da meta das lendárias
+function jokerRoll() { // v0.22: o coringa é imprevisível — 0,55×–1,55× por orbe, 10% de crítico ×3
+  return Math.random() < 0.10 ? 3 : 0.55 + Math.random() * 1.0;
+}
+function renderMetaProgress() {
+  const mp = metaProgress();
+  const pct = Math.floor(mp.pct * 100);
+  const next = !topWeaponsUnlocked()
+    ? `🃏 Faltam <b>${Math.max(0, Math.ceil(0.60 * mp.total) - mp.got)} ranks</b> pras armas <b>LENDÁRIAS</b> (JokerM &amp; Martelo de Okylih) aparecerem no Menu de Armas e no level-up.`
+    : !topMetaMaxAllowed()
+      ? `🃏 Lendárias liberadas! O <b>Nv máximo da meta</b> delas pede <b>90%</b> da meta completa (atual: ${pct}%).`
+      : `🏆 Meta quase completa — as lendárias podem ir ao teto!`;
+  const html = `<div class="meta-prog-head">📈 Progresso da meta: <b>${pct}%</b> <span style="color:#9aa48f">(${mp.got}/${mp.total} ranks nas duas árvores)</span></div><div class="meta-prog-track"><div class="meta-prog-fill" style="width:${pct}%"></div></div><div class="meta-prog-next">${next}</div>`;
+  for (const id of ["metaProgMain", "metaProgWpn"]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
 }
 const KILL_POWERS = [
   { key: "airstrike", label: "Bombardeio", killsReq: 500,  icon: "✈️" },
@@ -2423,6 +2521,7 @@ function showGameOver(reason) {
 }
 
 function renderShop() {
+  renderMetaProgress();
   metaBalanceEl.textContent = meta.samples;
   const mrEl = document.getElementById("metaRare"); if (mrEl) mrEl.textContent = meta.rareSamples;
   shopListEl.innerHTML = "";
@@ -2450,6 +2549,7 @@ function renderShop() {
 function saveMeta() { saveJson(META_KEY, meta); }
 
 function renderWeaponsMenu() {
+  renderMetaProgress();
   const list = document.getElementById("weaponMenuList");
   const bal = document.getElementById("wpnMetaBalance");
   const rar = document.getElementById("wpnMetaRare");
@@ -2461,7 +2561,29 @@ function renderWeaponsMenu() {
     const selected = wpnMeta.selected === w.key;
     const mLv = wpnMeta.levels[w.key] || 0;
     const info = wpnMetaCost(w.key);
-    const canBuy = mLv < info.max && meta.samples >= info.cost && (meta.rareSamples || 0) >= info.rare;
+    const isTop = w.key === "jokerm" || w.key === "okylih";
+    const perLvl = w.key === "carbine" ? 0.03 : isTop ? 0.06 : 0.05;
+    // v0.22: lendárias escondidas (silhueta ???) até 60% da meta; Nv máximo delas pede 90%
+    if (isTop && !topWeaponsUnlocked()) {
+      const pctNow = Math.floor(metaProgress().pct * 100);
+      const lockedCard = document.createElement("div");
+      lockedCard.className = "wpn-menu-card";
+      lockedCard.innerHTML =
+        '<div class="wpn-menu-top">' +
+          '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+            '<img class="arsenal-img" src="' + weaponResolvedSrc(w.key) + '" alt="" style="filter:brightness(0);opacity:0.5" onerror="this.style.display=\'none\'" />' +
+            '<div>' +
+              '<div class="shop-name">??? — ARMA LENDÁRIA</div>' +
+              '<div class="shop-desc">Silhueta não identificada no arsenal. As lendárias (JokerM e Martelo de Okylih) são as armas mais fortes do jogo — e só entram em campo com <b>60% da meta progressão</b> completa. Progresso atual: <b>' + pctNow + '%</b>.</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pips">🔒</div>' +
+        '</div>';
+      list.appendChild(lockedCard);
+      continue;
+    }
+    const topGate = isTop && mLv === 4 && !topMetaMaxAllowed();
+    const canBuy = mLv < info.max && !topGate && meta.samples >= info.cost && (meta.rareSamples || 0) >= info.rare;
     const card = document.createElement("div");
     card.className = "wpn-menu-card";
     const imgSrc = weaponResolvedSrc(w.key);
@@ -2476,10 +2598,10 @@ function renderWeaponsMenu() {
         '</div>' +
         '<div class="pips">' + '★'.repeat(mLv) + '☆'.repeat(info.max - mLv) + '</div>' +
       '</div>' +
-      '<div class="wpn-menu-meta">Meta Nv ' + mLv + '/' + info.max + ' (+' + (mLv * 10) + '% dano · -' + (mLv * 5) + '% recarga)</div>' +
+      '<div class="wpn-menu-meta">Meta Nv ' + mLv + '/' + info.max + ' (+' + Math.round(mLv * perLvl * 100) + '% dano · teto +' + Math.round(perLvl * 500) + '%)</div>' +
       '<div class="wpn-menu-actions">' +
         '<button class="buy-btn" type="button" data-equip="' + w.key + '">' + (selected ? '✔ Equipada' : 'Equipar Padrão') + '</button>' +
-        '<button class="buy-btn" type="button" data-up="' + w.key + '" ' + (canBuy ? '' : 'disabled') + '>' + (mLv >= info.max ? 'MAX' : ('Meta ' + info.cost + ' 🧪' + (info.rare ? (' + ' + info.rare + ' 💜') : ''))) + '</button>' +
+        '<button class="buy-btn" type="button" data-up="' + w.key + '" ' + (canBuy ? '' : 'disabled') + '>' + (mLv >= info.max ? 'MAX' : topGate ? '🔒 Nv máx: 90% da meta' : ('Meta ' + info.cost + ' 🧪' + (info.rare ? (' + ' + info.rare + ' 💜') : ''))) + '</button>' +
       '</div>';
     const eqBtn = card.querySelector("[data-equip]");
     if (eqBtn) eqBtn.addEventListener("click", () => {
@@ -2563,7 +2685,7 @@ function navTo(view, prep) {
 }
 document.getElementById("btnGoSetup").addEventListener("click", () => { navTo("Setup"); });
 document.getElementById("btnGoMeta").addEventListener("click", () => { navTo("Meta", () => renderShop()); });
-document.getElementById("btnGoOptions").addEventListener("click", () => { navTo("Options", () => { renderSynergyLists(); syncOrientUI(); }); });
+document.getElementById("btnGoOptions").addEventListener("click", () => { navTo("Options", () => { renderSynergyLists(); syncOrientUI(); syncZoomUI(); }); });
 document.getElementById("btnBackSetup").addEventListener("click", () => { navTo("Main"); });
 document.getElementById("btnBackMeta").addEventListener("click", () => { navTo("Main"); });
 document.getElementById("btnBackOptions").addEventListener("click", () => { navTo("Main"); });
@@ -2610,6 +2732,36 @@ document.getElementById("btnOrientPause").addEventListener("click", () => {
   announce(`📱 "Orientação: ${orientLabel()}. ${next === "auto" ? "A tela segue o aparelho." : "Aplicada agora e salva pras próximas missões."}"`, 5);
 });
 syncOrientUI();
+
+// ============================================================
+// v0.22: ZOOM DA CÂMERA — UI (Opções, pausa, botão rápido no HUD e tecla Z).
+// A troca só muda zoomKey; a transição suave acontece no loop da câmera.
+// ============================================================
+function syncZoomUI() {
+  const lbl = ZOOM_LEVELS[zoomKey].label;
+  const bp = document.getElementById("btnZoomPause");
+  if (bp) bp.textContent = `🔍 Zoom: ${lbl}`;
+  const bh = document.getElementById("btnZoomHud");
+  if (bh) bh.textContent = `🔍 ${lbl}`;
+  for (const [id, val] of [["btnZoomPerto", "perto"], ["btnZoomNormal", "normal"], ["btnZoomLonge", "longe"]]) {
+    const b = document.getElementById(id);
+    if (b) b.classList.toggle("active", zoomKey === val);
+  }
+}
+function setZoom(key, silent) {
+  if (!ZOOM_LEVELS[key]) return;
+  zoomKey = key; safeStorageSet(ZOOM_KEY, key); syncZoomUI();
+  if (!silent) { try { sfx.click(); } catch (e) {} if (started && !gameOver) announce(`🔍 "Zoom: ${ZOOM_LEVELS[key].label} — ${key === "perto" ? "bem de perto, como era antes." : key === "normal" ? "o novo enquadramento padrão." : "visão ampla da arena!"}"`, 3.5); }
+}
+function cycleZoom() { setZoom(ZOOM_ORDER[(ZOOM_ORDER.indexOf(zoomKey) + 1) % ZOOM_ORDER.length]); }
+document.getElementById("btnZoomPerto").addEventListener("click", () => setZoom("perto"));
+document.getElementById("btnZoomNormal").addEventListener("click", () => setZoom("normal"));
+document.getElementById("btnZoomLonge").addEventListener("click", () => setZoom("longe"));
+document.getElementById("btnZoomPause").addEventListener("click", cycleZoom);
+document.getElementById("btnZoomHud").addEventListener("click", cycleZoom);
+window.addEventListener("keydown", (e) => { if (e.code === "KeyZ" && !e.repeat) cycleZoom(); });
+syncZoomUI();
+
 document.getElementById("btnFull").addEventListener("click", () => {
   try {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -2678,6 +2830,7 @@ function update(dt) {
     sfx.extractionWarn();
   }
   if (player.slowT > 0) player.slowT -= dt;
+  if (player.hammerSlowT > 0) player.hammerSlowT -= dt;
   if (player.regen > 0) player.hp = Math.min(player.maxHp, player.hp + player.regen * dt);
 
   for (const s of Object.values(STRATAGEMS)) if (s.timer > 0) s.timer = Math.max(0, s.timer - dt);
@@ -2688,7 +2841,7 @@ function update(dt) {
   if (keys.has("KeyW")) my -= 1; if (keys.has("KeyS")) my += 1;
   const mLen = hyp(mx, my); if (mLen > 1) { mx /= mLen; my /= mLen; }
 
-  const spd = ((activeStratKey || shiftDown) ? player.moveSpeed * 0.72 : player.moveSpeed) * (player.slowT > 0 ? 0.55 : 1); // v0.13: gelo do Cuspidor/Monarca desacelera
+  const spd = ((activeStratKey || shiftDown) ? player.moveSpeed * 0.72 : player.moveSpeed) * (player.slowT > 0 ? 0.55 : 1) * (player.hammerSlowT > 0 ? 0.82 : 1); // v0.13: gelo desacelera · v0.22: peso do Martelo também
   if (player.slowT > 0 && Math.random() < 0.3 && particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 22, y: player.y + (Math.random() - 0.5) * 22, vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 14, life: 0.5, maxLife: 0.5, color: "#a5d8ff", r: 2 });
   // v0.12: Glaciem Eterna tem chão de gelo — inércia sutil (acelera/desliza de leve, sem perder o controle)
   if (planet().slippery) {
@@ -2704,8 +2857,11 @@ function update(dt) {
     if (dustTimer <= 0) { dustTimer = 0.07; if (particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 10, y: player.y + 11, vx: -mx * 22 + (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 10, life: 0.5, maxLife: 0.5, color: "#57503f", r: 3.5, smoke: true }); }
   }
 
-  const targetCamX = Math.max(0, Math.min(Math.max(0, ARENA_W - viewW), player.x - viewW / 2));
-  const targetCamY = Math.max(0, Math.min(Math.max(0, ARENA_H - viewH), player.y - viewH / 2));
+  // v0.22: o zoom desliza até o alvo (~300ms) e a câmera enquadra a área de mundo visível
+  zoomScale += (zoomTargetScale() - zoomScale) * Math.min(1, dt * 7);
+  const camVW = viewWorldW(), camVH = viewWorldH();
+  const targetCamX = Math.max(0, Math.min(Math.max(0, ARENA_W - camVW), player.x - camVW / 2));
+  const targetCamY = Math.max(0, Math.min(Math.max(0, ARENA_H - camVH), player.y - camVH / 2));
   camera.x += (targetCamX - camera.x) * Math.min(1, dt * 8);
   camera.y += (targetCamY - camera.y) * Math.min(1, dt * 8);
 
@@ -2794,7 +2950,7 @@ function update(dt) {
     const swarmCount = Math.max(2, Math.round(Math.min(11, 4 + Math.floor(elapsed / 45) + Math.floor(threatLevel / 2) + (diffKey === "inferno" ? 2 : diffKey === "hard" ? 1 : 0)) * (bossSpawned ? 0.5 : 1))); // enxames menores com boss em campo; ameaça engorda o enxame
     for (let i = 0; i < swarmCount; i++) {
       const sAng = (i / swarmCount) * Math.PI * 2 + Math.random() * 0.5;
-      const sDist = Math.max(viewW, viewH) * 0.55 + 40;
+      const sDist = Math.max(viewWorldW(), viewWorldH()) * 0.55 + 40;
       spawnEnemyAt(Math.max(20, Math.min(ARENA_W - 20, player.x + Math.cos(sAng) * sDist)), Math.max(20, Math.min(ARENA_H - 20, player.y + Math.sin(sAng) * sDist)), Math.random() < 0.3 ? "runner" : null);
     }
     sayRadio("swarm"); addText(player.x, player.y - 44, "⚠️ ENXAME DETECTADO!", "#ff922b"); sfx.extractionWarn();
@@ -2813,7 +2969,9 @@ function update(dt) {
       player.recoil = 5; muzzleFlash = 0.06; spawnCasing(player.x, player.y, player.aimAngle);
       for (let p = 0; p < w.carbine.projectiles; p++) {
         const ang = player.aimAngle + (p - (w.carbine.projectiles - 1) / 2) * 0.09;
-        bullets.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 650, vy: Math.sin(ang) * 650, dmg: w.carbine.dmg * player.weaponDmgMult, friendlyFire: false, life: 1.25, kb: 22, kind: "lib", light: true, weapon: "carbine" });
+        const cb = { x: player.x, y: player.y, vx: Math.cos(ang) * 650, vy: Math.sin(ang) * 650, dmg: w.carbine.dmg * player.weaponDmgMult, friendlyFire: false, life: 1.25, kb: 22, kind: "lib", light: true, weapon: "carbine" };
+        if (w.carbine.pierce > 0) { cb.pierce = true; cb.pierceLeft = w.carbine.pierce + 1; cb.hitSet = new Set(); } // v0.22: salto qualitativo do Nv 6
+        bullets.push(cb);
       }
       if (shotSfxCd <= 0) { sfx.liberator(panFor(target.x)); shotSfxCd = 0.14; }
       w.carbine.cd = w.carbine.interval / player.weaponRateMult;
@@ -2901,7 +3059,7 @@ function update(dt) {
         bullets.push({
           x: player.x, y: player.y,
           vx: Math.cos(ang) * 440, vy: Math.sin(ang) * 440,
-          dmg: w.jokerm.dmg * player.weaponDmgMult,
+          dmg: w.jokerm.dmg * player.weaponDmgMult * jokerRoll(), // v0.22: dano variável do coringa (0,55×–1,55×; 10% crítico ×3)
           friendlyFire: false, life: 1.25, kb: 45,
           kind: "jokerm", weapon: "jokerm",
           pierce: true, pierceLeft: w.jokerm.pierce,
@@ -2924,6 +3082,7 @@ function update(dt) {
       const dmg = w.okylih.dmg * player.weaponDmgMult;
       const rad = w.okylih.radius;
       meleeSwings.push({ x: player.x, y: player.y, ang, rad, life: 0.24, maxLife: 0.24, evolved: !!w.okylih.evolved });
+      player.hammerSlowT = 0.4; // v0.22: o peso do martelo desacelera o Gordinho por um instante a cada golpe
       spawnRing(player.x + Math.cos(ang) * (rad * 0.45), player.y + Math.sin(ang) * (rad * 0.45), rad * 1.15, "#ff922b", 3.5);
       if (w.okylih.evolved) spawnRing(player.x, player.y, rad * 1.45, "#ffd60a", 3);
       if (ensureAudio() && !throttle("okylih", 140)) {
@@ -4006,14 +4165,17 @@ function draw() {
   }
 
   ctx.save();
-  // v0.11: zoom suave na zona durante o embarque/decolagem
+  // v0.22: zoom da câmera — o mundo é desenhado escalado em torno do centro da tela;
+  // camera.x/y é o canto da área de mundo visível (viewWorldW × viewWorldH).
+  ctx.translate(viewW / 2, viewH / 2);
+  ctx.scale(zoomScale, zoomScale);
+  ctx.translate(-camera.x - viewWorldW() / 2, -camera.y - viewWorldH() / 2);
+  // v0.11: zoom suave na zona durante o embarque/decolagem (escala em torno da zona, no mundo)
   if (extraction && extraction.cine > 0) {
     const zk = extraction.cine === 1 ? Math.min(1, extraction.cineT / 1.4) : extraction.cine === 2 ? 1 : Math.max(0, 1 - extraction.cineT / 0.7);
     const z = 1 + 0.16 * (zk * zk * (3 - 2 * zk));
-    const cx = extraction.x - camera.x, cy = extraction.y - camera.y;
-    ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    ctx.translate(extraction.x, extraction.y); ctx.scale(z, z); ctx.translate(-extraction.x, -extraction.y);
   }
-  ctx.translate(-camera.x, -camera.y);
   // terreno alienígena pré-renderizado
   if (terrainCanvas) ctx.drawImage(terrainCanvas, 0, 0);
   // v0.12: luz ambiente do planeta sobre toda a arena
@@ -4182,6 +4344,16 @@ function draw() {
   }
   ctx.globalAlpha = 1;
 
+  // v0.22: no zoom LONGE, contorno neon em volta dos insetos — ninguém some na visão ampla
+  if (zoomScale <= 0.72) {
+    ctx.save(); ctx.lineWidth = 2 / zoomScale;
+    for (const en of enemies) {
+      if (!onScreen(en.x, en.y, 60)) continue;
+      ctx.strokeStyle = en.type === "boss" ? "rgba(240,101,149,0.9)" : en.elite ? "rgba(255,214,10,0.95)" : "rgba(148,216,45,0.55)";
+      ctx.beginPath(); ctx.arc(en.x, en.y, en.r + 3, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
   for (const en of enemies) drawBug(en);
   // v0.14: elite nomeado — contorno dourado girando, nome e barra de HP sempre visíveis
   for (const en of enemies) {
@@ -4269,16 +4441,18 @@ function draw() {
   for (const ft of floatingTexts) {
     ctx.globalAlpha = Math.max(0, Math.min(1, ft.life / (ft.small ? 0.5 : 0.85)));
     ctx.fillStyle = ft.color;
-    ctx.font = ft.small ? "bold 11px Rajdhani, system-ui" : "bold 13px Rajdhani, system-ui";
+    // v0.22: números de dano crescem na tela quando a câmera afasta — legíveis até no LONGE
+    const ftSize = Math.round((ft.small ? 11 : 13) / Math.max(0.65, Math.min(1, zoomScale)));
+    ctx.font = `bold ${ftSize}px Rajdhani, system-ui`;
     ctx.fillText(ft.text, ft.x, ft.y);
   }
   ctx.globalAlpha = 1; ctx.restore();
 
   // iluminação radial: jogador, clarão de tiro e explosões
   ctx.save(); ctx.globalCompositeOperation = "lighter";
-  drawGlow(player.x - camera.x, player.y - camera.y, 360, 0.14);
-  if (muzzleFlash > 0) drawGlow(player.x - camera.x + Math.cos(player.aimAngle) * 30, player.y - camera.y + Math.sin(player.aimAngle) * 30, 120, 0.35);
-  for (const st of strikes) if (st.exploded) drawGlow(st.x - camera.x, st.y - camera.y, st.r * 3.4, 0.30 * Math.max(0, (st.life || 0) / 0.38));
+  drawGlow(w2sX(player.x), w2sY(player.y), 360, 0.14);
+  if (muzzleFlash > 0) drawGlow(w2sX(player.x + Math.cos(player.aimAngle) * 30), w2sY(player.y + Math.sin(player.aimAngle) * 30), 120, 0.35);
+  for (const st of strikes) if (st.exploded) drawGlow(w2sX(st.x), w2sY(st.y), st.r * 3.4 * zoomScale, 0.30 * Math.max(0, (st.life || 0) / 0.38));
   ctx.restore();
 
   // névoa/poeira sutil em movimento
@@ -4322,7 +4496,7 @@ function draw() {
   }
 
   if (extraction.active) {
-    const sx = extraction.x - camera.x, sy = extraction.y - camera.y;
+    const sx = w2sX(extraction.x), sy = w2sY(extraction.y);
     if (sx < 0 || sx > viewW || sy < 0 || sy > viewH) {
       const ang = Math.atan2(extraction.y - player.y, extraction.x - player.x);
       const ix = viewW / 2 + Math.cos(ang) * Math.min(viewW, viewH) * 0.34, iy = viewH / 2 + Math.sin(ang) * Math.min(viewW, viewH) * 0.34;
@@ -4334,7 +4508,7 @@ function draw() {
     let nb = null, bd = Infinity;
     for (const n of nests) if (n.alive) { const d = hyp(n.x - player.x, n.y - player.y); if (d < bd) { bd = d; nb = n; } }
     if (nb) {
-      const nsx = nb.x - camera.x, nsy = nb.y - camera.y;
+      const nsx = w2sX(nb.x), nsy = w2sY(nb.y);
       if (nsx < -24 || nsx > viewW + 24 || nsy < -24 || nsy > viewH + 24) {
         const ang = Math.atan2(nb.y - player.y, nb.x - player.x);
         const ix = viewW / 2 + Math.cos(ang) * Math.min(viewW, viewH) * 0.34, iy = viewH / 2 + Math.sin(ang) * Math.min(viewW, viewH) * 0.34;
