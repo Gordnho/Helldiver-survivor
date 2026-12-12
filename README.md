@@ -36,3 +36,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.14 — Boss Final & Torretas:** fase de 10 minutos, uma vida por run, mapa dobrado, ninhos aleatórios com HP em dobro, mini-boss, boss final gigante com fases e tempo extra, torretas ativáveis, nível de ameaça, evoluções de arma, reroll/banish, sinergias, amostras raras, elite nomeado, objetivo secundário, inseto dourado, menu tradicional, estatísticas de fim de partida e opção de jogar em paisagem.
 - **v0.21.3 — Arsenal, Meta de Armas, 3+3 Slots & Poderes por Abates:** versão completa com correções de abertura e de navegação do menu no celular.
 - **v0.21.4 — Tela limpa na gameplay:** barra superior recolhe durante a missão, HUD mínimo translúcido e arena em tela cheia.
+- **v0.21.5 — Level-up sem barra no caminho:** barra superior só no menu e na pausa; level-up e telas de fim em tela cheia.
