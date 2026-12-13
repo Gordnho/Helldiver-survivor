@@ -44,3 +44,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.24.0 (TESTE) — Vista 3/4 Cartoon:** herói e inimigos de corpo inteiro em 3/4 estilo Vampire Survivors, com movimentação fluida procedural.
 - **v0.24.1 — Herói & Horda Animados:** ciclos de caminhada desenhados de 6 quadros para o soldado e todos os insetos/bosses.
 - **v0.25.0 — Colisão Justa & Bosses Ferozes:** herói com modelo único, torretas do mapa maiores, colisões proporcionais aos sprites 3/4, mini-boss e boss final mais agressivos e rápidos.
+- **v0.26.0 — Mais Leve, Mais Fluido:** otimização de desempenho (arquivo menor, culling, pool de profundidade, embaralhamento justo).
