@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.26.0 — Mais Leve, Mais Fluido</title>
+  <title>Helldiver Survivor v0.27.0 — Áudio Dinâmico, Luz & QoL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -257,6 +257,7 @@
     .card.item { border-color: #69db7c; background: #0a140c; }
     .card-item-frame { flex: 0 0 62px; width: 62px; height: 62px; display: flex; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid rgba(105, 219, 124, 0.85); background: radial-gradient(ellipse at center, #17301c 0%, #0a140c 72%); box-shadow: 0 0 12px rgba(105, 219, 124, 0.3); font-size: 30px; line-height: 1; }
     .card-stats { font-size: 11.5px; color: #9be7ff; margin-top: 3px; letter-spacing: 0.3px; line-height: 1.35; }
+    .card-syn { display: inline-block; margin-top: 4px; padding: 1.5px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: #ffe45e; background: rgba(43, 33, 3, 0.92); border: 1px solid rgba(255, 214, 10, 0.7); }
     .boss-banner { position: absolute; left: 0; right: 0; top: 15%; text-align: center; z-index: 8; pointer-events: none; opacity: 0; }
     .boss-banner.show { animation: bossBannerIn 3.6s ease forwards; }
     .boss-banner .bb-title { font-size: clamp(25px, 6vw, 46px); font-weight: 700; letter-spacing: 3px; color: #ffd60a; text-transform: uppercase; text-shadow: 0 0 22px rgba(255, 60, 60, 0.8), 0 3px 6px #000; }
@@ -578,7 +579,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.26.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.27.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -595,7 +596,7 @@
       </div>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.26.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.27.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -646,9 +647,10 @@
         <div class="audio-hint">O som liga no primeiro toque. Botão <b>Som</b> no topo também muta na hora — sua preferência fica salva neste aparelho.</div>
       </div>
       <div class="audio-box">
-        <div class="audio-row"><span class="audio-label">🎨 APARÊNCIA &amp; TELA</span></div>
+        <div class="audio-row"><span class="audio-label">🎨 APARÊNCIA, GRÁFICOS &amp; TELA</span></div>
         <div class="opt-row">
           <button class="secondary-btn" id="btnSkinMenu" type="button">🖌 Skin: trocar</button>
+          <button class="secondary-btn" id="btnQualityMenu" type="button">✨ Gráficos: Alto</button>
           <button class="secondary-btn" id="btnFullMenu" type="button">⛶ Tela cheia</button>
         </div>
         <div class="audio-hint">As mesmas opções ficam acessíveis no topo da tela durante a missão.</div>
@@ -693,7 +695,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
-      <div class="changelog"><b>Novidades da v0.26.0 — Mais Leve, Mais Fluido:</b> ⚡ <b>DESEMPENHO</b> — arquivo menor (ícones em WebP, imagens repetidas removidas), menos trabalho por quadro (cápsulas, partículas, tiros e anéis fora da tela não são mais desenhados), remoção de partículas mais rápida e colisão mais estável em FPS baixo. 🎲 <b>UPGRADES MAIS JUSTOS</b> — as cartas agora são sorteadas com embaralhamento sem viés.</div>
+      <div class="changelog"><b>Novidades da v0.27.0 — Áudio Dinâmico, Luz &amp; QoL:</b> 🔊 <b>ÁUDIO APRIMORADO</b> — arpejo melódico dinâmico no clímax de combate, fanfarras de combo (10/25/50x), sino de sinergia e som dedicado ao ativar torretas · ✨ <b>MELHORIA GRÁFICA</b> — halo de luz no herói e nos tiros, pulso de ameaça nas bordas da tela, eventos climáticos sutis por planeta e seletor de qualidade (<b>Alto / Leve</b>) nas opções · 🧭 <b>QoL</b> — indicadores de borda para <b>torretas</b> e <b>suprimentos</b> próximos, selo de <b>sinergia</b> direto nas cartas de level-up e <b>pausa automática</b> ao minimizar/trocar de aba.</div><div class="changelog"><b>Novidades da v0.26.0 — Mais Leve, Mais Fluido:</b> ⚡ <b>DESEMPENHO</b> — arquivo menor (ícones em WebP, imagens repetidas removidas), menos trabalho por quadro (cápsulas, partículas, tiros e anéis fora da tela não são mais desenhados), remoção de partículas mais rápida e colisão mais estável em FPS baixo. 🎲 <b>UPGRADES MAIS JUSTOS</b> — as cartas agora são sorteadas com embaralhamento sem viés.</div>
       <div class="changelog"><b>Novidades da v0.25.0 — Mesmo Herói, Torretas Grandes, Colisão Justa &amp; Bosses Ferozes:</b> 🪖 <b>O HERÓI É UM SÓ AGORA</b> — você tinha razão: o ciclo de caminhada antigo era OUTRO modelo (viseira amarela e antena!). O ciclo foi <b>redesenhado no modelo bonito</b> do parado/atirando — viseira verde-água, tanque nas costas, sem antena — na <b>mesma escala e mesma linha dos pés</b>: parado, andando e atirando, é o mesmo soldado, sem mudar de tamanho. 🗼 <b>TORRETAS DO MAPA GRANDONAS</b> — plataforma, canhão, anéis e barra de vida ~<b>1,5× maiores</b>, com <b>raio de ativação maior</b> pra acompanhar (a Sentinela de estratagema segue portátil, no tamanho dela). 🎯 <b>COLISÃO AUDITADA E CORRIGIDA</b> — as hitboxes ainda eram do tempo da vista de cima e os sprites 3/4 são ~2× mais largos: tiro agora acerta o <b>corpo desenhado</b> (nada de tiro atravessando bruto e boss), o contato morde quando os corpos <b>se encostam de verdade</b> (nada de inseto sobreposto sem dano), e explosões, martelo, drones, minas e ninhos seguem a mesma régua. Dano e HP de ninguém mudaram — só a justiça do acerto. 👹 <b>BOSSES FEROZES</b> — mini-boss e boss final <b>20% mais rápidos</b>, investidas mais velozes e <b>bem mais frequentes</b>, nova e pisão do boss final em ritmo apertado — tudo <b>telegrafado</b> como sempre (linha vermelha + “!”), e o mini-boss agora também <b>enfurece abaixo de 30% de vida</b>. Pressão constante, sem parede impossível: o dano deles é o mesmo.<br/><br/><b>Novidades da v0.24.1 — Herói & Horda Animados:</b> 🏃 <b>O SOLDADO GANHOU VIDA</b> — agora ele anda com um <b>ciclo de caminhada desenhado de 6 quadros</b>, com o passo <b>sincronizado com o chão</b> (nada de patinar!), transição suave entre os quadros e respiração parado. 🔫 <b>ATIRAR TEM PESO</b> — a cada disparo ele assume a <b>pose de tiro com clarão na ponta da arma</b> e o corpo sente o recuo; andando, o ciclo das pernas não para. 💨 <b>VIRADA COM DERAPAGEM</b> — trocou de direção de repente? O corpo inclina segurando a direção antiga e os pés levantam poeira. 🪲 <b>A HORDA TAMBÉM SE MEXE</b> — insetos comuns, corredores, cuspidores (o saco incha no ciclo!), brutos e os <b>bosses</b> ganharam ciclos próprios de 6 quadros, cada um no seu ritmo e <b>fora de sincronia</b> entre si; as faunas especiais dos planetas usam o ciclo do seu tipo com o tint de sempre. ⚡ <b>LEVEZA</b> — inseto longe da câmera anima em modo econômico e nada é alocado por frame: a horda cheia continua fluida. <b>Novidades da v0.24.0 — Vista 3/4 Cartoon (TESTE):</b> 🎨 <b>NOVO ÂNGULO, ESTILO CARTOON LIMPO</b> — herói, insetos, bosses, ninhos, caixas, cristais e sentinela ganharam <b>arte nova em 3/4, de corpo inteiro</b>, no estilo cartoon de contorno grosso (a opção mais leve das quatro — o jogo ficou até <b>menor</b> que antes). É um <b>TESTE</b>: jogue e diga se fica! 🕺 <b>MOVIMENTAÇÃO FLUIDA E BONITA</b> — nada de personagem girando de cabeça pra baixo: todo mundo <b>vira esquerda/direita com espelhamento animado</b>, com <b>balanço de caminhada</b> sincronizado com a velocidade, <b>inclinação do corpo</b> na direção do movimento, <b>squash &amp; stretch</b> sutil ao andar e ao parar, <b>poeira nos pés</b> e <b>sombra no chão</b> separada do corpo. Cada inseto se mexe do seu jeito: corredor galopa inclinado, bruto pisa pesado e lento, cuspidor pulsa o saco verde, patinador desliza balançando e o <b>boss respira</b> com presença. 🧱 <b>PROFUNDIDADE DE VERDADE</b> — quem está mais embaixo na tela passa <b>na frente</b> de quem está atrás (y-sort), igual aos grandes survivors. 🔫 Os tiros agora <b>nascem na ponta da arma</b>, na altura certa do novo herói. <b>Gameplay, balanceamento, hitboxes e zoom não mudaram</b> — e seu progresso está intacto.<br/><br/><b>Novidades da v0.23.0 — Nova Tela Inicial:</b> 🏠 <b>MENU NO PADRÃO DOS GRANDES SURVIVORS</b> — logo dominante, saldo de 🧪/💜 e progresso da meta sempre visíveis, botão gigante <b>▶ INICIAR MISSÃO</b>, secundários em grade (Meta, Arsenal, Recordes, Como Jogar) e Opções na engrenagem ⚙️. O briefing e as listas <b>saíram da tela inicial</b>. 🪐 <b>SELEÇÃO DE PLANETA EM CARROSSEL</b> — cards grandes com a <b>arte de cada mundo</b>, bônus de amostras, fauna, boss e seu recorde no planeta; arraste ou use as setas; planeta bloqueado mostra a arte, o cadeado e o requisito. 🎬 <b>BRIEFING CINEMATOGRÁFICO</b> antes de <b>cada</b> missão: barras de cinema, arte do planeta, objetivo, objetivo secundário sorteado e — nas primeiras runs — os 3 ícones de como jogar; dá pra pular e dá pra desligar nas Opções. 📋 <b>NOVIDADES</b> viraram um botão próprio no menu, com selo <b>NOVO</b> quando a versão muda. 🗑️ <b>ZERAR CAMPANHA</b> nas Opções, em zona de perigo com <b>confirmação dupla</b> (o segundo passo pede segurar o botão APAGAR TUDO): apaga meta, amostras, armas, estratagemas, planetas e recordes — preferências de som, zoom e orientação ficam.<br/><br/><b>Novidades da v0.22.1 — Sniper &amp; Estratagemas em Progressão:</b> 🎯 <b>O LIBERATOR VIROU SNIPER DE VERDADE</b> — arte nova exclusiva (rifle longo com luneta ciano e bipé) nos cards, no Menu de Armas e no HUD; a <b>Carabina Padrão mantém a arte dela</b> — as duas não dividem mais a mesma imagem. E o tiro mudou junto: a Carabina segue na rajada rápida de tracers curtos amarelos (alcance médio), enquanto o <b>Liberator Sniper</b> dispara um tiro ÚNICO e pesado — cadência lenta (~1s), dano alto por tiro, alcance máximo da tela, projétil fino <b>ciano</b> com rastro longo, som seco com eco, <b>perfuração natural</b> (atravessa a fila de insetos) e bônus de <b>+50% contra elites/bosses</b> e <b>+35% contra ninhos</b>. O DPS relativo continua ≈1,45: dano por tiro subiu, cadência caiu na proporção. Níveis sobem dano e perfuração (Nv 3 e Nv 6). 🎖️ <b>ESTRATAGEMAS EM PROGRESSÃO NA META</b>: o <b>AÉREO já vem desbloqueado</b>, mas com <b>cooldown alto no começo (90s)</b>, que cai rank a rank (até 45s) enquanto dano e raio sobem. <b>MINAS</b> (🧪 1.200), <b>SENTINELA</b> (🧪 2.200) e <b>ORBITAL</b> (🧪 4.000, o mais forte) começam <b>bloqueados</b> e desbloqueiam na nova trilha da Meta — cada um com 5 ranks de cooldown/dano/duração, proporcionalmente mais fortes e mais caros (💜 nos ranks altos). Botão bloqueado mostra 🔒 e, ao tocar, o rádio avisa o requisito — sem punir. O marco de abates continua como trava leve dentro da run. <b>Quem já tinha marcos de abates altos ganhou os desbloqueios equivalentes de presente</b> — ninguém perdeu acesso, e a barra de progresso da meta foi recalculada com a nova árvore. 💥 <b>ESPETÁCULO DOS ESTRATAGEMAS</b>: o caça <b>cruza a tela</b> soltando uma linha de bombas com assobio, cogumelo de fumaça, brasas e hit-stop; as <b>minas caem de cápsula</b> com paraquedas, piscam a luzinha vermelha e detonam com jato de terra e insetos voando; a <b>Sentinela cai de cápsula com feixe</b>, se desdobra, mira com <b>laser</b> e desliga soltando faíscas; e o <b>ORBITAL</b> escurece o céu, desce um <b>feixe colossal</b> e deixa a terra rachada brilhando, com clarão, tremor forte e números de dano maiores. Botão pronto agora pulsa mais forte — o cooldown virou parte do show.<br/><br/><b>Novidades da v0.22.0 — Zoom &amp; Balanceamento:</b> 📷 <b>ZOOM em 3 distâncias</b> — <b>Perto</b> (1,00, o enquadramento antigo), <b>Normal</b> (0,80, o <b>novo padrão</b>: o feedback era “perto demais”) e <b>Longe</b> (0,65, visão ampla, com contorno neon nos insetos pra não perder ninguém de vista). Troca suave, sem salto, nas <b>Opções</b>, na <b>pausa</b>, no botão <b>🔍</b> sob o minimapa ou na tecla <b>Z</b> — vale no meio da missão, em retrato e paisagem (na paisagem afasta ×0,85 a mais), e a preferência fica salva. É só visual: alcance e hitbox não mudam. ⚖️ <b>ARMAS REBALANCEADAS com hierarquia clara</b> (DPS relativo, Carabina máxima = 1,00): a <b>Carabina inicial</b> agora evolui na run, mas é a mais fraca do arsenal — 0,47 no Nv 1 → 1,00 no Nv 6 (com perfuração de presente no topo), e depois do minuto 3 ela só aparece como última carta. <b>Liberator</b> 0,66→1,45 · <b>Breaker</b> colada ≈1,54 (cai com a distância) · <b>Tesla</b> ≈1,66 multi-alvo (controle, não dano bruto) · <b>Granada</b> 0,68 por alvo — mas o raio cresce de 70 pra 160 e cada explosão pega 3+ insetos no enxame: DPS efetivo ≈2,0+, rainha dos ninhos. 🃏🔨 <b>JokerM e Martelo de Okylih viraram LENDÁRIAS</b>: só entram no jogo com <b>60% da meta progressão</b> (antes disso, silhueta ??? no Menu de Armas) e só atingem o teto (DPS ≈1,9–2,0) com a meta da arma no máximo — que por sua vez pede <b>90% da meta</b> e é o rank mais caro do jogo. O Joker agora tem <b>dano variável 0,5×–1,5× com 10% de crítico ×3</b>; o Martelo bate mais forte (150 base), mas é lento (1,65s), curto e cada golpe te desacelera um instante. 🧪 <b>ECONOMIA DA META REFEITA em curva</b> (cada rank ≈ ×2 o anterior): o 1º desbloqueio sai já na 1ª run (800 🧪), mas a meta completa soma ≈ <b>319 mil 🧪 + 148 💜</b> — umas <b>25–30 runs boas</b> de jornada, e nem uma vitória perfeita no Inferno paga mais que ~15% dela. 💜 raras agora são exigidas nos 2 últimos ranks de cada trilha e nas lendárias. A meta de arma soma no máximo +15% (Carabina), +25% (comuns) ou +30% (lendárias) — <b>a hierarquia nunca inverte</b>, e o alívio da meta completa é a recompensa (o desafio volta no Difícil/Inferno e nos planetas novos). 📈 As telas de Meta e de Armas mostram <b>progresso geral (%)</b> e o próximo desbloqueio. <b>Seu progresso salvo está intacto</b> — quem já comprou ranks mantém tudo; só os preços dos próximos mudaram. As cartas de level-up mostram o DPS comparável de cada arma pra você sentir a hierarquia na hora de escolher.<br/><br/><b>Novidades da v0.21.6 — Botões de estratagema de verdade:</b> o <b>D-pad de setas saiu da tela</b>! No lugar, uma grade compacta de <b>4 botões com arte exclusiva</b> no canto inferior direito — caça do <b>AÉREO</b>, mina das <b>MINAS</b>, satélite do <b>ORBITAL</b> e torreta da <b>SENTINELA</b> — cada um com nome e selo de custo. Agora é <b>tocar e disparar na hora</b>: botão pronto pulsa em neon, em cooldown mostra a varredura com os segundos, e bloqueado fica apagado com o custo em vermelho. Nada sobrepõe o joystick, o minimapa ou a pausa, em retrato e paisagem. No PC, o clique funciona igual e o Shift + setas segue como atalho opcional.<br/><br/><b>Novidades da v0.21.5 — Level-up sem barra no caminho:</b> corrigido o problema de a <b>barra superior expandir quando o level-up aparecia</b>, espremendo as cartas de melhoria no celular. Agora a barra completa volta <b>somente na pausa</b> (e no menu inicial): durante a missão, no <b>level-up</b>, nos <b>baús de escolha</b> e no <b>fim de partida</b> ela fica recolhida, e as cartas ocupam a tela toda, bem visíveis e roláveis.<br/><br/><b>Novidades da v0.21.4 — Tela limpa na gameplay:</b> a <b>barra superior some durante a missão</b> — fica só um HUD mínimo e translúcido sobre a arena (vida, escudo, relógio, ninhos e botão de pausa) e o jogo ocupa a tela toda. A barra completa volta sozinha na <b>pausa</b>; no menu em telas baixas ela também recolhe pra não empurrar os botões.<br/><br/><b>Novidades da v0.21 — Menu de Armas, Meta de Armas, 3+3 Slots &amp; Poderes por Abates:</b> novo <b>Menu de Armas</b> com meta-progressão individual · <b>Carabina</b> padrão + armas dos power-ups evoluindo até <b>Nv 6</b> · limite de <b>3 armas</b> e <b>3 melhorias</b> combináveis por run · itens de <b>Escudo</b>, <b>Seringa de Regeneração</b>, <b>Seringa de Velocidade</b> e <b>Seringa de DPS</b> · poderes táticos liberados por marcos de abates (<b>500 Bombardeio</b>, <b>750 Minas</b>, <b>1000 Orbital</b>, <b>1500 Sentinela</b>) · <b>v0.20:</b> sprite blindado exclusivo da nave de extração com 4 propulsores ciano, feixe de resgate, aura e cinemática de pouso/decolagem · artes exclusivas nas cartas e no HUD para o canhão de energia <b>JokerM</b> e para o <b>Martelo de Okylih</b> · <b>v0.19:</b> nave de extração com aura/propulsão animada e estabilização cinemática · nova arma <b>JokerM</b> (bolas vermelhas de energia com perfuração e evolução Sobrecarga) · 1ª arma corpo a corpo <b>Martelo de Okylih</b> (impacto em arco, empurrão pesado e fissura sísmica) · <b>v0.18:</b> ao surgir o <b>Boss Final</b> da fase, todos os spawns param (hordas, enxames, ninhos e lacaios) — ficam apenas os inimigos que já estavam em campo até sobrar só o chefe e ele ser derrotado · <b>v0.17:</b> grade espacial para colisões em hordas grandes, limpeza de cache no reset, leitura/escrita segura de <code>localStorage</code> e guarda contra câmera não inicializada · <b>Base v0.14 — Boss Final &amp; Torretas 🗼:</b> fase de <b>10 minutos</b> e <b>uma vida só</b> (o antigo Reforço Extra virou <b>Escudo de Emergência</b> na meta progressão) · <b>mapa com o dobro do tamanho</b>, ninhos e suprimentos em <b>posições novas a cada run</b> e ninhos com o <b>dobro de HP</b> · ao chegar perto, sua mira <b>foca o ninho</b> sozinha · <b>mini-boss</b> aos 5:00 ou no 3º ninho — e, no último ninho, o <b>BOSS FINAL gigante</b>, com investida telegrafada, nova de projéteis e pisão marcado no chão; com ele em campo, vale <b>tempo extra</b> · <b>4 torretas</b> pelo mapa: fique 2,5s ao lado pra ativar (seguram a horda, mas os insetos podem destruí-las) · <b>ameaça</b> sobe a cada minuto sem ninho destruído e cai a cada ninho · armas com identidade de verdade: Tesla agora <b>desacelera</b>, Breaker perde dano com a distância, granada <b>não machuca mais você</b> e marca o pouso no chão · <b>amostras bem mais raras</b> — a meta progressão ficou longa · menu novo com <b>Iniciar / Meta Progressão / Opções</b> separados e tela de fim de partida com <b>estatísticas completas</b> da run.<br/><b>Pacote “sobreviventes” (inspirações do gênero):</b> ⭐ <b>evoluções de arma</b> no baú do mini-boss (Liberator Ricochete, Breaker Incendiária, Tesla Tempestade, Granada em Cacho) · 🔄 <b>reroll</b>, 🚫 <b>banish</b> e ⏭ pular no level-up · 🤝 <b>8 sinergias nomeadas</b> (Tanque Patriótico, Chuva Democrática, Coletor Relâmpago...) consultáveis na pausa e nas opções · 💜 <b>amostras raras</b> de ninhos/elites/bosses em Difícil/Inferno, exigidas nos itens caros da loja · ⭐ <b>elite nomeado</b> 1-2 por run com caixa de suprimentos de escolha · 🔥 boss final em <b>3 fases</b> (enfurece no fim!) e mini-boss com investida telegrafada · 📋 <b>objetivo secundário</b> sorteado por run com bônus · ✨ <b>inseto dourado</b> fugitivo com tesouro · 📱 <b>modo paisagem/retrato</b> nas opções e na pausa, com layout adaptado às duas orientações.</div>
       <button class="secondary-btn menu-wide" id="btnBackNews" type="button">← VOLTAR AO MENU</button>
       </div>
@@ -748,6 +750,7 @@
       </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnOrientPause" type="button">📱 Orientação: Automática</button>
+        <button class="secondary-btn" id="btnQualityPause" type="button">✨ Gráficos: Alto</button>
         <button class="secondary-btn" id="btnZoomPause" type="button">🔍 Zoom: Normal</button>
       </div>
       <div class="btn-row">
@@ -841,7 +844,7 @@
 </div>
 
 <script>
-const VERSION = "v0.26.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.27.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 const MISSION_TIME = 600; // v0.14: a fase dura 10 minutos — com o BOSS FINAL em campo, vale tempo extra até ele cair
 const MINI_BOSS_TIME = 300; // v0.14: mini-boss aos 5 minutos (ou no 3º ninho, o que vier primeiro)
 const EXTRACTION_DURATION = 12; // v0.13: segundos segurando a zona na extração final
@@ -1103,7 +1106,28 @@ const sfx = {
   shipApproach: () => { if (!ensureAudio()) return; noiseHit({ dur: 2.4, vol: 0.15, freq: 280, freqEnd: 950, attack: 0.5, important: true }); tone({ freq: 150, dur: 2.2, type: "sawtooth", vol: 0.032, slideTo: 330, attack: 0.4, important: true }); },
   shipLand: () => { if (!ensureAudio()) return; noiseHit({ dur: 0.5, vol: 0.22, freq: 220, freqEnd: 50, important: true }); tone({ freq: 72, dur: 0.42, type: "sine", vol: 0.2, slideTo: 34, important: true }); },
   shipDepart: () => { if (!ensureAudio()) return; noiseHit({ dur: 1.8, vol: 0.2, freq: 480, freqEnd: 2400, attack: 0.25, important: true }); tone({ freq: 130, dur: 1.7, type: "sawtooth", vol: 0.038, slideTo: 540, attack: 0.2, important: true }); },
-  defeat: () => { if (!ensureAudio()) return; [392, 330, 262, 196].forEach((f, i) => tone({ freq: f, dur: i === 3 ? 0.5 : 0.2, type: "sawtooth", vol: 0.06, delay: i * 0.17, important: true })); noiseHit({ dur: 0.8, vol: 0.05, freq: 300, freqEnd: 60, delay: 0.1, reverb: true }); }
+  defeat: () => { if (!ensureAudio()) return; [392, 330, 262, 196].forEach((f, i) => tone({ freq: f, dur: i === 3 ? 0.5 : 0.2, type: "sawtooth", vol: 0.06, delay: i * 0.17, important: true })); noiseHit({ dur: 0.8, vol: 0.05, freq: 300, freqEnd: 60, delay: 0.1, reverb: true }); },
+  // v0.27.0: fanfarras e feedbacks sonoros novos
+  combo: (n = 10) => {
+    if (!ensureAudio() || throttle("combo", 250)) return;
+    const base = n >= 50 ? 659 : n >= 25 ? 587 : 523;
+    [1, 1.25, 1.5].forEach((m, i) => tone({ freq: base * m, dur: 0.14 + i * 0.04, type: "triangle", vol: 0.065, delay: i * 0.055, reverb: true }));
+  },
+  turretOnline: (pan = 0) => {
+    if (!ensureAudio()) return;
+    tone({ freq: 440, dur: 0.08, type: "square", vol: 0.05, pan });
+    tone({ freq: 660, dur: 0.09, type: "square", vol: 0.055, delay: 0.07, pan });
+    tone({ freq: 880, dur: 0.16, type: "triangle", vol: 0.07, delay: 0.14, pan, reverb: true });
+  },
+  synergy: () => {
+    if (!ensureAudio()) return;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone({ freq: f, dur: 0.26, type: "sine", vol: 0.07, delay: i * 0.045, reverb: true, important: true }));
+  },
+  heartbeat: () => {
+    if (!ensureAudio() || throttle("hb", 680)) return;
+    tone({ freq: 64, dur: 0.11, type: "sine", vol: 0.13, slideTo: 42 });
+    tone({ freq: 58, dur: 0.13, type: "sine", vol: 0.10, slideTo: 38, delay: 0.14 });
+  }
 };
 
 // --- Ambiente alienígena: vento grave + drones distantes (loops vivos, custo ~zero) ---
@@ -1232,6 +1256,11 @@ function startMusicScheduler() {
           }
           if (inten > 0.35 && st % 2 === 1) musicNoise(t, 0.035, 0.016 + inten * 0.02, 6800); // chimbal
           if (inten > 0.68 && st % 8 === 4) musicNoise(t, 0.11, 0.05, 1800, "bandpass"); // caixa
+          // v0.27.0: arpejo tático sutil no clímax (boss / extração / horda intensa)
+          if (inten > 0.62 && st % 2 === 0) {
+            const lead = [220, 261.63, 329.63, 293.66, 220, 261.63, 392, 329.63][(musicStep >> 1) % 8];
+            musicNote(lead, t, STEP_DUR * 0.75, 0.022 + (inten - 0.62) * 0.04, "triangle");
+          }
         }
         nextNoteTime += STEP_DUR; musicStep++;
       }
@@ -2086,7 +2115,7 @@ function updateMapTurrets(dt) {
         if (mt.charge >= 2.5) {
           mt.state = "active"; mt.activeT = 45; mt.charge = 0; mt.fireCd = 0.2;
           if (objective && objective.id === "turrets" && !objective.done) { objective.progress++; trackObjective(); }
-          sfx.supply(); spawnRing(mt.x, mt.y, 86, "#51cf66", 3);
+          sfx.turretOnline(panFor(mt.x)); spawnRing(mt.x, mt.y, 86, "#51cf66", 3);
           addText(mt.x, mt.y - 52, "🔫 TORRETA ATIVA!", "#51cf66");
           announce('🔫 "Torreta ATIVA por 45s! Ela atrai e segura a horda — mas os insetos podem destruí-la."', 5.5);
         }
@@ -2230,9 +2259,21 @@ function buildUpgradePool() {
   return pool;
 }
 
+let gfxQuality = safeStorageGet("gh_gfx_v1") === "low" ? "low" : "high";
+function syncQualityUI() {
+  const lbl = `✨ Gráficos: ${gfxQuality === "low" ? "Leve" : "Alto"}`;
+  for (const id of ["btnQualityMenu", "btnQualityPause"]) { const el = document.getElementById(id); if (el) el.textContent = lbl; }
+}
+function toggleGfxQuality() {
+  gfxQuality = gfxQuality === "high" ? "low" : "high";
+  safeStorageSet("gh_gfx_v1", gfxQuality);
+  syncQualityUI(); resizeCanvas();
+  if (typeof sfx !== "undefined" && sfx.click) sfx.click();
+}
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dprCap = gfxQuality === "low" ? 1.2 : 2;
+  const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
   canvas.width = Math.max(1, Math.floor(rect.width * dpr)); canvas.height = Math.max(1, Math.floor(rect.height * dpr));
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); viewW = rect.width; viewH = rect.height;
   buildVignette();
@@ -2300,7 +2341,14 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = false; keys.delete(e.code); });
 
-function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; if (manualPause) renderSynergyLists(); pauseBox.classList.toggle("show", manualPause); }
+function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); } pauseBox.classList.toggle("show", manualPause); }
+for (const qid of ["btnQualityMenu", "btnQualityPause"]) { const qel = document.getElementById(qid); if (qel) qel.addEventListener("click", toggleGfxQuality); }
+syncQualityUI();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && typeof started !== "undefined" && started && !gameOver && !pausedForLevel && !manualPause && !exitOpen) {
+    manualPause = true; renderSynergyLists(); syncQualityUI(); pauseBox.classList.add("show");
+  }
+});
 document.getElementById("btnPause").addEventListener("click", togglePause);
 // v0.21.4/v0.21.5: chrome (barra superior) recolhe durante a gameplay; syncChrome observa as
 // telas e decide quando mostrar a barra completa ou o HUD mínimo.
@@ -2392,7 +2440,7 @@ function registerKill(en) {
   }
   sfx.bugDie(en.type, panFor(en.x));
   const x = en.x, y = en.y;
-  if (combo === 10 || combo === 25 || combo === 50) addText(x, y - 22, `COMBO x${combo}!`, "#b197fc");
+  if (combo === 10 || combo === 25 || combo === 50) { addText(x, y - 22, `COMBO x${combo}!`, "#b197fc"); sfx.combo(combo); }
   // v0.14: amostras bem mais raras — a meta progressão ficou longa de propósito
   const table = { boss: 60, brute: 12, lavabrute: 20, glacier: 18, spitter: 7, emberspit: 8, frostspit: 8, runner: 5, digger: 6, skater: 6, bug: 4 };
   const rare = en.type === "brute" || en.type === "boss" || en.type === "lavabrute" || en.type === "glacier";
@@ -2632,7 +2680,7 @@ function checkSynergies() {
       player.synergies.push(sy.id); sy.apply();
       showBossBanner(`🤝 SINERGIA — ${sy.name}`, sy.req);
       announce(`🤝 "SINERGIA FECHADA: ${sy.name}! (${sy.req}) — bônus ativo pelo resto da run!"`, 6.5);
-      sfx.levelup();
+      sfx.levelup(); sfx.synergy();
     }
   }
 }
@@ -2644,10 +2692,30 @@ function renderSynergyLists() {
   for (const id of ["synergyListPause", "synergyListMenu"]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
 }
 function upBkey(up) { return up.weapon ? "w:" + up.weapon : up.key ? "i:" + up.key : "t:" + up.title; }
+function synergyHintForCard(up) {
+  if (typeof SYNERGIES === "undefined" || !player) return "";
+  const map = {
+    armor: "Tanque Patriótico / Muralha Viva",
+    regen: "Tanque Patriótico",
+    grenade: "Chuva Democrática",
+    dmg: "Chuva Democrática / Democracia de Perto",
+    boots: "Coletor Relâmpago",
+    magnet: "Coletor Relâmpago",
+    tesla: "Tempestade Perpétua / Enxame Elétrico",
+    rate: "Tempestade Perpétua",
+    vit: "Muralha Viva",
+    breaker: "Democracia de Perto",
+    liberator: "Tiro Duplo de Precisão",
+    drones: "Enxame Elétrico"
+  };
+  const k = up.weapon || up.key;
+  return k && map[k] ? `🤝 Sinergia: ${map[k]}` : "";
+}
 function buildCardButton(up, withBanish) {
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = `card ${up.kind || (up.weapon ? "weapon" : "item")}`;
-  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}</div>`;
+  const synTxt = synergyHintForCard(up);
+  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}${synTxt ? `<div class="card-syn">${synTxt}</div>` : ""}</div>`;
   if (up.icon) {
     const frame = document.createElement("div"); frame.className = "card-item-frame";
     frame.innerHTML = `<span aria-hidden="true">${up.icon}</span>`;
@@ -5357,6 +5425,7 @@ function draw() {
     ctx.fillText("❄ LENTO", 0, -74);
     ctx.restore();
   }
+  if (gfxQuality === "high") drawGlow(player.x, player.y - 16, 150, 0.16);
   drawPlayerHpBar();
 
   let _pcol = null;
@@ -5403,13 +5472,15 @@ function draw() {
   ctx.save(); ctx.globalCompositeOperation = "lighter";
   drawGlow(w2sX(player.x), w2sY(player.y), 360, 0.14);
   if (muzzleFlash > 0) drawGlow(w2sX(player.x + Math.cos(player.aimAngle) * 30), w2sY(player.y + Math.sin(player.aimAngle) * 30), 120, 0.35);
+  if (gfxQuality === "high") for (const b of bullets) { if (b.kind === "jokerm" || !onScreen(b.x, b.y, 40)) continue; drawGlow(w2sX(b.x), w2sY(b.y), 52 * zoomScale, 0.16); } // v0.27.0: halo de luz nos tiros (modo Alto)
   for (const st of strikes) if (st.exploded) drawGlow(w2sX(st.x), w2sY(st.y), st.r * 3.4 * zoomScale, 0.30 * Math.max(0, (st.life || 0) / 0.38));
   ctx.restore();
 
   // névoa/poeira sutil em movimento
   if (fogSprite) {
+    const wv = planetKey === "mars" ? 2.1 : planetKey === "frozen" ? 0.55 : 1; // v0.27.0: clima por planeta — poeira veloz em Rubra, deriva lenta em Glaciem
     for (const m of fogMotes) {
-      const fx = (((m.fx + fxTime * m.v) % 1.15) - 0.075) * viewW;
+      const fx = (((m.fx + fxTime * m.v * wv) % 1.15) - 0.075) * viewW;
       const fy = m.fy * viewH + Math.sin(fxTime * 0.25 + m.fx * 12) * 14;
       ctx.globalAlpha = m.o;
       ctx.drawImage(fogSprite, fx - m.s / 2, fy - m.s / 2, m.s, m.s);
@@ -5480,6 +5551,34 @@ function draw() {
       }
     }
   }
+  // v0.27.0: indicadores de borda para torretas inativas e suprimentos próximos
+  if (typeof mapTurrets !== "undefined" && mapTurrets) {
+    for (const mt of mapTurrets) {
+      if (mt.state === "active" || mt.state === "dead") continue;
+      if (hyp(mt.x - player.x, mt.y - player.y) > 950) continue;
+      const tsx = w2sX(mt.x), tsy = w2sY(mt.y);
+      if (tsx < -20 || tsx > viewW + 20 || tsy < -20 || tsy > viewH + 20) {
+        const ang = Math.atan2(mt.y - player.y, mt.x - player.x);
+        const rad = Math.min(viewW, viewH) * 0.36;
+        const ix = viewW / 2 + Math.cos(ang) * rad, iy = viewH / 2 + Math.sin(ang) * rad;
+        ctx.save(); ctx.translate(ix, iy); ctx.rotate(ang); ctx.fillStyle = "#4dabf7"; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-5, -5.5); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 5.5); ctx.closePath(); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(ix, iy + 14); ctx.fillStyle = "#74c0fc"; ctx.font = "bold 9px Rajdhani, system-ui"; ctx.textAlign = "center"; ctx.fillText("TORRETA", 0, 0); ctx.restore();
+      }
+    }
+  }
+  if (typeof supplies !== "undefined" && supplies) {
+    for (const sp of supplies) {
+      if (hyp(sp.x - player.x, sp.y - player.y) > 850) continue;
+      const ssx = w2sX(sp.x), ssy = w2sY(sp.y);
+      if (ssx < -20 || ssx > viewW + 20 || ssy < -20 || ssy > viewH + 20) {
+        const ang = Math.atan2(sp.y - player.y, sp.x - player.x);
+        const rad = Math.min(viewW, viewH) * 0.36;
+        const ix = viewW / 2 + Math.cos(ang) * rad, iy = viewH / 2 + Math.sin(ang) * rad;
+        ctx.save(); ctx.translate(ix, iy); ctx.rotate(ang); ctx.fillStyle = "#51cf66"; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-5, -5.5); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 5.5); ctx.closePath(); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(ix, iy + 14); ctx.fillStyle = "#8ce99a"; ctx.font = "bold 9px Rajdhani, system-ui"; ctx.textAlign = "center"; ctx.fillText("CAIXA", 0, 0); ctx.restore();
+      }
+    }
+  }
   // v0.11: fade dourado de saída antes da tela de vitória
   if (extraction && extraction.cine === 3) {
     const fa = Math.min(1, extraction.cineT / 0.7);
@@ -5487,7 +5586,17 @@ function draw() {
     fg.addColorStop(0, `rgba(8,7,2,${fa})`); fg.addColorStop(1, `rgba(32,24,0,${fa})`);
     ctx.fillStyle = fg; ctx.fillRect(0, 0, viewW, viewH);
   }
-  ctx.restore(); drawMinimap();
+  ctx.restore();
+  // v0.27.0: pulso vermelho nas bordas com vida crítica (< 28%) + batimento cardíaco
+  if (started && !gameOver && player && player.hp > 0 && player.hp / player.maxHp <= 0.28) {
+    const pulseA = 0.14 + 0.12 * Math.sin(fxTime * 7.5);
+    const dg = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.28, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.65);
+    dg.addColorStop(0, "rgba(224,49,49,0)");
+    dg.addColorStop(1, `rgba(224,49,49,${pulseA.toFixed(3)})`);
+    ctx.fillStyle = dg; ctx.fillRect(0, 0, viewW, viewH);
+    if (!manualPause && !pausedForLevel) sfx.heartbeat();
+  }
+  drawMinimap();
 
   const boss = enemies.find(e => e.isFinal) || enemies.find(e => e.type === "boss"); // v0.14: o BOSS FINAL tem prioridade na barra
   if (boss) {
