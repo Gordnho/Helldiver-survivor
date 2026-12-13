@@ -42,3 +42,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.22.1 — Sniper & Estratagemas em Progressão:** Liberator vira sniper (arte e tiro próprios); Aéreo desbloqueado com cooldown alto inicial e Minas/Sentinela/Orbital desbloqueáveis na meta, com espetáculo visual em cada estratagema.
 - **v0.23.0 — Nova Tela Inicial:** menu padronizado estilo survivors, seleção de planeta em carrossel com artes próprias, briefing cinematográfico pré-missão, botão de Novidades e opção de zerar a campanha.
 - **v0.24.0 (TESTE) — Vista 3/4 Cartoon:** herói e inimigos de corpo inteiro em 3/4 estilo Vampire Survivors, com movimentação fluida procedural.
+- **v0.24.1 — Herói & Horda Animados:** ciclos de caminhada desenhados de 6 quadros para o soldado e todos os insetos/bosses.
