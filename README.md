@@ -49,3 +49,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.28.0 — Planetas & Arte Épica:** arenas pintadas por planeta, conversão visual completa para o estilo épico, mini-boss e boss final mais rápidos.
 - **v0.29.0 — O Grande Update:** Neo-Cidadela 07 (robôs e mini fábricas), nave épica, morte animada, soldado v3, efeitos por nível, sinergias consertadas, campanha encadeada, gamepad, game over novo, HUD limpo e pausa em paisagem corrigida.
 - **v0.29.1 — Áudio Sóbrio & Tenso:** trilha cinematográfica tensa e SFX pesados, sem clima de fliperama.
+- **v0.29.2 — Correções e Presença:** sprite padronizado, nave corrigida, campanha encadeada corrigida, logo novo, botão Jogar, bosses com presença, estratagemas inteligentes sem fogo amigo e FX de armas por nível reforçados.
