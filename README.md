@@ -54,3 +54,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.29.4 — Estabilidade e Desempenho:** loop protegido de erros, HUD com cache, gradientes pré-renderizados.
 - **v0.30.0 — O Grande Upgrade:** meta em 3 departamentos, 4 armas novas, marcos de escolha Nv3/Nv6, tags de classe, acessórios e barra de HP acima do personagem.
 - **v0.31.0 — Controles & Chefões:** joystick flutuante com follow e opções; mini-boss e boss final com fases, telegrafias, ponto fraco, stagger e identidade por planeta.
+- v0.32.0 — O Novo Soldado: mapa expandido, apresentação PC, animação do Martelo, inimigos vivos, soldado com capa, extração com risco, relíquias, Ascensão e Códex & Feitos.
