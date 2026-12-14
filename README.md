@@ -58,3 +58,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.32.3 — Caixas & Altar: base otimizada v0.32.2, telas cerimoniais das caixas raras, altar/cristais em sprite épico, capa removida.
 - v0.32.4 — Fluidez & Rank: extracao compacta, animacoes fluidas, bugs mobile, boss final metade da vida, rank pronto no cliente.
 - v0.32.5 — Arsenal & Rank Online: Incinerador novo, armas com arte nova, rank online e contador de acessos.
+- v0.32.6 — Requisicao Militar & Controles na Pausa: controles na pausa, itens raros, dano formatado, aleatoriedade, level up novo.

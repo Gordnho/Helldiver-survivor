@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.32.5 — Arsenal &amp; Rank Online</title>
+  <title>Helldiver Survivor v0.32.6 — Requisição Militar &amp; Controles na Pausa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -615,6 +615,49 @@
       #levelupBox.ceremony::before, .card.ceremony-card { animation: none; }
     }
 
+    /* v0.32.6 — CONTROLES NA PAUSA: bloco compacto, pausa rolável com ações fixas */
+    #pauseBox .audio-box { max-width: 450px; }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #pauseBox { gap: 7px; padding-top: 10px; }
+      #pauseBox .audio-box { padding: 7px 10px; }
+      #pauseBox .control-row { margin-top: 6px; }
+      #pauseBox .diff-btn { padding: 5px 4px; }
+      #pauseBox .audio-hint { display: none; }
+    }
+    /* v0.32.6 — LEVEL UP A+C: Requisição Militar (carimbo + cartas caindo como
+       ordens de missão, ~0,6s, toque livre desde o 1º quadro) com brilho da
+       Revelação de Raridade SÓ em carta épica/lendária. Caixas cerimoniais
+       (baú/caixa/altar) não usam .req — identidade própria preservada. */
+    #levelupBox.req #lvlHead {
+      border: 2px solid rgba(255, 214, 10, 0.85); border-radius: 4px; padding: 6px 14px;
+      background: rgba(43, 33, 3, 0.55); box-shadow: 0 0 18px rgba(255, 214, 10, 0.30), inset 0 0 14px rgba(255, 214, 10, 0.10);
+      animation: reqStamp 0.45s cubic-bezier(.2,1.6,.4,1) both;
+    }
+    @keyframes reqStamp { from { opacity: 0; transform: scale(1.7) rotate(-4deg); } to { opacity: 1; transform: scale(1) rotate(-1deg); } }
+    #levelupBox.req #lvlSub { animation: reqFade 0.4s ease 0.18s both; }
+    #levelupBox.req #levelupTools { animation: reqFade 0.4s ease 0.42s both; }
+    @keyframes reqFade { from { opacity: 0; } to { opacity: 1; } }
+    #levelupBox.req .cards .card { animation: reqDrop 0.5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: var(--d, 0s); }
+    #levelupBox.req .cards .card:nth-child(1) { --d: 0.08s; }
+    #levelupBox.req .cards .card:nth-child(2) { --d: 0.18s; }
+    #levelupBox.req .cards .card:nth-child(3) { --d: 0.28s; }
+    @keyframes reqDrop { from { opacity: 0; transform: translateY(-38px) rotate(-1.4deg); } to { opacity: 1; transform: none; } }
+    #levelupBox.req .cards .card.req-glow-epico, #levelupBox.req .cards .card.req-glow-lendario {
+      border-color: rgb(var(--rar-rgb));
+      animation: reqDrop 0.5s cubic-bezier(.2,1.4,.4,1) both, reqGlow 1.6s ease-in-out infinite;
+      animation-delay: var(--d, 0s), calc(var(--d, 0s) + 0.55s);
+    }
+    @keyframes reqGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(var(--rar-rgb), 0.35), inset 0 0 10px rgba(var(--rar-rgb), 0.10); }
+      50% { box-shadow: 0 0 30px rgba(var(--rar-rgb), 0.75), inset 0 0 16px rgba(var(--rar-rgb), 0.22); }
+    }
+    .req-rarity { display: inline-block; font-size: 10px; letter-spacing: 2px; font-weight: 800; padding: 2px 9px; border-radius: 99px; margin-bottom: 4px; color: rgb(var(--rar-rgb)); border: 1px solid rgba(var(--rar-rgb), 0.85); background: rgba(var(--rar-rgb), 0.14); }
+    @media (prefers-reduced-motion: reduce) {
+      #levelupBox.req #lvlHead, #levelupBox.req #lvlSub, #levelupBox.req #levelupTools,
+      #levelupBox.req .cards .card, #levelupBox.req .cards .card.req-glow-epico,
+      #levelupBox.req .cards .card.req-glow-lendario { animation: none; }
+    }
+
     .go-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; width: min(560px, 94vw); margin: 8px auto; }
     .go-kpi { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 12px; padding: 8px 4px; text-align: center; }
     .go-kpi b { display: block; font-size: 1.12rem; color: #ffffff; }
@@ -625,7 +668,7 @@
     @media (max-height: 540px) { .go-grid { grid-template-columns: repeat(3, 1fr); } #pauseBox { gap: 8px; } }
 
     /* v0.32.0 — O NOVO SOLDADO: códex, relíquias, risco, Ascensão, PC */
-    .relic-hud { position: absolute; left: 14px; top: 118px; display: none; gap: 6px; z-index: 5; pointer-events: none; }
+    .relic-hud { position: absolute; left: 14px; top: 154px; /* v0.32.6: abaixo do botão de zoom (top:114 + 32px) — relíquia pega nunca fica coberta */ display: none; gap: 6px; z-index: 5; pointer-events: none; }
     .relic-chip { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 19px;
       background: rgba(24,14,38,0.88); border: 1.5px solid rgba(229,153,247,0.75); border-radius: 8px;
       box-shadow: 0 0 12px rgba(177,63,224,0.45); }
@@ -746,13 +789,13 @@
     /* PC/monitor: HUD, minimapa e botões em tamanho de monitor */
     @media (min-width: 1024px) and (pointer: fine) {
       .minimap { width: 232px; height: 168px; left: 18px; top: 18px; }
-      .relic-hud { top: 196px; left: 18px; }
+      .relic-hud { top: 242px; left: 18px; } /* v0.32.6: abaixo do zoom de PC */
       .relic-chip { width: 44px; height: 44px; font-size: 24px; }
       .mini-hud { font-size: 17px; }
       .mini-timer { font-size: 21px; }
       .mini-obj { font-size: 16px; }
       .mini-pause { width: 52px; height: 52px; font-size: 22px; }
-      .mini-zoom { font-size: 15px; padding: 9px 14px; }
+      .mini-zoom { font-size: 15px; padding: 9px 14px; top: 194px; left: 18px; height: 40px; } /* v0.32.6: sob o minimapa grande, sem cobrir relíquias */
       .strat-grid { grid-template-columns: repeat(2, 92px); gap: 12px; }
       .strat-btn { width: 92px; height: 92px; }
       .strat-name { font-size: 14px; }
@@ -868,7 +911,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.32.5</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.32.6</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -888,7 +931,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.32.5 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.32.6 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1026,6 +1069,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.32.6 — REQUISIÇÃO MILITAR &amp; CONTROLES NA PAUSA:</b> 🕹️ <b>CONTROLES NA PAUSA</b> — sensibilidade, tamanho, opacidade, flutuante × fixo e lado do joystick agora se ajustam <b>no menu de pausa</b>, no meio da run: salvou, retomou, já vale. 🏺 <b>RELÍQUIAS VISÍVEIS</b> — os itens raros pegos não ficam mais escondidos atrás do botão de zoom; os chips desceram pra baixo dele (retrato, paisagem e PC). 🔢 <b>NÚMEROS LIMPOS</b> — o “Dano 89.67999999999999/tiro” era só exibição (o dano aplicado sempre esteve certo: 76 × 1,18 = 89,68); agora os cards e o HUD mostram <b>Dano 90/tiro</b>, com vírgula decimal pt-BR onde há casa decimal — balanceamento intocado. 🎲 <b>OFERTAS MAIS JUSTAS</b> — arma que você já tem e item que fecha evolução/sinergia têm <b>peso dobrado</b> no level up, as <b>cartas de risco</b> aparecem em ~1 de cada 6 level ups, carta recusada volta com metade do peso no próximo nível e o reroll nunca devolve o mesmo trio. ⭐ <b>REQUISIÇÃO MILITAR</b> — o level up virou ordem de missão: carimbo <b>REQUISIÇÃO APROVADA</b>, cartas caindo em sequência (rápido, sem travar o toque) e <b>brilho pulsante</b> só quando a carta é épica ou lendária; baú, caixa do elite e altar mantêm a cerimônia própria. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.32.5 — ARSENAL &amp; RANK ONLINE:</b> 🔥 <b>INCINERADOR DE RESPEITO</b> — arte nova com tanque brilhante, bobinas de cobre e <b>bocal de dragão</b>; a chama virou um jato em camadas com <b>núcleo branco-amarelo, brasas, fumaça e luz no chão</b>, crescendo com o nível da arma. 🔫 <b>ARSENAL RENOVADO</b> — Liberator, Breaker, Sickle e Míssil Guiado ganharam artes novas nos cards, no Arsenal e no HUD; a Carabina virou uma variante militar simples da Liberator. 🌐 <b>RANK ONLINE AO VIVO</b> — termine a run, digite um apelido (sem cadastro) e sua pontuação sobe pra nuvem, com top geral, por planeta e por Ascensão; a pontuação é recalculada e validada no servidor. 📊 <b>CONTADOR DE ACESSOS</b> — acessos, partidas e extrações são contados sem coletar nenhum dado pessoal. Saves preservados, como sempre.</div>
       <div class="changelog"><b>Novidades da v0.32.4 — FLUIDEZ &amp; RANK:</b> 🔥 <b>EXTRAÇÃO COM RISCO COMPACTA</b> — a decisão virou uma faixa fina no topo, sem tomar a tela nem roubar o polegar; segurando a posição, fica só o indicador de bônus/tempo e o botão de extrair. 🪖 <b>SOLDADO SEM PAPA-LÉGUAS</b> — a passada agora casa com a distância real percorrida, com transição parado → andando → correndo, peso no passo e inclinação suave (os quadros atuais são 2 de andar + 2 de correr, então cadência, crossfade, bob e tilt foram afinados por código). 👑 <b>CHEFÕES COM PESO</b> — mini e final aceleram, freiam e viram com mais inércia, a investida embala e desacelera, e o ciclo das patas acompanha o chão. 📱 <b>BUG MOBILE CORRIGIDO</b> — arrastar o dedo na gameplay não seleciona mais texto nem abre callout que travava o movimento; menus continuam rolando normalmente. 🩸 <b>BARRA DO BOSS NA HORIZONTAL</b> colada e compacta no topo, fora do meio da luta — e o <b>HP do boss final caiu pela metade</b> (fases, blindagem e stagger intactos; mini-boss igual). 🌐 <b>RANK PRONTO NO CLIENTE</b> — tela no menu com top geral, por planeta e por Ascensão, apelido sem cadastro e envio ao fim da run; enquanto o servidor não é ligado, ele guarda <b>só neste aparelho</b> e avisa “rank online em breve”, sem fingir que subiu.</div>
       <div class="changelog"><b>Novidades da v0.32.3 — CAIXAS &amp; ALTAR:</b> 🎁 <b>CAIXAS RARAS COM CERIMÔNIA</b> — baú do mini-boss, caixa do elite e altar de relíquia ganharam tela própria: baú <b>dourado com raios girando</b>, caixa do elite <b>verde-militar</b> e altar <b>violeta</b>, com <b>selo de raridade</b> em cada carta (<b>RARO</b> azul · <b>ÉPICO</b> roxo · <b>LENDÁRIO</b> laranja, na mesma escada de cores das armas), medalhão pro ícone e cartas subindo em cascata com brilho pulsante. 🏺 <b>ALTAR E CRISTAIS EM ARTE ÉPICA</b> — o altar de relíquia (pedra esculpida, runas violetas, artefato flutuante) e o aglomerado de cristais verdes viraram <b>sprites pintados</b> no padrão do resto do jogo; acabaram os polígonos. Altar usado apaga as runas. 🦸 <b>CAPA REMOVIDA por enquanto</b> — a pedido do Gordinho, o soldado volta a lutar <b>sem capa</b> até acharmos uma solução à altura; a coleção de capas da Ascensão fica guardada no Códex e no save. ⚙️ Base <b>otimizada</b> incorporada (sprites sem duplicação, terreno só do planeta atual e só o trecho visível, HUD econômico) — saves e recordes preservados.</div>
@@ -1133,6 +1177,33 @@
         </div>
       </div>
       <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🕹️ CONTROLES DO SOLDADO</span></div>
+        <div class="diff-row" style="margin-top:8px;">
+          <button class="diff-btn" id="btnJoyFloatingP" type="button">Flutuante<span>nasce no polegar</span></button>
+          <button class="diff-btn" id="btnJoyFixedP" type="button">Fixo<span>base sempre no canto</span></button>
+        </div>
+        <div class="diff-row" style="margin-top:6px;">
+          <button class="diff-btn" id="btnJoyLeftP" type="button">Esquerdo<span>estratagemas à direita</span></button>
+          <button class="diff-btn" id="btnJoyRightP" type="button">Direito · canhoto<span>estratagemas à esquerda</span></button>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">SENSIBILIDADE</span>
+          <input class="vol-slider" id="joySensitivityP" type="range" min="70" max="140" step="5" value="100" aria-label="Sensibilidade do joystick" />
+          <span class="audio-val" id="joySensitivityValP">100%</span>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">TAMANHO</span>
+          <input class="vol-slider" id="joySizeP" type="range" min="96" max="168" step="4" value="124" aria-label="Tamanho do joystick" />
+          <span class="audio-val" id="joySizeValP">124px</span>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">OPACIDADE</span>
+          <input class="vol-slider" id="joyOpacityP" type="range" min="25" max="100" step="5" value="85" aria-label="Opacidade do joystick" />
+          <span class="audio-val" id="joyOpacityValP">85%</span>
+        </div>
+        <div class="audio-hint">Ajuste sem sair da missão: salvou aqui, já vale ao retomar — e fica guardado pras próximas runs.</div>
+      </div>
+      <div class="audio-box">
         <div class="audio-row"><span class="audio-label">🤝 SINERGIAS DA RUN</span></div>
         <div id="synergyListPause" style="text-align:left;font-size:12.5px;line-height:1.55;color:#ccd2ba;margin-top:6px;"></div>
       </div>
@@ -1234,7 +1305,7 @@
 </div>
 
 <script>
-const VERSION = "v0.32.5"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.32.6"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -1312,6 +1383,10 @@ function haptic(ms = 14) {
 // v0.16: utilitários de desempenho ---------------------------------------
 function hyp(a, b) { return Math.sqrt(a * a + b * b); }                 // substitui Math.hypot (2 args), bem mais rápido
 function onScreen(x, y, m) { if (typeof camera === "undefined" || !camera || !viewW || !viewH) return true; const vw = (typeof viewWorldW === "function") ? viewWorldW() : viewW, vh = (typeof viewWorldH === "function") ? viewWorldH() : viewH; return x > camera.x - m && x < camera.x + vw + m && y > camera.y - m && y < camera.y + vh + m; }
+function fmtNum(v, dec = 0) { // v0.32.6: exibição pt-BR — arredonda e usa vírgula (89,68 → "90" ou "89,7"); o valor aplicado não muda
+  const n = Number(v); if (!isFinite(n)) return "0";
+  return n.toFixed(dec).replace(".", ",");
+}
 function fyShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; } // v0.26: embaralhamento justo (o sort aleatório era enviesado)
 function rmFast(a, i) { const n = a.length - 1; if (i < 0 || i > n) return; if (i !== n) a[i] = a[n]; a.length = n; } // v0.26: remoção O(1) p/ listas onde a ordem não importa (só em laços de trás pra frente)
 function rm(a, i) { const n = a.length - 1; if (i < 0 || i > n) return; for (let k = i; k < n; k++) a[k] = a[k + 1]; a.length = n; } // splice(i,1) sem alocar array
@@ -2324,7 +2399,7 @@ function v32RiskFinish(early) {
   riskBonus = Math.round(runSamples * (riskState.mult - 1));
   if (riskBonus > 0) {
     runSamples += riskBonus;
-    addText(player.x, player.y - 52, `🔥 BÔNUS DE RISCO +${riskBonus} 🧪 (×${riskState.mult.toFixed(2)})`, "#ffa94d");
+    addText(player.x, player.y - 52, `🔥 BÔNUS DE RISCO +${riskBonus} 🧪 (×${fmtNum(riskState.mult, 2)})`, "#ffa94d");
     announce(`🔥 "Posição segurada! Bônus de risco: +${riskBonus} 🧪 amostras (×${riskState.mult.toFixed(2)}). Agora EXTRAI!"`, 7);
   } else announce('🚀 "Extraindo com o que tem — sem bônus de risco desta vez."', 5);
   v32.stats.riskClears++; saveV32(); checkFeats();
@@ -2338,7 +2413,7 @@ function v32RiskTick(dt) {
   const step = Math.min(3, Math.floor(held / 30));
   if (step > riskState.furyStep) {
     riskState.furyStep = step;
-    announce(`🔥 "A HORDA FICOU MAIS FURIOSA! Multiplicador atual: ×${(1 + held / 120).toFixed(2)} — faltam ${Math.ceil(riskState.t)}s!"`, 5);
+    announce(`🔥 "A HORDA FICOU MAIS FURIOSA! Multiplicador atual: ×${fmtNum(1 + held / 120, 2)} — faltam ${Math.ceil(riskState.t)}s!"`, 5);
     try { sfx.extractionWarn(); } catch (e) {}
   }
   // Horda furiosa: spawns em anel, densidade sobe a cada 30s
@@ -4263,12 +4338,15 @@ function syncControlUI() {
   } else {
     joyZone.style.opacity = String(controlPrefs.opacity);
   }
-  for (const [id, on] of [["btnJoyFloating", controlPrefs.mode === "floating"], ["btnJoyFixed", controlPrefs.mode === "fixed"], ["btnJoyLeft", controlPrefs.side === "left"], ["btnJoyRight", controlPrefs.side === "right"]]) {
+  for (const [id, on] of [["btnJoyFloating", controlPrefs.mode === "floating"], ["btnJoyFixed", controlPrefs.mode === "fixed"], ["btnJoyLeft", controlPrefs.side === "left"], ["btnJoyRight", controlPrefs.side === "right"], ["btnJoyFloatingP", controlPrefs.mode === "floating"], ["btnJoyFixedP", controlPrefs.mode === "fixed"], ["btnJoyLeftP", controlPrefs.side === "left"], ["btnJoyRightP", controlPrefs.side === "right"]]) { // v0.32.6: Opções e Pausa sincronizadas
     const b = document.getElementById(id); if (b) b.classList.toggle("active", on);
   }
   syncControlSlider("joySensitivity", "joySensitivityVal", Math.round(controlPrefs.sensitivity * 100), Math.round(controlPrefs.sensitivity * 100) + "%");
   syncControlSlider("joySize", "joySizeVal", controlPrefs.size, controlPrefs.size + "px");
   syncControlSlider("joyOpacity", "joyOpacityVal", Math.round(controlPrefs.opacity * 100), Math.round(controlPrefs.opacity * 100) + "%");
+  syncControlSlider("joySensitivityP", "joySensitivityValP", Math.round(controlPrefs.sensitivity * 100), Math.round(controlPrefs.sensitivity * 100) + "%");
+  syncControlSlider("joySizeP", "joySizeValP", controlPrefs.size, controlPrefs.size + "px");
+  syncControlSlider("joyOpacityP", "joyOpacityValP", Math.round(controlPrefs.opacity * 100), Math.round(controlPrefs.opacity * 100) + "%");
 }
 function setControlPref(key, value) {
   controlPrefs[key] = value;
@@ -4281,10 +4359,17 @@ function setControlPref(key, value) {
   on("btnJoyFixed", () => setControlPref("mode", "fixed"));
   on("btnJoyLeft", () => setControlPref("side", "left"));
   on("btnJoyRight", () => setControlPref("side", "right"));
+  on("btnJoyFloatingP", () => setControlPref("mode", "floating")); // v0.32.6: controles na pausa
+  on("btnJoyFixedP", () => setControlPref("mode", "fixed"));
+  on("btnJoyLeftP", () => setControlPref("side", "left"));
+  on("btnJoyRightP", () => setControlPref("side", "right"));
   const slider = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("input", () => fn(Number(el.value))); };
   slider("joySensitivity", v => setControlPref("sensitivity", Math.min(1.4, Math.max(0.7, v / 100))));
   slider("joySize", v => setControlPref("size", Math.round(Math.min(168, Math.max(96, v)))));
   slider("joyOpacity", v => setControlPref("opacity", Math.min(1, Math.max(0.25, v / 100))));
+  slider("joySensitivityP", v => setControlPref("sensitivity", Math.min(1.4, Math.max(0.7, v / 100))));
+  slider("joySizeP", v => setControlPref("size", Math.round(Math.min(168, Math.max(96, v)))));
+  slider("joyOpacityP", v => setControlPref("opacity", Math.min(1, Math.max(0.25, v / 100))));
 })();
 window.addEventListener("resize", () => { if (joyPointerId !== null && typeof releaseJoystick === "function") releaseJoystick(true); syncControlUI(); });
 if (window.ResizeObserver) new ResizeObserver(() => { if (joyPointerId === null) syncControlUI(); }).observe(canvasWrap);
@@ -4307,6 +4392,7 @@ let threatLevel = 0, threatTimer = 0, maxThreat = 0, lastTimerLabel = "";
 let bossSlams = [], mapTurrets = [], weaponStats = null, killsByType = {}, picksHistory = [], meleeSwings = [];
 // v0.14 (inspirações de gênero): evoluções, reroll/banish, amostras raras, elite, objetivo secundário e inseto dourado
 let runRare = 0, bankedRare = 0, runRerolls = 0, runBanish = 0, banishedKeys = new Set(), choiceMode = "level";
+let lastOfferKeys = new Set(); // v0.32.6: anti-repetição das ofertas de level up
 let pendingChest = false, pendingCrate = false, elitesSpawned = 0, lastEliteAt = -999;
 let objective = null, looterTimer = 0, looterSpawned = false;
 
@@ -4461,7 +4547,7 @@ function resetGame() {
     applyAccessory(wObj, k); // v0.30.0: acessório de maestria (sidegrade com troca)
   }
   killsByType = {}; picksHistory = [];
-  runRare = 0; bankedRare = 0; runRerolls = 1 + (meta.up.reroll || 0) + (meta.up.pairLuxReq ? 1 : 0); runBanish = 1 + (meta.up.banish || 0) + (meta.up.pairLuxReq ? 1 : 0); banishedKeys = new Set();
+  runRare = 0; bankedRare = 0; runRerolls = 1 + (meta.up.reroll || 0) + (meta.up.pairLuxReq ? 1 : 0); runBanish = 1 + (meta.up.banish || 0) + (meta.up.pairLuxReq ? 1 : 0); banishedKeys = new Set(); lastOfferKeys = new Set();
   pendingChest = false; pendingCrate = false; elitesSpawned = 0; lastEliteAt = -999;
   looterSpawned = false; looterTimer = 150 + Math.random() * 240; // inseto dourado aparece uma vez, em momento aleatório da run
   const objPool = [
@@ -4501,39 +4587,39 @@ function buildUpgradePool() {
   // v0.22: a Carabina inicial agora evolui na run — mas segue a mais fraca do arsenal em
   // qualquer nível: confiável do início ao fim, sem nunca passar das desbloqueáveis.
   if (w.carbine.lvl > 0 && w.carbine.lvl < w.carbine.max) {
-    pool.push({ kind: "weapon", weapon: "carbine", title: `Carabina Padrão (Nv ${w.carbine.lvl + 1})`, desc: w.carbine.lvl + 1 >= w.carbine.max ? "+2 de dano, cadência maior e PERFURAÇÃO: no nível máximo, os tiros atravessam +1 inseto." : "+2 de dano e cadência maior. A fiel escudeira: precisa e rápida — e a mais fraca do arsenal. Quem carrega a run é o resto da build.", stats: `Dano ${w.carbine.dmg}/tiro · cadência ALTA ${w.carbine.interval.toFixed(2)}s · alcance MÉDIO · DPS ≈ ${dps(w.carbine.dmg, w.carbine.interval)}`, apply: () => { w.carbine.lvl++; w.carbine.dmg += 2; w.carbine.interval = Math.max(0.17, w.carbine.interval * 0.97); if (w.carbine.lvl >= w.carbine.max) w.carbine.pierce = 1; } });
+    pool.push({ kind: "weapon", weapon: "carbine", title: `Carabina Padrão (Nv ${w.carbine.lvl + 1})`, desc: w.carbine.lvl + 1 >= w.carbine.max ? "+2 de dano, cadência maior e PERFURAÇÃO: no nível máximo, os tiros atravessam +1 inseto." : "+2 de dano e cadência maior. A fiel escudeira: precisa e rápida — e a mais fraca do arsenal. Quem carrega a run é o resto da build.", stats: `Dano ${fmtNum(w.carbine.dmg)}/tiro · cadência ALTA ${fmtNum(w.carbine.interval, 2)}s · alcance MÉDIO · DPS ≈ ${dps(w.carbine.dmg, w.carbine.interval)}`, apply: () => { w.carbine.lvl++; w.carbine.dmg += 2; w.carbine.interval = Math.max(0.17, w.carbine.interval * 0.97); if (w.carbine.lvl >= w.carbine.max) w.carbine.pierce = 1; } });
   }
   if (w.liberator.lvl < w.liberator.max && (w.liberator.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "liberator", title: w.liberator.lvl === 0 ? "Nova Arma: Liberator Sniper" : `Liberator Sniper (Nv ${w.liberator.lvl + 1})`, desc: w.liberator.lvl === 0 ? "Rifle de precisão com luneta e bipé: tiro ÚNICO e pesado, de rastro ciano, que ATRAVESSA os insetos em linha. Alcance máximo da tela e bônus de +50% contra elites/bosses e +35% contra ninhos — o anti-alvo grande do arsenal. Cadência lenta: cada tiro conta." : `+14 de dano${(w.liberator.lvl + 1 === 3 || w.liberator.lvl + 1 >= w.liberator.max) ? " e +1 PERFURAÇÃO" : ""}. O tiro pesado do sniper atravessa a fila inteira e fere elites, bosses e ninhos com bônus.`, stats: `Dano ${w.liberator.dmg}/tiro · cadência LENTA ${w.liberator.interval.toFixed(2)}s · alcance MÁXIMO · perfura ${w.liberator.pierce + 1} alvos em linha · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { const owned = w.liberator.lvl > 0; w.liberator.lvl++; if (owned) { w.liberator.dmg += 14; w.liberator.interval = Math.max(0.85, w.liberator.interval * 0.97); if (w.liberator.lvl === 3 || w.liberator.lvl >= w.liberator.max) w.liberator.pierce += 1; } } });
+    pool.push({ kind: "weapon", weapon: "liberator", title: w.liberator.lvl === 0 ? "Nova Arma: Liberator Sniper" : `Liberator Sniper (Nv ${w.liberator.lvl + 1})`, desc: w.liberator.lvl === 0 ? "Rifle de precisão com luneta e bipé: tiro ÚNICO e pesado, de rastro ciano, que ATRAVESSA os insetos em linha. Alcance máximo da tela e bônus de +50% contra elites/bosses e +35% contra ninhos — o anti-alvo grande do arsenal. Cadência lenta: cada tiro conta." : `+14 de dano${(w.liberator.lvl + 1 === 3 || w.liberator.lvl + 1 >= w.liberator.max) ? " e +1 PERFURAÇÃO" : ""}. O tiro pesado do sniper atravessa a fila inteira e fere elites, bosses e ninhos com bônus.`, stats: `Dano ${fmtNum(w.liberator.dmg)}/tiro · cadência LENTA ${fmtNum(w.liberator.interval, 2)}s · alcance MÁXIMO · perfura ${w.liberator.pierce + 1} alvos em linha · DPS ≈ ${dps(w.liberator.dmg, w.liberator.interval, w.liberator.projectiles)}`, apply: () => { const owned = w.liberator.lvl > 0; w.liberator.lvl++; if (owned) { w.liberator.dmg += 14; w.liberator.interval = Math.max(0.85, w.liberator.interval * 0.97); if (w.liberator.lvl === 3 || w.liberator.lvl >= w.liberator.max) w.liberator.pierce += 1; } } });
   }
   if (w.breaker.lvl < w.breaker.max && (w.breaker.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 de dano por projétil e mais empurrão (e +1 projétil no Nv 4). Cole no alvo: o dano CAI com a distância.", stats: `Dano ${w.breaker.dmg} × ${w.breaker.pellets} projéteis grossos · cadência LENTA ${w.breaker.interval.toFixed(2)}s · alcance CURTO · dano cai c/ a distância · empurrão forte · DPS colado ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { const owned = w.breaker.lvl > 0; w.breaker.lvl++; if (owned) { if (w.breaker.lvl === 4) w.breaker.pellets += 1; w.breaker.dmg += 2; w.breaker.knockback += 25; w.breaker.interval = Math.max(0.8, w.breaker.interval * 0.98); } } });
+    pool.push({ kind: "weapon", weapon: "breaker", title: w.breaker.lvl === 0 ? "Nova Arma: Escopeta Breaker" : `Escopeta Breaker (Nv ${w.breaker.lvl + 1})`, desc: "+2 de dano por projétil e mais empurrão (e +1 projétil no Nv 4). Cole no alvo: o dano CAI com a distância.", stats: `Dano ${fmtNum(w.breaker.dmg)} × ${w.breaker.pellets} projéteis grossos · cadência LENTA ${fmtNum(w.breaker.interval, 2)}s · alcance CURTO · dano cai c/ a distância · empurrão forte · DPS colado ≈ ${dps(w.breaker.dmg, w.breaker.interval, w.breaker.pellets)}`, apply: () => { const owned = w.breaker.lvl > 0; w.breaker.lvl++; if (owned) { if (w.breaker.lvl === 4) w.breaker.pellets += 1; w.breaker.dmg += 2; w.breaker.knockback += 25; w.breaker.interval = Math.max(0.8, w.breaker.interval * 0.98); } } });
   }
   if (w.tesla.lvl < w.tesla.max && (w.tesla.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+5 de dano por salto (e +1 salto no Nv 4). O raio azul salta entre os insetos e DESACELERA todos que toca — controle de horda, não dano bruto.", stats: `Dano ${w.tesla.dmg}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${w.tesla.interval.toFixed(2)}s · alcance MÉDIO · lentidão de 0,9s nos atingidos · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { const owned = w.tesla.lvl > 0; w.tesla.lvl++; if (owned) { if (w.tesla.lvl === 4) w.tesla.chains += 1; w.tesla.dmg += 5; w.tesla.interval = Math.max(1.0, w.tesla.interval * 0.975); } } });
+    pool.push({ kind: "weapon", weapon: "tesla", title: w.tesla.lvl === 0 ? "Nova Arma: Arco Tesla" : `Arco Tesla (Nv ${w.tesla.lvl + 1})`, desc: "+5 de dano por salto (e +1 salto no Nv 4). O raio azul salta entre os insetos e DESACELERA todos que toca — controle de horda, não dano bruto.", stats: `Dano ${fmtNum(w.tesla.dmg)}/salto · arco salta p/ ${w.tesla.chains} alvos · cadência ${fmtNum(w.tesla.interval, 2)}s · alcance MÉDIO · lentidão de 0,9s nos atingidos · DPS multi-alvo ≈ ${dps(w.tesla.dmg, w.tesla.interval, w.tesla.chains)}`, apply: () => { const owned = w.tesla.lvl > 0; w.tesla.lvl++; if (owned) { if (w.tesla.lvl === 4) w.tesla.chains += 1; w.tesla.dmg += 5; w.tesla.interval = Math.max(1.0, w.tesla.interval * 0.975); } } });
   }
   if (w.grenade.lvl < w.grenade.max && (w.grenade.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+13 de dano e +10 de raio. Granada em arco com o pouso marcado no chão — a melhor contra ninhos blindados.", stats: `Dano ${w.grenade.dmg} em ÁREA (raio ${w.grenade.radius}) · projétil em arco, pouso marcado · cadência ${w.grenade.interval.toFixed(2)}s · DPS por alvo ≈ ${dps(w.grenade.dmg, w.grenade.interval)} · ✔ a explosão NÃO machuca você`, apply: () => { const owned = w.grenade.lvl > 0; w.grenade.lvl++; if (owned) { w.grenade.dmg += 13; w.grenade.radius += 10; w.grenade.interval = Math.max(1.45, w.grenade.interval * 0.982); } } });
+    pool.push({ kind: "weapon", weapon: "grenade", title: w.grenade.lvl === 0 ? "Nova Arma: Lança-Granadas" : `Lança-Granadas (Nv ${w.grenade.lvl + 1})`, desc: "+13 de dano e +10 de raio. Granada em arco com o pouso marcado no chão — a melhor contra ninhos blindados.", stats: `Dano ${fmtNum(w.grenade.dmg)} em ÁREA (raio ${fmtNum(w.grenade.radius)}) · projétil em arco, pouso marcado · cadência ${fmtNum(w.grenade.interval, 2)}s · DPS por alvo ≈ ${dps(w.grenade.dmg, w.grenade.interval)} · ✔ a explosão NÃO machuca você`, apply: () => { const owned = w.grenade.lvl > 0; w.grenade.lvl++; if (owned) { w.grenade.dmg += 13; w.grenade.radius += 10; w.grenade.interval = Math.max(1.45, w.grenade.interval * 0.982); } } });
   }
   // v0.22: JokerM e Martelo são LENDÁRIAS — só entram no pool com 60%+ da meta progressão
   if (weaponUnlocked("jokerm") && w.jokerm.lvl < w.jokerm.max && (w.jokerm.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "jokerm", title: w.jokerm.lvl === 0 ? "Nova Arma LENDÁRIA: JokerM" : `JokerM (Nv ${w.jokerm.lvl + 1})`, desc: "Bolas vermelhas de energia perfurantes com dano VARIÁVEL (0,5×–1,5×, e 10% de chance de CRÍTICO ×3). Imprevisível — e devastadora com a meta da arma no máximo.", stats: `Dano base ${w.jokerm.dmg}/orbe (variável!) · ${w.jokerm.orbs} bola(s) · perfura ${w.jokerm.pierce} alvo(s) · cadência ${w.jokerm.interval.toFixed(2)}s · DPS médio ≈ ${dps(Math.round(w.jokerm.dmg * 1.24), w.jokerm.interval, w.jokerm.orbs)}`, apply: () => { const owned = w.jokerm.lvl > 0; w.jokerm.lvl++; if (owned) { w.jokerm.dmg += 3; if (w.jokerm.lvl === 3 || w.jokerm.lvl === 6) w.jokerm.pierce += 1; w.jokerm.interval = Math.max(0.34, w.jokerm.interval * 0.97); } } });
+    pool.push({ kind: "weapon", weapon: "jokerm", title: w.jokerm.lvl === 0 ? "Nova Arma LENDÁRIA: JokerM" : `JokerM (Nv ${w.jokerm.lvl + 1})`, desc: "Bolas vermelhas de energia perfurantes com dano VARIÁVEL (0,5×–1,5×, e 10% de chance de CRÍTICO ×3). Imprevisível — e devastadora com a meta da arma no máximo.", stats: `Dano base ${fmtNum(w.jokerm.dmg)}/orbe (variável!) · ${w.jokerm.orbs} bola(s) · perfura ${w.jokerm.pierce} alvo(s) · cadência ${fmtNum(w.jokerm.interval, 2)}s · DPS médio ≈ ${dps(Math.round(w.jokerm.dmg * 1.24), w.jokerm.interval, w.jokerm.orbs)}`, apply: () => { const owned = w.jokerm.lvl > 0; w.jokerm.lvl++; if (owned) { w.jokerm.dmg += 3; if (w.jokerm.lvl === 3 || w.jokerm.lvl === 6) w.jokerm.pierce += 1; w.jokerm.interval = Math.max(0.34, w.jokerm.interval * 0.97); } } });
   }
   if (weaponUnlocked("okylih") && w.okylih.lvl < w.okylih.max && (w.okylih.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "okylih", title: w.okylih.lvl === 0 ? "Nova Arma LENDÁRIA: Martelo de Okylih" : `Martelo de Okylih (Nv ${w.okylih.lvl + 1})`, desc: "Impacto sísmico em arco, empurrão pesado e bônus contra ninhos. Poder bruto — mas o arco é CURTO, a cadência é lenta e cada golpe desacelera o Gordinho por um instante.", stats: `Dano ${w.okylih.dmg} corpo a corpo · raio ${w.okylih.radius} · empurrão ${w.okylih.knockback} · cadência LENTA ${w.okylih.interval.toFixed(2)}s · DPS ≈ ${dps(w.okylih.dmg, w.okylih.interval)} (em arco: atinge vários de uma vez)`, apply: () => { const owned = w.okylih.lvl > 0; w.okylih.lvl++; if (owned) { w.okylih.dmg += 18; w.okylih.radius += 8; w.okylih.knockback += 30; w.okylih.interval = Math.max(1.45, w.okylih.interval * 0.985); } } });
+    pool.push({ kind: "weapon", weapon: "okylih", title: w.okylih.lvl === 0 ? "Nova Arma LENDÁRIA: Martelo de Okylih" : `Martelo de Okylih (Nv ${w.okylih.lvl + 1})`, desc: "Impacto sísmico em arco, empurrão pesado e bônus contra ninhos. Poder bruto — mas o arco é CURTO, a cadência é lenta e cada golpe desacelera o Gordinho por um instante.", stats: `Dano ${fmtNum(w.okylih.dmg)} corpo a corpo · raio ${fmtNum(w.okylih.radius)} · empurrão ${fmtNum(w.okylih.knockback)} · cadência LENTA ${fmtNum(w.okylih.interval, 2)}s · DPS ≈ ${dps(w.okylih.dmg, w.okylih.interval)} (em arco: atinge vários de uma vez)`, apply: () => { const owned = w.okylih.lvl > 0; w.okylih.lvl++; if (owned) { w.okylih.dmg += 18; w.okylih.radius += 8; w.okylih.knockback += 30; w.okylih.interval = Math.max(1.45, w.okylih.interval * 0.985); } } });
   }
   // v0.30.0: as 4 armas novas entram no pool com identidade própria
   if (w.incinerator.lvl < w.incinerator.max && (w.incinerator.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "incinerator", title: w.incinerator.lvl === 0 ? "Nova Arma: Incinerador" : `Incinerador (Nv ${w.incinerator.lvl + 1})`, desc: w.incinerator.lvl === 0 ? "Cone de chamas CONTÍNUO na direção da mira: derrete a horda colada e deixa todo mundo QUEIMANDO (dano contínuo). Curto alcance, dano em área absurdo." : "+dano do cone, +alcance e queimadura mais forte. A horda vira churrasco.", stats: `Cone ${Math.round(w.incinerator.dmg / w.incinerator.interval)} DPS + queimadura ${w.incinerator.burnDps}/s · alcance ${w.incinerator.range} · tag EXPLOSIVA`, apply: () => { const owned = w.incinerator.lvl > 0; w.incinerator.lvl++; if (owned) { w.incinerator.dmg += 1.6; w.incinerator.range += 9; w.incinerator.burnDps += 2.5; w.incinerator.cone += 0.02; } } });
+    pool.push({ kind: "weapon", weapon: "incinerator", title: w.incinerator.lvl === 0 ? "Nova Arma: Incinerador" : `Incinerador (Nv ${w.incinerator.lvl + 1})`, desc: w.incinerator.lvl === 0 ? "Cone de chamas CONTÍNUO na direção da mira: derrete a horda colada e deixa todo mundo QUEIMANDO (dano contínuo). Curto alcance, dano em área absurdo." : "+dano do cone, +alcance e queimadura mais forte. A horda vira churrasco.", stats: `Cone ${Math.round(w.incinerator.dmg / w.incinerator.interval)} DPS + queimadura ${fmtNum(w.incinerator.burnDps)}/s · alcance ${fmtNum(w.incinerator.range)} · tag EXPLOSIVA`, apply: () => { const owned = w.incinerator.lvl > 0; w.incinerator.lvl++; if (owned) { w.incinerator.dmg += 1.6; w.incinerator.range += 9; w.incinerator.burnDps += 2.5; w.incinerator.cone += 0.02; } } });
   }
   if (w.sickle.lvl < w.sickle.max && (w.sickle.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "sickle", title: w.sickle.lvl === 0 ? "Nova Arma: Sickle Laser" : `Sickle Laser (Nv ${w.sickle.lvl + 1})`, desc: w.sickle.lvl === 0 ? "Feixe CONTÍNUO que ESQUENTA e rampa o dano até derreter o alvo — mas superaquece e precisa ventilar. Segure o feixe no alvo grande." : "+dano do feixe e rampa mais rápida até o pico.", stats: `Feixe ${Math.round(w.sickle.dmg * 0.55 / w.sickle.interval)}→${Math.round(w.sickle.dmg * 2.05 / w.sickle.interval)} DPS (rampa) · alcance ${w.sickle.range} · tag ENERGIA`, apply: () => { const owned = w.sickle.lvl > 0; w.sickle.lvl++; if (owned) { w.sickle.dmg += 1.1; w.sickle.rampRate += 0.05; w.sickle.range += 12; } } });
+    pool.push({ kind: "weapon", weapon: "sickle", title: w.sickle.lvl === 0 ? "Nova Arma: Sickle Laser" : `Sickle Laser (Nv ${w.sickle.lvl + 1})`, desc: w.sickle.lvl === 0 ? "Feixe CONTÍNUO que ESQUENTA e rampa o dano até derreter o alvo — mas superaquece e precisa ventilar. Segure o feixe no alvo grande." : "+dano do feixe e rampa mais rápida até o pico.", stats: `Feixe ${Math.round(w.sickle.dmg * 0.55 / w.sickle.interval)}→${Math.round(w.sickle.dmg * 2.05 / w.sickle.interval)} DPS (rampa) · alcance ${fmtNum(w.sickle.range)} · tag ENERGIA`, apply: () => { const owned = w.sickle.lvl > 0; w.sickle.lvl++; if (owned) { w.sickle.dmg += 1.1; w.sickle.rampRate += 0.05; w.sickle.range += 12; } } });
   }
   if (w.missile.lvl < w.missile.max && (w.missile.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "missile", title: w.missile.lvl === 0 ? "Nova Arma: Míssil Guiado" : `Míssil Guiado (Nv ${w.missile.lvl + 1})`, desc: w.missile.lvl === 0 ? "Míssil TELEGUIDADO que caça elites e bosses sozinho e explode em área (+50% contra alvos grandes). Você só assiste." : "+dano e +raio da explosão. O caça-boss fica mais bruto.", stats: `Dano ${w.missile.dmg} em área (raio ${w.missile.radius}) · cadência ${w.missile.interval.toFixed(2)}s · tag EXPLOSIVA`, apply: () => { const owned = w.missile.lvl > 0; w.missile.lvl++; if (owned) { w.missile.dmg += 24; w.missile.radius += 7; w.missile.interval = Math.max(1.7, w.missile.interval * 0.97); } } });
+    pool.push({ kind: "weapon", weapon: "missile", title: w.missile.lvl === 0 ? "Nova Arma: Míssil Guiado" : `Míssil Guiado (Nv ${w.missile.lvl + 1})`, desc: w.missile.lvl === 0 ? "Míssil TELEGUIDADO que caça elites e bosses sozinho e explode em área (+50% contra alvos grandes). Você só assiste." : "+dano e +raio da explosão. O caça-boss fica mais bruto.", stats: `Dano ${fmtNum(w.missile.dmg)} em área (raio ${fmtNum(w.missile.radius)}) · cadência ${fmtNum(w.missile.interval, 2)}s · tag EXPLOSIVA`, apply: () => { const owned = w.missile.lvl > 0; w.missile.lvl++; if (owned) { w.missile.dmg += 24; w.missile.radius += 7; w.missile.interval = Math.max(1.7, w.missile.interval * 0.97); } } });
   }
   if (w.autocannon.lvl < w.autocannon.max && (w.autocannon.lvl > 0 || canAddNewWpn)) {
-    pool.push({ kind: "weapon", weapon: "autocannon", title: w.autocannon.lvl === 0 ? "Nova Arma: Autocanhão" : `Autocanhão (Nv ${w.autocannon.lvl + 1})`, desc: w.autocannon.lvl === 0 ? "Rajada pesada de projéteis explosivos com SPLASH e empurrão brutal: a horda anda pra trás." : "+dano/tiro e rajada mais rápida.", stats: `Dano ${w.autocannon.dmg} × ${w.autocannon.burst} tiros/rajada · splash raio ${w.autocannon.radius} · tag BALÍSTICA`, apply: () => { const owned = w.autocannon.lvl > 0; w.autocannon.lvl++; if (owned) { w.autocannon.dmg += 6; w.autocannon.interval = Math.max(1.25, w.autocannon.interval * 0.96); w.autocannon.radius += 3; } } });
+    pool.push({ kind: "weapon", weapon: "autocannon", title: w.autocannon.lvl === 0 ? "Nova Arma: Autocanhão" : `Autocanhão (Nv ${w.autocannon.lvl + 1})`, desc: w.autocannon.lvl === 0 ? "Rajada pesada de projéteis explosivos com SPLASH e empurrão brutal: a horda anda pra trás." : "+dano/tiro e rajada mais rápida.", stats: `Dano ${fmtNum(w.autocannon.dmg)} × ${w.autocannon.burst} tiros/rajada · splash raio ${fmtNum(w.autocannon.radius)} · tag BALÍSTICA`, apply: () => { const owned = w.autocannon.lvl > 0; w.autocannon.lvl++; if (owned) { w.autocannon.dmg += 6; w.autocannon.interval = Math.max(1.25, w.autocannon.interval * 0.96); w.autocannon.radius += 3; } } });
   }
   // v0.13: itens de personagem — atributos do Gordinho (vida, velocidade, dano, cadência, coleta, regeneração, armadura)
   const itemCandidates = [
@@ -4792,12 +4878,12 @@ window.addEventListener("keyup", (e) => {
   if (e.key === "Shift") shiftDown = false; keys.delete(e.code);
 });
 
-function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); } pauseBox.classList.toggle("show", manualPause); }
+function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); syncControlUI(); } pauseBox.classList.toggle("show", manualPause); } // v0.32.6: pausa abre com os controles atuais
 for (const qid of ["btnQualityMenu", "btnQualityPause"]) { const qel = document.getElementById(qid); if (qel) qel.addEventListener("click", toggleGfxQuality); }
 syncQualityUI();
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && typeof started !== "undefined" && started && !gameOver && !pausedForLevel && !manualPause && !exitOpen) {
-    manualPause = true; renderSynergyLists(); syncQualityUI(); pauseBox.classList.add("show");
+    manualPause = true; renderSynergyLists(); syncQualityUI(); syncControlUI(); pauseBox.classList.add("show");
   }
 });
 bindGameTap(document.getElementById("btnPause"), togglePause);
@@ -5345,7 +5431,7 @@ const RARITY = {
   lendario: { label: "LENDÁRIO", rgb: "255,146,43" }
 };
 function ceremonyClear() {
-  levelupBox.classList.remove("ceremony", "ceremony-chest", "ceremony-crate", "ceremony-relic");
+  levelupBox.classList.remove("ceremony", "ceremony-chest", "ceremony-crate", "ceremony-relic", "req"); // v0.32.6: req = Requisição Militar
   upgradeCardsEl.classList.remove("ceremony");
   const head = document.getElementById("ceremonyHead"); if (head) head.style.display = "none";
   const lh = document.getElementById("lvlHead"); if (lh) lh.style.display = "";
@@ -5388,6 +5474,16 @@ function buildCardButton(up, withBanish, cerIdx) {
     const _tt = btn.querySelector(".card-title"); if (_tt) _tt.style.color = _td.color;
     const _tg = btn.querySelector(".card-weapon-tag");
     if (_tg) { _tg.textContent = `Nv ${_nextLvl} · ${_td.name}`; _tg.style.background = _td.color; }
+    // v0.32.6 (C): brilho pulsante SÓ em carta épica/lendária — faixa ÉPICA (Nv4),
+    // LENDÁRIA/MÍTICA (Nv5+) ou arma lendária (JokerM/Martelo). O resto fica limpo.
+    const _glow = (_nextLvl >= 5 || up.weapon === "jokerm" || up.weapon === "okylih") ? "lendario" : _nextLvl === 4 ? "epico" : null;
+    if (_glow) {
+      btn.classList.add("req-glow-" + _glow);
+      btn.style.setProperty("--rar-rgb", RARITY[_glow].rgb);
+      const _rp = document.createElement("span"); _rp.className = "req-rarity";
+      _rp.textContent = _glow === "lendario" ? "★ LENDÁRIO" : "◆ ÉPICO";
+      const _ct0 = btn.querySelector(".card-text"); if (_ct0) _ct0.insertBefore(_rp, _ct0.firstChild);
+    }
     const _ct = btn.querySelector(".card-text");
     if (_ct && !up.tag) { const _pill = document.createElement("div"); _pill.className = "card-syn"; _pill.style.borderColor = _td.color; _pill.style.color = _td.color; _pill.textContent = _nextLvl >= 6 ? "★ NÍVEL MÁXIMO — tiro DOURADO incandescente, anel e faíscas orbitais!" : _nextLvl === 5 ? "Marco Nv5: o tiro ganha HALO permanente na cor LENDÁRIA!" : _nextLvl === 3 ? "Marco Nv3: o tiro ganha RASTRO de partículas e muda pra cor RARA!" : `Nova faixa: ${_td.name} — tiro muda de cor e cresce!`; _ct.appendChild(_pill); }
   }
@@ -5403,6 +5499,7 @@ function buildCardButton(up, withBanish, cerIdx) {
   }
   btn.addEventListener("click", () => {
     picksHistory.push(up.title);
+    try { lastOfferKeys.delete(upBkey(up)); } catch (e) {} // v0.32.6: carta escolhida não sofre anti-repetição
     if (up.key) player.itemCounts[up.key] = (player.itemCounts[up.key] || 0) + 1;
     const _wKey = up.weapon || null; // v0.29.3: registra o nível ANTES pra cerimônia disparar só quando a arma sobe de verdade
     const _wBefore = (_wKey && player.weapons[_wKey]) ? player.weapons[_wKey].lvl : 0;
@@ -5435,23 +5532,57 @@ function buildCardButton(up, withBanish, cerIdx) {
   });
   return btn;
 }
-function renderUpgradeCards() {
-  // Seleção dos cards: até 2 armas + pelo menos 1 item de personagem garantido + completa com os demais (sem os banidos)
+// v0.32.6 — ALEATORIEDADE APROVADA (auditoria + pesquisinha do gênero):
+// peso ×2 pra arma já equipada e pra carta que fecha evolução/sinergia,
+// cartas de risco em ~1 de cada 6 level ups (trocam a carta de item),
+// anti-repetição leve (recusada volta com metade do peso no próximo nível)
+// e reroll nunca devolve o trio inteiro. Fisher-Yates segue como base justa;
+// reroll/banish/skip intactos. Só a OFERTA muda — dano/balanceamento não.
+function offerWeight(up) {
+  let wt = 1;
+  if (up.weapon && player && player.weapons && player.weapons[up.weapon] && player.weapons[up.weapon].lvl > 0) wt *= 2; // já é sua: a build anda
+  else if (up.key && player && player.weapons) {
+    for (const k of Object.keys(EVOLUTIONS)) { // item parceiro que FECHA uma evolução pronta
+      const ev = EVOLUTIONS[k], wv = player.weapons[k];
+      if (ev.partner === up.key && wv && wv.lvl >= wv.max && !wv.evolved) { wt *= 2; break; }
+    }
+  }
+  if (wt === 1 && cardClosesSynergy(up)) wt *= 2; // fecha sinergia agora
+  if (up.weapon === "carbine" && typeof elapsed === "number" && elapsed >= 180) wt *= 0.25; // v0.22: Carabina rebaixada depois do min 3
+  if (lastOfferKeys.has(upBkey(up))) wt *= 0.5; // anti-repetição leve
+  return wt;
+}
+function weightedPick(list) { // embaralha justo (Fisher-Yates) e sorteia por peso, sem reposição
+  fyShuffle(list);
+  let total = 0; const ws = list.map(u => { const w = offerWeight(u); total += w; return w; });
+  let r = Math.random() * total;
+  for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list.splice(i, 1)[0]; }
+  return list.pop();
+}
+function renderUpgradeCards(isReroll) {
+  // Seleção dos cards: até 2 armas + 1 item garantido (ou carta de risco em ~1/6) + completa com os demais (sem os banidos)
   const poolAll = buildUpgradePool().filter(u => !banishedKeys.has(upBkey(u)));
-  const shuffled = fyShuffle;
-  const weaponPicks = shuffled(poolAll.filter(u => u.kind === "weapon"));
-  // v0.22: depois do minuto 3, a carta da Carabina inicial só entra como última opção —
-  // ela nunca é a melhor carta com a run andando.
-  if (typeof elapsed === "number" && elapsed >= 180) { const ci = weaponPicks.findIndex(u => u.weapon === "carbine"); if (ci > 0) weaponPicks.push(weaponPicks.splice(ci, 1)[0]); }
-  const itemPicks = shuffled(poolAll.filter(u => u.kind === "item"));
-  const otherPicks = shuffled(poolAll.filter(u => u.kind !== "weapon" && u.kind !== "item"));
-  const picks = [];
-  while (picks.length < Math.min(2, weaponPicks.length) && weaponPicks.length) picks.push(weaponPicks.shift());
-  if (itemPicks.length && picks.length < 3) picks.push(itemPicks.shift());
-  while (picks.length < 3 && otherPicks.length) picks.push(otherPicks.shift());
-  while (picks.length < 3 && itemPicks.length) picks.push(itemPicks.shift());
-  while (picks.length < 3 && weaponPicks.length) picks.push(weaponPicks.shift());
+  const prevKeys = new Set(lastOfferKeys);
+  let picks = [];
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const weaponPicks = poolAll.filter(u => u.kind === "weapon");
+    const itemPicks = poolAll.filter(u => u.kind === "item");
+    const riskPicks = poolAll.filter(u => u.kind === "risk");
+    const otherPicks = poolAll.filter(u => u.kind !== "weapon" && u.kind !== "item" && u.kind !== "risk");
+    picks = [];
+    while (picks.length < Math.min(2, weaponPicks.length) && weaponPicks.length) picks.push(weightedPick(weaponPicks));
+    if (picks.length < 3 && riskPicks.length && Math.random() < 1 / 6) picks.push(weightedPick(riskPicks)); // risco de verdade, ~1 em 6
+    else if (picks.length < 3 && itemPicks.length) picks.push(weightedPick(itemPicks));
+    while (picks.length < 3 && itemPicks.length) picks.push(weightedPick(itemPicks));
+    while (picks.length < 3 && otherPicks.length) picks.push(weightedPick(otherPicks));
+    while (picks.length < 3 && riskPicks.length) picks.push(weightedPick(riskPicks));
+    while (picks.length < 3 && weaponPicks.length) picks.push(weightedPick(weaponPicks));
+    if (!isReroll) break;
+    const ks = picks.map(upBkey); // reroll nunca repete o trio inteiro
+    if (!(ks.length === prevKeys.size && ks.every(k => prevKeys.has(k)))) break;
+  }
   fyShuffle(picks);
+  lastOfferKeys = new Set(picks.map(upBkey));
   upgradeCardsEl.innerHTML = "";
   for (const up of picks) upgradeCardsEl.appendChild(buildCardButton(up, true));
   const rb = document.getElementById("btnReroll");
@@ -5469,6 +5600,7 @@ function openLevelUp() {
   lvlNumEl.textContent = player.level;
   document.getElementById("levelupTools").style.display = "";
   renderUpgradeCards();
+  levelupBox.classList.add("req"); // v0.32.6: carimbo + cartas caindo (A), brilho só em épica/lendária (C)
   levelupBox.classList.add("show");
 }
 function openChoiceBox(mode, title, cards) {
@@ -5491,6 +5623,7 @@ function openChoiceBox(mode, title, cards) {
     cards.forEach((c, i) => upgradeCardsEl.appendChild(buildCardButton(c, false, i)));
   } else {
     ceremonyClear();
+    levelupBox.classList.add("req"); // v0.32.6: seleção de modificação/habilidade na mesma linguagem
     for (const c of cards) upgradeCardsEl.appendChild(buildCardButton(c, false));
   }
   levelupBox.classList.add("show");
@@ -5536,7 +5669,7 @@ function openCrateChoice() {
   ]);
   sfx.shopOpen();
 }
-document.getElementById("btnReroll").addEventListener("click", () => { if (choiceMode !== "level" || runRerolls <= 0) return; runRerolls--; sfx.arrow(); renderUpgradeCards(); });
+document.getElementById("btnReroll").addEventListener("click", () => { if (choiceMode !== "level" || runRerolls <= 0) return; runRerolls--; sfx.arrow(); renderUpgradeCards(true); });
 document.getElementById("btnSkipUp").addEventListener("click", () => { if (choiceMode !== "level") return; runSamples += 3; sfx.pickup(); pausedForLevel = false; levelupBox.classList.remove("show"); gainXp(12); });
 
 function gainXp(amount) { player.xp += amount; while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.48 + 16); openLevelUp(); break; } } // v0.14: curva de XP mais íngreme — teto prático de nível numa run de 10 min
@@ -6631,7 +6764,7 @@ function endSummaryHtml(beaten) {
   return `🪐 Missão em <b>${planet().name}</b> · ⚔️ <b>${diff().name}</b> (bônus ${diff().multLabel} · planeta ${planet().multLabel})<br/>🎯 ${structLabel()}: <b>${nestsDown}/${nests.length}</b> · Mini-boss: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "sobreviveu" : "nem apareceu"}</b> · Boss final ${planet().boss.finalName}: <b>${finalBossDefeated ? "DERROTADO ✔" : finalBossSpawned ? "sobreviveu" : "não surgiu"}</b><br/>⏱ Tempo: <b>${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, "0")}</b> · ⚠ Ameaça máxima: <b>${maxThreat}</b> · 🧪 Amostras da run: <b>+${runSamples}</b> (saldo: <b>${meta.samples}</b>) · 💜 Raras: <b>+${runRare}</b> (saldo: <b>${meta.rareSamples}</b>)<br/>📋 Objetivo secundário: <b>${objective ? `${objective.text} — ${objective.done ? "CUMPRIDO ✔ (bônus aplicado)" : "não cumprido"}` : "—"}</b>${player.synergies.length ? `<br/>🤝 Sinergias fechadas: <b>${player.synergies.map(id => (SYNERGIES.find(s2 => s2.id === id) || {}).name || id).join(" · ")}</b>` : ""}${Object.keys(EVOLUTIONS).some(k => player.weapons[k].evolved) ? `<br/>⭐ Evoluções: <b>${Object.keys(EVOLUTIONS).filter(k => player.weapons[k].evolved).map(k => EVOLUTIONS[k].name).join(" · ")}</b>` : ""}` +
   `<div class="end-stats"><div class="es-title">💀 ABATES — ${kills} NO TOTAL</div>${typeLine}` +
   `<div class="es-title">🔫 ARMA MAIS EFICAZ</div>${bestHtml}` +
-  `<div class="es-title">🧍 GORDINHO AO FIM DA RUN — NÍVEL ${player.level}</div>❤️ HP máx <b>${player.maxHp}</b> · 🏃 Velocidade <b>${player.moveSpeed}</b> · 🎯 Dano <b>×${player.weaponDmgMult.toFixed(2)}</b> · ⚡ Cadência <b>×${player.weaponRateMult.toFixed(2)}</b> · 🛡 Dano recebido <b>×${player.armorMult.toFixed(2)}</b> · 🧲 Coleta <b>${Math.round(player.pickupRange)}</b> · 💉 Regen <b>${player.regen.toFixed(1)}/s</b><br/>Armas: ${armasLine}<br/>Evolução escolhida: ${picksLine}</div>` +
+  `<div class="es-title">🧍 GORDINHO AO FIM DA RUN — NÍVEL ${player.level}</div>❤️ HP máx <b>${fmtNum(player.maxHp)}</b> · 🏃 Velocidade <b>${fmtNum(player.moveSpeed)}</b> · 🎯 Dano <b>×${fmtNum(player.weaponDmgMult, 2)}</b> · ⚡ Cadência <b>×${fmtNum(player.weaponRateMult, 2)}</b> · 🛡 Dano recebido <b>×${fmtNum(player.armorMult, 2)}</b> · 🧲 Coleta <b>${Math.round(player.pickupRange)}</b> · 💉 Regen <b>${fmtNum(player.regen, 1)}/s</b><br/>Armas: ${armasLine}<br/>Evolução escolhida: ${picksLine}</div>` +
   `<span class="rec-line">Recordes — Tempo: ${records.bestTime}s · Abates: ${records.bestKills} · Nível: ${records.bestLevel}</span>${badge}${endNote}`;
 }
 // v0.29.0: CAMPANHA ENCADEADA — snapshot da build ao extrair; o próximo planeta
@@ -6734,7 +6867,7 @@ function gameOverSummaryHtml(beaten, earned, earnedR) {
     + `<div class="go-sec">${bossLine}<br/>${objLine}</div>`
     + `<div class="go-sec">${buildLine}</div>`
     + `<div class="go-sec" style="text-align:center;"><span class="rec-line">Recordes — Tempo: ${records.bestTime}s · Abates: ${records.bestKills} · Nível: ${records.bestLevel}</span></div>`
-    + `<details class="go-details"><summary>▸ Detalhes da run (abates por tipo, atributos, escolhas)</summary>💀 <b>Abates por tipo:</b> ${typeLine}<br/>🔫 <b>Arma mais eficaz:</b> ${bestLine}<br/>🧍 <b>Atributos finais:</b> ❤️ HP máx ${player.maxHp} · 🏃 velocidade ${player.moveSpeed} · 🎯 dano ×${player.weaponDmgMult.toFixed(2)} · ⚡ cadência ×${player.weaponRateMult.toFixed(2)} · 🛡 dano recebido ×${player.armorMult.toFixed(2)} · 🧲 coleta ${Math.round(player.pickupRange)} · 💉 regen ${player.regen.toFixed(1)}/s<br/>🃏 <b>Escolhas da run:</b> ${picksLine}</details>`
+    + `<details class="go-details"><summary>▸ Detalhes da run (abates por tipo, atributos, escolhas)</summary>💀 <b>Abates por tipo:</b> ${typeLine}<br/>🔫 <b>Arma mais eficaz:</b> ${bestLine}<br/>🧍 <b>Atributos finais:</b> ❤️ HP máx ${fmtNum(player.maxHp)} · 🏃 velocidade ${fmtNum(player.moveSpeed)} · 🎯 dano ×${fmtNum(player.weaponDmgMult, 2)} · ⚡ cadência ×${fmtNum(player.weaponRateMult, 2)} · 🛡 dano recebido ×${fmtNum(player.armorMult, 2)} · 🧲 coleta ${Math.round(player.pickupRange)} · 💉 regen ${fmtNum(player.regen, 1)}/s<br/>🃏 <b>Escolhas da run:</b> ${picksLine}</details>`
     + (endNote || "");
 }
 function showGameOver(reason) {
@@ -6805,14 +6938,14 @@ function renderStratMeta() {
     const pw = stratPower(key);
     const locked = stratMetaLocked(key);
     const c = stratUnlockCost(key);
-    const statLine = key === "airstrike" ? `Cooldown ${pw.cd}s · dano ${pw.dmg} · raio ${pw.r}`
-      : key === "mines" ? `Cooldown ${pw.cd}s · ${pw.count} minas · dano ${pw.dmg} · raio ${pw.r}`
-      : key === "sentry" ? `Cooldown ${pw.cd}s · dano ${pw.dmg}/tiro · dura ${pw.life}s`
-      : `Cooldown ${pw.cd}s · dano ${pw.dmg} · raio ${pw.r}`;
+    const statLine = key === "airstrike" ? `Cooldown ${fmtNum(pw.cd)}s · dano ${fmtNum(pw.dmg)} · raio ${fmtNum(pw.r)}`
+      : key === "mines" ? `Cooldown ${fmtNum(pw.cd)}s · ${pw.count} minas · dano ${fmtNum(pw.dmg)} · raio ${fmtNum(pw.r)}`
+      : key === "sentry" ? `Cooldown ${fmtNum(pw.cd)}s · dano ${fmtNum(pw.dmg)}/tiro · dura ${fmtNum(pw.life)}s`
+      : `Cooldown ${fmtNum(pw.cd)}s · dano ${fmtNum(pw.dmg)} · raio ${fmtNum(pw.r)}`;
     const row = document.createElement("div");
     row.className = "shop-row";
     const nextPw = lv < m.max ? (() => { const keep = meta.strat[key]; meta.strat[key] = lv + 1; const p2 = stratPower(key); meta.strat[key] = keep; return p2; })() : null;
-    const nextLine = nextPw ? `<br/><span style="color:#8ce99a">Tier ${lv + 1} muda a regra: cooldown ${nextPw.cd}s · dano ${nextPw.dmg}${key === "mines" ? ` · ${nextPw.count} minas` : key === "sentry" ? ` · dura ${nextPw.life}s` : ` · raio ${nextPw.r}`}</span>` : "";
+    const nextLine = nextPw ? `<br/><span style="color:#8ce99a">Tier ${lv + 1} muda a regra: cooldown ${fmtNum(nextPw.cd)}s · dano ${fmtNum(nextPw.dmg)}${key === "mines" ? ` · ${nextPw.count} minas` : key === "sentry" ? ` · dura ${fmtNum(nextPw.life)}s` : ` · raio ${fmtNum(nextPw.r)}`}</span>` : "";
     row.innerHTML = `<div class="shop-info"><div class="shop-name">${m.icon} ${m.label} <span class="pips">${"●".repeat(lv)}${"○".repeat(m.max - lv)}</span>${locked ? ' <span style="color:#ff8787">🔒 BLOQUEADO</span>' : ""}</div><div class="shop-desc">${m.blurb}<br/><span style="color:#9fd8ff">${locked ? "Desbloqueie pra ver o poder em campo." : `Tier ${lv}: ${statLine}`}</span>${nextLine}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "buy-btn";
@@ -9874,7 +10007,7 @@ function draw() {
     lastHpPct = hpPct;
     hpFillEl.style.width = `${hpPct * 100}%`;
     hpFillEl.className = `hp-fill${hpPct <= 0.25 ? " low" : hpPct <= 0.5 ? " mid" : ""}`;
-    hpTextEl.textContent = `HP ${Math.max(0, Math.ceil(player.hp))}/${player.maxHp}`;
+    hpTextEl.textContent = `HP ${Math.max(0, Math.ceil(player.hp))}/${fmtNum(player.maxHp)}`;
     hpReinfEl.textContent = `🛡 Escudo: ${player.shield}`;
     if (miniHpFillEl) { miniHpFillEl.style.width = `${hpPct * 100}%`; miniHpFillEl.className = `mini-hp-fill${hpPct <= 0.25 ? " low" : hpPct <= 0.5 ? " mid" : ""}`; }
     if (miniHpTextEl) miniHpTextEl.textContent = hpTextEl.textContent;
