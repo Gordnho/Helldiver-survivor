@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.30.0 — O Grande Upgrade</title>
+  <title>Helldiver Survivor v0.31.0 — Controles &amp; Chefões</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -80,23 +80,49 @@
       pointer-events: none; z-index: 5;
     }
     .controls { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-    .joy-zone {
-      position: absolute; left: 16px; bottom: 16px; width: 136px; height: 136px;
-      border-radius: 50%; background: rgba(255, 214, 10, 0.05);
-      border: 2px solid rgba(255, 214, 10, 0.5); pointer-events: auto;
+    /* v0.30.1 — CONTROLES DE RESPEITO: a captura é uma zona ampla do lado do
+       polegar (abaixo do minimapa/zoom); a base visual nasce onde o dedo pousa.
+       Estratagemas (z 5), pausa/zoom (z 9) e overlays (z 12) ficam acima e
+       nunca perdem o toque para o joystick. */
+    .joy-capture {
+      position: absolute; left: 0; top: 148px; bottom: 0; width: 62%;
+      pointer-events: auto; touch-action: none; z-index: 1;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     }
+    body.joy-right .joy-capture { left: auto; right: 0; }
+    .joy-zone {
+      position: absolute; left: 80px; top: calc(100% - 80px); width: 124px; height: 124px;
+      border-radius: 50%; pointer-events: none; z-index: 2; opacity: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 214, 10, 0.03) 0 34%, rgba(255, 214, 10, 0.08) 58%, rgba(255, 214, 10, 0.02) 100%);
+      border: 2px solid rgba(255, 214, 10, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(255, 214, 10, 0.10), 0 0 18px rgba(255, 214, 10, 0.16);
+      transition: opacity 0.16s ease, box-shadow 0.16s ease;
+      will-change: left, top, opacity;
+    }
+    .joy-zone::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 24%; height: 24%;
+      border-radius: 50%; border: 1px dashed rgba(255, 214, 10, 0.38);
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .joy-zone.active { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 28px rgba(255, 214, 10, 0.16), 0 0 24px rgba(255, 214, 10, 0.30); }
+    .joy-zone.fading { transition-duration: 0.19s; }
     .joy-knob {
-      position: absolute; left: 50%; top: 50%; width: 54px; height: 54px;
-      margin-left: -27px; margin-top: -27px; border-radius: 50%;
-      background: rgba(255, 214, 10, 0.25); border: 2px solid #ffd60a;
-      box-shadow: 0 0 14px rgba(255, 214, 10, 0.35);
+      position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
+      margin-left: -26px; margin-top: -26px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 243, 191, 0.55), rgba(255, 214, 10, 0.28) 58%, rgba(138, 109, 0, 0.30));
+      border: 2px solid #ffd60a;
+      box-shadow: 0 0 14px rgba(255, 214, 10, 0.35), inset 0 0 12px rgba(0, 0, 0, 0.28);
       transform: translate(0px, 0px);
+      will-change: transform;
     }
     .strat-controls {
       position: absolute; right: calc(12px + env(safe-area-inset-right, 0px));
       bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       display: flex; pointer-events: auto; z-index: 5;
     }
+    /* Canhoto: joystick à direita e estratagemas espelhados para a esquerda. */
+    body.joy-right .strat-controls { right: auto; left: calc(12px + env(safe-area-inset-left, 0px)); }
     .chip {
       padding: 5px 8px; border-radius: 3px; background: #12130b; border: 1px solid rgba(255, 214, 10, 0.45);
       color: #f2f0e2; font-family: inherit; font-size: 11px; font-weight: 700;
@@ -194,9 +220,15 @@
     }
     .boss-bar { position: absolute; top: 10px; right: 10px; width: min(400px, calc(100% - 162px)); display: none; z-index: 6; pointer-events: none; }
     .boss-bar.show { display: block; }
-    .boss-name { font-size: 14px; font-weight: 700; color: #ffd60a; text-align: right; margin-bottom: 3px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 214, 10, 0.6), 0 2px 4px #000; }
-    .boss-track { height: 14px; border-radius: 2px; background: rgba(0, 0, 0, 0.85); border: 1px solid #ffd60a; box-shadow: 0 0 12px rgba(255, 60, 60, 0.35); overflow: hidden; }
+    .boss-name { font-size: clamp(11px, 3.4vw, 14px); font-weight: 700; color: #ffd60a; text-align: right; margin-bottom: 3px; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 10px rgba(255, 214, 10, 0.6), 0 2px 4px #000; }
+    .boss-track { position: relative; height: 14px; border-radius: 2px; background: rgba(0, 0, 0, 0.85); border: 1px solid #ffd60a; box-shadow: 0 0 12px rgba(255, 60, 60, 0.35); overflow: hidden; }
     .boss-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff922b, #e03131 60%, #ff5252); transition: width 0.15s linear; }
+    .boss-bar.weak .boss-fill { background: linear-gradient(90deg, #ffd43b, #fff3bf 60%, #ffd60a); }
+    .boss-bar.enraged .boss-name { color: #ff8787; }
+    .boss-tick { position: absolute; top: -1px; bottom: -1px; width: 2px; background: rgba(255, 243, 191, 0.95); box-shadow: 0 0 5px rgba(255, 214, 10, 0.9); z-index: 2; }
+    .boss-stagger { height: 6px; margin-top: 3px; border-radius: 2px; background: rgba(0, 0, 0, 0.78); border: 1px solid rgba(116, 192, 252, 0.75); overflow: hidden; }
+    .boss-stagger-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1971c2, #74c0fc 65%, #d0ebff); transition: width 0.12s linear; }
+    .boss-stagger-label { font-size: 9.5px; font-weight: 700; letter-spacing: 1.4px; color: #a5d8ff; text-align: right; margin-top: 1px; text-shadow: 0 1px 3px #000; }
     .overlay.scrollable { overflow-y: auto; justify-content: flex-start; padding-top: 26px; padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .obj { font-size: 15px; line-height: 1.55; color: #ecead8; max-width: 430px; }
     .hint { font-size: 12px; color: #9aa383; }
@@ -237,6 +269,9 @@
     .vol-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #ffd60a; border: 2px solid #0a0a05; box-shadow: 0 0 10px rgba(255, 214, 10, 0.6); cursor: pointer; }
     .vol-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #ffd60a; border: 2px solid #0a0a05; box-shadow: 0 0 10px rgba(255, 214, 10, 0.6); cursor: pointer; }
     .audio-hint { font-size: 11.5px; color: #9aa383; text-align: left; margin-top: 5px; line-height: 1.4; }
+    .control-row { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+    .control-row .audio-label { min-width: 104px; }
+    @media (max-width: 380px) { .control-row .audio-label { min-width: 88px; font-size: 11.5px; } }
     .btn-exit { border-color: rgba(255, 107, 107, 0.75); color: #ff8787; }
     .btn-exit:active { background: #ff6b6b; color: #0a0a05; }
     .danger-btn { padding: 12px 18px; border-radius: 3px; border: 1px solid #ffa8a8; background: #e03131; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
@@ -273,7 +308,7 @@
     .card-item-frame { flex: 0 0 62px; width: 62px; height: 62px; display: flex; align-items: center; justify-content: center; border-radius: 3px; border: 1px solid rgba(105, 219, 124, 0.85); background: radial-gradient(ellipse at center, #17301c 0%, #0a140c 72%); box-shadow: 0 0 12px rgba(105, 219, 124, 0.3); font-size: 30px; line-height: 1; }
     .card-stats { font-size: 11.5px; color: #9be7ff; margin-top: 3px; letter-spacing: 0.3px; line-height: 1.35; }
     .card-syn { display: inline-block; margin-top: 4px; padding: 1.5px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: #ffe45e; background: rgba(43, 33, 3, 0.92); border: 1px solid rgba(255, 214, 10, 0.7); }
-    .boss-banner { position: absolute; left: 0; right: 0; top: 15%; text-align: center; z-index: 8; pointer-events: none; opacity: 0; }
+    .boss-banner { position: absolute; left: 0; right: 0; top: 24%; text-align: center; z-index: 8; pointer-events: none; opacity: 0; }
     .boss-banner.show { animation: bossBannerIn 3.6s ease forwards; }
     .boss-banner .bb-title { font-size: clamp(25px, 6vw, 46px); font-weight: 700; letter-spacing: 3px; color: #ffd60a; text-transform: uppercase; text-shadow: 0 0 22px rgba(255, 60, 60, 0.8), 0 3px 6px #000; }
     .boss-banner .bb-sub { font-size: clamp(12px, 3vw, 18px); font-weight: 700; letter-spacing: 1.5px; color: #ffa8a8; text-transform: uppercase; text-shadow: 0 2px 5px #000; margin-top: 4px; }
@@ -339,8 +374,7 @@
       .hp-track { height: 15px; }
       .hp-text { font-size: 12px; }
       .radio-bar { padding: 2px 8px; font-size: 11px; }
-      .joy-zone { width: 104px; height: 104px; left: 12px; bottom: 12px; }
-      .joy-knob { width: 44px; height: 44px; margin-left: -22px; margin-top: -22px; }
+      .joy-capture { width: 58%; } /* tamanho da base vem das Opções, também em paisagem */
       .minimap { width: 104px; height: 76px; left: 10px; top: 10px; }
       .strat-grid { grid-template-columns: repeat(2, 54px); gap: 6px; }
       .strat-btn { width: 54px; height: 54px; border-radius: 12px; }
@@ -351,6 +385,8 @@
       .hero-sprite { height: 64px; }
       #btnStart { padding: 12px 26px; font-size: 16px; }
       .boss-bar { width: min(340px, calc(100% - 130px)); }
+      body.hud-min .boss-bar { top: 58px; }
+      .boss-banner { top: 34%; }
     }
     /* v0.21.4: a barra superior (chrome) some durante a gameplay — recolhe com transição
        e o canvas cresce de verdade; sobre o canvas fica só um HUD mínimo translúcido */
@@ -399,7 +435,7 @@
     .meta-prog-track { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,214,10,0.35); overflow: hidden; }
     .meta-prog-fill { height: 100%; background: linear-gradient(90deg, #94d82d, #ffd60a); border-radius: 5px; transition: width 0.4s ease; }
     .meta-prog-next { font-size: 12px; color: #9be7ff; margin-top: 4px; line-height: 1.45; }
-    body.hud-min .boss-bar { top: 54px; }
+    body.hud-min .boss-bar { top: 118px; } /* v0.31.0: abaixo do mini-HUD retrato (que quebra em 2 linhas) */
     @media (max-width: 640px) {
       .mini-hud { left: 148px; right: 58px; width: auto; min-width: 0; transform: none; flex-wrap: wrap; justify-content: center; row-gap: 3px; column-gap: 7px; padding: 4px 7px; }
       body.hud-min .mini-hud { animation: miniFadeIn 0.3s ease; }
@@ -562,7 +598,7 @@
   <div class="canvas-wrap">
     <canvas id="game"></canvas>
     <canvas class="minimap" id="minimap" width="132" height="96"></canvas>
-    <div class="boss-bar" id="bossBar"><div class="boss-name" id="bossName">👑 REI DOS INSETOS</div><div class="boss-track"><div class="boss-fill" id="bossFill"></div></div></div>
+    <div class="boss-bar" id="bossBar"><div class="boss-name" id="bossName">👑 REI DOS INSETOS</div><div class="boss-track"><div class="boss-fill" id="bossFill"></div><span class="boss-tick" style="left:33%"></span><span class="boss-tick" style="left:66%"></span></div><div class="boss-stagger"><div class="boss-stagger-fill" id="bossStaggerFill"></div></div><div class="boss-stagger-label" id="bossStaggerLabel">STAGGER</div></div>
     <div class="boss-banner" id="bossBanner"><div class="bb-title" id="bbTitle"></div><div class="bb-sub" id="bbSub"></div></div>
     <div class="mini-hud" id="miniHud">
       <div class="mini-hp">
@@ -576,7 +612,8 @@
     <button class="mini-zoom" id="btnZoomHud" type="button" aria-label="Trocar o zoom da câmera">🔍 Normal</button>
 
     <div class="controls">
-      <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
+      <div class="joy-capture" id="joyCapture" aria-hidden="true"></div>
+      <div class="joy-zone" id="joyZone" aria-hidden="true"><div class="joy-knob" id="joyKnob"></div></div>
       <div class="strat-controls">
         <div class="strat-grid" role="group" aria-label="Estratagemas">
           <button class="strat-btn" id="btn_airstrike" type="button" aria-label="Ataque aéreo — desbloqueado, toque para disparar">
@@ -616,7 +653,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.30.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.31.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -633,7 +670,7 @@
       </div>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.30.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.31.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -718,6 +755,33 @@
         <div class="audio-hint">A câmera afastou — o feedback era de que estava perto demais, então o <b>Normal (0,80)</b> virou o padrão. O zoom é <b>só visual</b>: alcance das armas, hitbox e visão dos insetos não mudam. Em paisagem, a câmera afasta um tiquinho mais sozinha (×0,85). Dá pra trocar no meio da missão: botão <b>🔍</b> sob o minimapa, na pausa, ou tecla <b>Z</b> no PC — a troca é suave e a preferência fica salva neste aparelho.</div>
       </div>
       <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🕹️ CONTROLES DO SOLDADO</span></div>
+        <div class="diff-row" style="margin-top:8px;">
+          <button class="diff-btn" id="btnJoyFloating" type="button">Flutuante<span>nasce no polegar · padrão</span></button>
+          <button class="diff-btn" id="btnJoyFixed" type="button">Fixo<span>base sempre no canto</span></button>
+        </div>
+        <div class="diff-row" style="margin-top:6px;">
+          <button class="diff-btn" id="btnJoyLeft" type="button">Esquerdo<span>estratagemas à direita</span></button>
+          <button class="diff-btn" id="btnJoyRight" type="button">Direito · canhoto<span>estratagemas à esquerda</span></button>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">SENSIBILIDADE</span>
+          <input class="vol-slider" id="joySensitivity" type="range" min="70" max="140" step="5" value="100" aria-label="Sensibilidade do joystick" />
+          <span class="audio-val" id="joySensitivityVal">100%</span>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">TAMANHO</span>
+          <input class="vol-slider" id="joySize" type="range" min="96" max="168" step="4" value="124" aria-label="Tamanho do joystick" />
+          <span class="audio-val" id="joySizeVal">124px</span>
+        </div>
+        <div class="control-row">
+          <span class="audio-label">OPACIDADE</span>
+          <input class="vol-slider" id="joyOpacity" type="range" min="25" max="100" step="5" value="85" aria-label="Opacidade do joystick" />
+          <span class="audio-val" id="joyOpacityVal">85%</span>
+        </div>
+        <div class="audio-hint">No <b>flutuante</b>, toque e arraste em qualquer ponto amplo do lado escolhido: a base nasce sob o polegar e desliza atrás dele se você passar da borda — o movimento nunca cai. No PC, arrastar o mouse nessa zona também move. Tudo fica salvo neste aparelho.</div>
+      </div>
+      <div class="audio-box">
         <div class="audio-row"><span class="audio-label">🤝 SINERGIAS (COMBOS DA RUN)</span></div>
         <div id="synergyListMenu" style="text-align:left;font-size:12.5px;line-height:1.55;color:#ccd2ba;margin-top:6px;"></div>
       </div>
@@ -739,6 +803,8 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.31.0 — CONTROLES &amp; CHEFÕES:</b> 👑 <b>CHEFÕES DE VERDADE</b> — mini-boss e boss final ganharam vida escalada pelo <b>DPS da sua build</b> (luta de ~1 minuto no mini e ~2 minutos no final), <b>blindagem</b> fora da janela, <b>ponto fraco brilhante</b> na recuperação e medidor de <b>STAGGER</b> que derruba o chefão vulnerável. 🔄 <b>CONVERSA DE BOSS</b> — eles rondam e orbitam com giro limitado, <b>telegrafam</b> no chão com som próprio, atacam e <b>recuperam expostos</b>: sua janela de punição. Fases em <b>66% e 33%</b> com transição dramática, combos na fase 2 e enrage abaixo de 25% sem mecânica injusta nova. 🪐 <b>IDENTIDADE POR PLANETA</b> — Veridiana: investida tripla, cone de ácido e enxame · Rubra: meteoros marcados, poças de lava e anel de fogo com brecha · Glaciem: leque de estilhaços, anel congelante e investida deslizante · Neo-Cidadela: varredura laser, salva de mísseis marcada, escudo sustentado por drones destrutíveis e teleporte. 🎯 Dano por distância (perto pisão, médio investida, longe projétil/cone) e nada mata do HP cheio sem telegrafia generosa. A barra do boss mostra as marcas de fase e o stagger. 🕹️ E os <b>controles novos</b> da v0.30.1 seguem junto: joystick flutuante com follow, curva suave e opções salvas.</div>
+      <div class="changelog"><b>Novidades da v0.30.1 — CONTROLES DE RESPEITO:</b> 🕹️ <b>JOYSTICK FLUTUANTE COM FOLLOW</b> — ele nasce onde seu polegar pousa numa zona ampla do lado escolhido e a base desliza atrás do dedo se você passar da borda: nada de procurar o círculo nem perder o movimento no meio da horda. 🎯 <b>RESPOSTA FINA</b> — zona morta radial de 12% com histerese e curva suave: precisão perto do centro, velocidade cheia na borda e nenhum salto ao começar a andar (o analógico do controle usa a mesma curva). 🏃 <b>GAME FEEL</b> — aceleração e freada curtíssimas do soldado, sem patinação, e câmera com leve antecipação na direção do movimento; a Glaciem continua mais escorregadia que o normal. ⚙️ <b>OPÇÕES SALVAS</b> — sensibilidade, tamanho, opacidade, flutuante × fixo e lado esquerdo × direito (canhoto, com os estratagemas espelhados). 🖱️ No PC, arrastar o mouse na zona também move; WASD e gamepad seguem intactos. Multi-touch isolado: mover com um polegar e disparar estratagema com o outro, ao mesmo tempo.</div>
       <div class="changelog"><b>Novidades da v0.30.0 — O GRANDE UPGRADE:</b> 🧬 <b>META PROGRESSÃO NOVA em 3 departamentos</b> — <b>Soldado</b> (habilidades com <b>escolhas em pares</b>: Blindagem × Mobilidade, Crítico × Vampirismo, luxos no fim), <b>Arsenal</b> (ranks qualitativos por arma) e <b>Nave</b> (estratagemas em tiers que mudam regras). <b>Curva suave</b> sem dobrar preço: 1ª compra já na 1ª run, 💜 raras só nos tiers finais e nenhum item custando um departamento inteiro (o Orbital aposentou o preço absurdo). <b>Reembolso grátis</b> a qualquer hora pra remontar a build — e a <b>migração é justa</b>: seus ranks ficaram, e a diferença da curva antiga voltou pro seu saldo. 🃏🔨 <b>LENDÁRIAS POR FEITOS</b> — JokerM extraindo de 3 missões, Martelo derrotando 1 boss final (quem já tinha acesso, mantém). 🔫 <b>4 ARMAS NOVAS</b> com arte própria: <b>Incinerador</b> (cone de chamas + queimadura), <b>Sickle Laser</b> (feixe que esquenta e rampa — cuidado com o superaquecimento), <b>Míssil Guiado</b> (teleguiado anti-boss) e <b>Autocanhão</b> (rajada pesada com splash). 🔧 <b>UPGRADE DE ARMA de verdade</b>: no <b>Nv 3 você escolhe 1 de 2 modificações</b> por arma, no <b>Nv 6 entra a assinatura</b>, e as evoluções de baú ganharam as 4 armas novas. 🏷️ <b>TAGS DE CLASSE</b> (Balística/Energia/Explosiva/Impacto): 2 armas da mesma tag = +10% de dano, 3 = +20% e +8% de cadência. 🏅 <b>MAESTRIA + ACESSÓRIOS</b>: abates com cada arma liberam acessórios com troca (mira/boca/carregador...) no Arsenal. 🤝 3 sinergias novas. ❤️ <b>Barra de HP</b> subiu pra cima do personagem, mesmo tamanho, sem sobrepor o capacete. A Carabina segue a mais fraca, as lendárias seguem o teto — hierarquia intacta.</div>
       <div class="changelog"><b>Novidades da v0.29.4 — ESTABILIDADE E DESEMPENHO:</b> Nenhuma mudança de jogabilidade ou balanceamento. O loop do jogo agora se protege de erros (antes, um erro isolado podia congelar a partida de vez), a pausa ao sair da aba não dispara mais duas vezes, a remoção de inimigos ficou mais leve em hordas grandes, o HUD só mexe na tela quando algo mudou, as poças de fogo e os pulsos vermelhos de dano/vida crítica viraram imagens pré-prontas (menos gradientes por quadro) e os sprites brancos de impacto passaram a ser criados só quando usados (menos memória na abertura).<br/><br/><b>Na v0.29.3 — NÍVEIS DE ARMA INCONFUNDÍVEIS:</b> Você testou e falou: o salto visual da v0.29.2 era tímido. Agora o padrão é o dos grandes survivors — poder em <b>SALTOS</b>, não em rampinha. 🎨 <b>ESCADA DE CORES por nível</b> (vale pra TODAS as armas): Nv 1 <b>BRANCO</b> comum · Nv 2 <b>VERDE</b> · Nv 3 <b>AZUL</b> raro · Nv 4 <b>ROXO</b> épico · Nv 5 <b>LARANJA</b> lendário · Nv 6 <b>DOURADO</b> incandescente com núcleo branco-azul. A cor pinta o projétil, o rastro, o impacto, o clarão, o ícone no HUD e até a carta de level-up — dá pra ler o nível <b>de relance</b>. 📏 <b>TAMANHO em degraus:</b> a grossura do tiro multiplica a cada nível (Nv 6 ≈ <b>5×</b> o Nv 1), o rastro alonga até 3,6× e o núcleo do projétil até 4× — granada, orbe do JokerM, feixe do Sniper, arco do Tesla e golpe do Martelo seguem a mesma escada. 🏁 <b>MARCOS:</b> Nv 3 ganha <b>rastro de partículas</b> · Nv 5 ganha <b>halo/anel permanente</b> em volta do tiro · Nv 6 ganha a <b>assinatura</b>: anel duplo, faíscas orbitais e clarão. 🎉 <b>CERIMÔNIA de level-up:</b> quando uma arma sobe, o jogo celebra — flash na cor da faixa, anéis no Gordinho, banner com nome + nível + faixa e um <b>som próprio de cada faixa</b> (mais grave e cheio conforme sobe). 🔫 Dano e balanceamento <b>não mudaram</b> — é pura presença: agora, se subiu de nível, PARECE que subiu.</div>
 <div class="changelog"><b>Novidades da v0.29.1 — ÁUDIO SÓBRIO &amp; TENSO:</b> 🎧 <b>O FLIPERAMA APOSENTOU</b> — a trilha e os efeitos foram refeitos pra casar com a arte épica sombria do jogo. Nada de arquivos externos: segue tudo procedural, gerado ao vivo pelo motor de áudio. 🎼 <b>TRILHA CINEMATOGRÁFICA</b> — fora o arpejo arcade de 112 BPM: agora um <b>drone grave contínuo</b> sustenta a cena, com <b>pads escuros em lá menor</b> (Am – F – Am – Mi maior tenso), <b>pulso lento a 72 BPM</b> e <b>percussão militar abafada</b> (bumbo surdo e tambor grave, sem chimbal estridente). A tensão <b>escala em camadas</b> — horda, boss e extração adicionam cordas graves pulsantes, tambores de guerra e metais contidos; a velocidade nunca vira correria. No <b>menu</b>, o tema é sóbrio e heroico contido: pad + drone + um swell de metais ao longe. 🪐 <b>TIMBRE POR PLANETA</b> — Veridiana orgânica e grave, Rubra com tambores mais presentes, Glaciem rarefeita e fria, e a <b>Neo-Cidadela 07</b> ganha pulso <b>industrial robótico</b>: tiques metálicos abafados e baques de fábrica distantes. 🔫 <b>SFX COM PESO</b> — tiros <b>secos e graves</b> (o "pew" morreu), Tesla virou estalo elétrico grave com estampido de ruído, impactos e mortes de insetos desceram pra <b>crunch grave e molhado</b>, explosões com <b>mais corpo e menos estalo agudo</b>. 🏅 <b>EVENTOS SEM FANFARRA</b> — level-up virou <b>sino grave + metais contidos</b>, vitória é um acorde heroico que se resolve sem gritaria, sinergia e combo ficaram <b>discretos e graves</b>, coleta é um "thock" surdo, alertas de extração/contagem em tons baixos e a <b>derrota ficou sombria</b> de verdade. 🖱️ Cliques de interface sóbrios, heartbeat mantido. 🎚️ <b>MIXAGEM COM HEADROOM</b> — agudos estridentes cortados em toda a tabela de sons, volumes relativos reequilibrados e barramentos com folga: horda cheia não satura mais (throttle e prioridades de voz seguem intactos). Seus controles de som/música e seu progresso não mudaram.</div>
@@ -752,11 +818,12 @@
       <div class="howto-box">
         <p>🎯 <b>Objetivo:</b> destrua os <b>6 ninhos</b> — ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b> surge o <b>BOSS FINAL</b>: a fase só acaba quando ele cair (vale tempo extra). Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. Depois do boss final, segure a <b>zona de extração</b> até a nave te buscar.</p>
         <p>⏱ Você tem <b>10 minutos</b> e <b>UMA vida só</b> (o Escudo de Emergência da meta é a única segunda chance). <b>Torretas</b> do mapa ativam com sua presença (2,5s). Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto.</p>
-        <p>🕹️ <b>Mover:</b> joystick virtual (mobile) ou WASD/setas (PC). O tiro é automático — posicione-se bem.</p>
+        <p>🕹️ <b>Mover:</b> toque e arraste em qualquer ponto amplo do lado do joystick — ele nasce sob o polegar e acompanha o dedo (flutuante, padrão). Também dá pra usar o modo fixo, trocar o lado, sensibilidade, tamanho e opacidade nas Opções. No PC: WASD/setas, arrastar o mouse na zona ou analógico do controle. O tiro é automático — posicione-se bem.</p>
         <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> (armas até Nv 6, itens e sinergias). Dá pra dar <b>reroll</b>, <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
+        <p>👑 <b>Chefões:</b> mini-boss e boss final têm <b>fases (66%/33%)</b>, blindagem e <b>ponto fraco brilhante</b> depois de cada ataque — é ali que o dano rende. Encha o medidor azul de <b>STAGGER</b> (barra sob a vida do boss) pra derrubar o chefão vulnerável por segundos. Cada planeta tem repertório próprio: fuja das marcas no chão, use a brecha dos anéis e destrua os drones que sustentam o escudo na Neo-Cidadela.</p>
         <p>💥 <b>Estratagemas:</b> botões com arte no canto inferior direito — toque e dispara. Desbloqueiam e melhoram na <b>Meta Progressão</b>; dentro da run, liberam por marcos de abates.</p>
         <p>🧪 <b>Amostras</b> viram melhorias permanentes na Meta; 💜 <b>raras</b> caem de ninhos, elites e bosses em Difícil/Inferno.</p>
-        <p class="hint">PC: WASD move · clique nos botões de estratagema (ou Shift + setas) · Z troca o zoom · P/Esc pausa · Mobile: joystick + toque nos botões de poder.</p>
+        <p class="hint">PC: WASD ou arrastar o mouse move · clique nos botões de estratagema (ou Shift + setas) · Z troca o zoom · P/Esc pausa · Mobile: um polegar move, o outro dispara os poderes.</p>
         <p>🎮 <b>Controle (PC):</b> o <b>analógico esquerdo</b> move (com zona morta, sem andar sozinho), <b>Start</b> pausa, <b>A</b> confirma, <b>B</b> volta, <b>Y / X / LB / RB</b> disparam os estratagemas e o <b>direcional</b> navega nos menus e nas cartas de level-up. Pode conectar e desconectar no meio da partida — o jogo não trava.</p>
         <p>🤖 Na <b>Neo-Cidadela 07</b>, os ninhos viram <b>mini fábricas</b> que produzem robôs sem parar — destrua as fábricas pra horda rarear, como sempre.</p>
       </div>
@@ -786,7 +853,7 @@
 
     <div class="overlay scrollable" id="pauseBox">
       <h2 style="color:#ffd43b;">PAUSADO</h2>
-      <p style="font-size:12px;color:#c5d0e3;">PC: WASD + clique nos botões de poder · 🎮 Controle: analógico move · Start pausa · A confirma · Y/X/LB/RB estratagemas · Mobile: joystick + toque nos botões de poder</p>
+      <p style="font-size:12px;color:#c5d0e3;">PC: WASD + clique nos botões de poder · 🎮 Controle: analógico move · Start pausa · A confirma · Y/X/LB/RB estratagemas · Mobile: joystick flutuante + toque nos botões de poder (dá pra mover e disparar ao mesmo tempo)</p>
       <div class="audio-box">
         <div class="audio-row">
           <span class="audio-label">🔊 VOLUME</span>
@@ -855,7 +922,7 @@
         <div class="brief-sec" id="briefSec">📋 Objetivo secundário: —</div>
         <div class="brief-chips" id="briefChips"></div>
         <div class="brief-how" id="briefHow" style="display:none;">
-          <div class="brief-how-item"><span class="brief-how-icon">🕹️</span><span>Mova com o joystick (ou WASD) — o tiro é automático</span></div>
+          <div class="brief-how-item"><span class="brief-how-icon">🕹️</span><span>Toque e arraste do lado do joystick: ele nasce no seu polegar — o tiro é automático</span></div>
           <div class="brief-how-item"><span class="brief-how-icon">⭐</span><span>Ao subir de nível, escolha 1 carta pra fortalecer a build</span></div>
           <div class="brief-how-item"><span class="brief-how-icon">💥</span><span>Toque nos botões de poder (canto inferior direito) pra disparar os estratagemas</span></div>
         </div>
@@ -895,7 +962,7 @@
 </div>
 
 <script>
-const VERSION = "v0.30.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.31.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 const _hc = Object.create(null); // cache de últimos valores escritos no HUD (evita reescrever o DOM todo quadro)
@@ -1776,6 +1843,8 @@ const startBox = document.getElementById("startBox");
 const bossBarEl = document.getElementById("bossBar");
 const bossFillEl = document.getElementById("bossFill");
 const bossNameEl = document.getElementById("bossName");
+const bossStaggerFillEl = document.getElementById("bossStaggerFill");
+const bossStaggerLabelEl = document.getElementById("bossStaggerLabel");
 const missionTimerEl = document.getElementById("missionTimer");
 const miniHpFillEl = document.getElementById("miniHpFill");
 const miniHpTextEl = document.getElementById("miniHpText");
@@ -2297,8 +2366,8 @@ function aoeDamage(x, y, r, dmg, source) {
     const en = enemies[j];
     if (en.type === "digger" && en.state === "burrow") continue;
     if (hyp(en.x - x, en.y - y) <= r + en.r * 1.1) { // v0.25.0: explosão alcança a BORDA do corpo 3/4 (era r×0,5 — o corpo desenhado é ~2,1× en.r)
-      en.hp -= dmg; en.hitFlash = 0.09; addDmg(en.x, en.y - en.r, dmg, source === "strat");
-      if (source) { en.lastHitBy = source; if (weaponStats && weaponStats[source]) weaponStats[source].dmg += dmg; }
+      const effDmg = damageEnemy(en, dmg, source); en.hitFlash = 0.09; addDmg(en.x, en.y - en.r, effDmg, source === "strat");
+      if (source) { en.lastHitBy = source; if (weaponStats && weaponStats[source]) weaponStats[source].dmg += effDmg; }
       if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
     }
   }
@@ -2318,10 +2387,10 @@ function explodeSplash(b) {
   if (crit > 1) addText(b.x, b.y - 30, "💥 CRÍTICO!", "#ffd60a");
   for (const en of enemies) {
     const d = hyp(en.x - b.x, en.y - b.y);
-    if (d <= b.splash + en.r && d > 1 && b.kb) { en.kx += (en.x - b.x) / d * b.kb * 0.6; en.ky += (en.y - b.y) / d * b.kb * 0.6; }
+    if (d <= b.splash + en.r && d > 1 && b.kb) { const kbF = en.type === "boss" ? (en.isFinal ? 0.06 : 0.14) : 1; en.kx += (en.x - b.x) / d * b.kb * 0.6 * kbF; en.ky += (en.y - b.y) / d * b.kb * 0.6 * kbF; }
     if (b.kind === "missile" && (en.elite || en.type === "boss") && d <= b.splash + en.r * 1.4) {
-      const bonus = dmg * 0.5; // anti-alvo grande: +50% em elites/bosses
-      en.hp -= bonus; en.lastHitBy = "missile";
+      const bonus = damageEnemy(en, dmg * 0.5, "missile"); // anti-alvo grande: +50% em elites/bosses (pelo funil do chefão)
+      en.lastHitBy = "missile";
       if (weaponStats && weaponStats.missile) weaponStats.missile.dmg += bonus;
     }
     if (player.weapons[b.weapon] && (player.weapons[b.weapon].ignite || player.weapons[b.weapon].evolved && b.weapon === "autocannon") && d <= b.splash + en.r) {
@@ -2358,8 +2427,105 @@ function viewWorldW() { return viewW / Math.max(0.4, zoomScale); }
 function viewWorldH() { return viewH / Math.max(0.4, zoomScale); }
 function w2sX(wx) { return (wx - camera.x - viewWorldW() / 2) * zoomScale + viewW / 2; }
 function w2sY(wy) { return (wy - camera.y - viewWorldH() / 2) * zoomScale + viewH / 2; }
-let joyTouchId = null, joyVec = { x: 0, y: 0 };
+// ============================================================
+// v0.30.1 — CONTROLES DE RESPEITO (pesquisa: Vampire Survivors mobile,
+// Brawl Stars, Archero): joystick FLUTUANTE com follow, zona morta radial
+// normalizada com histerese, curva de resposta suave e opções salvas.
+// Um polegar manda no movimento; o outro só toca nos estratagemas.
+// ============================================================
+const CONTROLS_KEY = "gh_controls_v1";
+const controlPrefs = (() => {
+  const dflt = { mode: "floating", side: "left", sensitivity: 1, size: 124, opacity: 0.85 };
+  const v = loadJson(CONTROLS_KEY, {});
+  const num = (x, d, lo, hi) => (typeof x === "number" && isFinite(x)) ? Math.min(hi, Math.max(lo, x)) : d;
+  return {
+    mode: v.mode === "fixed" ? "fixed" : "floating",
+    side: v.side === "right" ? "right" : "left",
+    sensitivity: num(v.sensitivity, dflt.sensitivity, 0.7, 1.4),
+    size: Math.round(num(v.size, dflt.size, 96, 168)),
+    opacity: num(v.opacity, dflt.opacity, 0.25, 1)
+  };
+})();
+let joyPointerId = null, joyVec = { x: 0, y: 0 }, joyCenter = { x: 80, y: 80 }, joyFadeTimer = null;
+let camLeadX = 0, camLeadY = 0; // v0.30.1: antecipação suave da câmera
+const joyCurveState = { engaged: false }, padCurveState = { engaged: false };
 const joyZone = document.getElementById("joyZone"), joyKnob = document.getElementById("joyKnob");
+const joyCapture = document.getElementById("joyCapture");
+const canvasWrap = document.querySelector(".canvas-wrap");
+function saveControlPrefs() { saveJson(CONTROLS_KEY, controlPrefs); }
+function joyTravel() { return Math.max(28, controlPrefs.size * 0.34); } // curso visual do botão
+function joyEffectiveTravel() { return joyTravel() / controlPrefs.sensitivity; } // sensibilidade = curso até a velocidade cheia
+// Zona morta radial de 12% com histerese (só desliga abaixo de 8%) e curva
+// suave: o vetor nasce em zero na borda da zona morta — sem salto —, tem
+// precisão no centro e chega a 1 exatamente no fim do curso.
+function shapedMagnitude(raw, state) {
+  if (!state.engaged) { if (raw < 0.12) return 0; state.engaged = true; }
+  else if (raw < 0.08) { state.engaged = false; return 0; }
+  const t = Math.max(0, Math.min(1, (Math.min(raw, 1) - 0.12) / 0.88));
+  return Math.pow(t, 1.35);
+}
+function fixedJoyCenter() {
+  const r = canvasWrap.getBoundingClientRect(), half = controlPrefs.size / 2;
+  const hostBottom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bottom-padding")) || 0;
+  return {
+    x: controlPrefs.side === "right" ? Math.max(half, r.width - 18 - half) : Math.min(Math.max(half, r.width - half), 18 + half),
+    y: Math.max(half, r.height - Math.max(0, hostBottom) - 18 - half)
+  };
+}
+function placeJoyBase(x, y) {
+  joyCenter.x = x; joyCenter.y = y;
+  joyZone.style.left = x + "px"; joyZone.style.top = y + "px";
+}
+function syncControlSlider(id, valId, value, text) {
+  const el = document.getElementById(id), val = document.getElementById(valId);
+  if (el) {
+    el.value = String(value);
+    const pct = ((value - Number(el.min)) / Math.max(1, Number(el.max) - Number(el.min))) * 100;
+    el.style.setProperty("--fill", pct + "%");
+  }
+  if (val) val.textContent = text;
+}
+function syncControlUI() {
+  document.body.classList.toggle("joy-right", controlPrefs.side === "right");
+  joyZone.dataset.mode = controlPrefs.mode;
+  joyZone.style.width = controlPrefs.size + "px";
+  joyZone.style.height = controlPrefs.size + "px";
+  const knob = Math.round(controlPrefs.size * 0.42);
+  joyKnob.style.width = knob + "px"; joyKnob.style.height = knob + "px";
+  joyKnob.style.marginLeft = (-knob / 2) + "px"; joyKnob.style.marginTop = (-knob / 2) + "px";
+  if (joyPointerId === null) {
+    const c = fixedJoyCenter(); placeJoyBase(c.x, c.y);
+    joyKnob.style.transform = "translate(0px, 0px)";
+    joyZone.style.opacity = controlPrefs.mode === "fixed" ? String(controlPrefs.opacity * 0.78) : "0";
+  } else {
+    joyZone.style.opacity = String(controlPrefs.opacity);
+  }
+  for (const [id, on] of [["btnJoyFloating", controlPrefs.mode === "floating"], ["btnJoyFixed", controlPrefs.mode === "fixed"], ["btnJoyLeft", controlPrefs.side === "left"], ["btnJoyRight", controlPrefs.side === "right"]]) {
+    const b = document.getElementById(id); if (b) b.classList.toggle("active", on);
+  }
+  syncControlSlider("joySensitivity", "joySensitivityVal", Math.round(controlPrefs.sensitivity * 100), Math.round(controlPrefs.sensitivity * 100) + "%");
+  syncControlSlider("joySize", "joySizeVal", controlPrefs.size, controlPrefs.size + "px");
+  syncControlSlider("joyOpacity", "joyOpacityVal", Math.round(controlPrefs.opacity * 100), Math.round(controlPrefs.opacity * 100) + "%");
+}
+function setControlPref(key, value) {
+  controlPrefs[key] = value;
+  if (typeof releaseJoystick === "function") releaseJoystick(true);
+  saveControlPrefs(); syncControlUI();
+}
+(function bindControlOptions() {
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => { fn(); try { sfx.click(); } catch (e) {} }); };
+  on("btnJoyFloating", () => setControlPref("mode", "floating"));
+  on("btnJoyFixed", () => setControlPref("mode", "fixed"));
+  on("btnJoyLeft", () => setControlPref("side", "left"));
+  on("btnJoyRight", () => setControlPref("side", "right"));
+  const slider = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("input", () => fn(Number(el.value))); };
+  slider("joySensitivity", v => setControlPref("sensitivity", Math.min(1.4, Math.max(0.7, v / 100))));
+  slider("joySize", v => setControlPref("size", Math.round(Math.min(168, Math.max(96, v)))));
+  slider("joyOpacity", v => setControlPref("opacity", Math.min(1, Math.max(0.25, v / 100))));
+})();
+window.addEventListener("resize", () => { if (joyPointerId !== null && typeof releaseJoystick === "function") releaseJoystick(true); syncControlUI(); });
+if (window.ResizeObserver) new ResizeObserver(() => { if (joyPointerId === null) syncControlUI(); }).observe(canvasWrap);
+syncControlUI();
 const keys = new Set();
 let shiftDown = false;
 
@@ -2505,7 +2671,7 @@ function resetGame() {
   if (meta.up.pairMob) { player.moveSpeed = Math.round(player.moveSpeed * 1.10); player.pickupRange = Math.round(player.pickupRange * 1.25); }
   if (meta.up.weapon > 0) player.weapons.breaker.lvl = 1;
   zoomScale = zoomTargetScale(); // v0.22: cada run já nasce no zoom salvo (sem transição no spawn)
-  camera = { x: player.x - viewWorldW() / 2, y: player.y - viewWorldH() / 2 };
+  camera = { x: player.x - viewWorldW() / 2, y: player.y - viewWorldH() / 2 }; camLeadX = 0; camLeadY = 0; // v0.30.1
   clearEnemyGrid(); enemies = []; bullets = []; grenades = []; arcs = []; turrets = []; mines = []; strikes = []; pods = []; samples = []; spitBalls = [];
   decals = []; particles = []; casings = []; floatingTexts = []; rings = []; damageFlash = 0; cineParticles.length = 0;
   nests = createInitialNests();
@@ -2652,19 +2818,88 @@ window.addEventListener("resize", resizeCanvas);
 if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas);
 resizeCanvas(); /* resetGame adiado para depois das declarações (wpnMeta/KILL_POWERS) */
 
-// --- Controles ---
-function updateJoystick(clientX, clientY) {
-  const rect = joyZone.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width * 0.42;
-  let dx = clientX - cx, dy = clientY - cy, dist = hyp(dx, dy);
-  if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-  joyVec.x = dist > 6 ? dx / maxR : 0; joyVec.y = dist > 6 ? dy / maxR : 0;
+// --- Controles (v0.30.1) ---
+// Pointer Events unificam toque, mouse e caneta. Só UM pointerId comanda o
+// movimento; qualquer outro toque (estratagema, pausa, zoom) segue livre —
+// multi-touch isolado de verdade. A captura fica ABAIXO dos botões e dos
+// overlays, então menu/pausa/level-up nunca geram toque fantasma.
+function joyGameplayActive() {
+  return started && !gameOver && !pausedForLevel && !manualPause && !exitOpen &&
+    !(player && player.dying) && !document.querySelector(".overlay.show");
 }
-joyZone.addEventListener("touchstart", (e) => { e.preventDefault(); ensureAudio(); const t = e.changedTouches[0]; joyTouchId = t.identifier; updateJoystick(t.clientX, t.clientY); }, { passive: false });
-window.addEventListener("touchmove", (e) => { for (const t of e.changedTouches) if (t.identifier === joyTouchId) { e.preventDefault(); updateJoystick(t.clientX, t.clientY); } }, { passive: false });
-function releaseJoy(e) { for (const t of e.changedTouches) if (t.identifier === joyTouchId) { joyTouchId = null; joyVec.x = 0; joyVec.y = 0; joyKnob.style.transform = "translate(0px, 0px)"; } }
-window.addEventListener("touchend", releaseJoy); window.addEventListener("touchcancel", releaseJoy);
+function joyPoint(e) {
+  const r = canvasWrap.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function updateJoystick(pt) {
+  let dx = pt.x - joyCenter.x, dy = pt.y - joyCenter.y, dist = hyp(dx, dy);
+  const eff = joyEffectiveTravel();
+  // FOLLOW: passou do curso, a base desliza atrás do polegar mantendo o
+  // deslocamento no máximo — a direção continua viva, o input nunca cai.
+  if (controlPrefs.mode === "floating" && dist > eff && dist > 0) {
+    placeJoyBase(pt.x - (dx / dist) * eff, pt.y - (dy / dist) * eff);
+    dx = pt.x - joyCenter.x; dy = pt.y - joyCenter.y; dist = hyp(dx, dy);
+  }
+  const mag = shapedMagnitude(dist / eff, joyCurveState);
+  if (mag > 0 && dist > 0) { joyVec.x = (dx / dist) * mag; joyVec.y = (dy / dist) * mag; }
+  else { joyVec.x = 0; joyVec.y = 0; }
+  // O botão visual acompanha o curso efetivo (sensibilidade inclusa) e
+  // encosta na borda exatamente quando a velocidade chega ao máximo.
+  const knobDist = Math.min(joyTravel(), dist * controlPrefs.sensitivity);
+  const kx = dist > 0 ? (dx / dist) * knobDist : 0, ky = dist > 0 ? (dy / dist) * knobDist : 0;
+  joyKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+}
+function releaseJoystick(immediate) {
+  if (joyFadeTimer) { clearTimeout(joyFadeTimer); joyFadeTimer = null; }
+  joyPointerId = null; joyVec.x = 0; joyVec.y = 0; joyCurveState.engaged = false;
+  joyKnob.style.transform = "translate(0px, 0px)";
+  joyZone.classList.remove("active");
+  if (controlPrefs.mode === "fixed" || immediate) {
+    joyZone.classList.remove("fading");
+    const c = fixedJoyCenter(); placeJoyBase(c.x, c.y);
+    joyZone.style.opacity = controlPrefs.mode === "fixed" ? String(controlPrefs.opacity * 0.78) : "0";
+  } else {
+    // Flutuante some desvanecendo onde o polegar soltou.
+    joyZone.classList.add("fading");
+    joyZone.style.opacity = "0";
+    joyFadeTimer = setTimeout(() => {
+      joyFadeTimer = null; joyZone.classList.remove("fading");
+      if (joyPointerId === null) { const c = fixedJoyCenter(); placeJoyBase(c.x, c.y); }
+    }, 200);
+  }
+}
+joyCapture.addEventListener("pointerdown", (e) => {
+  if (joyPointerId !== null) return; // já há um polegar mandando
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  if (!joyGameplayActive()) return;
+  const pt = joyPoint(e);
+  if (controlPrefs.mode === "fixed") {
+    const c = fixedJoyCenter();
+    if (hyp(pt.x - c.x, pt.y - c.y) > controlPrefs.size * 0.72) return; // fixo: só perto da base (com folga)
+    placeJoyBase(c.x, c.y);
+  } else {
+    placeJoyBase(pt.x, pt.y); // flutuante: nasce exatamente sob o polegar
+  }
+  e.preventDefault(); ensureAudio();
+  if (joyFadeTimer) { clearTimeout(joyFadeTimer); joyFadeTimer = null; }
+  joyPointerId = e.pointerId; joyCurveState.engaged = false;
+  joyZone.classList.remove("fading"); joyZone.classList.add("active");
+  joyZone.style.opacity = String(controlPrefs.opacity);
+  try { joyCapture.setPointerCapture(e.pointerId); } catch (err) {}
+  updateJoystick(pt);
+});
+window.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== joyPointerId) return;
+  if (e.pointerType === "mouse" && e.buttons === 0) { releaseJoystick(false); return; }
+  if (!joyGameplayActive()) { releaseJoystick(true); return; }
+  e.preventDefault();
+  updateJoystick(joyPoint(e));
+}, { passive: false });
+function joyPointerEnd(e) { if (e.pointerId === joyPointerId) releaseJoystick(false); }
+window.addEventListener("pointerup", joyPointerEnd);
+window.addEventListener("pointercancel", joyPointerEnd);
+window.addEventListener("blur", () => releaseJoystick(true));
+joyCapture.addEventListener("contextmenu", (e) => e.preventDefault());
 
 // v0.21.6: ativação DIRETA — tocar no botão do estratagema dispara na hora
 // (respeitando cooldown e o desbloqueio por abates). A sequência de setas
@@ -2686,7 +2921,23 @@ function activateStratagem(key) {
   haptic(25); stratBtnFeedback(key, "fired");
   syncStratButtons();
 }
-for (const key of Object.keys(STRATAGEMS)) document.getElementById(`btn_${key}`).addEventListener("click", () => activateStratagem(key));
+// v0.31.0: botões de gameplay disparam no pointerdown — com o polegar do
+// joystick segurado, o click sintetizado do segundo dedo pode não vir;
+// multi-touch isolado de verdade (mover + estratagema/pausa/zoom ao mesmo tempo).
+function bindGameTap(el, fn) {
+  if (!el) return;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    el._tapFiredAt = performance.now();
+    e.preventDefault();
+    fn();
+  });
+  el.addEventListener("click", (e) => {
+    if (e.detail !== 0 && performance.now() - (el._tapFiredAt || 0) < 700) return; // já disparou no pointerdown
+    fn(); // teclado/assistivo (detail 0) continua funcionando
+  });
+}
+for (const key of Object.keys(STRATAGEMS)) bindGameTap(document.getElementById(`btn_${key}`), () => activateStratagem(key));
 
 function feedArrow(dir) {
   ensureAudio(); if (gameOver || pausedForLevel || manualPause || exitOpen || !activeStratKey) return;
@@ -2711,7 +2962,7 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = false; keys.delete(e.code); });
 
-function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); } pauseBox.classList.toggle("show", manualPause); }
+function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); } pauseBox.classList.toggle("show", manualPause); }
 for (const qid of ["btnQualityMenu", "btnQualityPause"]) { const qel = document.getElementById(qid); if (qel) qel.addEventListener("click", toggleGfxQuality); }
 syncQualityUI();
 document.addEventListener("visibilitychange", () => {
@@ -2719,7 +2970,7 @@ document.addEventListener("visibilitychange", () => {
     manualPause = true; renderSynergyLists(); syncQualityUI(); pauseBox.classList.add("show");
   }
 });
-document.getElementById("btnPause").addEventListener("click", togglePause);
+bindGameTap(document.getElementById("btnPause"), togglePause);
 // v0.21.4/v0.21.5: chrome (barra superior) recolhe durante a gameplay; syncChrome observa as
 // telas e decide quando mostrar a barra completa ou o HUD mínimo.
 // v0.21.5: a barra completa volta SOMENTE na pausa (e no menu inicial). Level-up, baú/caixa de
@@ -2742,7 +2993,7 @@ if (window.MutationObserver) {
 }
 window.addEventListener("resize", syncChrome);
 const btnMiniPauseEl = document.getElementById("btnMiniPause");
-if (btnMiniPauseEl) btnMiniPauseEl.addEventListener("click", togglePause);
+if (btnMiniPauseEl) bindGameTap(btnMiniPauseEl, togglePause);
 syncChrome();
 document.getElementById("btnResume").addEventListener("click", togglePause);
 document.getElementById("btnSkin").addEventListener("click", () => { do { skinIndex = (skinIndex + 1) % SKINS.length; } while (SKINS[skinIndex].name === "Neon" && !meta.up.skin); document.getElementById("btnSkin").textContent = `Skin: ${SKINS[skinIndex].name}`; });
@@ -3449,8 +3700,8 @@ function planetRoleType(role) {
   }
   return role;
 }
-function spawnEnemyAt(x, y, forceRole = null) {
-  if (typeof finalBossActive !== "undefined" && finalBossActive) return; // v0.18: com o Boss Final em campo, nenhum inimigo novo nasce
+function spawnEnemyAt(x, y, forceRole = null, bossSummon = false) {
+  if (typeof finalBossActive !== "undefined" && finalBossActive && !bossSummon) return; // v0.18: com o Boss Final em campo, a horda para — mas o chefão ainda invoca lacaios/drones (v0.31.0)
   let role = forceRole;
   if (!role) {
     // Mistura da horda: quanto mais tarde, mais cuspidores, rápidos e parrudos
@@ -3490,17 +3741,453 @@ function spawnEnemyAt(x, y, forceRole = null) {
   // grito de spawn só quando nasce relativamente perto (longe, o ambiente cuida)
   if (typeof player !== "undefined" && player && hyp(x - player.x, y - player.y) < 640 && Math.random() < 0.55) sfx.bugSpawn(type === "lavabrute" || type === "glacier" ? "brute" : type === "emberspit" || type === "frostspit" ? "spitter" : type === "digger" || type === "skater" ? "runner" : type, panFor(x));
 }
+// ============================================================
+// v0.31.0 — CHEFÕES DE VERDADE (mini-boss + boss final)
+// HP derivado do TEMPO DE LUTA alvo × DPS estimado da build atual;
+// máquina de estados rondar → telegrafar → atacar → recuperar exposto;
+// fases 66%/33%, enrage <25%, blindagem fora da janela, ponto fraco na
+// recuperação e STAGGER que derruba o chefão. Identidade por planeta e
+// dano por distância, sempre com telegrafia generosa.
+// ============================================================
+function estimateBuildDps() {
+  if (typeof player === "undefined" || !player || !player.weapons) return 120;
+  const w = player.weapons;
+  const critAvg = 1 + Math.min(0.35, player.crit || 0); // crítico ×2 vira média
+  let dps = 0;
+  const add = (key, raw, factor = 1) => {
+    const wv = w[key];
+    if (!wv || wv.lvl <= 0 || !(raw > 0)) return;
+    dps += raw * player.weaponDmgMult * player.weaponRateMult * tagMult(key) * tagRateMult(key) * factor * (wv.evolved ? 1.12 : 1);
+  };
+  add("carbine", w.carbine.dmg / w.carbine.interval * (w.carbine.projectiles || 1), 0.92 * critAvg);
+  add("liberator", w.liberator.dmg / w.liberator.interval * (w.liberator.projectiles || 1), 1.32 * critAvg); // bônus anti-alvo grande
+  add("breaker", w.breaker.dmg * w.breaker.pellets / w.breaker.interval, 0.62 * critAvg); // pellets que erram / queda por distância
+  add("tesla", w.tesla.dmg / w.tesla.interval, 1.15); // no boss é um salto; o resto é controle
+  add("grenade", w.grenade.dmg / w.grenade.interval, 0.92 * critAvg);
+  add("incinerator", w.incinerator.dmg / w.incinerator.interval + (w.incinerator.burnDps || 0), 0.72 * critAvg); // alcance curto
+  add("sickle", w.sickle.dmg * 1.25 / w.sickle.interval, 0.82 * critAvg); // rampa média, descontada a ventilação
+  add("missile", w.missile.dmg / w.missile.interval * (w.missile.projectiles || 1), 1.38 * critAvg); // teleguiado + bônus anti-grande
+  add("autocannon", w.autocannon.dmg * w.autocannon.burst / (w.autocannon.interval + w.autocannon.burst * 0.13), 0.90 * critAvg);
+  add("jokerm", w.jokerm.dmg * 1.15 / w.jokerm.interval * (w.jokerm.orbs || 1), 0.95);
+  add("okylih", w.okylih.dmg / w.okylih.interval, 0.72 * critAvg); // corpo a corpo: uptime menor
+  dps += (player.drones || 0) * 34;
+  let stratDps = 0; // estratagemas amortizados pelo cooldown (burst ocasional, não DPS contínuo)
+  for (const key of ["airstrike", "mines", "sentry", "orbital"]) {
+    if (!powerUnlockedByKills(key)) continue;
+    const pw = stratPower(key);
+    if (key === "airstrike") stratDps += pw.dmg / pw.cd * 0.55;
+    else if (key === "orbital") stratDps += pw.dmg / pw.cd * 0.50;
+    else if (key === "mines") stratDps += pw.count * pw.dmg / pw.cd * 0.28;
+    else if (key === "sentry") stratDps += (pw.dmg / 0.24) * (pw.life / pw.cd) * 0.35;
+  }
+  dps += Math.min(45, stratDps * (player.stratCdMult > 0 ? 1 / player.stratCdMult : 1));
+  return Math.max(55, Math.min(980, dps));
+}
+function bossHpFor(isFinal) {
+  const dps = estimateBuildDps();
+  const diffSec = diffKey === "inferno" ? 1.14 : diffKey === "hard" ? 1.0 : 0.90;
+  const planetSec = planetKey === "future" ? 1.18 : planetKey === "frozen" ? 1.12 : planetKey === "mars" ? 1.08 : 1.0;
+  const campaignSec = 1 + 0.10 * Math.min(4, typeof campaignDepth === "number" ? campaignDepth : 0);
+  const targetSec = (isFinal ? 116 : 60) * diffSec * planetSec * campaignSec;
+  // 0,84 = dano médio do ciclo (blindagem fora da janela × ponto fraco/stagger dentro dela)
+  const hp = Math.round(dps * targetSec * 0.84);
+  return { hp: Math.max(isFinal ? 9000 : 2600, Math.min(isFinal ? 98000 : 44000, hp)), dps: Math.round(dps), targetSec: Math.round(targetSec) };
+}
+function bossWeak(en) { return en.bossState === "recover" || en.bossState === "stagger"; }
+function bossDamageMult(en) {
+  if (!en || en.type !== "boss") return 1;
+  if (en.shieldActive) return 0.16; // escudo da Neo-Cidadela: destrua os drones
+  if (en.bossState === "stagger") return 1.80;
+  if (en.bossState === "recover") return 1.65; // PONTO FRACO exposto
+  if (en.bossState === "phase") return 0.30;
+  if (en.enterT > 0) return 0.45;
+  return en.isFinal ? 0.58 : 0.62; // blindagem fora da janela
+}
+function damageEnemy(en, dmg, source) {
+  if (!en || !(dmg > 0)) return 0;
+  const eff = dmg * bossDamageMult(en);
+  en.hp -= eff;
+  if (en.type === "boss") {
+    en.staggerIdle = 0;
+    if (en.bossState !== "stagger" && en.bossState !== "phase") {
+      en.stagger = Math.min(en.staggerMax || 1, (en.stagger || 0) + eff * (bossWeak(en) ? 0.90 : 0.55));
+    }
+  }
+  return eff;
+}
+function bossDamagePlayer(en, base) {
+  // Justiça: nenhum golpe de chefão passa de ~44% do HP máximo (final) ou
+  // 36% (mini) antes da armadura — nada mata do HP cheio sem telegrafia.
+  const cap = player.maxHp * (en && en.isFinal ? 0.44 : 0.36);
+  damagePlayer(Math.min(cap, Math.round(base * enemyDmgMult())) / (1 + 0.06 * (typeof campaignDepth === "number" ? campaignDepth : 0)), false);
+}
+function bossTurnToward(cur, want, maxStep) {
+  let d = want - cur;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return cur + Math.max(-maxStep, Math.min(maxStep, d));
+}
+function bossAngDiff(a, b) {
+  let d = Math.abs(a - b) % (Math.PI * 2);
+  return d > Math.PI ? Math.PI * 2 - d : d;
+}
+const BOSS_ATTACK_LABEL = {
+  charge: "⚠ INVESTIDA!", slam: "⚠ PISÃO!", cone: "⚠ CONE DE ÁCIDO!", summon: "⚠ INVOCANDO ENXAME!",
+  meteors: "☄ METEOROS!", ring: "⚠ ANEL DE FOGO!", shards: "❄ LEQUE DE ESTILHAÇOS!", frostRing: "❄ ANEL CONGELANTE!",
+  laser: "⚠ VARREDURA LASER!", missiles: "🚀 SALVA DE MÍSSEIS!", shield: "🛡 ESCUDO DE DRONES!", teleport: "⚠ REPOSICIONANDO!"
+};
+function bossTelegraphSound(en, kind) {
+  try {
+    const pan = panFor(en.x);
+    if (kind === "frostRing" || kind === "shards") sfx.freeze();
+    else if (kind === "laser" || kind === "missiles" || kind === "shield" || kind === "teleport") { sfx.extractionWarn(); }
+    else if (kind === "meteors" || kind === "ring") { sfx.deny(); if (ensureAudio()) tone({ freq: 140, dur: 0.35, type: "sawtooth", vol: 0.05, slideTo: 70, pan }); }
+    else if (kind === "summon") sfx.bossRoar();
+    else { sfx.deny(); if (ensureAudio()) tone({ freq: 96, dur: 0.28, type: "triangle", vol: 0.07, slideTo: 52, pan }); }
+  } catch (e) {}
+}
+function bossMark(en, kind, x, y, r, delay, dmg, extra) {
+  bossSlams.push(Object.assign({ x, y, r, t: delay, maxT: delay, kind, dmg, boss: en }, extra || {}));
+}
+function initBoss(en, isFinal) {
+  en.isFinal = !!isFinal;
+  en.bossPhase = 1; en.bossState = "stalk"; en.stateT = 0; en.attackKind = null; en.attackStep = 0;
+  en.attackCd = isFinal ? 2.6 : 2.1; en.attackCds = {}; en.comboQueue = []; en.lastAttack = null; en.forceAttack = null;
+  en.heading = Math.atan2(player.y - en.y, player.x - en.x); en.aimAng = en.heading;
+  en.bossVx = 0; en.bossVy = 0; en.baseSpeed = en.speed;
+  en.orbitDir = Math.random() < 0.5 ? -1 : 1; en.orbitT = 2.5 + Math.random() * 2.5;
+  en.stagger = 0; en.staggerMax = Math.round(en.maxHp * (isFinal ? 0.13 : 0.16)); en.staggerIdle = 0;
+  en.enraged = false; en.shieldActive = false; en.laserAng = 0; en.laserHitCd = 0; en.sweepDir = 1;
+  en.teleportX = en.x; en.teleportY = en.y; en.trailT = 0;
+  return en;
+}
+function bossAttackPool(en, distP) {
+  const phase = en.bossPhase || 1;
+  const pool = [];
+  const add = (kind, weight, ok) => { if (ok && (en.attackCds[kind] || 0) <= 0) pool.push({ kind, weight: weight * (kind === en.lastAttack ? 0.35 : 1) }); };
+  const close = distP < (en.isFinal ? 250 : 205), mid = distP >= 150 && distP <= 680, far = distP > 380;
+  add("slam", 5, close);
+  add("charge", 5, mid);
+  if (planetKey === "verdant") {
+    add("cone", 5, distP < 470);
+    add("summon", phase >= 2 ? 4 : 2.5, enemies.length < 155);
+  } else if (planetKey === "mars") {
+    add("meteors", 5, distP > 190);
+    add("ring", 5, distP < 430);
+    add("cone", 2, phase >= 2 && distP < 430);
+  } else if (planetKey === "frozen") {
+    add("shards", 5, distP < 560);
+    add("frostRing", 5, distP < 450);
+  } else if (planetKey === "future") {
+    add("laser", 5, distP > 210 && distP < 720);
+    add("missiles", 5, far || phase >= 2);
+    add("shield", 4, phase >= 2 && !en.shieldActive);
+    add("teleport", 3.5, distP < 240 || distP > 620);
+  }
+  if (phase >= 3) { add("slam", 2, distP < 320); add("charge", 2, mid); }
+  return pool;
+}
+function bossChooseAttack(en, distP) {
+  if (en.forceAttack) { const k = en.forceAttack; en.forceAttack = null; return k; }
+  const pool = bossAttackPool(en, distP);
+  if (!pool.length) return distP < 220 ? "slam" : "charge";
+  let total = 0; for (const p of pool) total += p.weight;
+  let roll = Math.random() * total;
+  for (const p of pool) { roll -= p.weight; if (roll <= 0) return p.kind; }
+  return pool[pool.length - 1].kind;
+}
+function bossStartAttack(en, kind, distP) {
+  const phase = en.bossPhase || 1;
+  en.attackKind = kind; en.attackStep = 0; en.lastAttack = kind; en.bossState = "telegraph";
+  const baseTele = { charge: 0.68, slam: 0.95, cone: 0.78, summon: 0.85, meteors: 1.05, ring: 1.05, shards: 0.72, frostRing: 1.05, laser: 0.90, missiles: 1.10, shield: 0.85, teleport: 0.68 }[kind] || 0.8;
+  en.stateT = Math.max(0.55, baseTele * (phase === 3 ? 0.88 : phase === 2 ? 0.95 : 1) * (en.enraged ? 0.92 : 1));
+  en.teleDur = en.stateT;
+  en.aimAng = Math.atan2(player.y - en.y, player.x - en.x);
+  en.state = kind === "charge" ? "windup" : "chase";
+  en.attackCds[kind] = { summon: 15, shield: 19, teleport: 9, laser: 10, meteors: 9, missiles: 9, ring: 9, frostRing: 9, cone: 6.5, shards: 6.5, slam: 6, charge: 4 }[kind] || 6;
+  // Combo da fase 2+: um segundo ataque encadeado, sem repetir invocação/escudo
+  if (phase >= 2 && !en.comboQueue.length && Math.random() < (phase === 3 ? 0.65 : 0.45)) {
+    const follow = planetKey === "verdant" ? (kind === "charge" ? "cone" : "charge")
+      : planetKey === "mars" ? (kind === "meteors" ? "ring" : "meteors")
+      : planetKey === "frozen" ? (kind === "shards" ? "charge" : "shards")
+      : (kind === "laser" ? "missiles" : "laser");
+    en.comboQueue.push(follow);
+  }
+  bossTelegraphSound(en, kind);
+  addText(en.x, en.y - en.r * 2.35, BOSS_ATTACK_LABEL[kind] || "⚠", "#ff8787");
+  const px = player.x + (player.vx || 0) * 0.35, py = player.y + (player.vy || 0) * 0.35;
+  if (kind === "slam") {
+    bossMark(en, "slam", px, py, en.isFinal ? 175 : 145, en.stateT + 0.05, en.isFinal ? 34 : 30);
+  } else if (kind === "meteors") {
+    const n = en.isFinal ? 8 : 5;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, d = i === 0 ? 0 : 70 + Math.random() * 190;
+      bossMark(en, "meteor", Math.max(60, Math.min(ARENA_W - 60, px + Math.cos(a) * d)), Math.max(60, Math.min(ARENA_H - 60, py + Math.sin(a) * d)), en.isFinal ? 96 : 82, en.stateT + i * 0.16, 30, { leaveHazard: "fire" });
+    }
+  } else if (kind === "missiles") {
+    const n = en.isFinal ? 7 : 4;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, d = i === 0 ? 0 : 85 + Math.random() * 150;
+      bossMark(en, "missile", Math.max(60, Math.min(ARENA_W - 60, px + Math.cos(a) * d)), Math.max(60, Math.min(ARENA_H - 60, py + Math.sin(a) * d)), 78, en.stateT + i * 0.14, 28);
+    }
+  } else if (kind === "ring" || kind === "frostRing") {
+    const outer = en.isFinal ? 385 : 305;
+    bossMark(en, kind, en.x, en.y, outer, en.stateT + 0.05, kind === "ring" ? 26 : 20, {
+      innerR: outer * 0.48, gapAng: Math.atan2(player.y - en.y, player.x - en.x), gapHalf: 0.42
+    });
+  } else if (kind === "teleport") {
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const a = Math.atan2(en.y - player.y, en.x - player.x) + side * (1.5 + Math.random() * 0.7);
+    en.teleportX = Math.max(90, Math.min(ARENA_W - 90, player.x + Math.cos(a) * 310));
+    en.teleportY = Math.max(90, Math.min(ARENA_H - 90, player.y + Math.sin(a) * 310));
+    bossMark(en, "teleport", en.teleportX, en.teleportY, en.r * 1.25, en.stateT + 0.05, 0);
+  } else if (kind === "laser") {
+    en.sweepDir = Math.random() < 0.5 ? -1 : 1;
+  }
+}
+function bossRecover(en, mult) {
+  en.bossState = "recover"; en.attackKind = null; en.state = "chase";
+  en.stateT = (en.isFinal ? 2.0 : 1.65) * (mult || 1) * ((en.bossPhase || 1) === 3 ? 0.82 : 1);
+  addText(en.x, en.y - en.r * 2.35, "🎯 PONTO FRACO!", "#ffd43b");
+  spawnRing(en.x, en.y, en.r * 1.55, "#ffd43b", 3);
+}
+function bossExecuteAttack(en, distP) {
+  const kind = en.attackKind, phase = en.bossPhase || 1;
+  en.bossState = "attack"; en.stateT = 0.35;
+  if (kind === "charge") {
+    const spd = (en.isFinal ? 665 : 615) * enemySpdMult() * (planetKey === "frozen" ? 1.08 : 1);
+    en.dashVx = Math.cos(en.aimAng) * spd; en.dashVy = Math.sin(en.aimAng) * spd;
+    en.state = "dash";
+    en.stateT = Math.max(0.40, Math.min(planetKey === "frozen" ? 0.85 : 0.72, (distP + 130) / spd));
+    try { sfx.dig(panFor(en.x)); } catch (e) {}
+    spawnBurst(en.x - Math.cos(en.aimAng) * en.r * 0.6, en.y + en.r * 0.55, "#57503f", en.isFinal ? 16 : 11, 175);
+    shakeTimer = Math.max(shakeTimer, 0.16); shakeMag = Math.max(shakeMag, en.isFinal ? 6 : 4.5);
+  } else if (kind === "cone") {
+    const n = en.isFinal ? 15 : 10;
+    for (let i = 0; i < n; i++) {
+      const a = en.aimAng + (i / Math.max(1, n - 1) - 0.5) * 0.84;
+      spitBalls.push({ x: en.x + Math.cos(a) * en.r * 0.7, y: en.y - en.r * 0.25 + Math.sin(a) * en.r * 0.4, vx: Math.cos(a) * 335, vy: Math.sin(a) * 335, life: 1.35, kind: "acid", dmg: 13, boss: en });
+    }
+    try { sfx.spit(panFor(en.x)); } catch (e) {}
+    en.stateT = 0.45;
+  } else if (kind === "shards") {
+    const n = en.isFinal ? 11 : 7;
+    for (let i = 0; i < n; i++) {
+      const a = en.aimAng + (i / Math.max(1, n - 1) - 0.5) * 0.95;
+      spitBalls.push({ x: en.x + Math.cos(a) * en.r * 0.7, y: en.y - en.r * 0.25 + Math.sin(a) * en.r * 0.4, vx: Math.cos(a) * 365, vy: Math.sin(a) * 365, life: 1.45, kind: "frost", dmg: 10, boss: en });
+    }
+    try { sfx.freeze(); } catch (e) {}
+    en.stateT = 0.45;
+  } else if (kind === "summon") {
+    const roles = planet().boss.brood;
+    const n = Math.min(en.isFinal ? 5 : 3, Math.max(0, 165 - enemies.length)) + (phase === 3 ? 1 : 0);
+    for (let i = 0; i < n; i++) {
+      const a = (i / Math.max(1, n)) * Math.PI * 2 + Math.random() * 0.5;
+      spawnEnemyAt(Math.max(30, Math.min(ARENA_W - 30, en.x + Math.cos(a) * (en.r + 55))), Math.max(30, Math.min(ARENA_H - 30, en.y + Math.sin(a) * (en.r + 55))), roles[Math.floor(Math.random() * roles.length)], true);
+    }
+    spawnRing(en.x, en.y, en.r * 2.1, "#b197fc", 3);
+    en.stateT = 0.55;
+  } else if (kind === "shield") {
+    const droneHp = Math.round(Math.max(200, Math.min(980, estimateBuildDps() * (en.isFinal ? 1.15 : 0.9))));
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + Math.random() * 0.4;
+      const before = enemies.length;
+      spawnEnemyAt(Math.max(40, Math.min(ARENA_W - 40, en.x + Math.cos(a) * (en.r + 85))), Math.max(40, Math.min(ARENA_H - 40, en.y + Math.sin(a) * (en.r + 85))), "spitter", true);
+      if (enemies.length > before) {
+        const d = enemies[enemies.length - 1];
+        d.bossShieldDrone = true; d.shieldOwner = en; d.hp = d.maxHp = droneHp; d.r = 17; d.speed = 64;
+        d.robot = true; d.robotSprite = "robo2";
+      }
+    }
+    en.shieldActive = true;
+    announce('🛡 "Escudo sustentado por DRONES, Gordinho! Derrube os três pra blindagem cair de verdade!"', 5.5);
+    en.stateT = 0.55;
+  } else if (kind === "teleport") {
+    spawnBurst(en.x, en.y, "#74c0fc", 18, 220); spawnRing(en.x, en.y, en.r * 1.7, "#74c0fc", 3);
+    en.x = en.teleportX; en.y = en.teleportY; en.bossVx = 0; en.bossVy = 0;
+    en.heading = Math.atan2(player.y - en.y, player.x - en.x); en.aimAng = en.heading;
+    spawnBurst(en.x, en.y, "#74c0fc", 18, 220); spawnRing(en.x, en.y, en.r * 1.7, "#74c0fc", 3);
+    try { sfx.extractionWarn(); } catch (e) {}
+    en.stateT = 0.30;
+  } else if (kind === "laser") {
+    en.laserAng = en.aimAng - en.sweepDir * 0.58;
+    en.laserHitCd = 0;
+    en.stateT = 1.5;
+    try { sfx.extractionWarn(); } catch (e) {}
+  } else {
+    en.stateT = kind === "meteors" || kind === "missiles" ? 0.85 : 0.35; // as marcas resolvem no chão
+  }
+}
+function bossPhaseTransition(en, target) {
+  en.bossPhase = target; en.bossState = "phase"; en.stateT = 1.55; en.attackKind = null; en.comboQueue = []; en.state = "chase";
+  en.stagger = 0;
+  const def = planet().boss;
+  const name = en.isFinal ? def.finalName : def.name;
+  showBossBanner(target === 2 ? `⚠ ${name} — FASE 2` : `🔥 ${name} — FASE FINAL`, target === 2 ? "Ele mudou o padrão — combos a caminho!" : "Sem mecânica nova: só mais rápido e mais bravo!");
+  announce(`${en.isFinal ? def.finalIcon : def.icon} "${name} entrou na FASE ${target}, Gordinho! ${target === 2 ? "Agora ele combina ataques." : "Ele está no fim — segure a pressão no ponto fraco!"}"`, 6);
+  spawnRing(en.x, en.y, en.r * 3.1, target === 2 ? "#ffa94d" : "#ff5252", 5);
+  spawnBurst(en.x, en.y, target === 2 ? "#ffa94d" : "#ff5252", 26, 260);
+  shakeTimer = Math.max(shakeTimer, 0.45); shakeMag = Math.max(shakeMag, en.isFinal ? 13 : 9);
+  try { sfx.bossRoar(); sfx.explosion(0.9, panFor(en.x)); } catch (e) {}
+  if (planetKey === "mars") for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; if (hazards.length < 72) hazards.push({ x: en.x + Math.cos(a) * en.r * 1.5, y: en.y + Math.sin(a) * en.r * 1.5, r: 42, t: 5, maxT: 5, kind: "fire" }); }
+}
+function updateBoss(en, dt, distP) {
+  // Entrada cerimonial preservada: emerge sem andar nem atacar
+  if (en.enterT > 0) {
+    en.enterT -= dt;
+    if (Math.random() < dt * 12 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 2.2, y: en.y + en.r * 0.6, vx: (Math.random() - 0.5) * 26, vy: -18 - Math.random() * 22, life: 0.6, maxLife: 0.6, color: "#57503f", r: 5, smoke: true });
+    if (en.enterT <= 0) {
+      shakeTimer = Math.max(shakeTimer, en.isFinal ? 0.6 : 0.38); shakeMag = Math.max(shakeMag, en.isFinal ? 16 : 11);
+      spawnRing(en.x, en.y, en.r * (en.isFinal ? 3.6 : 2.7), "#ffd60a", 4);
+      spawnBurst(en.x, en.y + en.r * 0.5, "#57503f", en.isFinal ? 22 : 14, 190);
+      addDecal(en.x, en.y, en.r * 1.15, "rgba(15,15,18,0.5)");
+      try { sfx.explosion(en.isFinal ? 1.1 : 0.8, panFor(en.x)); sfx.bossRoar(); } catch (e) {}
+    }
+    en.faceAng = en.heading;
+    return { x: 0, y: 0 };
+  }
+  // Escudo: conta os drones vivos (uma varredura por quadro, só pro boss)
+  if (planetKey === "future") {
+    let drones = 0;
+    for (const o of enemies) if (o.bossShieldDrone && o.shieldOwner === en && o.hp > 0) drones++;
+    if (en.shieldActive && drones === 0) { addText(en.x, en.y - en.r * 2.35, "🛡 ESCUDO CAIU!", "#74c0fc"); spawnRing(en.x, en.y, en.r * 2.2, "#74c0fc", 4); }
+    en.shieldActive = drones > 0; en.shieldDrones = drones;
+  }
+  for (const k in en.attackCds) if (en.attackCds[k] > 0) en.attackCds[k] -= dt;
+  en.staggerIdle = (en.staggerIdle || 0) + dt;
+  if (en.staggerIdle > 4 && en.bossState !== "stagger") en.stagger = Math.max(0, en.stagger - en.staggerMax * 0.02 * dt);
+  // Fases 66%/33% interrompem o padrão com transição dramática
+  const frac = en.hp / en.maxHp;
+  const targetPhase = frac <= 0.33 ? 3 : frac <= 0.66 ? 2 : 1;
+  if (targetPhase > en.bossPhase && en.bossState !== "phase" && en.hp > 0) bossPhaseTransition(en, targetPhase);
+  if (!en.enraged && frac <= 0.25 && en.hp > 0) {
+    en.enraged = true;
+    addText(en.x, en.y - en.r * 2.6, "🔥 ENFURECIDO!", "#ff8787");
+    spawnRing(en.x, en.y, en.r * 2.6, "#ff5252", 4);
+    announce(`🔥 "${en.isFinal ? planet().boss.finalName : planet().boss.name} ENFURECEU (menos de 25% de vida) — mais rápido, sem truque novo. Termina ele, Gordinho!"`, 5);
+    try { sfx.bossRoar(); } catch (e) {}
+  }
+  // STAGGER cheio derruba o chefão vulnerável
+  if (en.stagger >= en.staggerMax && en.bossState !== "stagger" && en.bossState !== "phase" && en.hp > 0) {
+    en.bossState = "stagger"; en.stateT = en.isFinal ? 3.5 : 2.9; en.attackKind = null; en.comboQueue = []; en.state = "chase";
+    en.stagger = 0; en.staggerMax = Math.round(en.staggerMax * 1.35);
+    addText(en.x, en.y - en.r * 2.6, "💫 STAGGER! ELE CAIU!", "#74c0fc");
+    spawnRing(en.x, en.y, en.r * 2.8, "#74c0fc", 5); spawnBurst(en.x, en.y + en.r * 0.5, "#57503f", 20, 210);
+    shakeTimer = Math.max(shakeTimer, 0.4); shakeMag = Math.max(shakeMag, en.isFinal ? 12 : 8);
+    try { sfx.explosion(0.9, panFor(en.x)); sfx.bossRoar(); } catch (e) {}
+  }
+  const phase = en.bossPhase || 1;
+  const speedMult = (phase === 3 ? 1.16 : phase === 2 ? 1.07 : 1) * (en.enraged ? 1.14 : 1);
+  const toPlayer = Math.atan2(player.y - en.y, player.x - en.x);
+  let mvx = 0, mvy = 0;
+  const approachVel = (wantX, wantY, tau) => {
+    const k = 1 - Math.exp(-dt / tau);
+    en.bossVx += (wantX - en.bossVx) * k; en.bossVy += (wantY - en.bossVy) * k;
+    mvx = en.bossVx; mvy = en.bossVy;
+  };
+  if (en.bossState === "phase" || en.bossState === "stagger") {
+    en.stateT -= dt;
+    approachVel(0, 0, 0.16);
+    if (Math.random() < dt * 9 && particles.length < 390) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 1.7, y: en.y - en.r * (0.6 + Math.random() * 0.8), vx: (Math.random() - 0.5) * 30, vy: -24 - Math.random() * 26, life: 0.55, maxLife: 0.55, color: en.bossState === "stagger" ? "#74c0fc" : "#ffa94d", r: 3 });
+    if (en.stateT <= 0) { en.bossState = "stalk"; en.attackCd = Math.max(en.attackCd, 0.55); }
+  } else if (en.bossState === "telegraph") {
+    en.stateT -= dt;
+    // Mira com taxa de giro limitada: desviar no fim da telegrafia funciona
+    if (en.attackKind === "charge" || en.attackKind === "cone" || en.attackKind === "shards" || en.attackKind === "laser") {
+      en.aimAng = bossTurnToward(en.aimAng, toPlayer, dt * (en.isFinal ? 0.85 : 1.1));
+    }
+    en.heading = bossTurnToward(en.heading, en.aimAng, dt * (en.isFinal ? 1.15 : 1.7));
+    approachVel(Math.cos(en.heading) * en.baseSpeed * 0.14, Math.sin(en.heading) * en.baseSpeed * 0.14, 0.22);
+    if (en.stateT <= 0) bossExecuteAttack(en, distP);
+  } else if (en.bossState === "attack") {
+    en.stateT -= dt;
+    if (en.attackKind === "charge") {
+      mvx = en.dashVx; mvy = en.dashVy; en.bossVx = mvx; en.bossVy = mvy;
+      en.heading = Math.atan2(en.dashVy, en.dashVx);
+      if (planetKey === "mars" || planetKey === "frozen") {
+        en.trailT -= dt;
+        if (en.trailT <= 0) { en.trailT = 0.16; if (hazards.length < 72) hazards.push({ x: en.x, y: en.y + en.r * 0.4, r: en.isFinal ? 44 : 34, t: planetKey === "mars" ? 4.5 : 3.2, maxT: planetKey === "mars" ? 4.5 : 3.2, kind: planetKey === "mars" ? "fire" : "frost" }); }
+      }
+      if (en.stateT <= 0) {
+        en.attackStep++;
+        const repeats = planetKey === "verdant" ? (en.isFinal ? (phase >= 2 ? 3 : 2) : (phase >= 2 ? 3 : 2)) : (phase === 3 ? 2 : 1);
+        if (en.attackStep < repeats) {
+          // Investida encadeada: re-telegrafa curto, mirando de novo com giro limitado
+          en.bossState = "telegraph"; en.state = "windup"; en.stateT = Math.max(0.42, 0.52 - phase * 0.04); en.teleDur = en.stateT;
+          en.aimAng = bossTurnToward(en.heading, toPlayer, 1.15);
+          bossTelegraphSound(en, "charge");
+          addText(en.x, en.y - en.r * 2.35, `⚠ INVESTIDA ${en.attackStep + 1}/${repeats}!`, "#ff8787");
+        } else bossRecover(en, 1);
+      }
+    } else if (en.attackKind === "laser") {
+      en.laserAng += en.sweepDir * (1.16 / 1.5) * dt;
+      en.heading = en.laserAng;
+      approachVel(0, 0, 0.2);
+      en.laserHitCd -= dt;
+      // Dano do feixe: distância do jogador ao segmento do laser
+      const lx = Math.cos(en.laserAng), ly = Math.sin(en.laserAng);
+      const relX = player.x - en.x, relY = player.y - en.y;
+      const along = relX * lx + relY * ly;
+      const perp = Math.abs(relX * ly - relY * lx);
+      if (en.laserHitCd <= 0 && along > 0 && along < 640 && perp < 36) {
+        bossDamagePlayer(en, 27); en.laserHitCd = 0.6;
+        addText(player.x, player.y - 36, "⚡ LASER!", "#74c0fc");
+      }
+      if (Math.random() < dt * 22 && particles.length < 400) { const d = 80 + Math.random() * 520; particles.push({ x: en.x + lx * d, y: en.y + ly * d, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, life: 0.35, maxLife: 0.35, color: "#74c0fc", r: 2.4 }); }
+      if (en.stateT <= 0) bossRecover(en, 1.05);
+    } else {
+      approachVel(0, 0, 0.24);
+      if (en.stateT <= 0) bossRecover(en, en.attackKind === "summon" || en.attackKind === "shield" ? 0.8 : 1);
+    }
+  } else if (en.bossState === "recover") {
+    en.stateT -= dt;
+    // Recupera exposto, recuando devagar — a janela de punição do jogador
+    const away = toPlayer + Math.PI;
+    approachVel(Math.cos(away) * en.baseSpeed * 0.20 + Math.cos(toPlayer + Math.PI / 2) * en.baseSpeed * 0.10 * en.orbitDir,
+                Math.sin(away) * en.baseSpeed * 0.20 + Math.sin(toPlayer + Math.PI / 2) * en.baseSpeed * 0.10 * en.orbitDir, 0.3);
+    en.heading = bossTurnToward(en.heading, toPlayer, dt * 0.8);
+    if (en.stateT <= 0) {
+      en.bossState = "stalk";
+      en.attackCd = en.comboQueue.length ? 0.35 : (en.isFinal ? 1.55 : 1.35) * (phase === 3 ? 0.78 : phase === 2 ? 0.9 : 1) * (en.enraged ? 0.85 : 1);
+      if (en.comboQueue.length) en.forceAttack = en.comboQueue.shift();
+    }
+  } else {
+    // RONDAR/ORBITAR: mantém a faixa ideal do planeta, circulando com giro limitado
+    en.bossState = "stalk";
+    en.orbitT -= dt;
+    if (en.orbitT <= 0) { en.orbitDir *= -1; en.orbitT = 2.4 + Math.random() * 2.6; }
+    const wantRange = (planetKey === "future" ? 345 : planetKey === "mars" ? 330 : planetKey === "frozen" ? 300 : 262) + (en.isFinal ? 42 : 0) - (phase === 3 ? 28 : 0);
+    const radial = Math.max(-1, Math.min(1, (distP - wantRange) / 190));
+    let wantX = Math.cos(toPlayer) * radial + Math.cos(toPlayer + Math.PI / 2) * 0.82 * en.orbitDir;
+    let wantY = Math.sin(toPlayer) * radial + Math.sin(toPlayer + Math.PI / 2) * 0.82 * en.orbitDir;
+    if (en.x < 190) wantX += 0.8; if (en.x > ARENA_W - 190) wantX -= 0.8;
+    if (en.y < 190) wantY += 0.8; if (en.y > ARENA_H - 190) wantY -= 0.8;
+    const wl = hyp(wantX, wantY) || 1;
+    const catchUp = distP > 780 ? 1.45 : distP > 560 ? 1.22 : 1;
+    const spd = en.baseSpeed * speedMult * catchUp;
+    en.heading = bossTurnToward(en.heading, Math.atan2(wantY, wantX), dt * (en.isFinal ? 1.15 : 1.7) * speedMult);
+    approachVel(Math.cos(en.heading) * spd, Math.sin(en.heading) * spd, en.isFinal ? 0.42 : 0.30);
+    if (planetKey === "mars") {
+      en.trailT -= dt;
+      if (en.trailT <= 0) { en.trailT = 0.62; if (hazards.length < 72) hazards.push({ x: en.x, y: en.y + en.r * 0.45, r: en.isFinal ? 40 : 31, t: 4.2, maxT: 4.2, kind: "fire" }); }
+    }
+    en.attackCd -= dt;
+    if (en.attackCd <= 0 && distP < 860) bossStartAttack(en, bossChooseAttack(en, distP), distP);
+  }
+  en.faceAng = en.bossState === "attack" && en.attackKind === "charge" ? Math.atan2(en.dashVy, en.dashVx) : en.heading;
+  return { x: mvx, y: mvy };
+}
 function spawnBoss() {
   const def = planet().boss;
   const ang = Math.random() * Math.PI * 2;
   const bx = Math.max(80, Math.min(ARENA_W - 80, player.x + Math.cos(ang) * 380));
   const by = Math.max(80, Math.min(ARENA_H - 80, player.y + Math.sin(ang) * 380));
-  const bossHp = Math.round(1350 * diff().hp * planet().hpMult * def.hpMult); // v0.14: agora ele é o MINI-BOSS — o chefão de verdade é o BOSS FINAL do último ninho
-  enemies.push({ x: bx, y: by, r: 44, hp: bossHp, maxHp: bossHp, speed: Math.round(72 * diff().spd * def.spdMult), type: "boss", brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, spawnCd: 4, trailT: 0, frostCd: 5, novaT: 0, state: "chase", chargeCd: 3.8, windupT: 0, dashT: 0, dashVx: 0, dashVy: 0, enterT: 1.5, enterDur: 1.5 }); // v0.28.0: mini-boss +31% de velocidade sobre a v0.27 (55→72) — dano inalterado · v0.29.2: enterT = emersão de entrada (presença de chefão)
+  const hpInfo = bossHpFor(false); const bossHp = hpInfo.hp; // v0.31.0: HP pelo tempo de luta × DPS da build (não é mais de papel)
+  enemies.push(initBoss({ x: bx, y: by, r: 44, hp: bossHp, maxHp: bossHp, speed: Math.round(80 * diff().spd * def.spdMult), type: "boss", brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, state: "chase", dashVx: 0, dashVy: 0, enterT: 1.5, enterDur: 1.5 }, false));
   bossActive = true; bossSpawned = true;
   if (bossNameEl) bossNameEl.textContent = `${def.icon} ${def.name} · MINI-BOSS`;
   showBossBanner(`⚠ MINI-BOSS — ${def.name}`, planetKey === "mars" ? "O chão treme — o Imperador despertou!" : planetKey === "frozen" ? "A nevasca traz o Monarca!" : "O Rei acordou — e veio cobrar a conta!");
-  announce(`${def.icon} "MINI-BOSS ${def.name} DESPERTOU, Gordinho! Derrube ele e siga pros ninhos — o BOSS FINAL só acorda no último!"`, 7);
+  announce(`${def.icon} "MINI-BOSS ${def.name} DESPERTOU, Gordinho! Ele ronda, telegrafa e ataca — puna o PONTO FRACO brilhante na recuperação e encha o STAGGER pra derrubar ele. ${planetKey === "verdant" ? "Cuidado: investida tripla, cone de ácido e enxame!" : planetKey === "mars" ? "Cuidado: meteoros marcados e anel de fogo com brecha!" : planetKey === "frozen" ? "Cuidado: leque de estilhaços e anel congelante!" : "Cuidado: laser, mísseis marcados e teleporte!"}"`, 8);
   addText(bx, by - 70, `${def.icon} ${def.name} CHEGOU!`, "#ffa8c5");
   shakeTimer = 0.5; shakeMag = 14; sfx.bossRoar(); sfx.explosion(0.8, panFor(bx));
 }
@@ -3511,12 +4198,12 @@ function spawnFinalBoss() {
   const ang = Math.random() * Math.PI * 2;
   const bx = Math.max(170, Math.min(ARENA_W - 170, player.x + Math.cos(ang) * 540));
   const by = Math.max(170, Math.min(ARENA_H - 170, player.y + Math.sin(ang) * 540));
-  const fHp = Math.round(8500 * diff().hp * planet().hpMult * def.hpMult);
-  enemies.push({ x: bx, y: by, r: 118, hp: fHp, maxHp: fHp, speed: Math.round(47 * diff().spd * def.spdMult), type: "boss", isFinal: true, brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, spawnCd: 5, trailT: 0, novaCd: 4, chargeCd: 4, slamCd: 3.5, state: "chase", windupT: 0, dashT: 0, dashVx: 0, dashVy: 0, enterT: 2.3, enterDur: 2.3 }); // v0.28.0: boss final +31% de velocidade sobre a v0.27 (36→47) — dano inalterado · v0.29.2: emersão longa e cerimonial do chefão final
+  const hpInfo = bossHpFor(true); const fHp = hpInfo.hp; // v0.31.0: luta de ~2 minutos contra a build atual
+  enemies.push(initBoss({ x: bx, y: by, r: 118, hp: fHp, maxHp: fHp, speed: Math.round(58 * diff().spd * def.spdMult), type: "boss", isFinal: true, brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, state: "chase", dashVx: 0, dashVy: 0, enterT: 2.3, enterDur: 2.3 }, true));
   finalBossSpawned = true; finalBossActive = true;
   if (bossNameEl) bossNameEl.textContent = `${def.finalIcon} ${def.finalName} — BOSS FINAL`;
   showBossBanner(`${def.finalIcon} ${def.finalName}`, "BOSS FINAL — a fase só termina quando ELE cair. Tempo extra liberado!");
-  announce(`${def.finalIcon} "${def.finalName} emergiu, Gordinho! ${planetKey === "future" ? "Todas as fábricas caíram" : "Todos os ninhos caíram"} — agora é ele ou você. O relógio virou TEMPO EXTRA: sem pressa, mas sem piedade. Cuidado com a investida e o pisão marcado no chão!"`, 9);
+  announce(`${def.finalIcon} "${def.finalName} emergiu, Gordinho! ${planetKey === "future" ? "Todas as fábricas caíram" : "Todos os ninhos caíram"} — agora é ele ou você. TEMPO EXTRA liberado. Ele tem FASES (66%/33%), blindagem fora da janela e PONTO FRACO na recuperação: desvie das telegrafias, puna a janela e encha o STAGGER!"`, 9);
   addText(bx, by - 160, `${def.finalIcon} BOSS FINAL!`, "#ff5252");
   shakeTimer = 0.7; shakeMag = 16; sfx.bossRoar(); sfx.explosion(1.2, panFor(bx));
 }
@@ -4356,7 +5043,13 @@ function beginMission() {
   applyPlanetAmbience();
   if (orientPref !== "auto") applyOrientationPref(true); // v0.14: aplica a orientação salva ao entrar na missão
   // v0.23: dicas contextuais da primeira run (cada uma aparece uma única vez)
-  if (!gamePrefs.tips.joy) showTip("🕹️ Arraste o joystick (canto inferior esquerdo) pra mover — o tiro é automático!", 7000);
+  if (!gamePrefs.tips.controls301) {
+    gamePrefs.tips.controls301 = true; gamePrefs.tips.joy = true; savePrefs();
+    const sideTxt = controlPrefs.side === "right" ? "direito" : "esquerdo";
+    showTip(controlPrefs.mode === "fixed"
+      ? `🕹️ Controles novos! Joystick fixo no canto inferior ${sideTxt} — ajuste modo, lado e sensibilidade nas Opções.`
+      : `🕹️ Controles novos! Toque e arraste em qualquer ponto do lado ${sideTxt}: o joystick nasce no seu polegar e acompanha o dedo.`, 8000);
+  }
   if (!gamePrefs.tips.strat) { gamePrefs.tips.strat = true; savePrefs(); setTimeout(() => { if (started && !gameOver) showTip("💥 Estratagema PRONTO: toque num botão de poder (canto inferior direito) pra disparar o espetáculo!", 6500); }, 8500); }
 }
 document.getElementById("btnBriefGo").addEventListener("click", beginMission);
@@ -4541,7 +5234,7 @@ document.getElementById("btnZoomPerto").addEventListener("click", () => setZoom(
 document.getElementById("btnZoomNormal").addEventListener("click", () => setZoom("normal"));
 document.getElementById("btnZoomLonge").addEventListener("click", () => setZoom("longe"));
 document.getElementById("btnZoomPause").addEventListener("click", cycleZoom);
-document.getElementById("btnZoomHud").addEventListener("click", cycleZoom);
+bindGameTap(document.getElementById("btnZoomHud"), cycleZoom);
 window.addEventListener("keydown", (e) => { if (e.code === "KeyZ" && !e.repeat) cycleZoom(); });
 syncZoomUI();
 
@@ -4576,6 +5269,7 @@ function update(dt) {
   // v0.29.0: sequência de morte — o mundo congela em volta, as partículas assentam
   // e, ao fim da queda (~2,3s), a tela de game over entra.
   if (player && player.dying) {
+    if (joyPointerId !== null) releaseJoystick(true);
     player.deathT = (player.deathT || 0) + dt;
     if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
     if (damageFlash > 0) damageFlash = Math.max(0, damageFlash - dt * 1.1);
@@ -4583,7 +5277,10 @@ function update(dt) {
     if (player.deathT >= 2.3 && !gameOver) { gameOver = true; showGameOver(); }
     return;
   }
-  if (!started || gameOver || pausedForLevel || manualPause || exitOpen || (extraction.completed && !extraction.endless)) return;
+  if (!started || gameOver || pausedForLevel || manualPause || exitOpen || (extraction.completed && !extraction.endless)) {
+    if (joyPointerId !== null) releaseJoystick(true); // pausa/level-up/menu: nada de movimento fantasma
+    return;
+  }
   // v0.14: baús pendentes (mini-boss/elite) abrem assim que o combate respira
   if (pendingChest) { pendingChest = false; openEvoChest(); return; }
   if (pendingCrate) { pendingCrate = false; openCrateChoice(); return; }
@@ -4636,15 +5333,20 @@ function update(dt) {
 
   const spd = ((activeStratKey || shiftDown) ? player.moveSpeed * 0.72 : player.moveSpeed) * (player.slowT > 0 ? 0.55 : 1) * (player.hammerSlowT > 0 ? 0.82 : 1); // v0.13: gelo desacelera · v0.22: peso do Martelo também
   if (player.slowT > 0 && Math.random() < 0.3 && particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 22, y: player.y + (Math.random() - 0.5) * 22, vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 14, life: 0.5, maxLife: 0.5, color: "#a5d8ff", r: 2 });
-  // v0.12: Glaciem Eterna tem chão de gelo — inércia sutil (acelera/desliza de leve, sem perder o controle)
-  if (planet().slippery) {
-    const k = Math.min(1, dt * 5.2);
+  // v0.30.1: aceleração/freada CURTÍSSIMAS (game feel sem patinação):
+  // ~95% da velocidade alvo em 80–115ms. A Glaciem (gelo) usa constantes
+  // bem maiores — continua visivelmente mais escorregadia que o normal.
+  {
+    const slippery = planet().slippery;
+    const tau = slippery ? (mLen > 0.02 ? 0.17 : 0.24) : (mLen > 0.02 ? 0.038 : 0.032);
+    const k = 1 - Math.exp(-dt / tau);
     player.vx += (mx * spd - player.vx) * k;
     player.vy += (my * spd - player.vy) * k;
-  } else { player.vx = mx * spd; player.vy = my * spd; }
+    if (mLen <= 0.02 && hyp(player.vx, player.vy) < 2) { player.vx = 0; player.vy = 0; }
+  }
   player.x = Math.max(player.r + 7, Math.min(ARENA_W - player.r - 7, player.x + player.vx * dt)); // v0.25.0: margem da borda acompanha o corpo 3/4 (o sprite é mais largo que o raio de colisão)
   player.y = Math.max(player.r + 7, Math.min(ARENA_H - player.r - 7, player.y + player.vy * dt));
-  player.moving = mLen > 0.08; if (player.moving) player.walkPhase += dt * 13;
+  player.moving = hyp(player.vx || 0, player.vy || 0) > 20; if (player.moving) player.walkPhase += dt * 13;
   // v0.24.0: virada 3/4 do herói — a MIRA manda no lado (é pra onde ele atira); sem alvo
   // por perto, vale a direção do movimento. Flip animado + blend de corrida p/ o bob
   // entrar/sair sem tranco, e pouso (squash) ao parar de correr.
@@ -4658,7 +5360,7 @@ function update(dt) {
     if (muzzleFlash > 0) player._fireA = 1; else player._fireA = Math.max(0, player._fireA - dt * 9);
     let faceAng = player.aimAngle;
     const nearTarget = enemies.some(e => hyp(e.x - player.x, e.y - player.y) < 470);
-    if (player.moving && !nearTarget) faceAng = Math.atan2(my, mx);
+    if (player.moving && mLen > 0.08 && !nearTarget) faceAng = Math.atan2(my, mx);
     // v0.24.1: derrapagem — trocou o lado do alvo de repente: o corpo segura a
     // direção antiga por um instante (inclinação no desenho) e os pés levantam poeira
     const tgt = faceTargetFromAng(player, faceAng);
@@ -4677,17 +5379,29 @@ function update(dt) {
     player._wasMoving = player.moving;
     if (player._landT > 0) player._landT -= dt;
   }
-  if (player.moving) {
+  if (player.moving && mLen > 0.08) {
     dustTimer -= dt;
     // v0.24.0: poeira nos PÉS (y+15, onde o sprite 3/4 pisa), soprada p/ trás do passo
     if (dustTimer <= 0) { dustTimer = 0.07; if (particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 12 - mx * 6, y: player.y + 15, vx: -mx * 26 + (Math.random() - 0.5) * 14, vy: -4 + (Math.random() - 0.5) * 8, life: 0.5, maxLife: 0.5, color: "#57503f", r: 3.5, smoke: true }); }
   }
 
   // v0.22: o zoom desliza até o alvo (~300ms) e a câmera enquadra a área de mundo visível
+  // v0.30.1: lookahead leve — a câmera antecipa um pouco na direção da
+  // velocidade (suavizado, proporcional à tela), mostrando mais do caminho.
   zoomScale += (zoomTargetScale() - zoomScale) * Math.min(1, dt * 7);
   const camVW = viewWorldW(), camVH = viewWorldH();
-  const targetCamX = Math.max(0, Math.min(Math.max(0, ARENA_W - camVW), player.x - camVW / 2));
-  const targetCamY = Math.max(0, Math.min(Math.max(0, ARENA_H - camVH), player.y - camVH / 2));
+  {
+    const leadMax = Math.min(64, camVW * 0.055);
+    const vLen = hyp(player.vx || 0, player.vy || 0);
+    const leadMag = vLen > 1 ? Math.min(leadMax, vLen * 0.16) : 0;
+    const leadTX = vLen > 1 ? (player.vx / vLen) * leadMag : 0;
+    const leadTY = vLen > 1 ? (player.vy / vLen) * leadMag : 0;
+    const lk = 1 - Math.exp(-dt / 0.18);
+    camLeadX += (leadTX - camLeadX) * lk;
+    camLeadY += (leadTY - camLeadY) * lk;
+  }
+  const targetCamX = Math.max(0, Math.min(Math.max(0, ARENA_W - camVW), player.x + camLeadX - camVW / 2));
+  const targetCamY = Math.max(0, Math.min(Math.max(0, ARENA_H - camVH), player.y + camLeadY - camVH / 2));
   camera.x += (targetCamX - camera.x) * Math.min(1, dt * 8);
   camera.y += (targetCamY - camera.y) * Math.min(1, dt * 8);
 
@@ -4755,7 +5469,7 @@ function update(dt) {
         const en = enemies[j];
         if (en.type === "digger" && en.state === "burrow") continue;
         if (hyp(dx - en.x, dy - en.y) <= en.r * 1.4 + 6) { // v0.25.0: drone encosta no corpo desenhado, não só no centro
-          const droneDmg = 58 * teslaBonus * dt; en.hp -= droneDmg; en.hitFlash = 0.06; en.lastHitBy = "drones"; if (weaponStats && weaponStats.drones) weaponStats.drones.dmg += droneDmg;
+          const droneDmg = damageEnemy(en, 58 * teslaBonus * dt, "drones"); en.hitFlash = 0.06; en.lastHitBy = "drones"; if (weaponStats && weaponStats.drones) weaponStats.drones.dmg += droneDmg;
           if (Math.random() < dt * 9 && particles.length < 400) particles.push({ x: en.x + (Math.random() - 0.5) * 10, y: en.y - 4, vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 90, life: 0.22, maxLife: 0.22, color: "#74c0fc", r: 1.6 + (player.weapons.tesla.lvl || 0) * 0.3 }); // v0.29.2: o corte do drone solta faísca azul (maior com o nível do Tesla, que alimenta os drones)
           if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
         }
@@ -4857,8 +5571,8 @@ function update(dt) {
         used.add(bestIdx);
         arcs.push({ x1: curr.x, y1: curr.y, x2: bestEn.x, y2: bestEn.y, life: 0.16, lvl: w.tesla.lvl });
         if (c < 3) impactFx(bestEn.x, bestEn.y, w.tesla.lvl, "#74c0fc"); // v0.29.2: cada salto do Tesla estoura faíscas que crescem com o nível
-        const teslaDmg = w.tesla.dmg * player.weaponDmgMult * tagMult("tesla");
-        bestEn.hp -= teslaDmg; bestEn.hitFlash = 0.09; addDmg(bestEn.x, bestEn.y - bestEn.r, teslaDmg);
+        const teslaDmg = damageEnemy(bestEn, w.tesla.dmg * player.weaponDmgMult * tagMult("tesla"), "tesla");
+        bestEn.hitFlash = 0.09; addDmg(bestEn.x, bestEn.y - bestEn.r, teslaDmg);
         bestEn.slowT = Math.max(bestEn.slowT || 0, w.tesla.slowDur || 0.9); // Tesla desacelera (mod Nv3/assinatura alongam)
         bestEn.lastHitBy = "tesla"; if (weaponStats) weaponStats.tesla.dmg += teslaDmg;
         curr = bestEn;
@@ -4935,10 +5649,10 @@ function update(dt) {
           let diffAng = Math.abs(Math.atan2(dy, dx) - ang);
           if (diffAng > Math.PI) diffAng = Math.PI * 2 - diffAng;
           if (w.okylih.evolved || diffAng <= 1.15) {
-            const hitDmg = w.okylih.evolved ? dmg * 1.2 : dmg;
-            en.hp -= hitDmg; en.hitFlash = 0.12; addDmg(en.x, en.y - en.r, hitDmg);
+            const hitDmg = damageEnemy(en, w.okylih.evolved ? dmg * 1.2 : dmg, "okylih");
+            en.hitFlash = 0.12; addDmg(en.x, en.y - en.r, hitDmg);
             en.lastHitBy = "okylih"; if (weaponStats) weaponStats.okylih.dmg += hitDmg;
-            if (d > 0.001) { en.kx += (dx / d) * w.okylih.knockback; en.ky += (dy / d) * w.okylih.knockback; }
+            if (d > 0.001) { const kbF = en.type === "boss" ? (en.isFinal ? 0.06 : 0.14) : 1; en.kx += (dx / d) * w.okylih.knockback * kbF; en.ky += (dy / d) * w.okylih.knockback * kbF; }
             if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
           }
         }
@@ -4973,8 +5687,8 @@ function update(dt) {
           if (d > flameFx.range + en.r) continue;
           let da = Math.abs(Math.atan2(dy, dx) - fang); if (da > Math.PI) da = Math.PI * 2 - da;
           if (da > wi.cone + Math.atan2(en.r, Math.max(40, d))) continue;
-          const dd = tickDmg * critMult("incinerator");
-          en.hp -= dd; en.hitFlash = Math.max(en.hitFlash, 0.05);
+          const dd = damageEnemy(en, tickDmg * critMult("incinerator"), "incinerator");
+          en.hitFlash = Math.max(en.hitFlash, 0.05);
           en.burnT = Math.max(en.burnT || 0, wi.burnDur || 2); en.burnDps = Math.max(en.burnDps || 0, burn); en.burnSrc = "incinerator";
           en.lastHitBy = "incinerator"; if (weaponStats) weaponStats.incinerator.dmg += dd;
           if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
@@ -5017,13 +5731,13 @@ function update(dt) {
           const tickDmg = ws.dmg * (0.55 + 1.5 * ws.ramp) * (ws.evolved ? 1.25 : 1) * player.weaponDmgMult * tagMult("sickle") * critMult("sickle");
           if (nests.indexOf(bt) >= 0) damageNest(bt, tickDmg, false);
           else {
-            bt.hp -= tickDmg; bt.hitFlash = Math.max(bt.hitFlash, 0.05); bt.lastHitBy = "sickle";
-            if (weaponStats) weaponStats.sickle.dmg += tickDmg;
-            if (ws.ramp > 0.75) addDmg(bt.x, bt.y - bt.r, tickDmg * 4);
+            const sickleEff = damageEnemy(bt, tickDmg, "sickle"); bt.hitFlash = Math.max(bt.hitFlash, 0.05); bt.lastHitBy = "sickle";
+            if (weaponStats) weaponStats.sickle.dmg += sickleEff;
+            if (ws.ramp > 0.75) addDmg(bt.x, bt.y - bt.r, sickleEff * 4);
             if (ws.splitBeam) {
               let nb = null, nd = 200;
               for (const o of enemies) { if (o !== bt && !(o.type === "digger" && o.state === "burrow")) { const d = hyp(o.x - bt.x, o.y - bt.y); if (d < nd) { nd = d; nb = o; } } }
-              if (nb) { beamFx.sx = nb.x; beamFx.sy = nb.y; nb.hp -= tickDmg * 0.5; nb.hitFlash = Math.max(nb.hitFlash, 0.05); nb.lastHitBy = "sickle"; if (weaponStats) weaponStats.sickle.dmg += tickDmg * 0.5; if (nb.hp <= 0) { registerKill(nb); rmFast(enemies, enemies.indexOf(nb)); } }
+              if (nb) { beamFx.sx = nb.x; beamFx.sy = nb.y; const splitEff = damageEnemy(nb, tickDmg * 0.5, "sickle"); nb.hitFlash = Math.max(nb.hitFlash, 0.05); nb.lastHitBy = "sickle"; if (weaponStats) weaponStats.sickle.dmg += splitEff; if (nb.hp <= 0) { registerKill(nb); rmFast(enemies, enemies.indexOf(nb)); } }
             }
             if (bt.hp <= 0 && enemies.indexOf(bt) >= 0) { registerKill(bt); rmFast(enemies, enemies.indexOf(bt)); }
           }
@@ -5216,9 +5930,9 @@ function update(dt) {
         // v0.22.1: SNIPER — bônus de +50% contra alvos grandes (elites, brutos e bosses): o papel anti-alvo grande do Liberator
         if (b.kind === "snp" && (en.elite || en.type === "boss" || en.type === "brute" || en.type === "lavabrute" || en.type === "glacier")) effDmg *= 1.5 + (player.weapons.liberator.bigBonus || 0);
         if (!b.turret && b.kind !== "jokerm" && typeof critMult === "function") { const _cm = critMult(b.weapon); if (_cm > 1) { effDmg *= _cm; addText(en.x, en.y - en.r - 14, "CRÍTICO!", "#ffd60a"); } }
-        en.hp -= effDmg; en.hitFlash = 0.09; remove = true; sfx.hit(panFor(en.x)); impactFx(b.x, b.y, b.lvl || 1, b.kind === "snp" ? "#67e8f9" : b.kind === "jokerm" ? "#ff4d6d" : b.kind === "pellet" ? "#ffb35c" : "#ffd43b"); addDmg(en.x, en.y - en.r, effDmg);
+        effDmg = damageEnemy(en, effDmg, b.weapon); en.hitFlash = 0.09; remove = true; sfx.hit(panFor(en.x)); impactFx(b.x, b.y, b.lvl || 1, b.kind === "snp" ? "#67e8f9" : b.kind === "jokerm" ? "#ff4d6d" : b.kind === "pellet" ? "#ffb35c" : "#ffd43b"); addDmg(en.x, en.y - en.r, effDmg);
         if (b.weapon) { en.lastHitBy = b.weapon; if (weaponStats && weaponStats[b.weapon]) weaponStats[b.weapon].dmg += effDmg; }
-        if (b.kb) { const len = hyp(b.vx, b.vy) || 1; en.kx += (b.vx / len) * b.kb; en.ky += (b.vy / len) * b.kb; }
+        if (b.kb) { const len = hyp(b.vx, b.vy) || 1; const kbF = en.type === "boss" ? (en.isFinal ? 0.06 : 0.14) : 1; en.kx += (b.vx / len) * b.kb * kbF; en.ky += (b.vy / len) * b.kb * kbF; }
         if (b.kind === "pellet" && (player.weapons.breaker.evolved || player.weapons.breaker.ignite)) { en.burnT = 2.5; en.burnDps = Math.max(en.burnDps || 0, (player.weapons.breaker.evolved ? 16 : 9) * player.weaponDmgMult); en.burnSrc = "breaker"; } // Breaker Incendiária / assinatura Nv6
         if (en.hp <= 0) { registerKill(en); rmFast(enemies, enemies.indexOf(en)); }
         if (b.pierce) {
@@ -5255,7 +5969,8 @@ function update(dt) {
     const s = spitBalls[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt;
     if (hyp(s.x - player.x, s.y - player.y) <= player.r + 6) {
       // v0.13: cada cuspe com seu efeito — ácido dói, brasa incendeia o chão, gelo desacelera
-      if (s.kind === "frost") { damagePlayer(Math.round(8 * enemyDmgMult()), false); player.slowT = Math.max(player.slowT, 1.7); sfx.freeze(); spawnBurst(s.x, s.y, "#a5d8ff", 7, 95); addText(player.x, player.y - 32, "❄ LENTO!", "#a5d8ff"); }
+      if (s.boss && s.dmg) { bossDamagePlayer(s.boss, s.dmg); if (s.kind === "frost") { player.slowT = Math.max(player.slowT, 1.6); sfx.freeze(); addText(player.x, player.y - 32, "❄ LENTO!", "#a5d8ff"); } spawnBurst(s.x, s.y, s.kind === "frost" ? "#a5d8ff" : "#69db7c", 7, 95); }
+      else if (s.kind === "frost") { damagePlayer(Math.round(8 * enemyDmgMult()), false); player.slowT = Math.max(player.slowT, 1.7); sfx.freeze(); spawnBurst(s.x, s.y, "#a5d8ff", 7, 95); addText(player.x, player.y - 32, "❄ LENTO!", "#a5d8ff"); }
       else if (s.kind === "ember") { damagePlayer(Math.round(12 * enemyDmgMult()), false); hazards.push({ x: s.x, y: s.y, r: 27, t: 2.4, maxT: 2.4, kind: "fire" }); spawnBurst(s.x, s.y, "#ffa94d", 6, 90); }
       else { damagePlayer(Math.round(12 * enemyDmgMult()), false); spawnBurst(s.x, s.y, "#69db7c", 5, 80); }
       rmFast(spitBalls, i); continue;
@@ -5285,7 +6000,7 @@ function update(dt) {
     }
     if (en.type !== "boss") for (const mt of mapTurrets) { if (mt.state === "active") { const dT = hyp(mt.x - en.x, mt.y - en.y); if (dT < 300 && dT < distP) { aimX = mt.x; aimY = mt.y; break; } } }
     const ang = Math.atan2(aimY - en.y, aimX - en.x);
-    en.faceAng = ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge") || (en.type === "boss" && en.state === "dash")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
+    en.faceAng = en.type === "boss" ? (en.heading !== undefined ? en.heading : ang) : ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
     stepFlip(en, en.faceAng, dt, en.type === "boss" ? 7 : 12); // v0.24.0: espelhamento animado 3/4 (boss vira devagar, com peso)
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
@@ -5339,74 +6054,10 @@ function update(dt) {
         if (en.windupT <= 0) { en.state = "dash"; en.dashT = 0.42; en.dashVx = Math.cos(ang) * 430 * enemySpdMult(); en.dashVy = Math.sin(ang) * 430 * enemySpdMult(); }
       } else if (en.chargeCd <= 0 && distP < 260 && distP > 60) { en.state = "windup"; en.windupT = 0.38; mvx = 0; mvy = 0; }
     } else if (en.type === "boss") {
-      // v0.29.2: ENTRADA DE CHEFÃO — ele EMERGE do chão (poeira subindo, sem
-      // andar nem atacar) e a emersão termina num IMPACTO de pouso com anel de
-      // choque, poeira e tremor: a arena inteira percebe que o ápice chegou.
-      if (en.enterT > 0) {
-        en.enterT -= dt;
-        if (Math.random() < dt * 12 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 2.2, y: en.y + en.r * 0.6, vx: (Math.random() - 0.5) * 26, vy: -18 - Math.random() * 22, life: 0.6, maxLife: 0.6, color: "#57503f", r: 5, smoke: true });
-        if (en.enterT <= 0) {
-          shakeTimer = Math.max(shakeTimer, en.isFinal ? 0.6 : 0.38); shakeMag = Math.max(shakeMag, en.isFinal ? 16 : 11);
-          spawnRing(en.x, en.y, en.r * (en.isFinal ? 3.6 : 2.7), "#ffd60a", 4);
-          spawnBurst(en.x, en.y + en.r * 0.5, "#57503f", en.isFinal ? 22 : 14, 190);
-          addDecal(en.x, en.y, en.r * 1.15, "rgba(15,15,18,0.5)");
-          try { sfx.explosion(en.isFinal ? 1.1 : 0.8, panFor(en.x)); sfx.bossRoar(); } catch (e) {}
-        }
-      }
-      if (!finalBossActive) {
-        en.spawnCd -= dt;
-        if (en.spawnCd <= 0) { en.spawnCd = Math.max(3.2, 6.5 / (diff().spawn * planet().spawnMult)); const brood = (diffKey === "normal" ? 2 : 3) + (en.isFinal && en.hp <= en.maxHp * 0.6 ? 1 : 0); const roles = planet().boss.brood; for (let i = 0; i < brood; i++) spawnEnemyAt(en.x + (Math.random() - 0.5) * 80, en.y + (Math.random() - 0.5) * 80, roles[Math.floor(Math.random() * roles.length)]); }
-      }
-      if (en.isFinal) {
-        // v0.14: FASES do BOSS FINAL — F1 (100-60%): investidas · F2 (60-30%): + nova de projéteis e pisão · F3 (<30%): ENFURECIDO, tudo combinado e mais rápido
-        const bPhase = en.hp > en.maxHp * 0.6 ? 1 : en.hp > en.maxHp * 0.3 ? 2 : 3;
-        if (bPhase === 3 && !en.enraged) {
-          en.enraged = true; en.speed = Math.round(en.speed * 1.35);
-          showBossBanner("🔥 ENFURECIDO!", `${planet().boss.finalName} perdeu o controle — segure firme!`);
-          announce(`🔥 "${planet().boss.finalName} ENFURECEU (menos de 30% de vida)! Mais rápido, padrões combinados — mas ele está no fim!"`, 6);
-          sfx.bossRoar(); shakeTimer = Math.max(shakeTimer, 0.4); shakeMag = Math.max(shakeMag, 12);
-        }
-        if (bPhase >= 2) {
-          en.novaCd -= dt;
-          if (en.novaCd <= 0) {
-            en.novaCd = bPhase === 3 ? 3.8 : 5; // v0.25.0: nova mais frequente
-            const nk = planetKey === "mars" ? "ember" : planetKey === "frozen" ? "frost" : "acid";
-            const nProj = bPhase === 3 ? 16 : 12;
-            for (let i = 0; i < nProj; i++) { const na = (i / nProj) * Math.PI * 2 + en.phase; spitBalls.push({ x: en.x, y: en.y, vx: Math.cos(na) * 250, vy: Math.sin(na) * 250, life: 1.6, kind: nk }); }
-            sfx.spit(panFor(en.x)); spawnRing(en.x, en.y, en.r * 1.7, "#ff922b", 3);
-          }
-          // pisão em área: marca o chão na posição do jogador — sair do círculo é questão de reflexo
-          en.slamCd -= dt;
-          if (en.slamCd <= 0 && distP < 215) { en.slamCd = bPhase === 3 ? 3.4 : 4.2; bossSlams.push({ x: player.x, y: player.y, r: 150, t: 0.9 }); sfx.deny(); }
-        }
-        // investida telegrafada: para, mira (linha vermelha na tela) e dispara pra cima do jogador — a janela de punição é logo depois dela
-        if (en.state === "windup") { en.windupT -= dt; mvx = 0; mvy = 0; if (en.windupT <= 0) { en.state = "dash"; en.dashT = 0.55; sfx.dig(panFor(en.x)); const dl2 = hyp(en.dashVx, en.dashVy) || 1; spawnBurst(en.x - (en.dashVx / dl2) * en.r * 0.6, en.y + en.r * 0.55, "#57503f", 14, 170); shakeTimer = Math.max(shakeTimer, 0.15); shakeMag = Math.max(shakeMag, 5); } } // v0.29.2: a investida PARTE levantando poeira — arranque de chefão
-        else if (en.state === "dash") { en.dashT -= dt; mvx = en.dashVx; mvy = en.dashVy; if (en.dashT <= 0) { en.state = "chase"; en.chargeCd = bPhase === 3 ? 2.1 : bPhase === 2 ? 2.8 : 3.6; } } // v0.28.0: menos respiro entre investidas
-        else { en.chargeCd -= dt; if (en.chargeCd <= 0 && distP > 190 && distP < 680) { en.state = "windup"; en.windupT = 0.62; const ca = Math.atan2(player.y - en.y, player.x - en.x); en.dashVx = Math.cos(ca) * 680 * enemySpdMult(); en.dashVy = Math.sin(ca) * 680 * enemySpdMult(); } } // v0.28.0: investida +30% (525→680), telegrafia mantida (0,62s + linha + "!")
-      }
-      if (!en.isFinal) {
-        // v0.14: mini-boss com padrão simples telegrafado — investida avisada, em ritmo mais lento
-        // v0.25.0: mini-boss AGRESSIVO — investida mais rápida e frequente, e ENRAGE leve abaixo de 30% de HP
-        if (!en.enraged && en.hp <= en.maxHp * 0.3) {
-          en.enraged = true; en.speed = Math.round(en.speed * 1.25);
-          addText(en.x, en.y - en.r * 2.2, "🔥 ENFURECIDO!", "#ff8787"); spawnRing(en.x, en.y, en.r * 2.4, "#ff5252", 3); sfx.bossRoar();
-          announce('🔥 "O mini-boss ENFURECEU (menos de 30% de vida) — mais rápido e investindo sem parar!"', 4.5);
-        }
-        if (en.state === "windup") { en.windupT -= dt; mvx = 0; mvy = 0; if (en.windupT <= 0) { en.state = "dash"; en.dashT = 0.5; sfx.dig(panFor(en.x)); const dl3 = hyp(en.dashVx, en.dashVy) || 1; spawnBurst(en.x - (en.dashVx / dl3) * en.r * 0.6, en.y + en.r * 0.55, "#57503f", 10, 150); shakeTimer = Math.max(shakeTimer, 0.12); shakeMag = Math.max(shakeMag, 4); } } // v0.29.2: arranque com poeira também no mini-boss
-        else if (en.state === "dash") { en.dashT -= dt; mvx = en.dashVx; mvy = en.dashVy; if (en.dashT <= 0) { en.state = "chase"; en.chargeCd = en.enraged ? 2.9 : 4.4; } } // v0.28.0: respiro menor entre investidas do mini-boss
-        else { en.chargeCd = (typeof en.chargeCd === "number" ? en.chargeCd : 6) - dt; if (en.chargeCd <= 0 && distP > 170 && distP < 580) { en.state = "windup"; en.windupT = 0.7; const ca = Math.atan2(player.y - en.y, player.x - en.x); const dsp = (en.enraged ? 640 : 580) * enemySpdMult(); en.dashVx = Math.cos(ca) * dsp; en.dashVy = Math.sin(ca) * dsp; } } // v0.28.0: investida do mini-boss +30% (445/490→580/640)
-      }
-      // v0.13: identidade do boss por planeta — Imperador Rubro pisa em fogo; Monarca Glacial solta nova de gelo telegrafada
-      if (planetKey === "mars") { en.trailT -= dt; if (en.trailT <= 0) { en.trailT = 0.55; if (hazards.length < 60) hazards.push({ x: en.x, y: en.y, r: 30, t: 3, maxT: 3, kind: "fire" }); } }
-      if (planetKey === "frozen" && !en.isFinal) {
-        if (en.novaT > 0) {
-          en.novaT -= dt;
-          if (en.novaT <= 0) {
-            spawnRing(en.x, en.y, 168, "#a5d8ff", 4); sfx.freeze(); spawnBurst(en.x, en.y, "#a5d8ff", 14, 200);
-            if (hyp(player.x - en.x, player.y - en.y) <= 168) { player.slowT = Math.max(player.slowT, 2.3); damagePlayer(9, false); addText(player.x, player.y - 36, "❄ NOVA GLACIAL!", "#a5d8ff"); }
-          }
-        } else { en.frostCd -= dt; if (en.frostCd <= 0 && distP < 250) { en.frostCd = 5.5; en.novaT = 0.75; } }
-      }
+      // v0.31.0: máquina de estados do chefão (rondar → telegrafar → atacar →
+      // recuperar exposto, fases/stagger/enrage e identidade por planeta)
+      const bv = updateBoss(en, dt, distP);
+      mvx = bv.x; mvy = bv.y;
     }
     if (en.type === "boss" && en.enterT > 0) { mvx = 0; mvy = 0; } // v0.29.2: emergindo, o chefão é uma estátua — a presença é o ataque
     if (en.slowT > 0) en.slowT -= dt;
@@ -5442,8 +6093,14 @@ function update(dt) {
       }
     }
     if (en.type !== "looter" && !(en.type === "digger" && en.state === "burrow") && hyp(en.x - player.x, en.y - player.y) <= en.r * 1.4 + player.r) { // v0.25.0: contato casa com o corpo 3/4 (era en.r — o inseto sobrepunha o herói sem dar dano)
-      const dmg = en.isFinal ? 46 : en.type === "boss" ? 30 : en.type === "lavabrute" ? 26 : en.type === "glacier" ? 24 : en.type === "brute" ? 22 : (en.type === "runner" && en.state === "dash") ? 18 : (en.type === "digger" && en.state === "charge") ? 16 : en.type === "skater" ? 12 : 13;
-      damagePlayer(Math.round(dmg * enemyDmgMult()), false);
+      if (en.type === "boss") {
+        // Contato justo: investida telegrafada dói mais; janela fraca quase não pune quem entra pra bater
+        const base = en.state === "dash" ? (en.isFinal ? 40 : 30) : bossWeak(en) ? (en.isFinal ? 12 : 9) : (en.isFinal ? 26 : 18);
+        bossDamagePlayer(en, base);
+      } else {
+        const dmg = en.type === "lavabrute" ? 26 : en.type === "glacier" ? 24 : en.type === "brute" ? 22 : (en.type === "runner" && en.state === "dash") ? 18 : (en.type === "digger" && en.state === "charge") ? 16 : en.type === "skater" ? 12 : 13;
+        damagePlayer(Math.round(dmg * enemyDmgMult()), false);
+      }
     }
     // v0.14: insetos em contato mastigam a torreta (ativando ou ativa) até destruí-la
     for (const mt of mapTurrets) if ((mt.state === "active" || mt.state === "charging") && hyp(en.x - mt.x, en.y - mt.y) <= en.r * 1.3 + mt.r + 2) damageTurret(mt, 26 * dt); // v0.25.0: mastigar a torreta pede contato com o corpo desenhado
@@ -5451,11 +6108,14 @@ function update(dt) {
 
   // v0.14: inseto dourado que escapou some do mapa; queimadura da Breaker Incendiária consome os insetos
   for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].escaped) { addText(enemies[i].x, enemies[i].y - 20, "✨ fugiu...", "#ffd60a"); rmFast(enemies, i); }
+  // v0.31.0: varredura de mortos — nenhum caminho de dano (bônus de míssil,
+  // queimadura, fissura) deixa inimigo/chefão com HP ≤ 0 andando pela arena
+  for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].hp <= 0) { registerKill(enemies[i]); rmFast(enemies, i); }
   for (let i = enemies.length - 1; i >= 0; i--) {
     const en = enemies[i];
     if (en.burnT > 0) {
-      en.burnT -= dt; en.hp -= (en.burnDps || 0) * dt; en.lastHitBy = en.burnSrc || "breaker";
-      if (weaponStats && weaponStats[en.lastHitBy]) weaponStats[en.lastHitBy].dmg += (en.burnDps || 0) * dt;
+      en.burnT -= dt; const burnEff = damageEnemy(en, (en.burnDps || 0) * dt, en.burnSrc || "breaker"); en.lastHitBy = en.burnSrc || "breaker";
+      if (weaponStats && weaponStats[en.lastHitBy]) weaponStats[en.lastHitBy].dmg += burnEff;
       if (Math.random() < 0.3 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r, y: en.y - 4, vx: 0, vy: -32, life: 0.35, maxLife: 0.35, color: "#ff922b", r: 2.4 });
       if (en.hp <= 0) { registerKill(en); rmFast(enemies, i); }
     }
@@ -5474,21 +6134,40 @@ function update(dt) {
     const hz = hazards[i]; hz.t -= dt;
     if (hz.t <= 0) { rm(hazards, i); continue; }
     if (hz.kind === "fire" && hyp(player.x - hz.x, player.y - hz.y) <= hz.r + player.r - 6) damagePlayer(7, false); // invuln do jogador dosifica o dano contínuo
-    if (hz.kind === "fissure") for (let j = enemies.length - 1; j >= 0; j--) { const en = enemies[j]; if (hyp(en.x - hz.x, en.y - hz.y) <= hz.r + en.r) { en.hp -= 30 * dt; en.lastHitBy = "okylih"; if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); } } }
+    if (hz.kind === "frost" && hyp(player.x - hz.x, player.y - hz.y) <= hz.r + player.r - 6) { player.slowT = Math.max(player.slowT, 1.1); damagePlayer(5, false); }
+    if (hz.kind === "fissure") for (let j = enemies.length - 1; j >= 0; j--) { const en = enemies[j]; if (hyp(en.x - hz.x, en.y - hz.y) <= hz.r + en.r) { damageEnemy(en, 30 * dt, "okylih"); en.lastHitBy = "okylih"; if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); } } }
   }
   for (const pb of pendingBlasts) aoeDamage(pb.x, pb.y, pb.r, pb.dmg, pb.source);
   pendingBlasts.length = 0;
 
-  // v0.14: pisões do BOSS FINAL — o círculo fecha e o chão explode
+  // v0.31.0: marcas telegrafadas do chefão — pisão, meteoro, míssil,
+  // anel com brecha e destino de teleporte resolvem quando o círculo fecha
   for (let i = bossSlams.length - 1; i >= 0; i--) {
     const s = bossSlams[i]; s.t -= dt;
-    if (s.t <= 0) {
-      spawnRing(s.x, s.y, s.r, "#ff5252", 4); spawnBurst(s.x, s.y, "#ff922b", 16, 220); spawnSmoke(s.x, s.y, 5, s.r * 0.6);
-      sfx.explosion(0.85, panFor(s.x)); shakeTimer = Math.max(shakeTimer, 0.3); shakeMag = Math.max(shakeMag, 10);
+    if (s.t > 0) continue;
+    const distS = hyp(player.x - s.x, player.y - s.y);
+    if (s.kind === "teleport") {
+      spawnRing(s.x, s.y, s.r, "#74c0fc", 3);
+    } else if (s.kind === "ring" || s.kind === "frostRing") {
+      const inRing = distS >= (s.innerR || 0) && distS <= s.r;
+      const inGap = bossAngDiff(Math.atan2(player.y - s.y, player.x - s.x), s.gapAng || 0) <= (s.gapHalf || 0);
+      spawnRing(s.x, s.y, s.r, s.kind === "ring" ? "#ff922b" : "#a5d8ff", 6);
+      spawnBurst(s.x, s.y, s.kind === "ring" ? "#ff922b" : "#a5d8ff", 22, 280);
+      if (s.kind === "ring") { sfx.explosion(0.8, panFor(s.x)); shakeTimer = Math.max(shakeTimer, 0.25); shakeMag = Math.max(shakeMag, 8); }
+      else sfx.freeze();
+      if (inRing && !inGap) {
+        bossDamagePlayer(s.boss, s.dmg || 24);
+        if (s.kind === "frostRing") { player.slowT = Math.max(player.slowT, 2.1); addText(player.x, player.y - 36, "❄ CONGELANTE!", "#a5d8ff"); }
+      } else if (inRing && inGap) addText(player.x, player.y - 36, "✅ PELA BRECHA!", "#69db7c");
+    } else {
+      const col = s.kind === "missile" ? "#74c0fc" : s.kind === "meteor" ? "#ff922b" : "#ff5252";
+      spawnRing(s.x, s.y, s.r, col, 4); spawnBurst(s.x, s.y, col, 16, 220); spawnSmoke(s.x, s.y, 5, s.r * 0.6);
+      sfx.explosion(s.kind === "slam" ? 0.85 : 0.7, panFor(s.x)); shakeTimer = Math.max(shakeTimer, 0.3); shakeMag = Math.max(shakeMag, 10);
       addDecal(s.x, s.y, s.r * 0.55, "rgba(20,20,24,0.5)");
-      if (hyp(player.x - s.x, player.y - s.y) <= s.r) damagePlayer(Math.round(38 * enemyDmgMult()), false);
-      rm(bossSlams, i);
+      if (distS <= s.r) bossDamagePlayer(s.boss, s.dmg || 30);
+      if (s.leaveHazard && hazards.length < 72) hazards.push({ x: s.x, y: s.y, r: 54, t: 5, maxT: 5, kind: s.leaveHazard });
     }
+    rm(bossSlams, i);
   }
 }
 
@@ -5847,6 +6526,95 @@ function drawSkater(en) {
   }
 }
 
+// v0.31.0: telegrafias direcionais + overlays de leitura do chefão
+function drawBossTelegraphs(en) {
+  if (en.enterT > 0) return;
+  ctx.save(); ctx.translate(en.x, en.y);
+  const pulse = 0.5 + 0.5 * Math.sin(fxTime * 18);
+  if (en.bossState === "telegraph" && (en.attackKind === "cone" || en.attackKind === "shards")) {
+    const range = en.attackKind === "cone" ? 450 : 525, half = en.attackKind === "cone" ? 0.42 : 0.48;
+    ctx.fillStyle = en.attackKind === "cone" ? `rgba(105,219,124,${0.13 + 0.10 * pulse})` : `rgba(116,192,252,${0.13 + 0.10 * pulse})`;
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.25);
+    ctx.arc(0, -en.r * 0.25, range, en.aimAng - half, en.aimAng + half); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = en.attackKind === "cone" ? "#69db7c" : "#74c0fc"; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  if (en.attackKind === "laser" && en.bossState === "telegraph") {
+    // setor da varredura + linha fina de mira: dá pra sair do arco antes do feixe
+    const a0 = en.aimAng - en.sweepDir * 0.58, a1 = en.aimAng + en.sweepDir * 0.58;
+    ctx.fillStyle = `rgba(116,192,252,${0.08 + 0.07 * pulse})`;
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.4);
+    ctx.arc(0, -en.r * 0.4, 640, Math.min(a0, a1), Math.max(a0, a1)); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = `rgba(255,82,82,${0.65 + 0.3 * pulse})`; ctx.lineWidth = 2.5; ctx.setLineDash([12, 9]);
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.4); ctx.lineTo(Math.cos(a0) * 640, -en.r * 0.4 + Math.sin(a0) * 640); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (en.attackKind === "laser" && en.bossState === "attack") {
+    const ex = Math.cos(en.laserAng) * 640, ey = -en.r * 0.4 + Math.sin(en.laserAng) * 640;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(116,192,252,0.34)"; ctx.lineWidth = 34;
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.4); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.strokeStyle = "rgba(208,235,255,0.92)"; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.4); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(0, -en.r * 0.4); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.lineCap = "butt";
+    ctx.globalCompositeOperation = "lighter"; drawGlow(ex, ey, 90, 0.35); ctx.globalCompositeOperation = "source-over";
+  }
+  if (en.bossState === "telegraph" && (en.attackKind === "summon" || en.attackKind === "shield" || en.attackKind === "meteors" || en.attackKind === "missiles")) {
+    ctx.strokeStyle = `rgba(255,135,135,${0.55 + 0.35 * pulse})`; ctx.lineWidth = 3; ctx.setLineDash([16, 11]); ctx.lineDashOffset = -fxTime * 46;
+    ctx.beginPath(); ctx.arc(0, -en.r * 0.35, en.r * (1.85 + 0.10 * pulse), 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+function drawBossOverlays(en) {
+  if (en.enterT > 0) return;
+  ctx.save(); ctx.translate(en.x, en.y);
+  const phase = en.bossPhase || 1;
+  // Aura de fase: laranja na 2, vermelha na final/enrage — leitura instantânea
+  if (phase >= 2 || en.enraged) {
+    ctx.strokeStyle = en.enraged || phase === 3 ? `rgba(255,82,82,${0.55 + 0.25 * Math.sin(fxTime * 7)})` : `rgba(255,169,77,${0.5 + 0.22 * Math.sin(fxTime * 5)})`;
+    ctx.lineWidth = en.isFinal ? 4 : 3; ctx.setLineDash([22, 14]); ctx.lineDashOffset = fxTime * 34;
+    ctx.beginPath(); ctx.ellipse(0, en.r * 0.35, en.r * 1.95, en.r * 1.25, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (en.bossState === "phase") {
+    const k = 1 - Math.max(0, en.stateT) / 1.55;
+    ctx.strokeStyle = `rgba(255,169,77,${0.85 * (1 - k)})`; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(0, -en.r * 0.3, en.r * (1.4 + 2.6 * k), 0, Math.PI * 2); ctx.stroke();
+  }
+  // Escudo da Neo-Cidadela + fios até os drones que o sustentam
+  if (en.shieldActive) {
+    ctx.strokeStyle = `rgba(116,192,252,${0.65 + 0.25 * Math.sin(fxTime * 8)})`; ctx.lineWidth = 3.5; ctx.setLineDash([18, 10]); ctx.lineDashOffset = -fxTime * 52;
+    ctx.beginPath(); ctx.arc(0, -en.r * 0.45, en.r * 2.05, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(116,192,252,0.07)"; ctx.beginPath(); ctx.arc(0, -en.r * 0.45, en.r * 2.05, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(116,192,252,0.55)"; ctx.lineWidth = 2;
+    for (const o of enemies) if (o.bossShieldDrone && o.shieldOwner === en) {
+      ctx.beginPath(); ctx.moveTo(0, -en.r * 0.45); ctx.lineTo(o.x - en.x, o.y - en.y); ctx.stroke();
+    }
+    ctx.font = "800 14px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#74c0fc";
+    ctx.fillText(`🛡 ESCUDO · ${en.shieldDrones || 0} DRONE${(en.shieldDrones || 0) === 1 ? "" : "S"}`, 0, -en.r * 2.85);
+  }
+  // PONTO FRACO: núcleo brilhante pulsante na recuperação/stagger
+  if (bossWeak(en)) {
+    const cx = Math.cos(en.heading || 0) * en.r * 0.38, cy = -en.r * 1.08;
+    const pulse = 0.5 + 0.5 * Math.sin(fxTime * 11);
+    ctx.globalCompositeOperation = "lighter"; drawGlow(cx, cy, en.r * (1.25 + 0.35 * pulse), 0.55); ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#fff3bf"; ctx.beginPath(); ctx.arc(cx, cy, en.r * (0.30 + 0.07 * pulse), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffd43b"; ctx.beginPath(); ctx.arc(cx, cy, en.r * 0.20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#ffd60a"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(cx, cy, en.r * (0.52 + 0.10 * pulse), fxTime * 2.4, fxTime * 2.4 + Math.PI * 1.55); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, en.r * (0.52 + 0.10 * pulse), fxTime * 2.4 + Math.PI, fxTime * 2.4 + Math.PI * 2.55); ctx.stroke();
+    ctx.font = "800 14px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#ffd43b";
+    ctx.fillText("🎯 PONTO FRACO", cx, cy - en.r * 0.78);
+  }
+  if (en.bossState === "stagger") {
+    ctx.font = `${en.isFinal ? 30 : 22}px system-ui, sans-serif`; ctx.textAlign = "center";
+    for (let i = 0; i < 3; i++) {
+      const a = fxTime * 3.4 + i * Math.PI * 2 / 3;
+      ctx.fillText("💫", Math.cos(a) * en.r * 0.95, -en.r * 2.35 + Math.sin(a) * en.r * 0.22);
+    }
+  }
+  ctx.restore();
+}
+
 function drawBoss(en) {
   const flash = en.hitFlash > 0;
   if (spriteReady("boss") || animReady("boss") || epicReady(en)) { // v0.24.1: quadros do boss bastam (o sprite único nem existe no pacote)
@@ -5869,20 +6637,13 @@ function drawBoss(en) {
     const bBobY = -Math.abs(Math.sin(en.phase * 0.5)) * (en.isFinal ? 3.6 : 2.8) + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
     drawGroundShadow(0, bGroundY, en.r * 4.9 * (0.45 + 0.55 * eEase), -bBobY, 0.5);
     const breathe = Math.sin(fxTime * 1.7) * 0.014;
-    const bTilt = Math.sin(en.phase * 0.5) * 0.014 + rock + (winding ? -0.09 : dashing ? 0.13 : 0) * flipB;
-    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe - Math.abs(Math.sin(en.phase * 0.5)) * 0.012) * (winding ? 0.93 : dashing ? 0.97 : 1) * (0.72 + 0.28 * eEase), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1), flash });
+    const bTilt = Math.sin(en.phase * 0.5) * 0.014 + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB;
+    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe - Math.abs(Math.sin(en.phase * 0.5)) * 0.012) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1), flash });
     // v0.13: aura do boss por planeta + telegrafia da nova glacial do Monarca
     ctx.globalCompositeOperation = "lighter";
     if (planetKey === "mars") drawGlow(0, 0, en.r * 6.4, 0.15 + 0.05 * Math.sin(fxTime * 4));
     else if (planetKey === "frozen") drawGlow(0, 0, en.r * 6.4, 0.12 + 0.05 * Math.sin(fxTime * 3));
     ctx.globalCompositeOperation = "source-over";
-    if (en.novaT > 0) {
-      const nk = 1 - en.novaT / 0.75;
-      ctx.fillStyle = `rgba(165,216,255,${0.05 + 0.05 * Math.sin(fxTime * 14)})`;
-      ctx.beginPath(); ctx.arc(0, 0, 168, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#a5d8ff"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(0, 0, 168 * (0.25 + 0.75 * nk), 0, Math.PI * 2); ctx.stroke();
-    }
     ctx.restore(); return;
   }
   ctx.save(); ctx.translate(en.x, en.y);
@@ -5941,6 +6702,7 @@ function drawRobot(en) {
   const drew = drawSprite34(spr, en.x, groundY, w, { flip, bobY, tilt, flash: en.hitFlash > 0 });
   if (!drew) { ctx.save(); ctx.translate(en.x, en.y); ctx.fillStyle = en.hitFlash > 0 ? "#ffffff" : "#3b4a5a"; ctx.fillRect(-en.r, -en.r, en.r * 2, en.r * 2); ctx.restore(); }
   if (en.elite) { ctx.save(); ctx.strokeStyle = "rgba(255,214,10,0.85)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(en.x, en.y - 4, en.r + 8, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  if (en.bossShieldDrone) { ctx.save(); ctx.strokeStyle = `rgba(116,192,252,${0.7 + 0.25 * Math.sin(fxTime * 9)})`; ctx.lineWidth = 2.6; ctx.setLineDash([8, 6]); ctx.lineDashOffset = -fxTime * 40; ctx.beginPath(); ctx.arc(en.x, en.y - 8, en.r + 13, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.font = "800 13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#74c0fc"; ctx.fillText("🛡", en.x, en.y - en.r * 2.75); ctx.restore(); }
   if (en.maxHp >= 60 && en.hp < en.maxHp) { const bw = 42, pct = Math.max(0, en.hp / en.maxHp); ctx.save(); ctx.fillStyle = "rgba(0,0,0,0.7)"; ctx.fillRect(en.x - bw / 2, en.y - en.r * 2.2, bw, 5); ctx.fillStyle = "#22d3ee"; ctx.fillRect(en.x - bw / 2 + 1, en.y - en.r * 2.2 + 1, (bw - 2) * pct, 3); ctx.restore(); }
 }
 
@@ -5984,7 +6746,7 @@ function drawBug(en) {
       if (en.state === "windup") {
         // v0.29.2: telegrafia DRAMÁTICA — a faixa pulsa e engrossa, ganha núcleo
         // claro e o "!" cresce no ritmo do pulso: impossível não ler o perigo
-        const wa = Math.atan2(en.dashVy, en.dashVx);
+        const wa = en.aimAng !== undefined ? en.aimAng : Math.atan2(en.dashVy, en.dashVx);
         const pulse = 0.5 + 0.5 * Math.sin(fxTime * 26);
         ctx.strokeStyle = `rgba(255,82,82,${0.30 + 0.30 * pulse})`; ctx.lineWidth = en.r * (1.0 + 0.18 * pulse); ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(wa) * 440, Math.sin(wa) * 440); ctx.stroke();
@@ -5997,7 +6759,7 @@ function drawBug(en) {
     if (!en.isFinal && en.state === "windup") {
       // v0.29.2: mini-boss com a MESMA telegrafia dramática do final (pulso + núcleo + "!" crescente)
       ctx.save(); ctx.translate(en.x, en.y);
-      const wa = Math.atan2(en.dashVy, en.dashVx);
+      const wa = en.aimAng !== undefined ? en.aimAng : Math.atan2(en.dashVy, en.dashVx);
       const pulse = 0.5 + 0.5 * Math.sin(fxTime * 26);
       ctx.strokeStyle = `rgba(255,82,82,${0.30 + 0.30 * pulse})`; ctx.lineWidth = en.r * (0.95 + 0.18 * pulse); ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(wa) * 300, Math.sin(wa) * 300); ctx.stroke();
@@ -6006,7 +6768,9 @@ function drawBug(en) {
       ctx.fillStyle = "#ff5252"; ctx.font = `bold ${Math.round(20 + 5 * pulse)}px Rajdhani, system-ui`; ctx.textAlign = "center"; ctx.fillText("!", 0, -en.r * 3.95);
       ctx.restore();
     }
-    drawBoss(en); return;
+    drawBossTelegraphs(en);
+    drawBoss(en);
+    drawBossOverlays(en); return;
   }
   const flash = en.hitFlash > 0, brute = en.brute;
   const sprName = brute ? "brute" : "bug";
@@ -6423,6 +7187,13 @@ function draw() {
   for (const d of decals) { if (!onScreen(d.x, d.y, d.r + 40)) continue; ctx.fillStyle = d.color; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
   // v0.13: poças de fogo (Bruto de Lava, Cuspidor de Brasas, Imperador Rubro) — brilho tremulante, some no fim da vida
   for (const hz of hazards) {
+    if (hz.kind === "frost") {
+      const fadeF = Math.min(1, hz.t / 0.6);
+      ctx.fillStyle = `rgba(116,192,252,${0.20 * fadeF})`; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(165,216,255,${0.65 * fadeF})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = `rgba(224,251,255,${0.55 * fadeF})`; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r * 0.32, 0, Math.PI * 2); ctx.fill();
+      continue;
+    }
     if (hz.kind !== "fire") continue;
     const fade = Math.min(1, hz.t / 0.6);
     const fl = 0.78 + 0.22 * Math.sin(fxTime * 11 + hz.x * 0.7);
@@ -6431,12 +7202,35 @@ function draw() {
     ctx.fillStyle = `rgba(255,240,190,${0.5 * fade})`;
     ctx.beginPath(); ctx.arc(hz.x + Math.sin(fxTime * 7 + hz.y) * 3, hz.y, hz.r * 0.3 * fl, 0, Math.PI * 2); ctx.fill();
   }
-  // v0.14: pisão do BOSS FINAL telegrafado — círculo vermelho que fecha antes de explodir
+  // v0.31.0: telegrafias no chão — círculo que fecha, anel com BRECHA verde,
+  // meteoro/míssil com ícone e destino de teleporte em ciano
   for (const s of bossSlams) {
-    const k = Math.max(0, 1 - s.t / 0.9);
-    ctx.fillStyle = `rgba(255,60,60,${0.08 + 0.13 * k})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#ff5252"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,200,200,0.85)"; ctx.beginPath(); ctx.arc(s.x, s.y, Math.max(4, s.r * k), 0, Math.PI * 2); ctx.stroke();
+    const k = Math.max(0, Math.min(1, 1 - s.t / (s.maxT || 0.9)));
+    if (s.kind === "ring" || s.kind === "frostRing") {
+      const col = s.kind === "ring" ? "255,146,43" : "116,192,252";
+      ctx.fillStyle = `rgba(${col},${0.10 + 0.14 * k})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.arc(s.x, s.y, s.innerR || 0, 0, Math.PI * 2, true); ctx.fill();
+      ctx.strokeStyle = s.kind === "ring" ? "#ff922b" : "#74c0fc"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.innerR || 0, 0, Math.PI * 2); ctx.stroke();
+      // brecha segura em verde
+      ctx.strokeStyle = "#69db7c"; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(s.x, s.y, ((s.innerR || 0) + s.r) / 2, (s.gapAng || 0) - (s.gapHalf || 0), (s.gapAng || 0) + (s.gapHalf || 0)); ctx.stroke();
+      ctx.lineCap = "butt";
+      const gx = s.x + Math.cos(s.gapAng || 0) * ((s.innerR || 0) + s.r) / 2, gy = s.y + Math.sin(s.gapAng || 0) * ((s.innerR || 0) + s.r) / 2;
+      ctx.font = "800 15px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#69db7c";
+      ctx.fillText("BRECHA", gx, gy - 8);
+      continue;
+    }
+    const col = s.kind === "teleport" ? "#74c0fc" : s.kind === "missile" ? "#ffa94d" : s.kind === "meteor" ? "#ff922b" : "#ff5252";
+    ctx.fillStyle = s.kind === "teleport" ? `rgba(116,192,252,${0.08 + 0.12 * k})` : `rgba(255,60,60,${0.08 + 0.13 * k})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.beginPath(); ctx.arc(s.x, s.y, Math.max(4, s.r * k), 0, Math.PI * 2); ctx.stroke();
+    if (s.kind === "meteor" || s.kind === "missile" || s.kind === "teleport") {
+      ctx.font = "800 17px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = col;
+      ctx.fillText(s.kind === "meteor" ? "☄" : s.kind === "missile" ? "🚀" : "⚠", s.x, s.y - s.r * 0.55);
+    }
   }
   for (const sup of supplies) drawSupply(sup);
   for (const nest of nests) drawNest(nest);
@@ -6985,10 +7779,17 @@ function draw() {
   const boss = enemies.find(e => e.isFinal) || enemies.find(e => e.type === "boss"); // v0.14: o BOSS FINAL tem prioridade na barra
   if (boss) {
     bossBarEl.classList.add("show");
+    bossBarEl.classList.toggle("weak", bossWeak(boss));
+    bossBarEl.classList.toggle("enraged", !!boss.enraged);
     bossFillEl.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
+    if (bossStaggerFillEl) bossStaggerFillEl.style.width = `${Math.max(0, Math.min(100, (boss.stagger / Math.max(1, boss.staggerMax)) * 100))}%`;
+    if (bossStaggerLabelEl) {
+      const sLabel = boss.bossState === "stagger" ? "💫 STAGGER — ELE CAIU!" : boss.shieldActive ? `🛡 ESCUDO · ${boss.shieldDrones || 0} DRONES` : bossWeak(boss) ? "🎯 PONTO FRACO EXPOSTO" : `STAGGER · ${planet().name.toUpperCase()}`;
+      if (bossStaggerLabelEl.textContent !== sLabel) bossStaggerLabelEl.textContent = sLabel;
+    }
     if (bossNameEl) {
       const def = planet().boss;
-      const bTitle = boss.isFinal ? `${def.finalIcon} ${def.finalName} — BOSS FINAL` : `${def.icon} ${def.name} · MINI-BOSS`;
+      const bTitle = `${boss.isFinal ? def.finalIcon : def.icon} ${boss.isFinal ? def.finalName : def.name} · FASE ${boss.bossPhase || 1}${boss.enraged ? " 🔥" : ""}`;
       if (bossNameEl.textContent !== bTitle) bossNameEl.textContent = bTitle;
     }
   } else bossBarEl.classList.remove("show");
@@ -7055,8 +7856,41 @@ function dbgTick(now) {
   dbgEl.style.display = "block"; dbgN++;
   if (now - dbgT >= 500) { dbgEl.textContent = `${Math.round(dbgN * 1000 / (now - dbgT))} FPS · inim ${enemies ? enemies.length : 0} · tiros ${bullets ? bullets.length : 0} · part ${particles ? particles.length : 0}`; dbgN = 0; dbgT = now; }
 }
+// v0.31.0: hook de teste dos chefões — SÓ com ?debug no endereço, sem UI/cheat visível
+if (/[?&]debug\b/.test(location.search)) {
+  window.__ghBossTest = {
+    version: VERSION,
+    setPlanet: (k) => { planetKey = k; },
+    setDiff: (k) => { diffKey = k; },
+    setDepth: (n) => { campaignDepth = n; },
+    spawnMini: () => { spawnBoss(); return window.__ghBossTest.snapshot(); },
+    spawnFinal: () => { spawnFinalBoss(); return window.__ghBossTest.snapshot(); },
+    boss: () => enemies.find(e => e.isFinal) || enemies.find(e => e.type === "boss") || null,
+    estimateDps: () => Math.round(estimateBuildDps()),
+    hpFor: (isFinal) => bossHpFor(!!isFinal),
+    damage: (amount) => { const b = window.__ghBossTest.boss(); return b ? damageEnemy(b, amount, "carbine") : 0; },
+    setHpFrac: (f) => { const b = window.__ghBossTest.boss(); if (b) b.hp = Math.max(1, b.maxHp * f); },
+    forceAttack: (kind) => { const b = window.__ghBossTest.boss(); if (b) { b.enterT = 0; b.bossState = "stalk"; b.attackCd = 0; b.forceAttack = kind; b.attackCds = {}; } },
+    placePlayer: (dx, dy) => { const b = window.__ghBossTest.boss(); if (b) { player.x = Math.max(40, Math.min(ARENA_W - 40, b.x + dx)); player.y = Math.max(40, Math.min(ARENA_H - 40, b.y + dy)); } },
+    clearAdds: () => { const b = window.__ghBossTest.boss(); enemies = enemies.filter(e => e === b || e.bossShieldDrone); },
+    spawnAdds: (n) => { const roles = ["bug", "runner", "brute", "spitter"]; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = 260 + Math.random() * 420; spawnEnemyAt(Math.max(30, Math.min(ARENA_W - 30, player.x + Math.cos(a) * d)), Math.max(30, Math.min(ARENA_H - 30, player.y + Math.sin(a) * d)), roles[i % roles.length], true); } return enemies.length; },
+    resume: () => { pausedForLevel = false; manualPause = false; if (player) { player.xp = 0; player.xpNext = 999999; } },
+    step: (seconds, dt) => { const stepDt = dt || 0.05; for (let t = 0; t < seconds; t += stepDt) update(stepDt); return window.__ghBossTest.snapshot(); },
+    snapshot: () => {
+      const b = window.__ghBossTest.boss();
+      return {
+        planet: planetKey, diff: diffKey, depth: campaignDepth, started, gameOver, pausedForLevel, manualPause,
+        playerHp: Math.round(player.hp), playerMaxHp: player.maxHp,
+        enemies: enemies.length, marks: bossSlams.map(m => m.kind), hazards: hazards.length, spit: spitBalls.length,
+        boss: b ? { isFinal: !!b.isFinal, hp: Math.round(b.hp), maxHp: b.maxHp, phase: b.bossPhase, state: b.bossState, attack: b.attackKind, stagger: Math.round(b.stagger), staggerMax: b.staggerMax, shield: !!b.shieldActive, shieldDrones: b.shieldDrones || 0, enraged: !!b.enraged, weak: bossWeak(b), dmgMult: bossDamageMult(b), x: Math.round(b.x), y: Math.round(b.y) } : null
+      };
+    },
+    get player() { return player; },
+    get enemies() { return enemies; }
+  };
+}
 // ============================================================
-// v0.29.0: GAMEPAD (PC) — analógico esquerdo move (zona morta 0,22),
+// v0.29.0: GAMEPAD (PC) — analógico esquerdo move (v0.30.1: zona morta 12% + curva suave),
 // Start pausa, A confirma, B volta, Y/X/LB/RB = estratagemas e o
 // direcional/analógico navegam menus e cartas de level-up.
 // Sem travar em reconexão: a cada quadro procuramos o primeiro
@@ -7066,7 +7900,7 @@ const padVec = { x: 0, y: 0 };
 const padState = { connected: false, prev: {}, focusIdx: -1, focusEl: null, navT: 0 };
 function syncPadIndicator() { const el = document.getElementById("padIndicator"); if (el) el.classList.toggle("show", !!padState.connected); }
 window.addEventListener("gamepadconnected", () => { padState.connected = true; syncPadIndicator(); try { if (typeof announce === "function") announce('🎮 "Controle conectado! Analógico move · Start pausa · A confirma · Y/X/LB/RB disparam estratagemas."', 4.5); } catch (e) {} });
-window.addEventListener("gamepaddisconnected", () => { padState.connected = false; padVec.x = 0; padVec.y = 0; padState.prev = {}; syncPadIndicator(); });
+window.addEventListener("gamepaddisconnected", () => { padState.connected = false; padVec.x = 0; padVec.y = 0; padCurveState.engaged = false; padState.prev = {}; syncPadIndicator(); });
 function padBtn(gp, i) { return !!(gp && gp.buttons && gp.buttons[i] && gp.buttons[i].pressed); }
 function padPressed(gp, i) { const now = padBtn(gp, i); const was = !!padState.prev[i]; padState.prev[i] = now; return now && !was; }
 function padFocusable() {
@@ -7083,13 +7917,15 @@ function padSetFocus(list, idx) {
 function pollGamepad(now) {
   let gp = null;
   try { const gps = navigator.getGamepads ? navigator.getGamepads() : []; for (const g of gps) { if (g && g.connected) { gp = g; break; } } } catch (e) {}
-  if (!gp) { if (padState.connected) { padState.connected = false; padVec.x = 0; padVec.y = 0; padState.prev = {}; syncPadIndicator(); } return; }
+  if (!gp) { if (padState.connected) { padState.connected = false; padVec.x = 0; padVec.y = 0; padCurveState.engaged = false; padState.prev = {}; syncPadIndicator(); } return; }
   if (!padState.connected) { padState.connected = true; syncPadIndicator(); }
-  // analógico esquerdo com zona morta radial
+  // v0.30.1: analógico esquerdo com a MESMA zona morta radial normalizada
+  // (12% + histerese) e curva suave do joystick virtual.
   let ax = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0, ay = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
   const mag = Math.hypot(ax, ay);
-  if (mag < 0.22) { ax = 0; ay = 0; }
-  else { const sc = Math.min(1, (mag - 0.22) / 0.78) / mag; ax *= sc * Math.min(mag, 1); ay *= sc * Math.min(mag, 1); const l2 = Math.hypot(ax, ay); if (l2 > 1) { ax /= l2; ay /= l2; } }
+  const shaped = shapedMagnitude(Math.min(mag, 1), padCurveState);
+  if (shaped > 0 && mag > 0) { ax = (ax / mag) * shaped; ay = (ay / mag) * shaped; }
+  else { ax = 0; ay = 0; }
   // D-pad também move
   if (padBtn(gp, 14)) ax = -1; if (padBtn(gp, 15)) ax = 1;
   if (padBtn(gp, 12)) ay = -1; if (padBtn(gp, 13)) ay = 1;
@@ -7108,8 +7944,8 @@ function pollGamepad(now) {
       if (padState.focusIdx < 0 || !list.includes(padState.focusEl)) padSetFocus(list, 0);
       if (now - padState.navT > 210) {
         let dir = 0;
-        if (padBtn(gp, 13) || ay > 0.55) dir = 1; else if (padBtn(gp, 12) || ay < -0.55) dir = -1;
-        else if (padBtn(gp, 15) || ax > 0.55) dir = 1; else if (padBtn(gp, 14) || ax < -0.55) dir = -1;
+        if (padBtn(gp, 13) || ay > 0.45) dir = 1; else if (padBtn(gp, 12) || ay < -0.45) dir = -1;
+        else if (padBtn(gp, 15) || ax > 0.45) dir = 1; else if (padBtn(gp, 14) || ax < -0.45) dir = -1;
         if (dir !== 0) { padState.navT = now; padSetFocus(list, padState.focusIdx + dir); }
       }
       if (padPressed(gp, 0) && padState.focusEl) { try { padState.focusEl.click(); } catch (e) {} } // A
