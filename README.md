@@ -56,3 +56,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - **v0.31.0 — Controles & Chefões:** joystick flutuante com follow e opções; mini-boss e boss final com fases, telegrafias, ponto fraco, stagger e identidade por planeta.
 - v0.32.0 — O Novo Soldado: mapa expandido, apresentação PC, animação do Martelo, inimigos vivos, soldado com capa, extração com risco, relíquias, Ascensão e Códex & Feitos.
 - v0.32.3 — Caixas & Altar: base otimizada v0.32.2, telas cerimoniais das caixas raras, altar/cristais em sprite épico, capa removida.
+- v0.32.4 — Fluidez & Rank: extracao compacta, animacoes fluidas, bugs mobile, boss final metade da vida, rank pronto no cliente.

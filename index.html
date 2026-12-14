@@ -3,22 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.32.3 — Caixas &amp; Altar</title>
+  <title>Helldiver Survivor v0.32.4 — Fluidez &amp; Rank</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
+      width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none;
       background: #04050a; color: #f2f0e2;
       font-family: "Rajdhani", system-ui, -apple-system, sans-serif;
-      touch-action: manipulation; user-select: none;
+      touch-action: manipulation;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     }
-    /* v0.21.3-fix: o bloqueio total de gestos fica restrito à área de jogo;
-       menus roláveis precisam receber o arrastar do dedo (pan-y) */
-    .canvas-wrap, .canvas-wrap canvas, .controls, .joy-zone { touch-action: none; }
-    button { touch-action: manipulation; }
+    /* v0.32.4: gameplay blindada contra seleção de texto/callout no arrasto mobile.
+       Menus e overlays roláveis continuam recebendo pan-y; só campos de texto
+       (apelido do rank) recuperam seleção e callout normais. */
+    .canvas-wrap, .canvas-wrap canvas, .controls, .joy-zone, .joy-capture,
+    .strat-controls, .strat-btn, .mini-hud, .mini-pause, .mini-zoom,
+    .boss-bar, .relic-hud, .minimap, .tip-bubble, .risk-box, .risk-btns button {
+      touch-action: none;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+    img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    button { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea, select, [contenteditable="true"] {
+      -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; touch-action: manipulation;
+    }
+    .overlay { touch-action: pan-y; }
     .app { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
     .topbar {
       display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: space-between;
@@ -611,19 +623,98 @@
     .relic-chip { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 19px;
       background: rgba(24,14,38,0.88); border: 1.5px solid rgba(229,153,247,0.75); border-radius: 8px;
       box-shadow: 0 0 12px rgba(177,63,224,0.45); }
-    .risk-box { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      width: min(560px, calc(100% - 24px)); z-index: 11; display: none;
-      background: rgba(10,12,6,0.94); border: 2px solid rgba(255,146,43,0.8); border-radius: 10px; padding: 12px 14px;
-      box-shadow: 0 10px 34px rgba(0,0,0,0.65), 0 0 22px rgba(255,146,43,0.25); text-align: center; }
-    .risk-box.show { display: block; animation: riskIn .25s ease; }
-    @keyframes riskIn { from { opacity: 0; transform: translateX(-50%) translateY(16px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
-    .risk-text { font-size: 14.5px; line-height: 1.45; color: #f2f0e2; margin-bottom: 10px; }
+    /* v0.32.4: extração com risco COMPACTA — faixa fina no topo, abaixo do
+       mini-HUD, sem cobrir o centro da luta nem roubar o arrasto do joystick.
+       O contêiner não captura toque; só os dois botões capturam. */
+    .risk-box { position: absolute; left: 50%; transform: translateX(-50%); top: 66px;
+      width: min(540px, calc(100% - 20px)); z-index: 11; display: none; align-items: center; gap: 8px;
+      background: rgba(10,12,6,0.92); border: 1.5px solid rgba(255,146,43,0.85); border-radius: 999px; padding: 6px 7px 6px 14px;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.6), 0 0 18px rgba(255,146,43,0.22); pointer-events: none; }
+    .risk-box.show { display: flex; animation: riskIn .22s ease; }
+    .risk-box.holding { width: min(430px, calc(100% - 20px)); border-color: rgba(255,169,77,0.65); }
+    @keyframes riskIn { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    .risk-text { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #f2f0e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .risk-text b { color: #ffa94d; }
-    .risk-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .risk-btns button { flex: 1 1 200px; padding: 12px 10px; font-family: inherit; font-size: 15px; font-weight: 700;
-      border-radius: 6px; cursor: pointer; letter-spacing: .4px; }
-    #btnRiskHold { background: linear-gradient(180deg,#e8590c,#b33c02); color: #fff; border: 2px solid #ffa94d; }
-    #btnRiskNow { background: linear-gradient(180deg,#2b8a3e,#1e5c2a); color: #eaffea; border: 2px solid #51cf66; }
+    .risk-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+    .risk-btns button { min-height: 40px; padding: 7px 12px; font-family: inherit; font-size: 13.5px; font-weight: 800;
+      border-radius: 999px; cursor: pointer; letter-spacing: .3px; pointer-events: auto; white-space: nowrap; }
+    #btnRiskHold { background: linear-gradient(180deg,#e8590c,#b33c02); color: #fff; border: 1.5px solid #ffa94d; }
+    #btnRiskNow { background: linear-gradient(180deg,#2b8a3e,#1e5c2a); color: #eaffea; border: 1.5px solid #51cf66; }
+    .risk-box.holding #btnRiskHold { display: none; }
+    @media (max-width: 640px) {
+      .risk-box { top: 76px; width: calc(100% - 14px); gap: 6px; padding: 5px 6px 5px 11px; }
+      .risk-box.holding { width: min(390px, calc(100% - 14px)); }
+      .risk-text { font-size: 12.5px; }
+      .risk-btns button { min-height: 38px; padding: 6px 9px; font-size: 12.5px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      .risk-box { top: 50px; width: min(560px, calc(100% - 190px)); }
+      .risk-box.holding { width: min(430px, calc(100% - 190px)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .risk-box.show { animation: none; } }
+    /* v0.32.4: barra do boss em paisagem baixa fica colada no topo, compacta,
+       abaixo do mini-HUD e longe do centro da luta/botões. Esta regra vem depois
+       do top:118px do retrato de propósito (era ele que vazava pra paisagem). */
+    @media (orientation: landscape) and (max-height: 700px) {
+      body.hud-min .boss-bar { top: 54px; right: 10px; width: min(500px, 58vw); }
+      .boss-name { font-size: 11px; margin-bottom: 2px; }
+      .boss-track { height: 10px; }
+      .boss-stagger { height: 4px; margin-top: 2px; }
+      .boss-stagger-label { font-size: 8.5px; margin-top: 0; }
+    }
+    @media (orientation: landscape) and (max-height: 430px) {
+      body.hud-min .boss-bar { top: 50px; width: min(460px, 56vw); }
+    }
+    /* v0.32.4: RANK (cliente pronto; online só liga com URL/chave no topo do script) */
+    #viewRank { max-width: 560px; }
+    .rank-status { width: 100%; background: rgba(13,14,7,0.92); border: 1px solid rgba(255,214,10,0.4); border-radius: 8px;
+      padding: 9px 12px; font-size: 13px; line-height: 1.45; color: #dfe5cf; text-align: left; }
+    .rank-status b { color: #ffd60a; }
+    .rank-submit { width: min(560px, 100%); background: rgba(13,18,10,0.95); border: 1.5px solid rgba(81,207,102,0.65);
+      border-radius: 10px; padding: 10px 12px; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .rank-submit:empty { display: none; }
+    .rank-submit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .rank-submit-title { font-size: 14px; font-weight: 800; letter-spacing: .8px; color: #8ce99a; text-transform: uppercase; }
+    .rank-score { font-size: 24px; font-weight: 800; color: #ffd60a; line-height: 1; white-space: nowrap; }
+    .rank-score small { font-size: 11px; color: #b9bfa4; letter-spacing: 1px; }
+    .rank-submit-meta { font-size: 12.5px; line-height: 1.45; color: #ccd2ba; margin-top: 4px; }
+    .rank-form { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+    .rank-nick { flex: 1 1 170px; min-width: 0; min-height: 44px; padding: 9px 11px; border-radius: 6px;
+      border: 1.5px solid rgba(255,214,10,0.55); background: #090b06; color: #fff8db;
+      font-family: inherit; font-size: 16px; font-weight: 700; outline: none; }
+    .rank-nick:focus { border-color: #ffd60a; box-shadow: 0 0 0 3px rgba(255,214,10,0.18); }
+    .rank-send { flex: 0 1 auto; min-height: 44px; padding: 9px 15px; border-radius: 6px; border: 1px solid #ffe45e;
+      background: #ffd60a; color: #0a0a05; font-family: inherit; font-size: 14px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .6px; cursor: pointer; }
+    .rank-send:disabled { opacity: .55; cursor: default; }
+    .rank-discard { margin-top: 7px; padding: 4px 2px; border: 0; background: none; color: #9aa383;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .rank-msg { margin-top: 7px; font-size: 12.5px; line-height: 1.4; color: #a5d8ff; }
+    .rank-msg.err { color: #ffa8a8; } .rank-msg.ok { color: #8ce99a; }
+    .rank-filters { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .rank-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; }
+    .rank-tab { min-height: 42px; padding: 8px 6px; border-radius: 6px; border: 1px solid rgba(255,214,10,0.4);
+      background: #101108; color: #ccd2ba; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .rank-tab.active { background: #ffd60a; color: #0a0a05; border-color: #ffe45e; }
+    .rank-filter-row { display: flex; gap: 7px; width: 100%; flex-wrap: wrap; }
+    .rank-select { flex: 1 1 150px; min-height: 42px; padding: 8px 10px; border-radius: 6px;
+      border: 1px solid rgba(255,214,10,0.45); background: #101108; color: #f2f0e2;
+      font-family: inherit; font-size: 14px; font-weight: 700; }
+    .rank-refresh { flex: 0 0 auto; min-height: 42px; padding: 8px 13px; border-radius: 6px;
+      border: 1px solid rgba(116,192,252,0.65); background: #0a1622; color: #a5d8ff;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .rank-list { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .rank-row { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; gap: 9px; align-items: center;
+      background: rgba(13,14,7,0.92); border: 1px solid rgba(255,214,10,0.28); border-radius: 8px; padding: 8px 10px; text-align: left; }
+    .rank-row.me { border-color: #51cf66; box-shadow: inset 0 0 18px rgba(81,207,102,0.10); }
+    .rank-pos { font-size: 18px; font-weight: 800; color: #ffd60a; text-align: center; }
+    .rank-who { min-width: 0; }
+    .rank-name { font-size: 15px; font-weight: 800; color: #f2f0e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-detail { font-size: 11.5px; line-height: 1.35; color: #aab39a; }
+    .rank-points { font-size: 17px; font-weight: 800; color: #ffe45e; text-align: right; white-space: nowrap; }
+    .rank-points small { display: block; font-size: 9.5px; color: #9aa383; letter-spacing: 1px; }
+    .rank-empty { width: 100%; padding: 16px 12px; border: 1px dashed rgba(255,214,10,0.4); border-radius: 8px;
+      color: #ccd2ba; font-size: 13.5px; line-height: 1.5; background: rgba(13,14,7,0.75); }
     .codex-sec { width: 100%; max-width: 560px; text-align: left; font-weight: 700; letter-spacing: 1px; color: #ffd60a;
       margin: 16px 0 8px; font-size: 15px; }
     .codex-grid { width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
@@ -769,7 +860,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.32.3</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.32.4</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -786,9 +877,10 @@
         <button class="secondary-btn" id="btnGoCodex" type="button">📖 Códex &amp; Feitos</button>
         <button class="secondary-btn" id="btnGoAsc" type="button">⬆️ Ascensão &amp; Capas</button>
       </div>
+      <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· em breve</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.32.3 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.32.4 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -926,6 +1018,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.32.4 — FLUIDEZ &amp; RANK:</b> 🔥 <b>EXTRAÇÃO COM RISCO COMPACTA</b> — a decisão virou uma faixa fina no topo, sem tomar a tela nem roubar o polegar; segurando a posição, fica só o indicador de bônus/tempo e o botão de extrair. 🪖 <b>SOLDADO SEM PAPA-LÉGUAS</b> — a passada agora casa com a distância real percorrida, com transição parado → andando → correndo, peso no passo e inclinação suave (os quadros atuais são 2 de andar + 2 de correr, então cadência, crossfade, bob e tilt foram afinados por código). 👑 <b>CHEFÕES COM PESO</b> — mini e final aceleram, freiam e viram com mais inércia, a investida embala e desacelera, e o ciclo das patas acompanha o chão. 📱 <b>BUG MOBILE CORRIGIDO</b> — arrastar o dedo na gameplay não seleciona mais texto nem abre callout que travava o movimento; menus continuam rolando normalmente. 🩸 <b>BARRA DO BOSS NA HORIZONTAL</b> colada e compacta no topo, fora do meio da luta — e o <b>HP do boss final caiu pela metade</b> (fases, blindagem e stagger intactos; mini-boss igual). 🌐 <b>RANK PRONTO NO CLIENTE</b> — tela no menu com top geral, por planeta e por Ascensão, apelido sem cadastro e envio ao fim da run; enquanto o servidor não é ligado, ele guarda <b>só neste aparelho</b> e avisa “rank online em breve”, sem fingir que subiu.</div>
       <div class="changelog"><b>Novidades da v0.32.3 — CAIXAS &amp; ALTAR:</b> 🎁 <b>CAIXAS RARAS COM CERIMÔNIA</b> — baú do mini-boss, caixa do elite e altar de relíquia ganharam tela própria: baú <b>dourado com raios girando</b>, caixa do elite <b>verde-militar</b> e altar <b>violeta</b>, com <b>selo de raridade</b> em cada carta (<b>RARO</b> azul · <b>ÉPICO</b> roxo · <b>LENDÁRIO</b> laranja, na mesma escada de cores das armas), medalhão pro ícone e cartas subindo em cascata com brilho pulsante. 🏺 <b>ALTAR E CRISTAIS EM ARTE ÉPICA</b> — o altar de relíquia (pedra esculpida, runas violetas, artefato flutuante) e o aglomerado de cristais verdes viraram <b>sprites pintados</b> no padrão do resto do jogo; acabaram os polígonos. Altar usado apaga as runas. 🦸 <b>CAPA REMOVIDA por enquanto</b> — a pedido do Gordinho, o soldado volta a lutar <b>sem capa</b> até acharmos uma solução à altura; a coleção de capas da Ascensão fica guardada no Códex e no save. ⚙️ Base <b>otimizada</b> incorporada (sprites sem duplicação, terreno só do planeta atual e só o trecho visível, HUD econômico) — saves e recordes preservados.</div>
       <div class="changelog"><b>Novidades da v0.32.0 — O NOVO SOLDADO:</b> 🦸 <b>NOVO SOLDADO COM CAPA</b> — armadura escura com filetes dourados, viseira âmbar, ombreira com caveira e <b>capa longa simulada por código</b> que reage à velocidade, às curvas e ao vento de cada planeta; folha de poses completa (parado, andando, correndo, atirando, dano, caindo e Martelo). 🗺️ <b>MAPA EXPANDIDO</b> (~1,84× a área) com <b>altares de relíquia</b>, <b>cristais de amostras</b>, mais torretas e suprimentos — e sem a grade repetida no chão. 🖥️ <b>APRESENTAÇÃO PC</b> — zoom responsivo por tamanho de tela, HUD/minimapa/botões maiores no monitor e joystick virtual escondido com mouse/teclado. 🔨 <b>MARTELO CERIMONIAL</b> — ergue acima da cabeça com runas acendendo, smear, impacto com hitstop, fissuras brilhantes, anel de choque, detritos e recuperação arrancando do chão (escala por nível; Sísmica 360°). 👾 <b>INIMIGOS COM CÉREBRO</b> — separação, enxame que flanqueia em cerco, previsão de movimento e <b>papéis especiais por planeta</b> (saltador, chamador, explosivo de bile, divisor, atirador orbital, suporte, robô escudo, drone de reparo, artilharia) com <b>diretor de formações</b> (anel, pinça, fluxo, emboscada, escolta). 🔥 <b>EXTRAÇÃO COM RISCO</b> — segure +2:00 com a horda furiosa por até <b>×2 amostras</b>. 🏺 <b>RELÍQUIAS DE RUN</b> — 10 itens que mudam regras, achados nos altares (máx. 2 por run). ⬆️ <b>ASCENSÃO</b> — 5 níveis pós-meta com modificadores empilhados e <b>capas cosméticas</b> de recompensa. 📖 <b>CÓDEX &amp; FEITOS</b> — registro de inimigos/armas/planetas e conquistas com recompensa em 💜. Saves e recordes preservados.</div>
       <div class="changelog"><b>Novidades da v0.31.0 — CONTROLES &amp; CHEFÕES:</b> 👑 <b>CHEFÕES DE VERDADE</b> — mini-boss e boss final ganharam vida escalada pelo <b>DPS da sua build</b> (luta de ~1 minuto no mini e ~2 minutos no final), <b>blindagem</b> fora da janela, <b>ponto fraco brilhante</b> na recuperação e medidor de <b>STAGGER</b> que derruba o chefão vulnerável. 🔄 <b>CONVERSA DE BOSS</b> — eles rondam e orbitam com giro limitado, <b>telegrafam</b> no chão com som próprio, atacam e <b>recuperam expostos</b>: sua janela de punição. Fases em <b>66% e 33%</b> com transição dramática, combos na fase 2 e enrage abaixo de 25% sem mecânica injusta nova. 🪐 <b>IDENTIDADE POR PLANETA</b> — Veridiana: investida tripla, cone de ácido e enxame · Rubra: meteoros marcados, poças de lava e anel de fogo com brecha · Glaciem: leque de estilhaços, anel congelante e investida deslizante · Neo-Cidadela: varredura laser, salva de mísseis marcada, escudo sustentado por drones destrutíveis e teleporte. 🎯 Dano por distância (perto pisão, médio investida, longe projétil/cone) e nada mata do HP cheio sem telegrafia generosa. A barra do boss mostra as marcas de fase e o stagger. 🕹️ E os <b>controles novos</b> da v0.30.1 seguem junto: joystick flutuante com follow, curva suave e opções salvas.</div>
@@ -949,7 +1042,8 @@
         <p>💥 <b>Estratagemas:</b> botões com arte no canto inferior direito — toque e dispara. Desbloqueiam e melhoram na <b>Meta Progressão</b>; dentro da run, liberam por marcos de abates.</p>
         <p>🧪 <b>Amostras</b> viram melhorias permanentes na Meta; 💜 <b>raras</b> caem de ninhos, elites e bosses em Difícil/Inferno.</p>
         <p>🏺 <b>Relíquias:</b> altares roxos no mapa expandido guardam itens que mudam regras (máx. 2 por run) — escolha 1 de 2 ao encostar. 💎 Cristais verdes quebram com proximidade e pagam amostras.</p>
-        <p>🔥 <b>Extração com risco:</b> quando a nave pousar, você pode <b>segurar a posição por +2:00</b> com a horda furiosa pra multiplicar as amostras até ×2 — ou extrair na hora, sem travar nada.</p>
+        <p>🔥 <b>Extração com risco:</b> quando a nave pousar, um aviso compacto no topo oferece <b>segurar a posição por +2:00</b> com a horda furiosa pra multiplicar as amostras até ×2 — ou extrair na hora, sem travar nada nem cobrir a luta.</p>
+        <p>🌐 <b>Rank:</b> ao fim da run, digite um apelido (sem cadastro) e envie a pontuação. No menu dá pra ver o top geral, por planeta e por Ascensão. Enquanto o servidor online não é ligado, o rank fica salvo só neste aparelho.</p>
         <p>⬆️ <b>Ascensão:</b> depois de extrair, libere níveis de dificuldade empilhados na tela de missão; cada um paga amostras extras e uma <b>capa nova</b> (vista no 📖 Códex).</p>
         <p class="hint">PC: WASD ou arrastar o mouse move · clique nos botões de estratagema (ou Shift + setas) · Z troca o zoom · P/Esc pausa · Mobile: um polegar move, o outro dispara os poderes.</p>
         <p>🎮 <b>Controle (PC):</b> o <b>analógico esquerdo</b> move (com zona morta, sem andar sozinho), <b>Start</b> pausa, <b>A</b> confirma, <b>B</b> volta, <b>Y / X / LB / RB</b> disparam os estratagemas e o <b>direcional</b> navega nos menus e nas cartas de level-up. Pode conectar e desconectar no meio da partida — o jogo não trava.</p>
@@ -967,13 +1061,33 @@
       <div class="howto-box" id="recordsBox"></div>
       <button class="secondary-btn menu-wide" id="btnBackRecords" type="button">← VOLTAR AO MENU</button>
       </div>
+      <div class="menu-view" id="viewRank">
+      <h3>🌐 Rank Online</h3>
+      <div class="rank-status" id="rankStatus"></div>
+      <div class="rank-submit" id="rankSubmitMenu"></div>
+      <div class="rank-filters">
+        <div class="rank-tabs" role="tablist" aria-label="Escopo do rank">
+          <button class="rank-tab active" id="rankTabAll" type="button" data-rank-scope="all">🌐 Geral</button>
+          <button class="rank-tab" id="rankTabPlanet" type="button" data-rank-scope="planet">🪐 Planeta</button>
+          <button class="rank-tab" id="rankTabAsc" type="button" data-rank-scope="ascension">⬆️ Ascensão</button>
+        </div>
+        <div class="rank-filter-row">
+          <select class="rank-select" id="rankPlanetFilter" aria-label="Planeta do rank"></select>
+          <select class="rank-select" id="rankAscFilter" aria-label="Ascensão do rank"></select>
+          <button class="rank-refresh" id="btnRankRefresh" type="button">↻ Atualizar</button>
+        </div>
+      </div>
+      <div class="rank-list" id="rankList"></div>
+      <p class="hint" style="max-width:560px;line-height:1.5;">Pontuação: abates, nível, estruturas, chefões, extração, amostras, objetivo e bônus de risco — com multiplicadores de dificuldade, planeta, Ascensão e campanha encadeada. Sem cadastro: só apelido.</p>
+      <button class="secondary-btn menu-wide" id="btnBackRank" type="button">← VOLTAR AO MENU</button>
+      </div>
     </div>
 
     <div class="risk-box" id="riskBox" role="alertdialog" aria-label="Decisão de extração com risco">
       <div class="risk-text" id="riskText"></div>
       <div class="risk-btns">
-        <button id="btnRiskHold" type="button">🔥 SEGURAR +2:00 (até ×2 amostras)</button>
-        <button id="btnRiskNow" type="button">🚀 Extrair agora</button>
+        <button id="btnRiskHold" type="button">🔥 +2:00 · até ×2</button>
+        <button id="btnRiskNow" type="button">🚀 Extrair</button>
       </div>
     </div>
     <div id="padIndicator" role="status">🎮 Controle conectado</div>
@@ -1028,6 +1142,7 @@
     <div class="overlay scrollable" id="victoryBox">
       <h2 style="color:#51cf66;" id="victoryTitle">🏆 MISSÃO CUMPRIDA!</h2>
       <p id="victorySummary"></p>
+      <div class="rank-submit" id="rankSubmitVictory"></div>
       <div class="unlock-banner" id="unlockBanner"></div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnContinue" type="button">Modo Infinito</button>
@@ -1040,6 +1155,7 @@
     <div class="overlay scrollable" id="gameoverBox">
       <h2 style="color:#ff6b6b;" id="gameoverTitle">ESQUADRÃO PERDIDO</h2>
       <div id="finalSummary"></div>
+      <div class="rank-submit" id="rankSubmitGameover"></div>
       <p class="hint" id="defeatTip" style="max-width:430px;"></p>
       <div class="btn-row">
         <button class="restart-btn" id="btnRestart" type="button">↻ Jogar de novo</button>
@@ -1108,7 +1224,7 @@
 </div>
 
 <script>
-const VERSION = "v0.32.3"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.32.4"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -2145,7 +2261,7 @@ function v32DrawPOIs() {
 
 // ---------- Extração com risco ----------
 let riskState = null, riskBonus = 0;
-function hideRiskBox() { const b = document.getElementById("riskBox"); if (b) b.classList.remove("show"); }
+function hideRiskBox() { const b = document.getElementById("riskBox"); if (b) b.classList.remove("show", "holding"); }
 function showRiskBox(html) {
   const b = document.getElementById("riskBox");
   if (!b) return;
@@ -2154,11 +2270,25 @@ function showRiskBox(html) {
   b.classList.add("show");
 }
 function v32RiskOffer() {
-  riskState = { phase: "offer", t: 0, mult: 1, furyStep: 0, spawnT: 0 };
-  showRiskBox(`🚀 <b>A nave pousou!</b> Extrair agora é seguro — ou <b>segure a posição por +2:00</b> com a horda furiosa e multiplique as amostras da run até <b>×2</b>. Morrer no risco perde só o bônus.`);
+  riskState = { phase: "offer", t: 0, mult: 1, furyStep: 0, spawnT: 0, shownSec: -1, shownMult: "" };
+  // v0.32.4: faixa fina no topo — centro da luta e polegar livres.
+  const box = document.getElementById("riskBox"); if (box) box.classList.remove("holding");
+  showRiskBox(`🚀 <b>Nave pousou</b> · risco +2:00 até ×2`);
   const hold = document.getElementById("btnRiskHold"), now = document.getElementById("btnRiskNow");
-  if (hold) hold.textContent = "🔥 SEGURAR +2:00 (até ×2 amostras)";
-  if (now) now.textContent = "🚀 Extrair agora";
+  if (hold) hold.textContent = "🔥 +2:00 · até ×2";
+  if (now) now.textContent = "🚀 Extrair";
+}
+function v32RiskIndicator(force) {
+  if (!riskState || riskState.phase !== "holding") return;
+  const held = 120 - Math.max(0, riskState.t);
+  const sec = Math.ceil(Math.max(0, riskState.t));
+  const multTxt = (1 + held / 120).toFixed(2).replace(".", ",");
+  if (!force && sec === riskState.shownSec && multTxt === riskState.shownMult) return;
+  riskState.shownSec = sec; riskState.shownMult = multTxt;
+  const t = document.getElementById("riskText");
+  if (t) t.innerHTML = `🔥 <b>×${multTxt}</b> · ${sec}s`;
+  const nowBtn = document.getElementById("btnRiskNow");
+  if (nowBtn) nowBtn.textContent = `🚀 Extrair ×${multTxt}`;
 }
 function v32RiskChoose(hold) {
   if (!riskState) return;
@@ -2168,10 +2298,10 @@ function v32RiskChoose(hold) {
     extraction.progress = 0;
     announce('🔥 "RISCO ASSUMIDO, Gordinho! Segure 2 minutos — o multiplicador de amostras sobe até ×2. A nave espera!"', 7);
     try { sfx.extractionWarn(); } catch (e) {}
-    const holdBtn = document.getElementById("btnRiskHold");
-    if (holdBtn) holdBtn.textContent = "⏳ Segurando a posição…";
-    const nowBtn = document.getElementById("btnRiskNow");
-    if (nowBtn) nowBtn.textContent = "🚀 Extrair agora (com o bônus atual)";
+    const box = document.getElementById("riskBox");
+    if (box) box.classList.add("show", "holding"); // some o botão de segurar; fica só bônus/tempo + extrair
+    riskState.shownSec = -1; riskState.shownMult = "";
+    v32RiskIndicator(true);
   } else if (!hold) {
     if (riskState.phase === "holding") v32RiskFinish(true);
     else { riskState = null; hideRiskBox(); }
@@ -2213,11 +2343,421 @@ function v32RiskTick(dt) {
                    Math.random() < 0.16 + step * 0.05 ? "brute" : null, true);
     }
   }
-  const t = document.getElementById("riskText");
-  if (t) t.innerHTML = `🔥 <b>SEGURANDO A POSIÇÃO</b> — faltam <b>${Math.ceil(riskState.t)}s</b> · multiplicador <b>×${(1 + held / 120).toFixed(2)}</b> e subindo. A nave espera na zona.`;
+  v32RiskIndicator(false); // discreto e sem reescrever DOM a cada frame
   if (riskState.t <= 0) v32RiskFinish(false);
   return true; // durante o risco, a contagem de extração NÃO avança
 }
+
+// ============================================================
+// v0.32.4 — RANK ONLINE (cliente pronto, servidor ainda não ligado)
+// ------------------------------------------------------------
+// Para ligar o rank de verdade, crie o projeto gratuito (ex.: Supabase),
+// crie a tabela abaixo e preencha URL + chave PÚBLICA (anon/publishable).
+// NUNCA coloque service_role/secret aqui: este arquivo roda no navegador.
+// Com URL/chave vazias, o jogo entra em MODO LOCAL: salva só neste aparelho
+// e mostra “rank online em breve” — nada finge que subiu pra nuvem.
+//
+// Schema esperado (Postgres/Supabase):
+//   create table public.helldiver_scores (
+//     id uuid primary key default gen_random_uuid(),
+//     created_at timestamptz not null default now(),
+//     run_id text not null unique,
+//     nickname text not null check (char_length(nickname) between 2 and 16),
+//     score integer not null check (score >= 0 and score <= 500000),
+//     kills integer not null check (kills >= 0),
+//     time_sec integer not null check (time_sec between 15 and 3600),
+//     level integer not null check (level between 1 and 60),
+//     samples integer not null check (samples >= 0),
+//     rare_samples integer not null check (rare_samples >= 0),
+//     nests integer not null check (nests between 0 and 6),
+//     mini_boss boolean not null default false,
+//     final_boss boolean not null default false,
+//     extracted boolean not null default false,
+//     objective_done boolean not null default false,
+//     risk_bonus integer not null default 0,
+//     planet text not null check (planet in ('verdant','mars','frozen','future')),
+//     difficulty text not null check (difficulty in ('normal','hard','inferno')),
+//     ascension integer not null check (ascension between 0 and 5),
+//     campaign_depth integer not null default 0 check (campaign_depth between 0 and 10),
+//     version text not null
+//   );
+//   alter table public.helldiver_scores enable row level security;
+//   -- anon: SELECT (top 50) e INSERT validados; sem UPDATE/DELETE.
+// Validações recomendadas NO SERVIDOR (trigger ou RPC submit_score):
+//   * recalcular score a partir dos campos (não confiar no score enviado);
+//   * kills <= 250 + time_sec*10; level <= 3 + time_sec/12 (teto 60);
+//   * samples/rare_samples dentro de tetos por tempo/abates;
+//   * extracted=true exige final_boss=true e nests=6;
+//   * nickname 2–16, sem URL/HTML, filtro de palavrão; run_id único;
+//   * rate-limit por IP/apelido e janela mínima entre envios.
+// ============================================================
+const RANK_ONLINE_CONFIG = {
+  supabaseUrl: "",      // ex.: "https://SEU-PROJETO.supabase.co"
+  supabaseAnonKey: "",  // chave pública anon/publishable (nunca a secret)
+  table: "helldiver_scores",
+  timeoutMs: 8000
+};
+const RANK_LOCAL_KEY = "gh_rank_local_v1";
+let rankStore = loadJson(RANK_LOCAL_KEY, null);
+if (!rankStore || typeof rankStore !== "object") rankStore = {};
+if (typeof rankStore.nickname !== "string") rankStore.nickname = "";
+if (!Array.isArray(rankStore.entries)) rankStore.entries = [];
+if (!rankStore.pending || typeof rankStore.pending !== "object") rankStore.pending = null;
+let rankPending = rankStore.pending;
+let currentRunId = "";
+let rankScope = "all";
+let rankPlanetFilterValue = "";
+let rankAscFilterValue = 0;
+let rankOnlineCache = { key: "", entries: null, at: 0 };
+let rankOnlineError = "";
+let rankLoading = false;
+let rankFetchSeq = 0;
+function rankSaveStore() {
+  rankStore.pending = rankPending;
+  rankStore.entries = (rankStore.entries || []).slice(0, 100);
+  saveJson(RANK_LOCAL_KEY, rankStore);
+}
+function rankConfigState() {
+  const url = String(RANK_ONLINE_CONFIG.supabaseUrl || "").trim();
+  const key = String(RANK_ONLINE_CONFIG.supabaseAnonKey || "").trim();
+  const table = String(RANK_ONLINE_CONFIG.table || "").trim();
+  if (!url && !key) return "local";
+  if (/^https:\/\//i.test(url) && key.length >= 20 && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(table)) return "online";
+  return "incomplete";
+}
+function rankOnlineReady() { return rankConfigState() === "online"; }
+function rankEscape(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function rankFmtTime(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+}
+function rankFmtScore(n) { return Math.max(0, Math.round(Number(n) || 0)).toLocaleString("pt-BR"); }
+function rankMakeRunId() {
+  try {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    if (window.crypto && window.crypto.getRandomValues) {
+      const a = new Uint32Array(4); window.crypto.getRandomValues(a);
+      return "run-" + Array.from(a).map(x => x.toString(36)).join("-");
+    }
+  } catch (e) {}
+  return "run-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+}
+function rankCleanNickname(raw) {
+  return String(raw || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 16);
+}
+function rankValidateNickname(raw) {
+  const nickname = rankCleanNickname(raw);
+  if (nickname.length < 2) return { ok: false, nickname, error: "Digite um apelido com pelo menos 2 caracteres." };
+  if (/https?:|www\.|[<>{}[\]\\/]/i.test(nickname)) return { ok: false, nickname, error: "Apelido sem link nem símbolos estranhos, soldado." };
+  if (!/^[\p{L}\p{N}][\p{L}\p{N} _.\-]*$/u.test(nickname)) return { ok: false, nickname, error: "Use letras, números, espaço, ponto, hífen ou underline." };
+  return { ok: true, nickname, error: "" };
+}
+function rankScoreFor(e) {
+  const diffMult = e.difficulty === "inferno" ? 1.6 : e.difficulty === "hard" ? 1.25 : 1;
+  const planetMult = Math.sqrt(Math.max(1, (PLANETS[e.planet] && PLANETS[e.planet].samples) || 1));
+  const ascMult = 1 + 0.18 * Math.max(0, Math.min(5, Number(e.ascension) || 0));
+  const campaignMult = 1 + 0.08 * Math.max(0, Math.min(10, Number(e.campaign_depth) || 0));
+  const base =
+    (Number(e.kills) || 0) * 10 +
+    (Number(e.level) || 0) * 120 +
+    (Number(e.nests) || 0) * 250 +
+    (e.mini_boss ? 700 : 0) +
+    (e.final_boss ? 1800 : 0) +
+    (e.extracted ? 2500 : 0) +
+    (Number(e.samples) || 0) * 2 +
+    (Number(e.rare_samples) || 0) * 80 +
+    Math.min(1200, (Number(e.time_sec) || 0) * 2) +
+    (e.objective_done ? 300 : 0) +
+    Math.max(0, Number(e.risk_bonus) || 0) * 3;
+  return Math.round(base * diffMult * planetMult * ascMult * campaignMult);
+}
+function rankValidateEntry(e, online) {
+  if (!e || typeof e !== "object") return "Nenhuma run aguardando envio.";
+  const ints = ["score", "kills", "time_sec", "level", "samples", "rare_samples", "nests", "risk_bonus", "ascension", "campaign_depth"];
+  for (const k of ints) if (!Number.isFinite(Number(e[k])) || Number(e[k]) < 0) return "Dados da run inconsistentes.";
+  if (!PLANETS[e.planet]) return "Planeta inválido na run.";
+  if (!DIFFICULTIES[e.difficulty]) return "Dificuldade inválida na run.";
+  if (e.nests > 6 || e.ascension > 5 || e.level < 1 || e.level > 60) return "Dados da run fora dos limites.";
+  if (online && e.time_sec < 15) return "Run curta demais pro rank online (mínimo de 15s).";
+  if (e.time_sec > 3600) return "Tempo da run fora do limite do rank.";
+  if (e.kills > 250 + e.time_sec * 10) return "Abates incompatíveis com o tempo da run.";
+  if (e.level > Math.min(60, 3 + Math.floor(e.time_sec / 12) + 8)) return "Nível incompatível com o tempo da run.";
+  if (e.samples > 600 + e.kills * 25 + e.time_sec * 8) return "Amostras incompatíveis com a run.";
+  if (e.rare_samples > 120) return "Amostras raras fora do limite do rank.";
+  if (e.extracted && (!e.final_boss || e.nests !== 6)) return "Extração exige boss final derrotado e 6 estruturas.";
+  if (rankScoreFor(e) !== e.score) return "Pontuação não confere com os dados da run.";
+  return "";
+}
+function captureRankRun(extracted, reason) {
+  try {
+    if (!currentRunId) currentRunId = rankMakeRunId();
+    if (rankPending && rankPending.run_id === currentRunId) return rankPending; // vitória → infinito não duplica
+    const entry = {
+      run_id: currentRunId,
+      nickname: rankStore.nickname || "",
+      score: 0,
+      kills: Math.max(0, Math.floor(kills || 0)),
+      time_sec: Math.max(0, Math.floor(elapsed || 0)),
+      level: Math.max(1, Math.floor((player && player.level) || 1)),
+      samples: Math.max(0, Math.floor(runSamples || 0)),
+      rare_samples: Math.max(0, Math.floor(runRare || 0)),
+      nests: Math.max(0, Math.min(6, Math.floor(nestsDown || 0))),
+      mini_boss: !!bossDefeated,
+      final_boss: !!finalBossDefeated,
+      extracted: !!extracted,
+      objective_done: !!(objective && objective.done),
+      risk_bonus: Math.max(0, Math.floor(riskBonus || 0)),
+      planet: planetKey,
+      difficulty: diffKey,
+      ascension: ascLvl(),
+      campaign_depth: Math.max(0, Math.min(10, Math.floor(campaignDepth || 0))),
+      version: VERSION,
+      reason: reason || (extracted ? "extracted" : "ended"),
+      created_at: new Date().toISOString(),
+      submitted: false,
+      submitted_online: false,
+      submitted_local: false
+    };
+    entry.score = rankScoreFor(entry);
+    rankPending = entry;
+    rankSaveStore();
+    renderRankSubmitAll();
+    return entry;
+  } catch (e) { return null; }
+}
+function rankEntryMeta(e) {
+  const p = PLANETS[e.planet] || {};
+  const asc = Number(e.ascension) > 0 ? ` · Asc. ${["", "I", "II", "III", "IV", "V"][e.ascension] || e.ascension}` : "";
+  return `${p.icon || "🪐"} ${p.short || e.planet} · ${DIFFICULTIES[e.difficulty] ? DIFFICULTIES[e.difficulty].name : e.difficulty}${asc} · 💀 ${e.kills} · ⏱ ${rankFmtTime(e.time_sec)} · ⭐ Nv ${e.level} · 🧪 ${e.samples}${e.extracted ? " · 🚀 extraiu" : ""}`;
+}
+function renderRankSubmitInto(el, inMenu) {
+  if (!el) return;
+  const e = rankPending;
+  if (!e || (inMenu && e.submitted)) { el.innerHTML = ""; return; }
+  const online = rankOnlineReady();
+  const state = rankConfigState();
+  if (e.submitted) {
+    el.innerHTML = `<div class="rank-submit-head"><span class="rank-submit-title">🌐 Rank ${e.submitted_online ? "online" : "local"}</span><span class="rank-score">${rankFmtScore(e.score)} <small>PTS</small></span></div>
+      <div class="rank-submit-meta">${rankEscape(e.nickname)} · ${rankEscape(rankEntryMeta(e))}</div>
+      <div class="rank-msg ok">✔ Pontuação ${e.submitted_online ? "enviada pro rank online" : "salva neste aparelho"}. ${e.submitted_online ? "" : "Rank online em breve — quando ligar, as próximas runs sobem pra nuvem."}</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="rank-submit-head"><span class="rank-submit-title">🌐 ${online ? "Enviar pro rank online" : "Rank online em breve"}</span><span class="rank-score">${rankFmtScore(e.score)} <small>PTS</small></span></div>
+    <div class="rank-submit-meta">${rankEscape(rankEntryMeta(e))}<br/>${online ? "Sem cadastro: só apelido. A pontuação sobe pra nuvem." : state === "incomplete" ? "Configuração do servidor incompleta — por enquanto, salva só neste aparelho." : "Por enquanto, sua pontuação fica salva só neste aparelho."}</div>
+    <form class="rank-form" data-rank-form>
+      <input class="rank-nick" data-rank-nick type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="Seu apelido" value="${rankEscape(rankStore.nickname || e.nickname || "")}" aria-label="Apelido para o rank" />
+      <button class="rank-send" type="submit" data-rank-send>${online ? "Enviar" : "Salvar local"}</button>
+    </form>
+    <div class="rank-msg" data-rank-msg role="status"></div>
+    <button class="rank-discard" type="button" data-rank-discard>descartar esta pontuação</button>`;
+  const form = el.querySelector("[data-rank-form]");
+  const input = el.querySelector("[data-rank-nick]");
+  const msg = el.querySelector("[data-rank-msg]");
+  if (input) input.addEventListener("input", () => { rankStore.nickname = rankCleanNickname(input.value); rankSaveStore(); });
+  if (form) form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    submitRank(input ? input.value : "", msg, el.querySelector("[data-rank-send]"));
+  });
+  const discard = el.querySelector("[data-rank-discard]");
+  if (discard) discard.addEventListener("click", () => {
+    rankPending = null; rankSaveStore(); renderRankSubmitAll(); renderRankView(false);
+    try { sfx.click(); } catch (err) {}
+  });
+}
+function renderRankSubmitAll() {
+  renderRankSubmitInto(document.getElementById("rankSubmitMenu"), true);
+  renderRankSubmitInto(document.getElementById("rankSubmitVictory"), false);
+  renderRankSubmitInto(document.getElementById("rankSubmitGameover"), false);
+  syncRankMenuState();
+}
+function syncRankMenuState() {
+  const el = document.getElementById("rankMenuState");
+  if (el) el.textContent = rankOnlineReady() ? "· ao vivo" : "· em breve";
+}
+function rankPayload(e) {
+  return {
+    run_id: e.run_id, nickname: e.nickname, score: e.score, kills: e.kills,
+    time_sec: e.time_sec, level: e.level, samples: e.samples, rare_samples: e.rare_samples,
+    nests: e.nests, mini_boss: !!e.mini_boss, final_boss: !!e.final_boss,
+    extracted: !!e.extracted, objective_done: !!e.objective_done, risk_bonus: e.risk_bonus,
+    planet: e.planet, difficulty: e.difficulty, ascension: e.ascension,
+    campaign_depth: e.campaign_depth, version: e.version
+  };
+}
+async function rankFetch(path, options) {
+  const base = String(RANK_ONLINE_CONFIG.supabaseUrl || "").trim().replace(/\/+$/, "");
+  const key = String(RANK_ONLINE_CONFIG.supabaseAnonKey || "").trim();
+  const headers = Object.assign({ apikey: key, Authorization: "Bearer " + key }, (options && options.headers) || {});
+  let timer = null, signal = undefined;
+  if (window.AbortController) {
+    const ctl = new AbortController(); signal = ctl.signal;
+    timer = setTimeout(() => ctl.abort(), RANK_ONLINE_CONFIG.timeoutMs || 8000);
+  }
+  try {
+    const res = await fetch(base + path, Object.assign({}, options || {}, { headers, signal }));
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) throw new Error((data && (data.message || data.hint || data.code)) || ("HTTP " + res.status));
+    return data;
+  } finally { if (timer) clearTimeout(timer); }
+}
+async function submitRank(rawNickname, msgEl, btnEl) {
+  const setMsg = (text, cls) => { if (msgEl) { msgEl.textContent = text; msgEl.className = "rank-msg" + (cls ? " " + cls : ""); } };
+  const nick = rankValidateNickname(rawNickname);
+  if (!nick.ok) { setMsg(nick.error, "err"); return { ok: false, error: nick.error }; }
+  if (!rankPending) { setMsg("Nenhuma run aguardando envio.", "err"); return { ok: false }; }
+  if (rankPending.submitted) { setMsg("Esta run já foi enviada.", "ok"); return { ok: true, duplicate: true }; }
+  rankPending.nickname = nick.nickname;
+  rankStore.nickname = nick.nickname;
+  const online = rankOnlineReady();
+  const invalid = rankValidateEntry(rankPending, online);
+  if (invalid) { rankSaveStore(); setMsg(invalid, "err"); return { ok: false, error: invalid }; }
+  if (btnEl) btnEl.disabled = true;
+  try {
+    if (online) {
+      setMsg("Enviando pro rank online…", "");
+      await rankFetch(`/rest/v1/${encodeURIComponent(RANK_ONLINE_CONFIG.table)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify(rankPayload(rankPending))
+      });
+      rankPending.submitted = true; rankPending.submitted_online = true;
+      rankOnlineCache = { key: "", entries: null, at: 0 };
+    } else {
+      const entry = Object.assign({}, rankPayload(rankPending), { created_at: rankPending.created_at || new Date().toISOString(), submitted_local: true });
+      rankStore.entries = (rankStore.entries || []).filter(x => x.run_id !== entry.run_id);
+      rankStore.entries.push(entry);
+      rankStore.entries.sort((a, b) => (b.score - a.score) || String(a.created_at).localeCompare(String(b.created_at)));
+      rankStore.entries = rankStore.entries.slice(0, 100);
+      rankPending.submitted = true; rankPending.submitted_local = true;
+    }
+    rankSaveStore();
+    try { sfx.levelup(); } catch (e) {}
+    renderRankSubmitAll();
+    renderRankView(online);
+    return { ok: true, online };
+  } catch (err) {
+    rankSaveStore();
+    setMsg("Não subiu agora (" + (err && err.message ? err.message : "rede/servidor") + "). A run ficou guardada aqui pra tentar de novo — nada foi fingido.", "err");
+    if (btnEl) btnEl.disabled = false;
+    return { ok: false, error: String(err && err.message || err) };
+  }
+}
+function rankFilteredLocal() {
+  let rows = (rankStore.entries || []).slice();
+  if (rankScope === "planet") rows = rows.filter(e => e.planet === rankPlanetFilterValue);
+  if (rankScope === "ascension") rows = rows.filter(e => Number(e.ascension) === Number(rankAscFilterValue));
+  rows.sort((a, b) => (b.score - a.score) || String(a.created_at || "").localeCompare(String(b.created_at || "")));
+  return rows.slice(0, 50);
+}
+function rankCacheKey() { return [rankScope, rankPlanetFilterValue, rankAscFilterValue].join("|"); }
+async function fetchRankOnline(force) {
+  if (!rankOnlineReady()) return;
+  const key = rankCacheKey();
+  if (!force && rankOnlineCache.key === key && rankOnlineCache.entries) return;
+  const seq = ++rankFetchSeq;
+  rankLoading = true; rankOnlineError = "";
+  renderRankList();
+  try {
+    let q = `?select=run_id,nickname,score,kills,time_sec,level,samples,rare_samples,nests,mini_boss,final_boss,extracted,objective_done,risk_bonus,planet,difficulty,ascension,campaign_depth,version,created_at&order=score.desc,created_at.asc&limit=50`;
+    if (rankScope === "planet") q += `&planet=eq.${encodeURIComponent(rankPlanetFilterValue)}`;
+    if (rankScope === "ascension") q += `&ascension=eq.${encodeURIComponent(rankAscFilterValue)}`;
+    const data = await rankFetch(`/rest/v1/${encodeURIComponent(RANK_ONLINE_CONFIG.table)}${q}`, { method: "GET" });
+    if (seq !== rankFetchSeq) return;
+    rankOnlineCache = { key, entries: Array.isArray(data) ? data : [], at: Date.now() };
+  } catch (err) {
+    if (seq !== rankFetchSeq) return;
+    rankOnlineError = String(err && err.message || err);
+    rankOnlineCache = { key, entries: null, at: Date.now() };
+  } finally {
+    if (seq === rankFetchSeq) { rankLoading = false; renderRankList(); }
+  }
+}
+function renderRankControls() {
+  const planetSel = document.getElementById("rankPlanetFilter");
+  const ascSel = document.getElementById("rankAscFilter");
+  if (!rankPlanetFilterValue || !PLANETS[rankPlanetFilterValue]) rankPlanetFilterValue = planetKey;
+  if (planetSel && !planetSel.options.length) {
+    planetSel.innerHTML = PLANET_ORDER.map(id => `<option value="${id}">${PLANETS[id].icon} ${PLANETS[id].name}</option>`).join("");
+  }
+  if (ascSel && !ascSel.options.length) {
+    ascSel.innerHTML = ASC_DEFS.map(a => `<option value="${a.lvl}">${a.name}</option>`).join("");
+  }
+  if (planetSel) { planetSel.value = rankPlanetFilterValue; planetSel.style.display = rankScope === "planet" ? "" : "none"; }
+  if (ascSel) { ascSel.value = String(rankAscFilterValue); ascSel.style.display = rankScope === "ascension" ? "" : "none"; }
+  document.querySelectorAll("[data-rank-scope]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-rank-scope") === rankScope);
+  });
+  const status = document.getElementById("rankStatus");
+  if (status) {
+    const state = rankConfigState();
+    status.innerHTML = state === "online"
+      ? `<b>🌐 Rank online ao vivo.</b> Top 50 ${rankScope === "planet" ? "do planeta selecionado" : rankScope === "ascension" ? "da Ascensão selecionada" : "geral"} — apelido sem cadastro, envio ao fim da run.`
+      : state === "incomplete"
+        ? `<b>🌐 Rank online em breve.</b> A configuração do servidor está incompleta no código; por enquanto, as pontuações ficam salvas <b>só neste aparelho</b>.`
+        : `<b>🌐 Rank online em breve.</b> O cliente já está pronto; falta ligar o servidor. Por enquanto, as pontuações ficam salvas <b>só neste aparelho</b> — nada é enviado pra nuvem.`;
+  }
+  syncRankMenuState();
+}
+function renderRankList() {
+  const list = document.getElementById("rankList");
+  if (!list) return;
+  renderRankControls();
+  if (rankOnlineReady() && rankLoading) {
+    list.innerHTML = `<div class="rank-empty">🌐 Buscando o rank online…</div>`;
+    return;
+  }
+  let rows = null, sourceNote = "";
+  if (rankOnlineReady() && rankOnlineCache.key === rankCacheKey() && rankOnlineCache.entries) {
+    rows = rankOnlineCache.entries;
+  } else if (rankOnlineReady() && rankOnlineError) {
+    rows = rankFilteredLocal();
+    sourceNote = `<div class="rank-empty">⚠️ Não consegui ler o rank online agora (${rankEscape(rankOnlineError)}). Mostrando o rank local deste aparelho.</div>`;
+  } else {
+    rows = rankFilteredLocal();
+  }
+  if (!rows.length) {
+    list.innerHTML = sourceNote + `<div class="rank-empty">${rankOnlineReady() ? "Nenhuma pontuação neste recorte ainda. Seja o primeiro, Gordinho!" : "Nenhuma pontuação local neste recorte ainda. Termine uma run e salve com seu apelido — quando o servidor ligar, o rank online nasce daqui."}</div>`;
+    return;
+  }
+  list.innerHTML = sourceNote + rows.map((e, i) => {
+    const mine = rankPending && e.run_id && e.run_id === rankPending.run_id;
+    const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+    return `<div class="rank-row${mine ? " me" : ""}">
+      <div class="rank-pos">${medal}</div>
+      <div class="rank-who"><div class="rank-name">${rankEscape(e.nickname || "Soldado")}${mine ? " · você" : ""}</div>
+      <div class="rank-detail">${rankEscape(rankEntryMeta(e))}</div></div>
+      <div class="rank-points">${rankFmtScore(e.score)}<small>PONTOS</small></div>
+    </div>`;
+  }).join("");
+}
+function renderRankView(forceFetch) {
+  renderRankSubmitAll();
+  renderRankControls();
+  renderRankList();
+  if (rankOnlineReady()) fetchRankOnline(!!forceFetch);
+}
+function bindRankUI() {
+  document.querySelectorAll("[data-rank-scope]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      rankScope = btn.getAttribute("data-rank-scope") || "all";
+      if (rankScope === "planet" && !rankPlanetFilterValue) rankPlanetFilterValue = planetKey;
+      if (rankScope === "ascension") rankAscFilterValue = ascLvl();
+      renderRankView(false);
+      try { sfx.click(); } catch (e) {}
+    });
+  });
+  const planetSel = document.getElementById("rankPlanetFilter");
+  if (planetSel) planetSel.addEventListener("change", () => { rankPlanetFilterValue = planetSel.value; renderRankView(false); });
+  const ascSel = document.getElementById("rankAscFilter");
+  if (ascSel) ascSel.addEventListener("change", () => { rankAscFilterValue = Number(ascSel.value) || 0; renderRankView(false); });
+  const refresh = document.getElementById("btnRankRefresh");
+  if (refresh) refresh.addEventListener("click", () => { renderRankView(true); try { sfx.click(); } catch (e) {} });
+}
+
 
 // ---------- Diretor de formações ----------
 let directorIdx = 0, spawnCounter = 0;
@@ -3393,7 +3933,7 @@ function drawEpicBoss34(en, x, groundY, w, o = {}) {
   const ph = en._fPhase || 0, fl = Math.floor(ph);
   const i = ((fl % 6) + 6) % 6;
   if (o.flash) return drawSprite34(base + i, x, groundY, w, o);
-  const f = ph - fl, blendA = f < 0.6 ? 0 : (f - 0.6) / 0.4;
+  const f = ph - fl, bT = f < 0.66 ? 0 : (f - 0.66) / 0.34, blendA = bT * bT * (3 - 2 * bT);
   let ok = drawSprite34(base + i, x, groundY, w, o);
   if (blendA > 0.01) { _animCopy(o, (o.alpha === undefined ? 1 : o.alpha) * blendA); ok = drawSprite34(base + ((i + 1) % 6), x, groundY, w, _animO) || ok; }
   return ok;
@@ -3409,24 +3949,38 @@ function drawHeroFrames(x, groundY, w, o) {
   const baseA = o.alpha === undefined ? 1 : o.alpha;
   // idle: ping-pong lento entre heroI0 (postura) e heroI1 (mirando) = respiração
   const iu = (fxTime * 0.5) % 2, ii = Math.floor(iu), iFrac = iu - ii;
-  const iBlend = iFrac < 0.6 ? 0 : (iFrac - 0.6) / 0.4;
+  const iT = iFrac < 0.6 ? 0 : (iFrac - 0.6) / 0.4;
+  const iBlend = iT * iT * (3 - 2 * iT);
   const iCur = "heroI" + (ii % 2), iNxt = "heroI" + ((ii + 1) % 2);
-  // v0.32.0: ciclo do novo soldado — andando usa walk1/walk2; correndo
-  // (velocidade alta) troca pra run1/run2, mesma geometria/altura
+  // v0.32.4: só há 2 poses de andar + 2 de correr. A fluidez vem da cadência
+  // por distância real (update), do crossfade suave entre poses e da mistura
+  // andar↔correr por _runBlend — sem troca seca a 205px/s.
   const wp = player._fPhase || 0, wl = Math.floor(wp), wFrac = wp - wl;
-  const wBlend = wFrac < 0.62 ? 0 : (wFrac - 0.62) / 0.38;
-  const running = hyp(player.vx || 0, player.vy || 0) > 205;
-  const cyc = running ? ["heroW2", "heroW3"] : ["heroW0", "heroW1"];
+  const wT = wFrac < 0.68 ? 0 : (wFrac - 0.68) / 0.32;
+  const wBlend = wT * wT * (3 - 2 * wT);
   const wi = ((wl % 2) + 2) % 2;
-  const wCur = cyc[wi], wNxt = cyc[(wi + 1) % 2];
+  const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
+  const walkCyc = ["heroW0", "heroW1"], runCyc = ["heroW2", "heroW3"];
   let drew = false;
-  if (blend < 0.5) { // base = idle (opaco); o walk entra por cima conforme acelera
+  const drawGaitCycle = (cyc, alpha) => {
+    if (alpha <= 0.01) return;
+    _animCopy(o, alpha); drew = drawSprite34(cyc[wi], x, groundY, w, _animO) || drew;
+    if (wBlend > 0.01) { _animCopy(o, alpha * wBlend); drew = drawSprite34(cyc[(wi + 1) % 2], x, groundY, w, _animO) || drew; }
+  };
+  const drawGait = (alpha) => {
+    if (alpha <= 0.01) return;
+    const dominant = runBlend >= 0.5 ? runCyc : walkCyc;
+    const other = runBlend >= 0.5 ? walkCyc : runCyc;
+    const otherA = runBlend >= 0.5 ? 1 - runBlend : runBlend;
+    drawGaitCycle(dominant, alpha);
+    if (otherA > 0.01) drawGaitCycle(other, alpha * otherA);
+  };
+  if (blend < 0.5) { // base = idle (opaco); a passada entra por cima conforme acelera
     drew = drawSprite34(iCur, x, groundY, w, o) || drew;
     if (iBlend > 0.01) { _animCopy(o, baseA * iBlend); drew = drawSprite34(iNxt, x, groundY, w, _animO) || drew; }
-    if (blend > 0.01) { _animCopy(o, baseA * blend); drew = drawSprite34(wCur, x, groundY, w, _animO) || drew; if (wBlend > 0.01) { _animCopy(o, baseA * blend * wBlend); drew = drawSprite34(wNxt, x, groundY, w, _animO) || drew; } }
-  } else { // base = walk (opaco); o idle some por cima conforme ele para
-    drew = drawSprite34(wCur, x, groundY, w, o) || drew;
-    if (wBlend > 0.01) { _animCopy(o, baseA * wBlend); drew = drawSprite34(wNxt, x, groundY, w, _animO) || drew; }
+    drawGait(baseA * blend);
+  } else { // base = passada (opaca); o idle some por cima conforme ele para
+    drawGait(baseA);
     if (blend < 0.99) { _animCopy(o, baseA * (1 - blend)); drew = drawSprite34(iCur, x, groundY, w, _animO) || drew; }
   }
   // pose de tiro: heroI2 entra rápido a cada disparo e sai em ~110ms (via _fireA)
@@ -3748,6 +4302,7 @@ function updateMapTurrets(dt) {
 }
 
 function resetGame() {
+  currentRunId = rankMakeRunId(); // v0.32.4: identidade única da run pro rank (anti-duplicidade)
   buildTerrain(); buildSprites();
   player = {
     x: ARENA_W / 2, y: ARENA_H / 2, r: 15, hp: 100, maxHp: 100, reinforcements: 3,
@@ -3989,9 +4544,13 @@ joyCapture.addEventListener("pointerdown", (e) => {
   // v0.32.0: toque real mostra o joystick; mouse/teclado escondem (PC)
   if (e.pointerType === "touch" || e.pointerType === "pen") document.body.classList.remove("kbm");
   else if (e.pointerType === "mouse") document.body.classList.add("kbm");
-  if (joyPointerId !== null) return; // já há um polegar mandando
   if (e.pointerType === "mouse" && e.button !== 0) return;
   if (!joyGameplayActive()) return;
+  // v0.32.4: previne seleção/callout ANTES de qualquer retorno (inclusive o
+  // raio do joystick fixo) — era esse vazamento que travava o movimento.
+  e.preventDefault();
+  clearGameSelection();
+  if (joyPointerId !== null) return; // já há um polegar mandando
   const pt = joyPoint(e);
   if (controlPrefs.mode === "fixed") {
     const c = fixedJoyCenter();
@@ -4000,7 +4559,7 @@ joyCapture.addEventListener("pointerdown", (e) => {
   } else {
     placeJoyBase(pt.x, pt.y); // flutuante: nasce exatamente sob o polegar
   }
-  e.preventDefault(); ensureAudio();
+  ensureAudio();
   if (joyFadeTimer) { clearTimeout(joyFadeTimer); joyFadeTimer = null; }
   joyPointerId = e.pointerId; joyCurveState.engaged = false;
   joyZone.classList.remove("fading"); joyZone.classList.add("active");
@@ -4013,16 +4572,61 @@ window.addEventListener("pointermove", (e) => {
   if (e.pointerType === "mouse" && e.buttons === 0) { releaseJoystick(false); return; }
   if (!joyGameplayActive()) { releaseJoystick(true); return; }
   e.preventDefault();
+  clearGameSelection();
   updateJoystick(joyPoint(e));
 }, { passive: false });
 function joyPointerEnd(e) { if (e.pointerId === joyPointerId) releaseJoystick(false); }
 window.addEventListener("pointerup", joyPointerEnd);
 window.addEventListener("pointercancel", joyPointerEnd);
 window.addEventListener("blur", () => releaseJoystick(true));
-window.addEventListener("keydown", (e) => { if (["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) document.body.classList.add("kbm"); });
+window.addEventListener("keydown", (e) => { const t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return; if (["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) document.body.classList.add("kbm"); });
 window.addEventListener("touchstart", () => document.body.classList.remove("kbm"), { passive: true });
 if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && window.innerWidth >= 1024) document.body.classList.add("kbm");
 joyCapture.addEventListener("contextmenu", (e) => e.preventDefault());
+
+// v0.32.4: blindagem anti-seleção do arrasto mobile. O bug: arrastar o dedo
+// às vezes selecionava uma caixa de texto/HUD, o navegador assumia o gesto e
+// o soldado parava. Aqui a gameplay nunca vira seleção/callout/drag; menus,
+// overlays roláveis e o campo de apelido do rank seguem normais.
+function isTextFieldTarget(t) {
+  return !!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable));
+}
+function clearGameSelection() {
+  try {
+    const sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) sel.removeAllRanges();
+  } catch (e) {}
+}
+function isGameplayGestureTarget(t) {
+  return !!(t && t.closest && t.closest(".canvas-wrap, .joy-capture, .controls, .strat-controls, .mini-hud, .risk-box, .boss-bar, .relic-hud, .minimap, .tip-bubble"));
+}
+document.addEventListener("selectstart", (e) => { if (!isTextFieldTarget(e.target)) e.preventDefault(); });
+document.addEventListener("contextmenu", (e) => { if (!isTextFieldTarget(e.target)) e.preventDefault(); });
+document.addEventListener("dragstart", (e) => { if (!isTextFieldTarget(e.target)) e.preventDefault(); });
+document.addEventListener("gesturestart", (e) => { if (joyGameplayActive() || isGameplayGestureTarget(e.target)) e.preventDefault(); }, { passive: false });
+document.addEventListener("selectionchange", () => {
+  if (!joyGameplayActive()) return;
+  try {
+    const sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && !isTextFieldTarget(sel.anchorNode && sel.anchorNode.parentElement)) sel.removeAllRanges();
+  } catch (e) {}
+});
+document.addEventListener("touchstart", (e) => {
+  if (isTextFieldTarget(e.target)) return;
+  if (joyGameplayActive() && isGameplayGestureTarget(e.target) && !(e.target.closest && e.target.closest("button, input, select, textarea, a"))) {
+    e.preventDefault();
+    clearGameSelection();
+  }
+}, { passive: false });
+document.addEventListener("touchmove", (e) => {
+  if (isTextFieldTarget(e.target)) return;
+  // Com o joystick ativo, nenhum arrasto vira scroll/seleção; fora dele, só
+  // as superfícies de gameplay são travadas (overlay rolável continua pan-y).
+  if (joyPointerId !== null || (joyGameplayActive() && isGameplayGestureTarget(e.target))) {
+    e.preventDefault();
+    clearGameSelection();
+  }
+}, { passive: false });
 
 // v0.21.6: ativação DIRETA — tocar no botão do estratagema dispara na hora
 // (respeitando cooldown e o desbloqueio por abates). A sequência de setas
@@ -4075,6 +4679,11 @@ function feedArrow(dir) {
 // v0.21.6: o D-pad de setas saiu da tela — feedArrow segue vivo apenas para o atalho de teclado (Shift + setas).
 
 window.addEventListener("keydown", (e) => {
+  const tgt = e.target;
+  if (tgt && (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.tagName === "SELECT" || tgt.isContentEditable)) {
+    if (e.key === "Escape") tgt.blur();
+    return; // v0.32.4: digitar apelido não move o soldado nem perde espaço/setas
+  }
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
   if (e.key === "Shift") { shiftDown = true; return; }
   if (e.code === "KeyP" || e.code === "Escape") { togglePause(); return; }
@@ -4084,7 +4693,11 @@ window.addEventListener("keydown", (e) => {
     if (activeStratKey) feedArrow(e.code);
   }
 });
-window.addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = false; keys.delete(e.code); });
+window.addEventListener("keyup", (e) => {
+  const tgt = e.target;
+  if (tgt && (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.tagName === "SELECT" || tgt.isContentEditable)) return;
+  if (e.key === "Shift") shiftDown = false; keys.delete(e.code);
+});
 
 function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); } pauseBox.classList.toggle("show", manualPause); }
 for (const qid of ["btnQualityMenu", "btnQualityPause"]) { const qel = document.getElementById(qid); if (qel) qel.addEventListener("click", toggleGfxQuality); }
@@ -4977,10 +5590,13 @@ function bossHpFor(isFinal) {
   const diffSec = diffKey === "inferno" ? 1.14 : diffKey === "hard" ? 1.0 : 0.90;
   const planetSec = planetKey === "future" ? 1.18 : planetKey === "frozen" ? 1.12 : planetKey === "mars" ? 1.08 : 1.0;
   const campaignSec = 1 + 0.10 * Math.min(4, typeof campaignDepth === "number" ? campaignDepth : 0);
-  const targetSec = (isFinal ? 116 : 60) * diffSec * planetSec * campaignSec;
+  // v0.32.4: boss final com HP PELA METADE (116s→58s-alvo, piso/teto também
+  // pela metade) — no playtest ele era parede; fases/blindagem/stagger e o
+  // mini-boss (60s) ficam como estavam.
+  const targetSec = (isFinal ? 58 : 60) * diffSec * planetSec * campaignSec;
   // 0,84 = dano médio do ciclo (blindagem fora da janela × ponto fraco/stagger dentro dela)
   const hp = Math.round(dps * targetSec * 0.84);
-  return { hp: Math.max(isFinal ? 9000 : 2600, Math.min(isFinal ? 98000 : 44000, hp)), dps: Math.round(dps), targetSec: Math.round(targetSec) };
+  return { hp: Math.max(isFinal ? 4500 : 2600, Math.min(isFinal ? 49000 : 44000, hp)), dps: Math.round(dps), targetSec: Math.round(targetSec) };
 }
 function bossWeak(en) { return en.bossState === "recover" || en.bossState === "stagger"; }
 function bossDamageMult(en) {
@@ -5060,7 +5676,8 @@ function initBoss(en, isFinal) {
   en.attackCd = isFinal ? 2.6 : 2.1; en.attackCds = {}; en.comboQueue = []; en.lastAttack = null; en.forceAttack = null;
   en.heading = Math.atan2(player.y - en.y, player.x - en.x); en.aimAng = en.heading;
   en.bossVx = 0; en.bossVy = 0; en.baseSpeed = en.speed;
-  en.orbitDir = Math.random() < 0.5 ? -1 : 1; en.orbitT = 2.5 + Math.random() * 2.5;
+  en.orbitDir = Math.random() < 0.5 ? -1 : 1; en.orbitDirTgt = en.orbitDir; en.orbitT = 2.5 + Math.random() * 2.5;
+  en.dashAng = en.heading; en.dashPeak = 0; en.dashDur = 0; en._gaitBlend = 0; en._moveSpeed = 0;
   en.stagger = 0; en.staggerMax = Math.round(en.maxHp * (isFinal ? 0.13 : 0.16)); en.staggerIdle = 0;
   en.enraged = false; en.shieldActive = false; en.laserAng = 0; en.laserHitCd = 0; en.sweepDir = 1;
   en.teleportX = en.x; en.teleportY = en.y; en.trailT = 0;
@@ -5161,9 +5778,13 @@ function bossExecuteAttack(en, distP) {
   en.bossState = "attack"; en.stateT = 0.35;
   if (kind === "charge") {
     const spd = (en.isFinal ? 665 : 615) * enemySpdMult() * (planetKey === "frozen" ? 1.08 : 1);
-    en.dashVx = Math.cos(en.aimAng) * spd; en.dashVy = Math.sin(en.aimAng) * spd;
+    // v0.32.4: investida com rampa (embala → pico → freia no fim), pico/duração
+    // compensados pra distância total continuar a mesma.
+    en.dashAng = en.aimAng; en.dashPeak = spd * 1.10;
+    en.dashVx = Math.cos(en.aimAng) * en.dashPeak * 0.25; en.dashVy = Math.sin(en.aimAng) * en.dashPeak * 0.25;
     en.state = "dash";
-    en.stateT = Math.max(0.40, Math.min(planetKey === "frozen" ? 0.85 : 0.72, (distP + 130) / spd));
+    en.stateT = Math.max(0.42, Math.min(planetKey === "frozen" ? 0.88 : 0.75, (distP + 130) / spd * 1.04));
+    en.dashDur = en.stateT;
     try { sfx.dig(panFor(en.x)); } catch (e) {}
     spawnBurst(en.x - Math.cos(en.aimAng) * en.r * 0.6, en.y + en.r * 0.55, "#57503f", en.isFinal ? 16 : 11, 175);
     shakeTimer = Math.max(shakeTimer, 0.16); shakeMag = Math.max(shakeMag, en.isFinal ? 6 : 4.5);
@@ -5290,25 +5911,35 @@ function updateBoss(en, dt, distP) {
     en.bossVx += (wantX - en.bossVx) * k; en.bossVy += (wantY - en.bossVy) * k;
     mvx = en.bossVx; mvy = en.bossVy;
   };
+  // v0.32.4: reversão orbital suave (o sentido vira com inércia, sem tranco)
+  if (en.orbitDirTgt === undefined) en.orbitDirTgt = en.orbitDir || 1;
+  en.orbitDir += (en.orbitDirTgt - en.orbitDir) * (1 - Math.exp(-dt / 0.45));
   if (en.bossState === "phase" || en.bossState === "stagger") {
     en.stateT -= dt;
-    approachVel(0, 0, 0.16);
+    approachVel(0, 0, 0.28); // freia com peso ao cair/entrar de fase
     if (Math.random() < dt * 9 && particles.length < 390) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 1.7, y: en.y - en.r * (0.6 + Math.random() * 0.8), vx: (Math.random() - 0.5) * 30, vy: -24 - Math.random() * 26, life: 0.55, maxLife: 0.55, color: en.bossState === "stagger" ? "#74c0fc" : "#ffa94d", r: 3 });
     if (en.stateT <= 0) { en.bossState = "stalk"; en.attackCd = Math.max(en.attackCd, 0.55); }
   } else if (en.bossState === "telegraph") {
     en.stateT -= dt;
     // Mira com taxa de giro limitada: desviar no fim da telegrafia funciona
     if (en.attackKind === "charge" || en.attackKind === "cone" || en.attackKind === "shards" || en.attackKind === "laser") {
-      en.aimAng = bossTurnToward(en.aimAng, toPlayer, dt * (en.isFinal ? 0.85 : 1.1));
+      en.aimAng = bossTurnToward(en.aimAng, toPlayer, dt * (en.isFinal ? 0.75 : 0.95));
     }
-    en.heading = bossTurnToward(en.heading, en.aimAng, dt * (en.isFinal ? 1.15 : 1.7));
-    approachVel(Math.cos(en.heading) * en.baseSpeed * 0.14, Math.sin(en.heading) * en.baseSpeed * 0.14, 0.22);
+    en.heading = bossTurnToward(en.heading, en.aimAng, dt * (en.isFinal ? 0.95 : 1.35));
+    approachVel(Math.cos(en.heading) * en.baseSpeed * 0.14, Math.sin(en.heading) * en.baseSpeed * 0.14, 0.30);
     if (en.stateT <= 0) bossExecuteAttack(en, distP);
   } else if (en.bossState === "attack") {
     en.stateT -= dt;
     if (en.attackKind === "charge") {
+      // rampa da investida: embala nos primeiros 18%, freia nos últimos 22%
+      const dashK = en.dashDur > 0 ? Math.max(0, Math.min(1, 1 - en.stateT / en.dashDur)) : 1;
+      let dashProfile = 1;
+      if (dashK < 0.18) { const t = dashK / 0.18; dashProfile = 0.25 + 0.75 * (t * t * (3 - 2 * t)); }
+      else if (dashK > 0.78) { const t = (dashK - 0.78) / 0.22; dashProfile = 1 - 0.45 * (t * t * (3 - 2 * t)); }
+      const dashSpd = (en.dashPeak || hyp(en.dashVx, en.dashVy)) * dashProfile;
+      en.dashVx = Math.cos(en.dashAng) * dashSpd; en.dashVy = Math.sin(en.dashAng) * dashSpd;
       mvx = en.dashVx; mvy = en.dashVy; en.bossVx = mvx; en.bossVy = mvy;
-      en.heading = Math.atan2(en.dashVy, en.dashVx);
+      en.heading = en.dashAng;
       if (planetKey === "mars" || planetKey === "frozen") {
         en.trailT -= dt;
         if (en.trailT <= 0) { en.trailT = 0.16; if (hazards.length < 72) hazards.push({ x: en.x, y: en.y + en.r * 0.4, r: en.isFinal ? 44 : 34, t: planetKey === "mars" ? 4.5 : 3.2, maxT: planetKey === "mars" ? 4.5 : 3.2, kind: planetKey === "mars" ? "fire" : "frost" }); }
@@ -5327,7 +5958,7 @@ function updateBoss(en, dt, distP) {
     } else if (en.attackKind === "laser") {
       en.laserAng += en.sweepDir * (1.16 / 1.5) * dt;
       en.heading = en.laserAng;
-      approachVel(0, 0, 0.2);
+      approachVel(0, 0, 0.30);
       en.laserHitCd -= dt;
       // Dano do feixe: distância do jogador ao segmento do laser
       const lx = Math.cos(en.laserAng), ly = Math.sin(en.laserAng);
@@ -5341,7 +5972,7 @@ function updateBoss(en, dt, distP) {
       if (Math.random() < dt * 22 && particles.length < 400) { const d = 80 + Math.random() * 520; particles.push({ x: en.x + lx * d, y: en.y + ly * d, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 30, life: 0.35, maxLife: 0.35, color: "#74c0fc", r: 2.4 }); }
       if (en.stateT <= 0) bossRecover(en, 1.05);
     } else {
-      approachVel(0, 0, 0.24);
+      approachVel(0, 0, 0.34);
       if (en.stateT <= 0) bossRecover(en, en.attackKind === "summon" || en.attackKind === "shield" ? 0.8 : 1);
     }
   } else if (en.bossState === "recover") {
@@ -5349,8 +5980,8 @@ function updateBoss(en, dt, distP) {
     // Recupera exposto, recuando devagar — a janela de punição do jogador
     const away = toPlayer + Math.PI;
     approachVel(Math.cos(away) * en.baseSpeed * 0.20 + Math.cos(toPlayer + Math.PI / 2) * en.baseSpeed * 0.10 * en.orbitDir,
-                Math.sin(away) * en.baseSpeed * 0.20 + Math.sin(toPlayer + Math.PI / 2) * en.baseSpeed * 0.10 * en.orbitDir, 0.3);
-    en.heading = bossTurnToward(en.heading, toPlayer, dt * 0.8);
+                Math.sin(away) * en.baseSpeed * 0.20 + Math.sin(toPlayer + Math.PI / 2) * en.baseSpeed * 0.10 * en.orbitDir, 0.42);
+    en.heading = bossTurnToward(en.heading, toPlayer, dt * 0.65);
     if (en.stateT <= 0) {
       en.bossState = "stalk";
       en.attackCd = en.comboQueue.length ? 0.35 : (en.isFinal ? 1.55 : 1.35) * (phase === 3 ? 0.78 : phase === 2 ? 0.9 : 1) * (en.enraged ? 0.85 : 1);
@@ -5360,7 +5991,7 @@ function updateBoss(en, dt, distP) {
     // RONDAR/ORBITAR: mantém a faixa ideal do planeta, circulando com giro limitado
     en.bossState = "stalk";
     en.orbitT -= dt;
-    if (en.orbitT <= 0) { en.orbitDir *= -1; en.orbitT = 2.4 + Math.random() * 2.6; }
+    if (en.orbitT <= 0) { en.orbitDirTgt = -(en.orbitDirTgt || en.orbitDir || 1); en.orbitT = 2.4 + Math.random() * 2.6; }
     const wantRange = (planetKey === "future" ? 345 : planetKey === "mars" ? 330 : planetKey === "frozen" ? 300 : 262) + (en.isFinal ? 42 : 0) - (phase === 3 ? 28 : 0);
     const radial = Math.max(-1, Math.min(1, (distP - wantRange) / 190));
     let wantX = Math.cos(toPlayer) * radial + Math.cos(toPlayer + Math.PI / 2) * 0.82 * en.orbitDir;
@@ -5370,8 +6001,8 @@ function updateBoss(en, dt, distP) {
     const wl = hyp(wantX, wantY) || 1;
     const catchUp = distP > 780 ? 1.45 : distP > 560 ? 1.22 : 1;
     const spd = en.baseSpeed * speedMult * catchUp;
-    en.heading = bossTurnToward(en.heading, Math.atan2(wantY, wantX), dt * (en.isFinal ? 1.15 : 1.7) * speedMult);
-    approachVel(Math.cos(en.heading) * spd, Math.sin(en.heading) * spd, en.isFinal ? 0.42 : 0.30);
+    en.heading = bossTurnToward(en.heading, Math.atan2(wantY, wantX), dt * (en.isFinal ? 0.95 : 1.45) * speedMult);
+    approachVel(Math.cos(en.heading) * spd, Math.sin(en.heading) * spd, en.isFinal ? 0.55 : 0.38);
     if (planetKey === "mars") {
       en.trailT -= dt;
       if (en.trailT <= 0) { en.trailT = 0.62; if (hazards.length < 72) hazards.push({ x: en.x, y: en.y + en.r * 0.45, r: en.isFinal ? 40 : 31, t: 4.2, maxT: 4.2, kind: "fire" }); }
@@ -5403,7 +6034,7 @@ function spawnFinalBoss() {
   const ang = Math.random() * Math.PI * 2;
   const bx = Math.max(170, Math.min(ARENA_W - 170, player.x + Math.cos(ang) * 540));
   const by = Math.max(170, Math.min(ARENA_H - 170, player.y + Math.sin(ang) * 540));
-  const hpInfo = bossHpFor(true); const fHp = hpInfo.hp; // v0.31.0: luta de ~2 minutos contra a build atual
+  const hpInfo = bossHpFor(true); const fHp = hpInfo.hp; // v0.32.4: luta de ~1 minuto contra a build atual (HP pela metade)
   enemies.push(initBoss({ x: bx, y: by, r: 118, hp: fHp, maxHp: fHp, speed: Math.round(58 * diff().spd * def.spdMult), type: "boss", isFinal: true, brute: true, phase: 0, hitFlash: 0, kx: 0, ky: 0, faceAng: 0, state: "chase", dashVx: 0, dashVy: 0, enterT: 2.3, enterDur: 2.3 }, true));
   finalBossSpawned = true; finalBossActive = true;
   if (bossNameEl) bossNameEl.textContent = `${def.finalIcon} ${def.finalName} — BOSS FINAL`;
@@ -5944,6 +6575,8 @@ function showVictory() {
   endNote = "";
   v32OnVictory(); // v0.32.0: Ascensão, feitos e bônus de risco no relatório
   sfx.victory(); bankRun(); const beaten = updateRecords();
+  captureRankRun(true, "extracted"); // v0.32.4: snapshot pro rank (vitória → infinito não duplica)
+  hideRiskBox();
   // v0.12: extrair desbloqueia o próximo planeta da campanha
   lastUnlockedPlanet = null;
   const nxt = nextPlanetId(planetKey);
@@ -6014,6 +6647,8 @@ function gameOverSummaryHtml(beaten, earned, earnedR) {
 function showGameOver(reason) {
   const earned = Math.max(0, runSamples - bankedSamples), earnedR = Math.max(0, runRare - bankedRare); // v0.29.0: captura o ganho ANTES de creditar
   sfx.defeat(); bankRun(); const beaten = updateRecords();
+  captureRankRun(false, reason || "gameover"); // v0.32.4: snapshot pro rank
+  hideRiskBox();
   const gt = document.getElementById("gameoverTitle");
   if (reason === "time") {
     if (gt) gt.textContent = "⏰ TEMPO ESGOTADO";
@@ -6214,7 +6849,7 @@ function renderStartRecords() {
     : "🏆 Sem recordes ainda — faça história, Gordinho!";
 }
 function openHub() { campaignDepth = 0; campaignCarry = null; carryNextRun = false; victoryNextPlanet = null; resetGame(); started = false; sfx.shopOpen(); document.getElementById("versionBadge").textContent = `Helldiver Survivor ${VERSION}`;
-renderShop(); renderStartRecords(); renderDiff(); renderPlanets(); showMenuView("Main"); startBox.classList.add("show"); }
+renderShop(); renderStartRecords(); renderDiff(); renderPlanets(); renderRankSubmitAll(); showMenuView("Main"); startBox.classList.add("show"); }
 // v0.14: navegação do menu principal — telas separadas (Principal / Preparar / Meta / Opções), voltar sempre visível
 function showMenuView(name) {
   for (const v of document.querySelectorAll(".menu-view")) v.classList.toggle("show", v.id === "view" + name);
@@ -6276,7 +6911,7 @@ document.getElementById("btnBriefSkip").addEventListener("click", beginMission);
 // --- Sair do jogo (v0.10): encerra a missão salvando amostras e recordes, igual ao fim de partida ---
 function requestExit() { ensureAudio(); if (!started || gameOver || exitOpen) return; exitOpen = true; exitBox.classList.add("show"); }
 function cancelExit() { exitOpen = false; exitBox.classList.remove("show"); }
-function confirmExit() { bankRun(); updateRecords(); cancelExit(); openHub(); }
+function confirmExit() { captureRankRun(false, "exit"); bankRun(); updateRecords(); cancelExit(); openHub(); }
 document.getElementById("btnExit").addEventListener("click", requestExit);
 document.getElementById("btnExitPause").addEventListener("click", requestExit);
 document.getElementById("btnExitYes").addEventListener("click", confirmExit);
@@ -6287,7 +6922,7 @@ document.getElementById("btnRestartWin").addEventListener("click", startRun);
 document.getElementById("btnRestartPause").addEventListener("click", startRun);
 document.getElementById("btnMenuOver").addEventListener("click", openHub);
 document.getElementById("btnMenuWin").addEventListener("click", openHub);
-document.getElementById("btnMenuPause").addEventListener("click", () => { manualPause = false; pauseBox.classList.remove("show"); bankRun(); updateRecords(); openHub(); });
+document.getElementById("btnMenuPause").addEventListener("click", () => { captureRankRun(false, "exit"); manualPause = false; pauseBox.classList.remove("show"); bankRun(); updateRecords(); openHub(); });
 document.getElementById("btnContinue").addEventListener("click", () => { extraction.endless = true; victoryBox.classList.remove("show"); });
 document.getElementById("btnNextPlanet").addEventListener("click", () => {
   const dest = victoryNextPlanet || lastUnlockedPlanet; // v0.29.0: encadeia a campanha COM a build
@@ -6339,6 +6974,10 @@ document.getElementById("btnGoCodex").addEventListener("click", () => { navTo("C
 document.getElementById("btnBackCodex").addEventListener("click", () => { navTo("Main"); });
 document.getElementById("btnGoAsc").addEventListener("click", () => { navTo("Setup", () => { renderPlanets(); renderAscension(); }); try { sfx.click(); } catch (e) {} });
 document.getElementById("btnBackRecords").addEventListener("click", () => { navTo("Main"); });
+document.getElementById("btnGoRank").addEventListener("click", () => { navTo("Rank", () => renderRankView(false)); try { sfx.click(); } catch (e) {} });
+document.getElementById("btnBackRank").addEventListener("click", () => { navTo("Main"); });
+bindRankUI();
+renderRankSubmitAll();
 function syncBriefToggle() { const b = document.getElementById("btnBriefToggle"); if (b) b.textContent = `🎬 Briefing: ${gamePrefs.briefing === false ? "Desligado" : "Ligado"}`; }
 document.getElementById("btnBriefToggle").addEventListener("click", () => { gamePrefs.briefing = gamePrefs.briefing === false ? true : false; savePrefs(); syncBriefToggle(); try { sfx.click(); } catch (e) {} });
 document.getElementById("btnGoOptions").addEventListener("click", () => { syncBriefToggle(); });
@@ -6375,7 +7014,8 @@ function wipeHoldStop() { clearInterval(wipeHoldTimer); wipeHoldTimer = null; co
 function doWipeCampaign() {
   // apaga SOMENTE as chaves de progresso do jogo; preferências (áudio, zoom,
   // orientação, dificuldade e gh_prefs) são mantidas de propósito
-  for (const k of [META_KEY, WPN_META_KEY, PLANET_KEY, REC_KEY, V32_KEY]) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  for (const k of [META_KEY, WPN_META_KEY, PLANET_KEY, REC_KEY, V32_KEY, RANK_LOCAL_KEY]) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  rankStore = { nickname: "", entries: [], pending: null }; rankPending = null; renderRankSubmitAll();
   meta = { samples: 0, rareSamples: 0, up: { hp: 0, speed: 0, dmg: 0, reinf: 0, weapon: 0, skin: 0, reroll: 0, banish: 0, pairArmor: 0, pairMob: 0, pairCrit: 0, pairVamp: 0, pairLuxShield: 0, pairLuxReq: 0 }, strat: { airstrike: 1, mines: 0, sentry: 0, orbital: 0 }, feats: { extractions: 0, bossKills: 0, finalBossKills: 0 }, v30: { migrated: true, refundS: 0, refundR: 0 }, schema: 3 };
   wpnMeta = { selected: "carbine", levels: {}, mastery: {}, acc: {} };
   planetState = { unlocked: { verdant: true, mars: false, frozen: false }, selected: "verdant" };
@@ -6571,16 +7211,34 @@ function update(dt) {
   }
   player.x = Math.max(player.r + 7, Math.min(ARENA_W - player.r - 7, player.x + player.vx * dt)); // v0.25.0: margem da borda acompanha o corpo 3/4 (o sprite é mais largo que o raio de colisão)
   player.y = Math.max(player.r + 7, Math.min(ARENA_H - player.r - 7, player.y + player.vy * dt));
-  player.moving = hyp(player.vx || 0, player.vy || 0) > 20; if (player.moving) player.walkPhase += dt * 13;
+  player.moving = hyp(player.vx || 0, player.vy || 0) > 20;
   // v0.24.0: virada 3/4 do herói — a MIRA manda no lado (é pra onde ele atira); sem alvo
   // por perto, vale a direção do movimento. Flip animado + blend de corrida p/ o bob
   // entrar/sair sem tranco, e pouso (squash) ao parar de correr.
   {
     if (player._flip === undefined) { player._face = 1; player._flip = 1; player._blend = 0; player._landT = 0; player._wasMoving = false; }
-    if (player._fPhase === undefined) { player._fPhase = 0; player._fireA = 0; player._skidT = 0; player._skidLean = 1; player._faceTgt = 1; }
-    // v0.24.1: a fase do ciclo walk avança pelo DESLOCAMENTO real — o passo acompanha
-    // o chão na mesma velocidade do corpo (sem patinar), em qualquer direção.
-    player._fPhase = (player._fPhase + hyp(player.vx || 0, player.vy || 0) * dt / 58 * 6) % 6;
+    if (player._fPhase === undefined) { player._fPhase = 0; player._fireA = 0; player._skidT = 0; player._skidLean = 1; player._faceTgt = 1; player._runBlend = 0; player._speedRatio = 0; }
+    // v0.32.4: fim do Papa-Léguas. Antes a fase girava 6 quadros a cada 58px
+    // (~23 trocas de pose/s na velocidade cheia). Agora 1 ciclo completo
+    // (2 poses) cobre ~88px andando e ~132px correndo: a 225px/s são
+    // ~1,7 ciclos/s (~3,4 passos/s), casando com o chão sem patinar.
+    const heroSpeed = hyp(player.vx || 0, player.vy || 0);
+    const speedRatio = Math.max(0, Math.min(1.35, heroSpeed / Math.max(1, player.moveSpeed || 225)));
+    player._speedRatio = speedRatio;
+    const runT = Math.max(0, Math.min(1, (speedRatio - 0.58) / 0.34));
+    const runTgt = runT * runT * (3 - 2 * runT);
+    player._runBlend = (player._runBlend || 0) + (runTgt - (player._runBlend || 0)) * (1 - Math.exp(-dt / 0.16));
+    const cycleDist = 88 + 44 * player._runBlend;
+    const prevPhase = player._fPhase;
+    const rawPhase = prevPhase + heroSpeed * dt / cycleDist * 2;
+    player._fPhase = rawPhase % 2;
+    player.walkPhase = player._fPhase * Math.PI; // fallback procedural na mesma cadência
+    if (Math.floor(rawPhase) > Math.floor(prevPhase) && heroSpeed > 55 && particles.length < 380) {
+      // poeira só no APOIO do pé (troca de pose), alternando o lado
+      const side = Math.floor(rawPhase) % 2 ? -7 : 7;
+      const inv = heroSpeed > 1 ? 1 / heroSpeed : 0;
+      particles.push({ x: player.x + side - (player.vx || 0) * inv * 7, y: player.y + 15, vx: -(player.vx || 0) * 0.13 + (Math.random() - 0.5) * 12, vy: -3 + (Math.random() - 0.5) * 7, life: 0.45, maxLife: 0.45, color: "#57503f", r: 3.2, smoke: true });
+    }
     // pose de tiro: muzzleFlash sobe a cada disparo → _fireA acende e apaga em ~110ms
     if (muzzleFlash > 0) player._fireA = 1; else player._fireA = Math.max(0, player._fireA - dt * 9);
     let faceAng = player.aimAngle;
@@ -6597,17 +7255,14 @@ function update(dt) {
       player._faceTgt = tgt;
     }
     if (player._skidT > 0) player._skidT -= dt;
-    stepFlip(player, faceAng, dt, 16);
-    const blendTgt = player.moving ? 1 : 0;
-    player._blend += (blendTgt - player._blend) * Math.min(1, dt * 9);
-    if (player._wasMoving && !player.moving) player._landT = 0.16;
+    stepFlip(player, faceAng, dt, 11); // virada com peso, sem girar no vazio
+    const blendRaw = Math.max(0, Math.min(1, (heroSpeed - 6) / 58));
+    const blendTgt = blendRaw * blendRaw * (3 - 2 * blendRaw);
+    const blendTau = blendTgt > player._blend ? 0.09 : 0.13;
+    player._blend += (blendTgt - player._blend) * (1 - Math.exp(-dt / blendTau));
+    if (player._wasMoving && !player.moving) player._landT = 0.18;
     player._wasMoving = player.moving;
     if (player._landT > 0) player._landT -= dt;
-  }
-  if (player.moving && mLen > 0.08) {
-    dustTimer -= dt;
-    // v0.24.0: poeira nos PÉS (y+15, onde o sprite 3/4 pisa), soprada p/ trás do passo
-    if (dustTimer <= 0) { dustTimer = 0.07; if (particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 12 - mx * 6, y: player.y + 15, vx: -mx * 26 + (Math.random() - 0.5) * 14, vy: -4 + (Math.random() - 0.5) * 8, life: 0.5, maxLife: 0.5, color: "#57503f", r: 3.5, smoke: true }); }
   }
 
   // v0.22: o zoom desliza até o alvo (~300ms) e a câmera enquadra a área de mundo visível
@@ -7182,7 +7837,7 @@ function update(dt) {
     if (en.type !== "boss") for (const mt of mapTurrets) { if (mt.state === "active") { const dT = hyp(mt.x - en.x, mt.y - en.y); if (dT < 300 && dT < distP) { aimX = mt.x; aimY = mt.y; break; } } }
     const ang = Math.atan2(aimY - en.y, aimX - en.x);
     en.faceAng = en.type === "boss" ? (en.heading !== undefined ? en.heading : ang) : ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
-    stepFlip(en, en.faceAng, dt, en.type === "boss" ? 7 : 12); // v0.24.0: espelhamento animado 3/4 (boss vira devagar, com peso)
+    stepFlip(en, en.faceAng, dt, en.type === "boss" ? (en.isFinal ? 5.2 : 6) : 12); // v0.32.4: boss vira com ainda mais peso
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
       // v0.13: Escavador — telegrafado debaixo da terra, emerge e investe
@@ -7258,11 +7913,23 @@ function update(dt) {
     // + marca de LOD p/ o desenho (longe da câmera = quadro único, sem crossfade)
     if (en._fPhase === undefined) { en._fPhase = Math.random() * 6; en._ppx = en.x; en._ppy = en.y; }
     const _ab = ANIM_BASE[en.type];
-    if (_ab) en._fPhase += hyp(en.x - en._ppx, en.y - en._ppy) / (en.r * ANIM_CYCLE_K[_ab]) * 6;
+    const _moved = hyp(en.x - en._ppx, en.y - en._ppy);
+    if (en.type === "boss") {
+      // v0.32.4: passada do chefão casando com o chão — o ciclo antigo do
+      // final (~401px) fazia as patas andarem em câmera lenta e o corpo
+      // deslizava; agora ~218px (final) / ~117px (mini), com teto de quadros/s
+      // na investida pra não virar desenho animado.
+      const cycleDist = en.r * (en.isFinal ? 1.85 : 2.65);
+      en._fPhase += Math.min(_moved / cycleDist * 6, dt * (en.isFinal ? 9 : 10));
+      const instSpeed = dt > 0 ? _moved / dt : 0;
+      en._moveSpeed = (en._moveSpeed || 0) + (instSpeed - (en._moveSpeed || 0)) * (1 - Math.exp(-dt / 0.18));
+      const gaitTgt = Math.max(0, Math.min(1, en._moveSpeed / Math.max(1, (en.baseSpeed || en.speed || 60) * 0.75)));
+      en._gaitBlend = (en._gaitBlend || 0) + (gaitTgt - (en._gaitBlend || 0)) * (1 - Math.exp(-dt / 0.16));
+    } else if (_ab) en._fPhase += _moved / (en.r * ANIM_CYCLE_K[_ab]) * 6;
     en._far = distP > 640;
     en._ppx = en.x; en._ppy = en.y;
     // v0.24.0: pisada pesada — bruto e boss levantam poeira nos pés a cada passo (só os grandes, p/ não pesar)
-    if ((en.brute || en.type === "boss") && Math.random() < dt * 4 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r, y: en.y + en.r * 0.72, vx: (Math.random() - 0.5) * 16, vy: -5 + (Math.random() - 0.5) * 6, life: 0.55, maxLife: 0.55, color: "#57503f", r: 4.2, smoke: true });
+    if (en.brute && en.type !== "boss" && Math.random() < dt * 4 && particles.length < 380) particles.push({ x: en.x + (Math.random() - 0.5) * en.r, y: en.y + en.r * 0.72, vx: (Math.random() - 0.5) * 16, vy: -5 + (Math.random() - 0.5) * 6, life: 0.55, maxLife: 0.55, color: "#57503f", r: 4.2, smoke: true });
     // v0.28.0: pisada dos chefes — a cada troca de quadro do ciclo, poeira pesada
     // nos pés; o BOSS FINAL ainda treme o chão de leve quando está perto.
     if (en.type === "boss") {
@@ -7270,12 +7937,13 @@ function update(dt) {
       if (en._stepFi === undefined) en._stepFi = _fi;
       if (_fi !== en._stepFi) {
         en._stepFi = _fi;
-        if (particles.length < 380) for (let k = 0; k < (en.isFinal ? 5 : 3); k++) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 1.6, y: en.y + en.r * 0.72, vx: (Math.random() - 0.5) * 30, vy: -8 - Math.random() * 10, life: 0.5, maxLife: 0.5, color: "#57503f", r: en.isFinal ? 6.5 : 4.5, smoke: true });
+        const stepWeight = Math.max(0, Math.min(1, en._gaitBlend || 0));
+        if (stepWeight > 0.18 && (en._moveSpeed || 0) > 18 && particles.length < 380) for (let k = 0; k < Math.max(1, Math.round((en.isFinal ? 5 : 3) * stepWeight)); k++) particles.push({ x: en.x + (Math.random() - 0.5) * en.r * 1.6, y: en.y + en.r * 0.72, vx: (Math.random() - 0.5) * 30, vy: -8 - Math.random() * 10, life: 0.5, maxLife: 0.5, color: "#57503f", r: en.isFinal ? 6.5 : 4.5, smoke: true });
         // v0.29.2: PISADA COM PESO — baque grave a cada passo e o chão responde
         // (mini-boss também, não só o final); some com a distância, sem injustiça
-        if (distP < 620 && !(en.enterT > 0)) {
-          if (ensureAudio() && !throttle("bstep", 90)) { const bv = (en.isFinal ? 0.20 : 0.13) * Math.max(0.25, 1 - distP / 720); tone({ freq: en.isFinal ? 52 : 60, dur: 0.13, type: "sine", vol: bv, slideTo: 30, pan: panFor(en.x) }); noiseHit({ dur: 0.07, vol: bv * 0.5, freq: 300, freqEnd: 90, pan: panFor(en.x) }); }
-          shakeTimer = Math.max(shakeTimer, 0.09); shakeMag = Math.max(shakeMag, en.isFinal ? 3.2 : 2.2);
+        if (distP < 620 && !(en.enterT > 0) && (en._moveSpeed || 0) > 18) {
+          if (ensureAudio() && !throttle("bstep", 90)) { const bv = (en.isFinal ? 0.20 : 0.13) * Math.max(0.25, 1 - distP / 720) * Math.max(0.35, en._gaitBlend || 0); tone({ freq: en.isFinal ? 52 : 60, dur: 0.13, type: "sine", vol: bv, slideTo: 30, pan: panFor(en.x) }); noiseHit({ dur: 0.07, vol: bv * 0.5, freq: 300, freqEnd: 90, pan: panFor(en.x) }); }
+          shakeTimer = Math.max(shakeTimer, 0.09); shakeMag = Math.max(shakeMag, (en.isFinal ? 3.2 : 2.2) * Math.max(0.35, en._gaitBlend || 0));
         }
       }
     }
@@ -7415,14 +8083,15 @@ function drawSoldier() {
     const groundY = player.y + 15;
     const blend = player._blend === undefined ? (player.moving ? 1 : 0) : player._blend;
     const flip = player._flip === undefined ? 1 : player._flip;
-    const wPh = (player._fPhase || 0) * Math.PI / 3; // mesma fase dos quadros (2 apoios por ciclo)
+    const wPh = (player._fPhase || 0) * Math.PI; // 1 ciclo = 2 poses = 2 apoios
+    const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
     const step = Math.abs(Math.sin(wPh));
-    const bobY = -step * 1.3 * blend + Math.sin(fxTime * 2.2) * 0.7 * (1 - blend);
+    const bobY = -step * (0.7 + 1.5 * runBlend) * blend + Math.sin(fxTime * 2.2) * 0.7 * (1 - blend);
     drawGroundShadow(player.x, groundY, 64, -bobY, 0.45);
-    let squashY = 1 + Math.sin(wPh * 2) * 0.010 * blend + Math.sin(fxTime * 2.2) * 0.012 * (1 - blend);
-    if (player._landT > 0) { const lk = Math.sin((player._landT / 0.16) * Math.PI); squashY -= 0.09 * lk; }
+    let squashY = 1 - Math.cos(wPh * 2) * (0.010 + 0.012 * runBlend) * blend + Math.sin(fxTime * 2.2) * 0.012 * (1 - blend);
+    if (player._landT > 0) { const lk = Math.sin((player._landT / 0.18) * Math.PI); squashY -= 0.07 * lk; }
     const squashX = 1 - (squashY - 1) * 0.65;
-    let lean = Math.max(-0.075, Math.min(0.075, (player.vx || 0) * 0.00032)) + Math.sin(wPh) * 0.016 * blend;
+    let lean = Math.max(-0.055, Math.min(0.055, (player.vx || 0) * 0.00022)) * blend + Math.sin(wPh) * (0.012 + 0.014 * runBlend) * blend;
     if (player._skidT > 0) lean += Math.sin((player._skidT / 0.22) * Math.PI) * 0.085 * (player._skidLean || 1); // derrapagem: corpo segura a direção antiga
     const recX = -Math.cos(aim) * player.recoil * 0.35, recY = -Math.sin(aim) * player.recoil * 0.2;
     const anim = heroFramesReady();
@@ -7836,12 +8505,14 @@ function drawBoss(en) {
     // das patas e afundada maior a cada passo; no windup, tremor de energia contida)
     const enterK = en.enterT > 0 ? 1 - Math.max(0, en.enterT) / (en.enterDur || 1.6) : 1;
     const eEase = 1 - Math.pow(1 - enterK, 3);
-    const rock = Math.sin((en._fPhase || 0) * Math.PI / 3) * (en.isFinal ? 0.020 : 0.015);
-    const bBobY = -Math.abs(Math.sin(en.phase * 0.5)) * (en.isFinal ? 3.6 : 2.8) + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
+    const gaitPh = (en._fPhase || 0) * Math.PI / 3;
+    const gaitBlend = Math.max(0, Math.min(1, en._gaitBlend || 0));
+    const rock = Math.sin(gaitPh) * (en.isFinal ? 0.022 : 0.017) * gaitBlend;
+    const bBobY = -Math.abs(Math.sin(gaitPh)) * (en.isFinal ? 4.2 : 3.2) * gaitBlend + Math.sin(fxTime * 1.7) * 0.8 * (1 - gaitBlend) + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
     drawGroundShadow(0, bGroundY, en.r * 4.9 * (0.45 + 0.55 * eEase), -bBobY, 0.5);
     const breathe = Math.sin(fxTime * 1.7) * 0.014;
-    const bTilt = Math.sin(en.phase * 0.5) * 0.014 + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB;
-    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe - Math.abs(Math.sin(en.phase * 0.5)) * 0.012) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1), flash });
+    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB;
+    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe * (1 - gaitBlend * 0.6) - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1), flash });
     // v0.13: aura do boss por planeta + telegrafia da nova glacial do Monarca
     ctx.globalCompositeOperation = "lighter";
     if (planetKey === "mars") drawGlow(0, 0, en.r * 6.4, 0.15 + 0.05 * Math.sin(fxTime * 4));
@@ -9094,7 +9765,10 @@ if (/[?&]debug\b/.test(location.search)) {
         planet: planetKey, diff: diffKey, depth: campaignDepth, started, gameOver, pausedForLevel, manualPause,
         playerHp: Math.round(player.hp), playerMaxHp: player.maxHp,
         enemies: enemies.length, marks: bossSlams.map(m => m.kind), hazards: hazards.length, spit: spitBalls.length,
-        boss: b ? { isFinal: !!b.isFinal, hp: Math.round(b.hp), maxHp: b.maxHp, phase: b.bossPhase, state: b.bossState, attack: b.attackKind, stagger: Math.round(b.stagger), staggerMax: b.staggerMax, shield: !!b.shieldActive, shieldDrones: b.shieldDrones || 0, enraged: !!b.enraged, weak: bossWeak(b), dmgMult: bossDamageMult(b), x: Math.round(b.x), y: Math.round(b.y) } : null
+        boss: b ? { isFinal: !!b.isFinal, hp: Math.round(b.hp), maxHp: b.maxHp, phase: b.bossPhase, state: b.bossState, attack: b.attackKind, stagger: Math.round(b.stagger), staggerMax: b.staggerMax, shield: !!b.shieldActive, shieldDrones: b.shieldDrones || 0, enraged: !!b.enraged, weak: bossWeak(b), dmgMult: bossDamageMult(b), x: Math.round(b.x), y: Math.round(b.y), gaitPhase: Math.round((b._fPhase || 0) * 100) / 100, gaitBlend: Math.round((b._gaitBlend || 0) * 100) / 100, moveSpeed: Math.round(b._moveSpeed || 0), orbitDir: Math.round((b.orbitDir || 0) * 100) / 100 } : null,
+        hero: { x: Math.round(player.x), y: Math.round(player.y), speed: Math.round(hyp(player.vx || 0, player.vy || 0)), phase: Math.round((player._fPhase || 0) * 100) / 100, blend: Math.round((player._blend || 0) * 100) / 100, runBlend: Math.round((player._runBlend || 0) * 100) / 100, speedRatio: Math.round((player._speedRatio || 0) * 100) / 100 },
+        rank: { online: rankOnlineReady(), state: rankConfigState(), pending: rankPending ? { score: rankPending.score, submitted: !!rankPending.submitted, extracted: !!rankPending.extracted } : null, localEntries: (rankStore.entries || []).length, nickname: rankStore.nickname || "" },
+        selection: String(window.getSelection ? window.getSelection() : "")
       };
     },
     // v0.32.0: testes dos sistemas novos (só ?debug)
@@ -9119,6 +9793,10 @@ if (/[?&]debug\b/.test(location.search)) {
     riskChoose: (hold) => { v32RiskChoose(!!hold); return riskState ? riskState.phase : null; },
     riskFastForward: (sec) => { if (riskState && riskState.phase === "holding") riskState.t = Math.max(0, riskState.t - sec); return riskState ? riskState.t : null; },
     heal: () => { player.hp = player.maxHp; player.invuln = 2; },
+    rankCapture: (extracted) => captureRankRun(!!extracted, "debug"),
+    rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
+    rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
+    setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },
     start: () => { resetGame(); beginMission(); return started; },
     drawOnce: () => { draw(); return true; },
     setElapsed: (s) => { elapsed = s; },
