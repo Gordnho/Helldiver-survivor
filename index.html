@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.37.0 — Migração Completa: Eixos, Ordens de Risco &amp; Uniões</title>
+  <title>Helldiver Survivor v0.38.0 — Estratagemas Ultimate, Fim de Campanha &amp; Martelo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -339,6 +339,21 @@
     .boss-banner .bb-title { font-size: clamp(25px, 6vw, 46px); font-weight: 700; letter-spacing: 3px; color: #ffd60a; text-transform: uppercase; text-shadow: 0 0 22px rgba(255, 60, 60, 0.8), 0 3px 6px #000; }
     .boss-banner .bb-sub { font-size: clamp(12px, 3vw, 18px); font-weight: 700; letter-spacing: 1.5px; color: #ffa8a8; text-transform: uppercase; text-shadow: 0 2px 5px #000; margin-top: 4px; }
     @keyframes bossBannerIn { 0% { opacity: 0; transform: scale(0.82); } 10% { opacity: 1; transform: scale(1.05); } 16% { transform: scale(1); } 82% { opacity: 1; } 100% { opacity: 0; transform: scale(1.02); } }
+    /* v0.38.0: banner fino da cerimônia Ultimate (Requisição Militar, super evento) */
+    .strat-banner { position: absolute; left: 50%; top: 11%; transform: translateX(-50%) translateY(-14px); z-index: 8; pointer-events: none; opacity: 0; text-align: center; padding: 7px 20px 8px; background: linear-gradient(180deg, rgba(24,20,8,0.92), rgba(10,10,14,0.92)); border: 2px solid var(--sb, #ffd60a); border-radius: 3px; box-shadow: 0 0 26px var(--sb, #ffd60a), inset 0 0 18px rgba(0,0,0,0.6); max-width: 92vw; }
+    .strat-banner.show { animation: stratBannerIn 1.7s ease forwards; }
+    .strat-banner .sb-code { font-size: 10.5px; font-weight: 700; letter-spacing: 3px; color: var(--sb, #ffd60a); text-transform: uppercase; }
+    .strat-banner .sb-title { font-size: clamp(19px, 4.6vw, 32px); font-weight: 700; letter-spacing: 2.5px; color: #fff7db; text-transform: uppercase; line-height: 1.12; text-shadow: 0 0 16px var(--sb, #ffd60a), 0 2px 5px #000; white-space: nowrap; }
+    .strat-banner .sb-sub { font-size: clamp(11px, 2.6vw, 14px); font-weight: 700; letter-spacing: 2px; color: var(--sb, #ffd60a); text-transform: uppercase; }
+    @keyframes stratBannerIn { 0% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(0.92); } 12% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.03); } 20% { transform: translateX(-50%) translateY(0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(1.01); } }
+    @media (prefers-reduced-motion: reduce) { .strat-banner.show { animation-duration: 0.01s; } }
+    @media (max-width: 640px) { .strat-banner { top: 16.5%; padding: 6px 12px 7px; } .strat-banner .sb-title { letter-spacing: 1.6px; } }
+    /* v0.38.0: painel de fim de campanha */
+    .campaign-end { width: 100%; max-width: 470px; display: none; text-align: center; background: linear-gradient(180deg, #14240f, #0a1208); border: 2px solid #51cf66; border-radius: 4px; padding: 14px 16px; color: #d3f9d8; box-shadow: 0 0 26px rgba(81, 207, 102, 0.35); }
+    .campaign-end.show { display: block; animation: campaignEndIn 0.7s ease both; }
+    .campaign-end h3 { margin: 0 0 6px; color: #8ce99a; font-size: clamp(19px, 5vw, 26px); letter-spacing: 2px; }
+    .campaign-end p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: #d3f9d8; }
+    @keyframes campaignEndIn { 0% { opacity: 0; transform: translateY(16px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @media (max-width: 640px) { .brand-tag { display: none; } #stats { font-size: 11px; letter-spacing: 0.2px; } }
     /* v0.21.3-fix: no celular os botões do menu vêm ANTES do briefing/novidades,
        visíveis sem rolar; logo e briefing mais compactos em telas baixas */
@@ -1120,6 +1135,7 @@
     <div class="relic-hud" id="relicHud" aria-label="Relíquias da run"></div>
     <div class="boss-bar" id="bossBar"><div class="boss-name" id="bossName">👑 REI DOS INSETOS</div><div class="boss-track"><div class="boss-fill" id="bossFill"></div><span class="boss-tick" style="left:33%"></span><span class="boss-tick" style="left:66%"></span></div><div class="boss-stagger"><div class="boss-stagger-fill" id="bossStaggerFill"></div></div><div class="boss-stagger-label" id="bossStaggerLabel">STAGGER</div></div>
     <div class="boss-banner" id="bossBanner"><div class="bb-title" id="bbTitle"></div><div class="bb-sub" id="bbSub"></div></div>
+    <div class="strat-banner" id="stratBanner" aria-hidden="true"><div class="sb-code" id="sbCode">REQ-ULT</div><div class="sb-title" id="sbTitle">ULTIMATE</div><div class="sb-sub">A CAMINHO — SEGURA A POSIÇÃO</div></div>
     <div class="mini-hud" id="miniHud">
       <div class="mini-hp">
         <div class="mini-hp-track"><div class="mini-hp-fill" id="miniHpFill"></div><div class="mini-hp-text" id="miniHpText">HP 100/100</div></div>
@@ -1173,7 +1189,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.37.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.38.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1193,7 +1209,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.37.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.38.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1336,6 +1352,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.38.0 — ESTRATAGEMAS ULTIMATE, FIM DE CAMPANHA &amp; MARTELO:</b> 💥 <b>ULTIMATE DE VERDADE</b> — chamar estratagema virou <b>super evento</b>: <b>câmera lenta curta</b>, <b>banner de Requisição Militar</b>, <b>mira gigante com anel fechando no raio real</b> e o soldado <b>30% mais lento</b> enquanto chama pelo rádio. ✈️ <b>AÉREO</b> — tapete de <b>9 bombas</b> em duas passagens (central 520→950) + <b>zona de fogo</b> de 4s. ☄️ <b>ORBITAL</b> — feixe 850→1.800, <b>onda de choque</b> em anel e <b>fissura</b> que queima e desacelera por 5s. 💣 <b>MINAS</b> — anel duplo <b>no aglomerado</b> (8→14 minas, 230→430) detonando <b>em cadeia +12% por elo</b>. 🤖 <b>SENTINELA</b> — cápsula de <b>impacto na mira inteligente</b>, torreta <b>maior que o soldado</b> (1,3×), tiro perfurante com prioridade elite/boss e <b>autodestruição</b> ao expirar. ⚖️ <b>PREÇO DE ULTIMATE</b> — cooldown ~35% mais longo; contra chefão, teto de <b>12% do HP por impacto</b> + <b>stagger grande</b> (guarde pra janela do ponto fraco!); dano escala <b>+8% por Ascensão</b>. 🏁 <b>FIM DE CAMPANHA</b> — ao extrair do último planeta, transição avisando que <b>mais fases e conteúdo vêm aí</b>, com botão pra <b>compartilhar o game</b>, voltar ao menu ou seguir no <b>infinito</b>. 🔨 <b>MARTELO MELHORADO</b> — mesmo sprite e mesmos números, fluidez nova: erguer com antecipação e runas, descida com rastro, recuperação suave e <b>cratera a cada martelada sumindo em 4,0s</b>, com fissuras ramificadas, onda de poeira e destroços quicando. 🩸 <b>SORO VAMPÍRICO EQUILIBRADO</b> — roubo de vida ~1,8× mais presente (10→4 abates/HP, teto 3,0 HP/s, trava de 85% mantida): sustenta sem virar imortalidade. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.37.0 — MIGRAÇÃO COMPLETA (FASES 2, 3 E 4):</b> 🔭 <b>EIXOS NOVOS</b> — 4 passivos Nv 1–5 com arte própria entram no pool: <b>Lente de Dispersão</b> (+8% de área/Nv em explosões, arco do Martelo e aura das Nanitas), <b>Núcleo de Sorte</b> (+6% de amostras/Nv e chance de 💜 rara cair de abates), <b>Chip Predador</b> (+3% de crítico/Nv) e <b>Estimulante Neural</b> (+7% de XP/Nv). Receitas novas: <b>Granada evolui com a Lente</b>, <b>Míssil com o Núcleo de Sorte</b> e <b>JokerM com o Chip Predador</b>. ⚠️ <b>ORDENS DE RISCO</b> — as cartas de risco <b>saíram do level-up</b>: agora são escolha de <b>baú do mini-boss, caixa do elite e altar</b> (1 de cada por run, bônus grande com custo). 🔥🌩️ <b>UNIÃO DE ARMAS</b> — duas armas no Nv 6 + baú se fundem e <b>liberam um slot</b>: <b>Incinerador + Breaker = Dragão de Assalto</b> (cone maior + rajada de projéteis incendiários perfurantes) e <b>Tesla + Sickle = Tempestade de Plasma</b> (cadeia maior, mais rápida e queimadura de plasma). 📖 <b>CÓDEX COMPLETO</b> — receitas, uniões, os 13 passivos e as Ordens de Risco abertos desde o início; o <b>acessório de maestria equipado aparece na carta da arma</b> e o briefing foi atualizado pro sistema 4+4 final. Saves, rank online e contador preservados — build de campanha antiga continua valendo.</div>
       <div class="changelog"><b>Novidades da v0.36.0 — CARDS VERTICAIS DE REQUISIÇÃO:</b> 🎴 <b>NOVA APRESENTAÇÃO DO LEVEL UP</b> — os 3 cards agora são <b>verticais, lado a lado e cabendo na tela</b> (retrato, paisagem e PC, sem deslizar): <b>arte grande no topo</b>, tag de raridade/nível, efeito e stats resumidos pra ler em 2 segundos e a <b>receita como requisito de evolução</b> no rodapé. 🪖 <b>IDENTIDADE REQUISIÇÃO MILITAR</b> — cada card é uma ordem com <b>código</b> (REQ-OKY-…), <b>carimbo de raridade</b> sobre a arte e prioridade; o reroll virou <b>“Solicitar novas requisições”</b> e o carimbo REQUISIÇÃO APROVADA continua abrindo a tela. ⓘ <b>DETALHE SEM ESTOURAR</b> — texto longo não aperta mais o card: toque em <b>DETALHES</b> pra abrir a ficha completa (descrição, stats e receita inteiros) e assinar dali ou voltar, sem travar a escolha. 🎁 <b>BAÚ, CAIXA DO ELITE E ALTAR</b> entraram no mesmo formato vertical, mantendo raios, brilho e cerimônia próprios. Banir, pular, balanceamento, saves, rank online e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.35.1 — NANITAS &amp; DRONES DE RESPEITO:</b> 🎨 <b>ARTE NOVA NO PADRÃO ÉPICO</b> — o Campo de Nanitas virou um <b>emissor verde/dourado</b> com anéis orbitais e núcleo vivo, e os Drones Guarda-Costas ganharam corpo <b>preto/dourado com plasma azul</b>, no Arsenal, nas cartas, no HUD e no Códex (nada de ícone pobrinho). ✨ <b>AURA VIVA</b> — véu luminoso com <b>anéis pulsantes</b> saindo do soldado, borda com brilho, <b>partículas verdes</b> subindo e inseto <b>derretendo</b> ao encostar; o <b>Enxame Reparador</b> mostra a cura subindo em cruzes verdes. 🛸 <b>DRONES COM PRESENÇA</b> — corpo detalhado, <b>lâmina de plasma girando</b>, rastro azul, luz própria e arco de plasma no corte; o <b>Enxame Orbital</b> dispara o tiro em cadeia com raio grosso e brilhante. Tudo escala com o nível/evolução e respeita o modo gráfico <b>Leve</b>. Balanceamento, saves, rank online e contador intactos.</div>
@@ -1516,6 +1533,13 @@
       <p id="victorySummary"></p>
       <div class="rank-submit" id="rankSubmitVictory"></div>
       <div class="unlock-banner" id="unlockBanner"></div>
+      <div class="campaign-end" id="campaignEndBox">
+        <h3>🏁 FIM DA CAMPANHA — POR ENQUANTO!</h3>
+        <p>Você extraiu do <b>último planeta</b> e fechou a campanha, Gordinho! 🚀<br/>
+        <b>Mais fases, planetas e conteúdo estão a caminho</b> — a guerra contra a horda está longe de acabar.<br/>
+        Curtiu? <b>Divulga o game</b> pra tropa: quanto mais soldado, mais rápido a próxima fase chega!</p>
+        <button class="restart-btn" id="btnShareGame" type="button">📣 Compartilhar o game</button>
+      </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnContinue" type="button">Modo Infinito</button>
         <button class="restart-btn" id="btnNextPlanet" type="button" style="display:none;">🪐 Próxima missão</button>
@@ -1596,7 +1620,7 @@
 </div>
 
 <script>
-const VERSION = "v0.37.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.38.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -2779,7 +2803,17 @@ ctx.save(); ctx.translate(cn.x, cn.y + bob);
       ctx.strokeStyle = f.color; ctx.globalAlpha = 0.85 * k; ctx.lineWidth = 2.1 * crack.w;
       ctx.beginPath(); ctx.moveTo(0, 0); px = 0; py = 0;
       for (const seg of crack.segs) { px += Math.cos(seg.a) * seg.l; py += Math.sin(seg.a) * seg.l; ctx.lineTo(px, py); }
-      ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.stroke();
+      if (crack.branches) for (const br of crack.branches) { // galhos da fissura (v0.38.0)
+        let bx = 0, by = 0;
+        for (let si = 0; si < Math.min(br.at, crack.segs.length); si++) { bx += Math.cos(crack.segs[si].a) * crack.segs[si].l; by += Math.sin(crack.segs[si].a) * crack.segs[si].l; }
+        ctx.lineWidth = 1.4 * crack.w;
+        ctx.beginPath(); ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(br.a) * br.l * 0.55, by + Math.sin(br.a) * br.l * 0.55);
+        ctx.lineTo(bx + Math.cos(br.a + 0.3) * br.l, by + Math.sin(br.a + 0.3) * br.l);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
     }
     ctx.restore();
   }
@@ -3785,12 +3819,15 @@ function v32HammerTick(dt, target) {
   if (hammerAnim) {
     hammerAnim.t += dt;
     const ha = hammerAnim;
-    if (ha.phase === "raise" && ha.t >= 0.28) {
+    // v0.38.0 fluidez: erguer 0,38s (easing+antecipação) -> descida 0,09s (rastro+squash)
+    // -> impacto trabalhado -> recuperação 0,46s ease-out. Mesmo sprite, mesmos números.
+    if (ha.phase === "raise" && ha.t >= 0.38) {
       ha.phase = "strike"; ha.t = 0;
-      v32HammerImpact(ha);
-    } else if (ha.phase === "strike" && ha.t >= 0.10) {
+      if (ensureAudio() && !throttle("okylihWhoosh", 300)) noiseHit({ dur: 0.12, vol: 0.06, freq: 1400, freqEnd: 300, pan: panFor(player.x) });
+    } else if (ha.phase === "strike" && ha.t >= 0.09) {
       ha.phase = "recover"; ha.t = 0;
-    } else if (ha.phase === "recover" && ha.t >= 0.35) {
+      v32HammerImpact(ha);
+    } else if (ha.phase === "recover" && ha.t >= 0.46) {
       hammerAnim = null;
     }
     return;
@@ -3808,7 +3845,7 @@ function v32HammerTick(dt, target) {
   if (!near) { w.cd = 0.05; return; }
   const ang = target ? Math.atan2(target.y - player.y, target.x - player.x) : player.aimAngle;
   hammerAnim = { phase: "raise", t: 0, ang, lvl: w.lvl, evolved: !!w.evolved, rad };
-  player.hammerSlowT = Math.max(player.hammerSlowT, 0.72);
+  player.hammerSlowT = Math.max(player.hammerSlowT, 0.85);
   if (ensureAudio() && !throttle("okylihRaise", 300)) {
     tone({ freq: 180 * rp(), dur: 0.26, type: "sine", vol: 0.05, slideTo: 340, pan: panFor(player.x) });
   }
@@ -3823,16 +3860,23 @@ function v32HammerImpact(ha) {
   flashA = Math.max(flashA, lvl >= 5 ? 0.20 : 0.10); flashColor = tierDef(lvl).rgb;
   shakeTimer = Math.max(shakeTimer, 0.20); shakeMag = Math.max(shakeMag, ha.evolved ? 11 : 7.5);
   meleeSwings.push({ x: player.x, y: player.y, ang, rad, life: 0.26, maxLife: 0.26, evolved: ha.evolved, lvl, smear: true });
+  addCrater(ix, iy, rad * 0.46, "hammer", 4.0); // v0.38.0: TODA martelada deixa cratera — some em 4,0s (fade nos últimos 0,8s)
   spawnRing(ix, iy, rad * (0.85 + tierHead(lvl) * 0.22), col, 3 + lvl * 0.8);
   if (lvl >= 5 || ha.evolved) spawnRing(ix, iy, rad * 1.35, "#ffffff", 3.5); // segundo anel
   if (ha.evolved) spawnRing(player.x, player.y, rad * 1.6, "#ffd60a", 4);
-  spawnBurst(ix, iy, "#d8b26a", 8 + lvl * 3, 150 + lvl * 26);
-  spawnBurst(ix, iy, col, 5 + lvl * 2, 190 + lvl * 30);
-  spawnSmoke(ix, iy, 5, 60);
-  // Detritos com gravidade visual
-  for (let i = 0; i < 10 + lvl * 2 && particles.length < 420; i++) {
-    const a = ang + (Math.random() - 0.5) * 1.9, sp = 90 + Math.random() * 210;
-    particles.push({ x: ix, y: iy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120 - Math.random() * 90, life: 0.55 + Math.random() * 0.3, maxLife: 0.85, color: Math.random() < 0.4 ? col : "#8a6742", r: 2 + Math.random() * 3 });
+  spawnBurst(ix, iy, "#d8b26a", fxN(8 + lvl * 3), 150 + lvl * 26);
+  spawnBurst(ix, iy, col, fxN(5 + lvl * 2), 190 + lvl * 30);
+  spawnSmoke(ix, iy, fxN(6), 64);
+  // v0.38.0: ONDA DE POEIRA rasteira expandindo do ponto de impacto
+  for (let i = 0; i < fxN(14) && particles.length < 420; i++) {
+    const a = (i / 14) * Math.PI * 2 + Math.random() * 0.3, sp = 150 + Math.random() * 130;
+    particles.push({ x: ix + Math.cos(a) * rad * 0.2, y: iy + Math.sin(a) * rad * 0.12, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.55 - 8, life: 0.5 + Math.random() * 0.35, maxLife: 0.85, color: "#6b5a41", r: 5 + Math.random() * 6, smoke: true, alpha: 0.4 });
+  }
+  // Detritos com SOMBRA e QUIQUE no solo (gravidade visual de verdade)
+  for (let i = 0; i < fxN(12 + lvl * 2) && particles.length < 420; i++) {
+    const a = ang + (Math.random() - 0.5) * 2.4, sp = 80 + Math.random() * 230;
+    const gy = iy + 6 + Math.random() * rad * 0.35;
+    particles.push({ x: ix, y: iy - 4, vx: Math.cos(a) * sp, vy: -(150 + Math.random() * 190), life: 0.8 + Math.random() * 0.45, maxLife: 1.25, color: Math.random() < 0.4 ? col : "#8a6742", r: 2 + Math.random() * 3.2, grav: 620, groundY: gy, bounce: true });
   }
   // Fissuras radiais brilhantes (360° na evolução Sísmica)
   const crackN = ha.evolved ? 12 : 5 + lvl;
@@ -3843,7 +3887,11 @@ function v32HammerImpact(ha) {
     const total = rad * (0.55 + Math.random() * 0.5) * (lvl >= 3 ? 1.25 : 1);
     const steps = 3 + Math.floor(Math.random() * 3);
     for (let s = 0; s < steps; s++) { segs.push({ a, l: total / steps }); a += (Math.random() - 0.5) * 0.55; }
-    cracks.push({ segs, w: 0.8 + Math.random() * 0.7 });
+    // v0.38.0: galhos ramificados saindo do traço principal
+    const branches = [];
+    const bn = gfxQuality === "low" ? 1 : 2;
+    for (let bI = 0; bI < bn; bI++) branches.push({ at: 1 + Math.floor(Math.random() * Math.max(1, steps - 1)), a: baseA + (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.6), l: total * (0.28 + Math.random() * 0.3) });
+    cracks.push({ segs, branches, w: 0.8 + Math.random() * 0.7 });
   }
   fissures.push({ x: ix, y: iy, rad, cracks, t: 1.5, maxT: 1.5, color: col });
   if (fissures.length > 7) fissures.shift();
@@ -3889,7 +3937,7 @@ function v32HammerImpact(ha) {
     if (nest.alive && hyp(nest.x - player.x, nest.y - player.y) <= rad + nest.r * 1.25) damageNest(nest, dmg * 1.35, false);
   }
   if (w.fissure && hazards.length < 60) hazards.push({ x: ix, y: iy, r: rad * 0.55, t: 2.2, maxT: 2.2, kind: "fissure" });
-  w.cd = w.interval / (player.weaponRateMult * tagRateMult("okylih"));
+  w.cd = Math.max(0.2, w.interval / (player.weaponRateMult * tagRateMult("okylih")) - 0.20); // compensa a coreografia mais longa: cadência total igual
 }
 
 // v0.32.3: capa removida da gameplay a pedido do Gordinho — soldado sem capa por enquanto.
@@ -4103,10 +4151,10 @@ function pcUpdateFocus() {
 // --- Rádio ---
 const RADIO_LINES = {
   start: ['📡 "Arsenal aberto! Monte uma build insana."', '📡 "Destrua os ninhos e pegue suprimentos!"'],
-  airstrike: ['✈️ "Águia na área! Mira travada no maior aglomerado — e você está fora da zona de dano!"'],
-  sentry: ['🤖 "Sentinela armada! Os tiros dela atravessam você — só os insetos sangram!"'],
-  mines: ['💣 "Campo minado plantado! Suas minas só detonam com inseto — pode pisar tranquilo!"'],
-  orbital: ['☄️ "Raio orbital travado! Segura o chapéu!"'],
+  airstrike: ['✈️ "ULTIMATE AÉREO autorizado! Tapete de bombas a caminho — sai da zona, Gordinho!"'],
+  sentry: ['🤖 "ULTIMATE SENTINELA a caminho! Cápsula de impacto no aglomerado — ela é MAIOR que você agora!"'],
+  mines: ['💣 "ULTIMATE MINAS plantado no aglomerado! Detonação em cadeia — cada elo bate mais forte!"'],
+  orbital: ['☄️ "ULTIMATE ORBITAL travado! O céu vai rachar — segura o chapéu, Gordinho!"'],
   nest: ['💥 "Ninho explodiu! Menos inseto nascendo!"'],
   supply: ['📦 "Suprimento coletado! HP e CDs aliviados!"'],
   err: ['❌ "Errou a seta! O inseto agradece."'],
@@ -4818,13 +4866,13 @@ function spawnSmoke(x, y, count = 5, spread = 60) {
 function addDmg(x, y, dmg, big = false) { if (floatingTexts.length > 46) return; floatingTexts.push({ x: x + (Math.random() - 0.5) * 10, y: y - 4, text: String(Math.max(1, Math.round(dmg))), color: big ? "#ffd60a" : "#ffe066", life: big ? 0.7 : 0.5, small: !big, big }); } // v0.22.1: dano de estratagema sai em número MAIOR
 // v0.13: explosões causam DANO (não mais morte instantânea em área) — o boss e os parrudos aguentam o tranco
 const pendingBlasts = []; // explosões adiadas (ex.: Bruto Glacial morrendo) processadas num ponto seguro do update
-function aoeDamage(x, y, r, dmg, source) {
+function aoeDamage(x, y, r, dmg, source, opts) { // v0.38.0: opts = { bossCap, staggerFrac } pros impactos Ultimate
   if (hasRelic("lavaHeart") && hazards.length < 72) hazards.push({ x, y, r: Math.max(30, r * 0.62), t: 3, maxT: 3, kind: "fire" }); // Coração de Lava
   for (let j = enemies.length - 1; j >= 0; j--) {
     const en = enemies[j];
     if (en.type === "digger" && en.state === "burrow") continue;
     if (hyp(en.x - x, en.y - y) <= r + en.r * 1.1) { // v0.25.0: explosão alcança a BORDA do corpo 3/4 (era r×0,5 — o corpo desenhado é ~2,1× en.r)
-      const effDmg = damageEnemy(en, dmg, source); en.hitFlash = 0.09; addDmg(en.x, en.y - en.r, effDmg, source === "strat");
+      const effDmg = damageEnemy(en, dmg, source, opts); en.hitFlash = 0.09; addDmg(en.x, en.y - en.r, effDmg, source === "strat");
       if (source) { en.lastHitBy = source; if (weaponStats && weaponStats[source]) weaponStats[source].dmg += effDmg; }
       if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
     }
@@ -5013,6 +5061,7 @@ let pausedForLevel = false, manualPause = false, started = false, exitOpen = fal
 let camera, player, enemies, nests, supplies, bullets, grenades, arcs, turrets, mines, strikes, pods, samples, decals, particles, casings, floatingTexts, spitBalls, rings;
 let stratFx = []; // v0.22.1: cinemáticas dos estratagemas (caça + bombas, feixe orbital) — canvas puro, teto de partículas
 let hitStopT = 0; // v0.22.1: slow-motion curtíssimo (80–120ms) nos impactos principais
+let stratSlowT = 0; // v0.38.0: slow-motion da cerimônia Ultimate (tempo real, ~0,5s a 35%)
 let flashA = 0, flashColor = "255,240,200"; // v0.22.1: clarão de tela moderado (nunca cega o jogador)
 let kills, combo, comboTimer, elapsed, spawnTimer, gameOver, extraction, shotSfxCd, shakeTimer, shakeMag, muzzleFlash, bossActive, runSamples, bankedSamples, lastExtBeep = 99, swarmTimer = 30;
 // v0.13: estado dos objetivos da fase (ninhos → boss → extração) e perigos de terreno (fogo)
@@ -5198,7 +5247,7 @@ player.stimT = 0; player.naniteT = 0; player.healBucket = 0; player.lifeBucket =
   activeStratKey = null; seqProgress = 0; seqError = false;
   extraction = { active: false, completed: false, endless: false, x: ARENA_W * 0.72, y: ARENA_H * 0.34, r: 92, progress: 0, shipT: 0, landed: false, playerIn: false, cine: 0, cineT: 0 };
   for (const s of Object.values(STRATAGEMS)) s.timer = 0;
-  stratFx = []; hitStopT = 0; flashA = 0; // v0.22.1: cinemáticas dos estratagemas zeradas a cada run
+  stratFx = []; hitStopT = 0; flashA = 0; stratSlowT = 0; // cinemáticas dos estratagemas zeradas a cada run
   for (const k of Object.keys(STRATAGEMS)) STRATAGEMS[k].baseCd = stratCd(k); // v0.22.1: cooldown da run = rank atual da meta
   gameoverBox.classList.remove("show"); victoryBox.classList.remove("show");
   levelupBox.classList.remove("show"); pauseBox.classList.remove("show"); exitBox.classList.remove("show"); exitOpen = false;
@@ -5277,7 +5326,7 @@ function buildUpgradePool() {
     { kind: "item", key: "sorte", icon: "🍀", title: "Núcleo de Sorte", desc: "+6% de amostras coletadas e +0,4% de chance de uma 💜 rara cair de cada abate.", apply: () => { player.luck = (player.luck || 0) + 1; } },
     { kind: "item", key: "chip", icon: "🦅", title: "Chip Predador", desc: "+3% de chance de CRÍTICO (dano ×2) em todas as armas (teto total de 35%).", apply: () => { player.crit = (player.crit || 0) + 0.03; } },
     { kind: "item", key: "neural", icon: "🧠", title: "Estimulante Neural", desc: "+7% de XP ganho — a build amadurece mais rápido.", apply: () => { player.xpMult *= 1.07; } },
-    { kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9, 7][Math.min(4, itemCnt("soro"))] + " abates.", apply: () => {} }
+    { kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 10 abates (teto 3,0 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + SORO_NEED[Math.min(4, itemCnt("soro"))] + " abates.", apply: () => {} }
   ];
   for (const ic of itemCandidates) {
     const novelty = ic.key === "soro"; // v0.35.0: Nanitas virou arma; Soro segue com peso x2 até a 1ª pilha (v0.37.0: eixos novos com peso x1,5 em offerWeight)
@@ -5635,18 +5684,20 @@ function addDecal(x, y, r, color) { if (decals.length > 280) decals.shift(); dec
 // últimos segundos. Custo: só desenha as que estão na tela, sem alocação por
 // quadro — medido no teste da v0.33.0 (ver relatório).
 let craters = [];
-function craterCap() { return gfxQuality === "low" ? 18 : 42; }
-function addCrater(x, y, r, kind) {
+function craterCap() { return gfxQuality === "low" ? 5 : 10; } // v0.38.0: teto COMPARTILHADO martelo+chefões+Ultimate (10 Alto / 5 Leve)
+function addCrater(x, y, r, kind, life) {
   const cap = craterCap();
   while (craters.length >= cap) craters.shift();
   const cracks = [];
   const n = gfxQuality === "low" ? 4 : 7;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + Math.random() * 0.7;
-    cracks.push({ a, l: r * (0.75 + Math.random() * 0.75), bend: (Math.random() - 0.5) * 0.9, w: 0.7 + Math.random() * 0.9 });
+    // v0.38.0: fissura RAMIFICADA — galho saindo do meio do traço principal
+    cracks.push({ a, l: r * (0.75 + Math.random() * 0.75), bend: (Math.random() - 0.5) * 0.9, w: 0.7 + Math.random() * 0.9,
+      brA: a + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.5), brL: r * (0.3 + Math.random() * 0.4), brAt: 0.45 + Math.random() * 0.3 });
   }
-  const life = gfxQuality === "low" ? 16 : 26;
-  craters.push({ x, y, r: Math.max(18, r), kind: kind || "slam", t: life, maxT: life, cracks, seed: Math.random() * 6.28 });
+  const lf = life || (gfxQuality === "low" ? 16 : 26);
+  craters.push({ x, y, r: Math.max(18, r), kind: kind || "slam", t: lf, maxT: lf, fadeT: kind === "hammer" ? 0.8 : 6, cracks, seed: Math.random() * 6.28 });
 }
 function updateCraters(dt) {
   for (let i = craters.length - 1; i >= 0; i--) {
@@ -5657,7 +5708,7 @@ function updateCraters(dt) {
 function drawCraters() {
   for (const c of craters) {
     if (!onScreen(c.x, c.y, c.r * 2.2)) continue;
-    const fade = Math.min(1, c.t / 6); // fade gradual nos últimos 6s
+    const fade = Math.min(1, c.t / (c.fadeT || 6)); // martelo: fade nos últimos 0,8s dos 4,0s; chefão: 6s
     const a = 0.62 * fade;
     ctx.save(); ctx.translate(c.x, c.y);
     // borda de terra levantada (rim deslocado pra cima, luz do cenário)
@@ -5668,7 +5719,7 @@ function drawCraters() {
     ctx.beginPath(); ctx.ellipse(0, 0, c.r, c.r * 0.58, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = `rgba(0,0,0,${0.45 * fade})`;
     ctx.beginPath(); ctx.ellipse(c.r * 0.06, c.r * 0.05, c.r * 0.62, c.r * 0.34, 0, 0, Math.PI * 2); ctx.fill();
-    if (c.kind === "meteor" || c.kind === "missile") { // brasa residual no centro
+    if (c.kind === "meteor" || c.kind === "missile" || c.kind === "hammer") { // brasa residual no centro (martelo esfria junto com o fade)
       const glow = 0.10 + 0.06 * Math.sin(fxTime * 3 + c.seed);
       ctx.fillStyle = `rgba(255,110,30,${glow * fade})`;
       ctx.beginPath(); ctx.ellipse(0, 0, c.r * 0.4, c.r * 0.22, 0, 0, Math.PI * 2); ctx.fill();
@@ -5683,6 +5734,13 @@ function drawCraters() {
       ctx.beginPath(); ctx.moveTo(x1, y1);
       ctx.lineTo((x1 + x2) / 2 + Math.cos(cr.a + 1.57) * cr.bend * 6, (y1 + y2) / 2 + Math.sin(cr.a + 1.57) * cr.bend * 3.5);
       ctx.lineTo(x2, y2); ctx.stroke();
+      if (cr.brL) { // galho da fissura
+        const bx = x1 + (x2 - x1) * cr.brAt, by = y1 + (y2 - y1) * cr.brAt;
+        ctx.lineWidth = 1.5 * cr.w;
+        ctx.beginPath(); ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(cr.brA) * cr.brL, by + Math.sin(cr.brA) * cr.brL * 0.58);
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -5773,7 +5831,8 @@ function addText(x, y, text, color = "#ffd43b") { if (floatingTexts.length > 60)
 // Regen passiva é lenta e pode encher o HP; os itens novos não sofrem o
 // corte de cura de suprimento da Ascensão III+.
 function synergyActive(id) { return false; } // v0.35.0: sinergias aposentadas (fundidas nas receitas)
-function lifestealCap() { return 2.5; } // v0.35.0: teto único do roubo de vida (Transfusão aposentada)
+const SORO_NEED = [10, 8, 6, 5, 4]; // v0.38.0: abates por +1 HP (simulação: ~1,8x o ritmo antigo, sem imortalidade)
+function lifestealCap() { return 3.0; } // v0.38.0: teto do roubo de vida 2,5 -> 3,0 HP/s (trava de 85% intacta)
 function activeHeal(amount, capFrac, kind) {
   if (!player || amount <= 0 || player.hp <= 0) return 0;
   const capHp = player.maxHp * (capFrac || 1);
@@ -5796,7 +5855,7 @@ function naniteDps() { const wv = player && player.weapons && player.weapons.nan
 // Drones como arma orbital: contagem por nível (Nv1-6 = 1/2/2/3/3/4), evolução +2.
 function droneCountFor(lvl) { return [0, 1, 2, 2, 3, 3, 4][Math.max(0, Math.min(6, lvl || 0))] || 0; }
 function droneCount() { const wv = player && player.weapons && player.weapons.drones; if (!wv || wv.lvl <= 0) return 0; return droneCountFor(wv.lvl) + (wv.extraDrone || 0) + (wv.evolved ? 2 : 0); }
-function soroStacks() { return Math.min(5, itemCnt("soro")); } // v0.34.0: Nv5 (7 abates/HP, teto 2,5 HP/s intacto)
+function soroStacks() { return Math.min(5, itemCnt("soro")); } // Nv1-5: SORO_NEED abates/HP
 function updateNanites(dt) {
   const stacks = naniteStacks();
   if (stacks <= 0 || !player || player.hp <= 0) return;
@@ -5867,7 +5926,7 @@ function registerKill(en) {
   { // v0.33.0: roubo de vida unificado — Soro (18→14→11→9 abates/HP) e meta (25) dividem contador e tetos; Soro não cura acima de 85%
 const _soro = soroStacks();
 if (_soro > 0 || player.lifesteal) {
-  const _need = _soro > 0 ? [18, 14, 11, 9, 7][_soro - 1] : 25;
+  const _need = _soro > 0 ? SORO_NEED[_soro - 1] : 16; // v0.38.0: meta vampírica 25 -> 16 abates/HP
   player.killHealCount = (player.killHealCount || 0) + 1;
   if (player.killHealCount >= _need) {
     player.killHealCount = 0;
@@ -5988,6 +6047,44 @@ function stratSmartTarget(maxDist) {
   return null;
 }
 
+// ============================================================
+// v0.38.0 — ESTRATAGEMAS ULTIMATE: cerimônia de chamada igual pras 4
+// (slow-motion curto, banner Requisição Militar, mira gigante com anel
+// fechando no raio REAL, rádio, soldado 30% mais lento ao chamar) +
+// impacto destrutivo com identidade por estratagema. Modo Leve:
+// metade das partículas, sem clarão de tela cheia, tremor reduzido —
+// cerimônia e leitura do impacto ficam.
+// ============================================================
+const STRAT_ULT = {
+  airstrike: { color: "#ffb020", rgb: "255,176,32", code: "REQ-ULT · ÁGUIA", dur: 0.95 },
+  mines:     { color: "#ff5252", rgb: "255,82,82", code: "REQ-ULT · DEMOLIÇÃO", dur: 0.95 },
+  sentry:    { color: "#ffd60a", rgb: "255,214,10", code: "REQ-ULT · SENTINELA", dur: 0.9 },
+  orbital:   { color: "#74c0fc", rgb: "116,192,252", code: "REQ-ULT · ORBITAL", dur: 1.1 }
+};
+function stratDmgMult() { // v0.38.0: Ultimate acompanha a horda — +8%/Ascensão e por elo da campanha
+  return 1 + 0.08 * ascLvl() + 0.08 * Math.min(5, Math.max(0, campaignDepth || 0));
+}
+function fxN(n) { return gfxQuality === "low" ? Math.max(2, Math.round(n * 0.45)) : n; } // modo Leve respeitado
+let stratBannerToken = 0;
+function showStratBanner(key) {
+  const b = document.getElementById("stratBanner"); if (!b) return;
+  const u = STRAT_ULT[key] || STRAT_ULT.orbital;
+  b.style.setProperty("--sb", u.color);
+  document.getElementById("sbCode").textContent = u.code + " · REQUISIÇÃO MILITAR";
+  document.getElementById("sbTitle").textContent = (STRAT_META[key] ? STRAT_META[key].icon + " " + STRAT_META[key].label : key) + " ULTIMATE";
+  b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+  const tk = ++stratBannerToken;
+  setTimeout(() => { if (tk === stratBannerToken) b.classList.remove("show"); }, 1750);
+}
+function startStratCeremony(key, x, y, r) {
+  const u = STRAT_ULT[key] || STRAT_ULT.orbital;
+  stratFx.push({ kind: "ceremony", key, t: 0, dur: u.dur, x, y, r: Math.max(46, r), color: u.color, rgb: u.rgb, icon: STRAT_META[key] ? STRAT_META[key].icon : "💥" });
+  stratSlowT = Math.max(stratSlowT, 0.5); // o mundo respira a 35% por ~0,5s
+  if (player) player.stratCallT = Math.max(player.stratCallT || 0, u.dur); // preço tático: 30% mais lento chamando
+  showStratBanner(key);
+  if (ensureAudio() && !throttle("ultCharge", 400)) tone({ freq: 140, dur: 0.5, type: "sawtooth", vol: 0.045, slideTo: 620, pan: panFor(x) });
+  haptic(30);
+}
 function triggerStratagem(key) {
   // v0.22.1: duas travas distintas — desbloqueio PERMANENTE da meta e marco de abates da run
   if (stratMetaLocked(key)) {
@@ -6003,25 +6100,54 @@ function triggerStratagem(key) {
     return false;
   }
   sayRadio(key);
-  const pw = stratPower(key); // v0.22.1: poder escala com o rank da meta
+  const pw = stratPower(key); // poder escala com o rank da meta (v0.38.0: régua Ultimate)
   const synRadius = player.weapons.grenade.lvl > 0 ? 1.2 : 1.0;
-  // v0.29.2: área de acerto MAIOR em tudo (+30% de raio sobre o rank da meta)
-  const AREA = 1.3;
+  const AREA = 1.3; // área de acerto +30% de raio sobre o rank da meta
+  const DM = stratDmgMult(); // +8%/Ascensão (e elo da campanha)
+  const clampArena = (v, max) => Math.max(50, Math.min(max - 50, v));
   if (key === "airstrike") {
-    // v0.22.1 ESPETÁCULO: caça cruza a tela e solta uma linha de bombas (ver update/draw de stratFx)
-    // v0.29.2: a linha de bombas cai sobre o ALVO INTELIGENTE (boss/aglomerado/estrutura), não em volta do jogador
+    // ULTIMATE AÉREO: tapete de 9 bombas em 2 passagens sobre o alvo inteligente + zona de fogo
     const tgt = stratSmartTarget(780);
-    const cx = tgt ? tgt.x : player.x + Math.cos(player.aimAngle) * 150, cy = tgt ? tgt.y : player.y + Math.sin(player.aimAngle) * 150;
-    stratFx.push({ kind: "air", t: 0, x: cx, y: cy, r: pw.r * AREA * player.stratRadiusMult * synRadius, dmg: pw.dmg, ang: player.aimAngle, bombed: 0 });
+    const cx = clampArena(tgt ? tgt.x : player.x + Math.cos(player.aimAngle) * 170, ARENA_W);
+    const cy = clampArena(tgt ? tgt.y : player.y + Math.sin(player.aimAngle) * 170, ARENA_H);
+    const r = pw.r * AREA * player.stratRadiusMult * synRadius;
+    startStratCeremony(key, cx, cy, r * 1.15);
+    stratFx.push({ kind: "air", t: 0, x: cx, y: cy, r, dmg: Math.round(pw.dmg * DM), ang: player.aimAngle, bombed: 0 });
     sfx.jetPass(panFor(cx)); sfx.bombWhistle(panFor(cx));
   }
-  else if (key === "sentry") { turrets.push({ x: player.x, y: player.y + 24, life: pw.life, fireCd: 0.2, angle: 0, dmg: pw.dmg, dropT: 0.6, unfold: 0, flash: 0, aimEn: null }); sfx.pod(); shakeTimer = 0.16; shakeMag = 5; }
-  else if (key === "mines") { for (let i = 0; i < pw.count; i++) { const ang = (i / pw.count) * Math.PI * 2; mines.push({ x: player.x + Math.cos(ang) * 44, y: player.y + Math.sin(ang) * 44, r: 10, armed: 1.0, dropT: 0.45 + i * 0.06, dmg: pw.dmg, rad: pw.r * AREA }); } sfx.pod(); }
+  else if (key === "sentry") {
+    // ULTIMATE SENTINELA: cápsula de impacto ONDE A MIRA INTELIGENTE MANDAR (não mais aos pés)
+    const tgt = stratSmartTarget(720);
+    const cx = clampArena(tgt ? tgt.x : player.x + Math.cos(player.aimAngle) * 150, ARENA_W);
+    const cy = clampArena(tgt ? tgt.y : player.y + Math.sin(player.aimAngle) * 150, ARENA_H);
+    const impactR = 118 * player.stratRadiusMult * synRadius;
+    startStratCeremony(key, cx, cy, impactR);
+    turrets.push({ x: cx, y: cy, life: pw.life, fireCd: 0.2, angle: 0, dmg: Math.round(pw.dmg * DM), dropT: 0.9, unfold: 0, flash: 0, aimEn: null, big: true, impactDmg: Math.round(pw.impact * DM), impactR, boomDmg: Math.round(pw.boom * DM) });
+    sfx.pod();
+  }
+  else if (key === "mines") {
+    // ULTIMATE MINAS: anel duplo plantado NO AGLOMERADO, detonação em cadeia (+12%/elo)
+    const tgt = stratSmartTarget(720);
+    const cx = clampArena(tgt ? tgt.x : player.x + Math.cos(player.aimAngle) * 150, ARENA_W);
+    const cy = clampArena(tgt ? tgt.y : player.y + Math.sin(player.aimAngle) * 150, ARENA_H);
+    startStratCeremony(key, cx, cy, 150);
+    const inner = Math.ceil(pw.count / 2);
+    for (let i = 0; i < pw.count; i++) {
+      const ring = i < inner ? 0 : 1, idx = ring ? i - inner : i, ringN = ring ? pw.count - inner : inner;
+      const ang = (idx / Math.max(1, ringN)) * Math.PI * 2 + ring * 0.42;
+      const dist = ring ? 118 : 54;
+      mines.push({ x: clampArena(cx + Math.cos(ang) * dist, ARENA_W), y: clampArena(cy + Math.sin(ang) * dist, ARENA_H), r: 10, armed: 1.0, dropT: 0.55 + i * 0.055, dmg: Math.round(pw.dmg * DM), rad: pw.r * AREA, chain: 0, chainT: 0 });
+    }
+    sfx.pod();
+  }
   else if (key === "orbital") {
-    // v0.29.2: Orbital também usa a mira inteligente (antes: ninho ou o 1º inseto da lista, quase aleatório)
-    const target = stratSmartTarget(860) || { x: player.x + Math.cos(player.aimAngle) * 140, y: player.y + Math.sin(player.aimAngle) * 140 };
-    strikes.push({ x: target.x, y: target.y, r: pw.r * AREA * player.stratRadiusMult * synRadius, delay: 0.85, exploded: false, orbital: true, dmg: pw.dmg });
-    sfx.orbitalHum(panFor(target.x)); // v0.22.1: o céu responde — zumbido grave de carga
+    // ULTIMATE ORBITAL: feixe que racha o chão + onda de choque + fissura ardente
+    const target = stratSmartTarget(860) || { x: player.x + Math.cos(player.aimAngle) * 160, y: player.y + Math.sin(player.aimAngle) * 160 };
+    const tx = clampArena(target.x, ARENA_W), ty = clampArena(target.y, ARENA_H);
+    const r = pw.r * AREA * player.stratRadiusMult * synRadius;
+    startStratCeremony(key, tx, ty, r);
+    strikes.push({ x: tx, y: ty, r, delay: 1.1, exploded: false, orbital: true, dmg: Math.round(pw.dmg * DM) });
+    sfx.orbitalHum(panFor(tx));
   }
   return true;
 }
@@ -6032,32 +6158,55 @@ function triggerStratagem(key) {
 // AÉREO: caça cruza a tela → linha de 5 bombas em cadeia → cogumelo, brasas, hit-stop.
 // ORBITAL: marcador pulsante + céu escurecendo → feixe colossal → terra rachada brilhando.
 // ============================================================
+const AIR_BOMBS = [ // v0.38.0: tapete de 9 bombas, 2 passagens (perp = faixa larga, along = avanço da 2ª passagem)
+  { perp: -0.82, along: 0 }, { perp: -0.41, along: 0 }, { perp: 0, along: 0, center: true }, { perp: 0.41, along: 0 }, { perp: 0.82, along: 0 },
+  { perp: -0.62, along: 0.42 }, { perp: -0.21, along: 0.42 }, { perp: 0.21, along: 0.42 }, { perp: 0.62, along: 0.42 }
+];
+function airBombPos(f, b) {
+  const bb = AIR_BOMBS[b];
+  return { x: f.x + Math.cos(f.ang + Math.PI / 2) * bb.perp * f.r + Math.cos(f.ang) * bb.along * f.r,
+           y: f.y + Math.sin(f.ang + Math.PI / 2) * bb.perp * f.r + Math.sin(f.ang) * bb.along * f.r };
+}
+function airBombTime(b) { return 0.62 + b * 0.11 + (b >= 5 ? 0.22 : 0); } // respiro entre as passagens
 function updateStratFx(dt) {
   for (let i = stratFx.length - 1; i >= 0; i--) {
     const f = stratFx[i]; f.t += dt;
-    if (f.kind === "air") {
-      const offs = [-0.62, -0.31, 0, 0.31, 0.62]; // linha de bombas perpendicular à mira
-      while (f.bombed < offs.length && f.t >= 0.55 + f.bombed * 0.13) {
-        const o = offs[f.bombed];
-        const px = f.x + Math.cos(f.ang + Math.PI / 2) * o * f.r, py = f.y + Math.sin(f.ang + Math.PI / 2) * o * f.r;
-        const center = f.bombed === 2;
-        const bd = center ? f.dmg : Math.round(f.dmg * 0.45), br = center ? f.r : f.r * 0.55;
-        sfx.explosion(center ? 1.25 : 0.9, panFor(px));
-        aoeDamage(px, py, br, bd, "strat");
+    if (f.kind === "ceremony") {
+      if (f.t >= f.dur) rm(stratFx, i);
+    } else if (f.kind === "shock") { // v0.38.0: onda de choque do Orbital (2º acerto em anel)
+      if (!f.done && f.t >= 0.26) {
+        f.done = true;
+        aoeDamage(f.x, f.y, f.r * 1.7, f.dmg, "strat", { bossCap: 0.12, staggerFrac: 0.10 });
+        for (const nest of nests) if (nest.alive && hyp(nest.x - f.x, nest.y - f.y) <= f.r * 1.7 + nest.r * 1.25) damageNest(nest, Math.round(f.dmg * 0.7));
+        for (const en of enemies) { const d = hyp(en.x - f.x, en.y - f.y); if (d <= f.r * 1.8 && d > 1 && en.type !== "boss") { en.kx += (en.x - f.x) / d * 380; en.ky += (en.y - f.y) / d * 380; } }
+        spawnRing(f.x, f.y, f.r * 1.9, "#a5d8ff", 6); spawnRing(f.x, f.y, f.r * 1.45, "#ffffff", 3);
+        shakeTimer = Math.max(shakeTimer, gfxQuality === "low" ? 0.14 : 0.26); shakeMag = Math.max(shakeMag, gfxQuality === "low" ? 5 : 9);
+      }
+      if (f.t > 0.8) rm(stratFx, i);
+    } else if (f.kind === "air") {
+      while (f.bombed < AIR_BOMBS.length && f.t >= airBombTime(f.bombed)) {
+        const bp = airBombPos(f, f.bombed), px = bp.x, py = bp.y;
+        const center = !!AIR_BOMBS[f.bombed].center;
+        const bd = center ? f.dmg : Math.round(f.dmg * 0.55), br = center ? f.r : f.r * 0.62;
+        sfx.explosion(center ? 1.4 : 0.95, panFor(px));
+        aoeDamage(px, py, br, bd, "strat", { bossCap: 0.12, staggerFrac: center ? 0.40 : 0.03 });
         for (const nest of nests) if (nest.alive && hyp(nest.x - px, nest.y - py) <= br + nest.r * 1.25) damageNest(nest, Math.round(bd * 0.7));
-        // v0.29.2: SEM fogo amigo — a bomba do Aéreo não machuca mais o Gordinho
-        addDecal(px, py, br * 0.8, "rgba(20,20,24,0.55)");
-        spawnBurst(px, py, "#ff922b", center ? 22 : 13, 240); spawnBurst(px, py, "#ffd60a", 8, 170);
-        spawnRing(px, py, br * 1.3, "#ffd60a", 4); spawnSmoke(px, py, center ? 8 : 5, br);
-        if (center) { // cogumelo de fumaça subindo + brasas + tremor proporcional + hit-stop + clarão breve
-          for (let s = 0; s < 6 && particles.length < 390; s++) particles.push({ x: px + (Math.random() - 0.5) * 30, y: py - 4, vx: (Math.random() - 0.5) * 16, vy: -26 - Math.random() * 22, life: 1.1 + Math.random() * 0.7, maxLife: 1.8, color: "#3a3f45", r: 13 + Math.random() * 11, smoke: true });
-          spawnBurst(px, py, "#ff6b35", 10, 90);
-          shakeTimer = Math.max(shakeTimer, 0.34); shakeMag = Math.max(shakeMag, 11);
-          hitStopT = Math.max(hitStopT, 0.09); flashA = Math.max(flashA, 0.15); flashColor = "255,220,160";
-        } else { shakeTimer = Math.max(shakeTimer, 0.16); shakeMag = Math.max(shakeMag, 6); }
+        for (const en of enemies) { const d = hyp(en.x - px, en.y - py); if (d <= br + 30 && d > 1 && en.type !== "boss") { en.kx += (en.x - px) / d * (center ? 420 : 300); en.ky += (en.y - py) / d * (center ? 420 : 300); } }
+        // SEM fogo amigo — o tapete não machuca o Gordinho
+        addCrater(px, py, br * 0.5, "meteor");
+        spawnBurst(px, py, "#ff922b", fxN(center ? 26 : 15), 260); spawnBurst(px, py, "#ffd60a", fxN(9), 180);
+        spawnRing(px, py, br * 1.35, "#ffd60a", 4); spawnSmoke(px, py, fxN(center ? 9 : 5), br);
+        if (center) { // cogumelo + zona de fogo 4s no centro do tapete
+          for (let s = 0; s < fxN(7) && particles.length < 390; s++) particles.push({ x: px + (Math.random() - 0.5) * 34, y: py - 4, vx: (Math.random() - 0.5) * 16, vy: -28 - Math.random() * 24, life: 1.1 + Math.random() * 0.7, maxLife: 1.8, color: "#3a3f45", r: 14 + Math.random() * 12, smoke: true });
+          spawnBurst(px, py, "#ff6b35", fxN(12), 95);
+          if (hazards.length < 72) hazards.push({ x: px, y: py, r: f.r * 0.82, t: 4, maxT: 4, kind: "stratfire", dps: 35 * stratDmgMult() });
+          shakeTimer = Math.max(shakeTimer, gfxQuality === "low" ? 0.2 : 0.38); shakeMag = Math.max(shakeMag, gfxQuality === "low" ? 6 : 12);
+          hitStopT = Math.max(hitStopT, 0.09);
+          if (gfxQuality !== "low") { flashA = Math.max(flashA, 0.16); flashColor = "255,220,160"; }
+        } else { shakeTimer = Math.max(shakeTimer, 0.16); shakeMag = Math.max(shakeMag, gfxQuality === "low" ? 3.5 : 6.5); }
         f.bombed++;
       }
-      if (f.t > 1.9) rm(stratFx, i);
+      if (f.t > 2.6) rm(stratFx, i);
     } else if (f.kind === "beam") {
       if (f.t > 1.15) rm(stratFx, i);
     }
@@ -6066,13 +6215,42 @@ function updateStratFx(dt) {
 
 function drawStratFx() {
   for (const f of stratFx) {
-    if (f.kind === "air") {
-      const offs = [-0.62, -0.31, 0, 0.31, 0.62];
+    if (f.kind === "ceremony") {
+      // v0.38.0: MIRA GIGANTE — anel externo fechando até o raio REAL do impacto,
+      // feixe de luz vertical, ícone no centro (linguagem das telegrafias do jogo)
+      const k = Math.max(0, Math.min(1, f.t / f.dur));
+      const ease = 1 - Math.pow(1 - k, 2);
+      const outerR = f.r * (2.15 - 1.15 * ease);
+      ctx.save();
+      ctx.fillStyle = `rgba(${f.rgb},${0.07 + 0.10 * k})`;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      const beam = ctx.createLinearGradient(0, f.y - 620, 0, f.y);
+      beam.addColorStop(0, `rgba(${f.rgb},0)`); beam.addColorStop(1, `rgba(${f.rgb},${0.20 + 0.16 * k})`);
+      ctx.fillStyle = beam; ctx.fillRect(f.x - 7, f.y - 620, 14, 620);
+      ctx.strokeStyle = f.color; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(f.x, f.y, outerR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(${f.rgb},0.85)`; ctx.lineWidth = 3; ctx.lineCap = "round";
+      for (let i = 0; i < 4; i++) { // marcas de mira girando devagar
+        const a = fxTime * 1.6 + i * Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(f.x + Math.cos(a) * (f.r + 10), f.y + Math.sin(a) * (f.r + 10));
+        ctx.lineTo(f.x + Math.cos(a) * (f.r + 30), f.y + Math.sin(a) * (f.r + 30));
+        ctx.stroke();
+      }
+      ctx.lineCap = "butt";
+      ctx.font = `${Math.round(30 + 10 * Math.sin(fxTime * 9))}px system-ui, sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(f.icon, f.x, f.y);
+      ctx.textBaseline = "alphabetic";
+      ctx.restore();
+    } else if (f.kind === "air") {
       // bombas ainda caindo (surgem 0,16s antes de cada explosão, com assobio visual)
-      for (let b = 0; b < offs.length; b++) {
-        const bt = (f.t - (0.55 + b * 0.13 - 0.16)) / 0.16;
+      for (let b = 0; b < AIR_BOMBS.length; b++) {
+        const bt = (f.t - (airBombTime(b) - 0.16)) / 0.16;
         if (bt < 0 || bt >= 1) continue;
-        const px = f.x + Math.cos(f.ang + Math.PI / 2) * offs[b] * f.r, py = f.y + Math.sin(f.ang + Math.PI / 2) * offs[b] * f.r;
+        const bp = airBombPos(f, b), px = bp.x, py = bp.y;
         const by = py - (1 - bt) * 250;
         ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(px, py, 9 + bt * 5, 3.5, 0, 0, Math.PI * 2); ctx.fill();
         ctx.save(); ctx.translate(px, by); ctx.rotate(0.5);
@@ -6081,8 +6259,8 @@ function drawStratFx() {
         ctx.restore();
       }
       // o CAÇA cruzando a tela em diagonal (com a sombra correndo pelo chão)
-      if (f.t < 0.85) {
-        const jt = f.t / 0.85, jd = -620 + jt * 1240;
+      if (f.t < 1.15) {
+        const jt = f.t / 1.15, jd = -700 + jt * 1400;
         const jx = f.x + Math.cos(f.ang) * jd, jy = f.y + Math.sin(f.ang) * jd;
         ctx.fillStyle = "rgba(0,0,0,0.32)"; ctx.beginPath(); ctx.ellipse(jx, jy + 34, 30, 9, f.ang, 0, Math.PI * 2); ctx.fill();
         ctx.save(); ctx.translate(jx, jy); ctx.rotate(f.ang);
@@ -6165,7 +6343,7 @@ const PASSIVE_DEFS = {
   chip: { icon: "🦅", name: "Chip Predador", cap: 5, desc: "+3% de crítico (×2)/Nv em todas as armas, teto total 35%. Parceiro do JokerM." },
   neural: { icon: "🧠", name: "Estimulante Neural", cap: 5, desc: "+7% de XP ganho/Nv — a build amadurece mais rápido." },
   // v0.35.0: Drones e Nanitas saíram dos passivos — agora são armas (Nv1-6)
-  soro: { icon: "🩸", name: "Soro Vampírico", cap: 5, desc: "Roubo de vida por abates (teto 2,5 HP/s; não cura acima de 85% do HP)." }
+  soro: { icon: "🩸", name: "Soro Vampírico", cap: 5, desc: "Roubo de vida por abates: 10→4 abates/HP (teto 3,0 HP/s; não cura acima de 85% do HP)." }
 };
 // v0.37.0: arte pintada (SVG) dos eixos novos e das uniões — padrão épico
 // das cartas: fundo escuro, núcleo luminoso, moldura dourada.
@@ -6839,7 +7017,7 @@ function estimateBuildDps() {
     else if (key === "mines") stratDps += pw.count * pw.dmg / pw.cd * 0.28;
     else if (key === "sentry") stratDps += (pw.dmg / 0.24) * (pw.life / pw.cd) * 0.35;
   }
-  dps += Math.min(45, stratDps * (player.stratCdMult > 0 ? 1 / player.stratCdMult : 1));
+  dps += Math.min(70, stratDps * (player.stratCdMult > 0 ? 1 / player.stratCdMult : 1));
   return Math.max(55, Math.min(980, dps));
 }
 function bossHpFor(isFinal) {
@@ -6865,7 +7043,7 @@ function bossDamageMult(en) {
   if (en.enterT > 0) return 0.45;
   return en.isFinal ? 0.58 : 0.62; // blindagem fora da janela
 }
-function damageEnemy(en, dmg, source) {
+function damageEnemy(en, dmg, source, opts) {
   if (!en || !(dmg > 0)) return 0;
   // v0.32.0: Olho do Enxame — primeiro elite atingido vira aliado
   if (en.elite && !swarmEyeUsed && hasRelic("swarmEye") && source !== "relic") {
@@ -6883,12 +7061,15 @@ function damageEnemy(en, dmg, source) {
     if (da < 1.0) { _dmg *= 0.12; if (Math.random() < 0.2) addText(en.x, en.y - en.r - 16, "🛡️ ESCUDO!", "#ced4da"); }
   }
   if (en.buffT > 0) _dmg *= 0.82; // aura do Suporte Glacial
-  const eff = _dmg * bossDamageMult(en);
+  let eff = _dmg * bossDamageMult(en);
+  // v0.38.0 ULTIMATE vs chefão: teto de 12% do HP máx por impacto (vira a luta, não apaga o boss)
+  if (opts && opts.bossCap && en.type === "boss") eff = Math.min(eff, en.maxHp * opts.bossCap);
   en.hp -= eff;
   if (en.type === "boss") {
     en.staggerIdle = 0;
     if (en.bossState !== "stagger" && en.bossState !== "phase") {
-      en.stagger = Math.min(en.staggerMax || 1, (en.stagger || 0) + eff * (bossWeak(en) ? 0.90 : 0.55));
+      en.stagger = Math.min(en.staggerMax || 1, (en.stagger || 0) + eff * (bossWeak(en) ? 0.90 : 0.55)
+        + (opts && opts.staggerFrac ? (en.staggerMax || 1) * opts.staggerFrac : 0)); // stagger grande do Ultimate
     }
   }
   return eff;
@@ -7485,17 +7666,17 @@ function renderMetaProgress() {
 // Orbital (o mais forte e o mais caro). Cada rank melhora cooldown/dano/área/duração.
 // O custo em abates continua existindo DENTRO da run como trava secundária (bem mais leve).
 const STRAT_META = {
-  airstrike: { label: "Ataque Aéreo", icon: "✈️", max: 5, costs: [0, 500, 900, 1400, 2000], rares: [0, 0, 0, 2, 4], blurb: "Bombardeio em linha do caça Águia. Já vem DESBLOQUEADO — mas o cooldown inicial é alto (90s) e cai a cada rank." },
-  mines:     { label: "Campo Minado", icon: "💣", max: 5, costs: [600, 1000, 1500, 2200, 3200], rares: [0, 0, 0, 2, 5], blurb: "Minas que caem de cápsula e detonam a horda que pisar. O primeiro desbloqueio da trilha." },
-  sentry:    { label: "Sentinela", icon: "🤖", max: 5, costs: [900, 1400, 2000, 3000, 4200], rares: [0, 0, 0, 3, 6], blurb: "Torreta automática que cai de cápsula e segura a posição com laser de mira e rajadas." },
-  orbital:   { label: "Ataque Orbital", icon: "☄️", max: 5, costs: [1400, 2200, 3200, 4600, 6500], rares: [0, 0, 0, 4, 8], blurb: "O feixe orbital colossal: o estratagema mais forte do jogo — módulos caros, mas sem custar um departamento inteiro." }
+  airstrike: { label: "Ataque Aéreo", icon: "✈️", max: 5, costs: [0, 500, 900, 1400, 2000], rares: [0, 0, 0, 2, 4], blurb: "ULTIMATE: tapete de 9 bombas em duas passagens + zona de fogo. Já vem DESBLOQUEADO — cooldown alto (120s) que cai a cada rank." },
+  mines:     { label: "Campo Minado", icon: "💣", max: 5, costs: [600, 1000, 1500, 2200, 3200], rares: [0, 0, 0, 2, 5], blurb: "ULTIMATE: anel duplo de minas no aglomerado, detonando em cadeia (+12% por elo). O primeiro desbloqueio da trilha." },
+  sentry:    { label: "Sentinela", icon: "🤖", max: 5, costs: [900, 1400, 2000, 3000, 4200], rares: [0, 0, 0, 3, 6], blurb: "ULTIMATE: cápsula de impacto na mira inteligente, torreta maior que o soldado, tiro perfurante e autodestruição ao expirar." },
+  orbital:   { label: "Ataque Orbital", icon: "☄️", max: 5, costs: [1400, 2200, 3200, 4600, 6500], rares: [0, 0, 0, 4, 8], blurb: "ULTIMATE: feixe que racha o chão + onda de choque + fissura ardente. O estratagema mais forte do jogo." }
 };
 const STRAT_ORDER = ["airstrike", "mines", "sentry", "orbital"];
-const STRAT_POWER = { // por rank (índice = rank-1): cooldown (s), dano e parâmetros próprios
-  airstrike: { cd: [90, 78, 66, 55, 45],  dmg: [210, 245, 285, 330, 385],  r: [120, 126, 132, 138, 145] },
-  mines:     { cd: [55, 50, 45, 40, 34],  dmg: [120, 145, 175, 210, 250],  r: [56, 59, 62, 65, 68], count: [6, 7, 8, 9, 10] },
-  sentry:    { cd: [70, 62, 55, 48, 42],  dmg: [22, 26, 30, 35, 40],       life: [16, 20, 24, 29, 34] },
-  orbital:   { cd: [110, 100, 90, 80, 70], dmg: [340, 415, 505, 610, 730], r: [92, 97, 102, 107, 112] }
+const STRAT_POWER = { // v0.38.0 ULTIMATE — por rank (índice = rank-1): cooldown ~35% mais longo, dano de virar a partida
+  airstrike: { cd: [120, 105, 90, 75, 60], dmg: [520, 615, 720, 830, 950],   r: [120, 126, 132, 138, 145] },
+  mines:     { cd: [70, 64, 57, 51, 45],   dmg: [230, 275, 325, 375, 430],   r: [56, 59, 62, 65, 68], count: [8, 9, 11, 12, 14] },
+  sentry:    { cd: [90, 81, 72, 63, 55],   dmg: [42, 49, 56, 64, 72],        life: [22, 26, 31, 35, 40], impact: [320, 375, 435, 495, 560], boom: [400, 465, 540, 615, 700] },
+  orbital:   { cd: [145, 132, 120, 107, 95], dmg: [850, 1050, 1280, 1530, 1800], r: [92, 97, 102, 107, 112] }
 };
 function stratLvl(key) { return (meta && meta.strat && typeof meta.strat[key] === "number") ? meta.strat[key] : (key === "airstrike" ? 1 : 0); }
 function stratMetaLocked(key) { return stratLvl(key) < 1; }
@@ -7503,7 +7684,7 @@ function stratPower(key) {
   const t = STRAT_POWER[key]; if (!t) return { lvl: 1, cd: 10, dmg: 0, r: 0, count: 0, life: 0 };
   const lv = Math.max(1, Math.min(5, stratLvl(key)));
   const i = lv - 1;
-  return { lvl: lv, cd: t.cd[i], dmg: t.dmg[i], r: t.r ? t.r[i] : 0, count: t.count ? t.count[i] : 0, life: t.life ? t.life[i] : 0 };
+  return { lvl: lv, cd: t.cd[i], dmg: t.dmg[i], r: t.r ? t.r[i] : 0, count: t.count ? t.count[i] : 0, life: t.life ? t.life[i] : 0, impact: t.impact ? t.impact[i] : 0, boom: t.boom ? t.boom[i] : 0 };
 }
 function stratCd(key) { return stratPower(key).cd; }
 function stratUnlockCost(key) { // custo do PRÓXIMO rank (ou do desbloqueio, se rank 0)
@@ -7878,6 +8059,21 @@ function showVictory() {
   }
   // v0.29.0: o próximo planeta aparece SEMPRE que existe e está desbloqueado — e a build vai junto
   victoryNextPlanet = (nxt && planetState.unlocked[nxt]) ? nxt : null;
+  // v0.38.0: extraiu do ÚLTIMO planeta = FIM DE CAMPANHA (transição + divulgar + menu/infinito)
+  const campaignEnd = !nxt;
+  const ceBox = document.getElementById("campaignEndBox");
+  if (ceBox) { ceBox.classList.remove("show"); if (campaignEnd) { void ceBox.offsetWidth; ceBox.classList.add("show"); } }
+  const vt = document.getElementById("victoryTitle");
+  if (vt) vt.textContent = campaignEnd ? "🏆 CAMPANHA COMPLETA!" : "🏆 MISSÃO CUMPRIDA!";
+  const btnCont = document.getElementById("btnContinue");
+  if (btnCont) btnCont.textContent = campaignEnd ? "♾️ Continuar infinito" : "Modo Infinito";
+  const btnMenuW = document.getElementById("btnMenuWin");
+  if (btnMenuW) btnMenuW.textContent = campaignEnd ? "🏠 Menu inicial" : "Menu principal";
+  if (campaignEnd) {
+    banner.innerHTML = `🌌 <b>Você zerou todos os planetas da campanha!</b> Novas fases e conteúdo vêm aí — enquanto isso, o <b>modo infinito</b>, a <b>Ascensão</b> e o <b>rank online</b> seguem abertos pra tropa.`;
+    banner.classList.add("show");
+    try { sfx.victory(); } catch (e) {}
+  }
   if (victoryNextPlanet) {
     const np2 = PLANETS[victoryNextPlanet];
     btnNext.textContent = `🪐 Próximo planeta: ${np2.name} — BUILD MANTIDA!`;
@@ -8205,6 +8401,21 @@ document.getElementById("btnMenuOver").addEventListener("click", openHub);
 document.getElementById("btnMenuWin").addEventListener("click", openHub);
 document.getElementById("btnMenuPause").addEventListener("click", () => { captureRankRun(false, "exit"); manualPause = false; pauseBox.classList.remove("show"); bankRun(); updateRecords(); openHub(); });
 document.getElementById("btnContinue").addEventListener("click", () => { extraction.endless = true; victoryBox.classList.remove("show"); });
+const GAME_PUBLIC_URL = "https://gordnho.github.io/Helldiver-survivor";
+document.getElementById("btnShareGame").addEventListener("click", async () => {
+  const btn = document.getElementById("btnShareGame");
+  const shareText = "Zerei a campanha do Helldiver Survivor! 🚀 Sobrevive à horda, monta a build e extrai — joga aí, soldado:";
+  try {
+    if (navigator.share) { await navigator.share({ title: "Helldiver Survivor", text: shareText, url: GAME_PUBLIC_URL }); btn.textContent = "📣 Valeu por divulgar, soldado!"; return; }
+    throw new Error("sem share nativo");
+  } catch (e) {
+    try {
+      await navigator.clipboard.writeText(shareText + " " + GAME_PUBLIC_URL);
+      btn.textContent = "✔ Link copiado — cola pra tropa!";
+    } catch (e2) { btn.textContent = GAME_PUBLIC_URL; }
+  }
+  setTimeout(() => { btn.textContent = "📣 Compartilhar o game"; }, 4200);
+});
 document.getElementById("btnNextPlanet").addEventListener("click", () => {
   const dest = victoryNextPlanet || lastUnlockedPlanet; // v0.29.0: encadeia a campanha COM a build
   if (!dest || !planetState.unlocked[dest]) return;
@@ -8485,6 +8696,7 @@ function update(dt) {
   }
   if (player.slowT > 0) player.slowT -= dt;
   if (player.hammerSlowT > 0) player.hammerSlowT -= dt;
+  if ((player.stratCallT || 0) > 0) player.stratCallT -= dt; // v0.38.0: janela de vulnerabilidade da chamada
   if (player.regen > 0) player.hp = Math.min(player.maxHp, player.hp + player.regen * dt);
 if (player.stimT > 0) player.stimT -= dt; // v0.33.0 Estimulante de Combate
 player.healBucket = Math.max(0, (player.healBucket || 0) - 3.5 * dt);
@@ -8501,7 +8713,7 @@ updateCraters(dt);
   if (keys.has("KeyW")) my -= 1; if (keys.has("KeyS")) my += 1;
   const mLen = hyp(mx, my); if (mLen > 1) { mx /= mLen; my /= mLen; }
 
-  const spd = ((activeStratKey || shiftDown) ? player.moveSpeed * 0.72 : player.moveSpeed) * (player.slowT > 0 ? 0.55 : 1) * (player.hammerSlowT > 0 ? 0.82 : 1) * (player.stimT > 0 ? 1.18 : 1); // v0.13: gelo desacelera · v0.22: peso do Martelo também
+  const spd = ((activeStratKey || shiftDown) ? player.moveSpeed * 0.72 : player.moveSpeed) * (player.slowT > 0 ? 0.55 : 1) * (player.hammerSlowT > 0 ? 0.82 : 1) * (player.stimT > 0 ? 1.18 : 1) * ((player.stratCallT || 0) > 0 ? 0.70 : 1) * (stratSlowT > 0 ? 2.0 : 1); // v0.38.0: chamando Ultimate = 30% mais lento (slow-mo compensa o resto: o soldado não congela)
   if (player.slowT > 0 && Math.random() < 0.3 && particles.length < 380) particles.push({ x: player.x + (Math.random() - 0.5) * 22, y: player.y + (Math.random() - 0.5) * 22, vx: (Math.random() - 0.5) * 16, vy: -18 - Math.random() * 14, life: 0.5, maxLife: 0.5, color: "#a5d8ff", r: 2 });
   // v0.30.1: aceleração/freada CURTÍSSIMAS (game feel sem patinação):
   // ~95% da velocidade alvo em 80–115ms. A Glaciem (gelo) usa constantes
@@ -9050,43 +9262,87 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     // v0.22.1 ESPETÁCULO SENTINELA: cápsula cai (impacto com poeira/anel) → torreta se desdobra → atira com laser e clarão → expira soltando faíscas
     if (t.dropT > 0) {
       t.dropT -= dt;
-      if (t.dropT <= 0) { spawnSmoke(t.x, t.y, 5, 34); spawnRing(t.x, t.y, 30, "#ffd60a", 3); sfx.pod(); }
+      if (t.dropT <= 0) {
+        if (t.big && t.impactDmg) { // v0.38.0: CÁPSULA DE IMPACTO — pousa esmagando o aglomerado
+          sfx.explosion(1.15, panFor(t.x)); sfx.pod();
+          aoeDamage(t.x, t.y, t.impactR, t.impactDmg, "strat", { bossCap: 0.12, staggerFrac: 0.25 });
+          for (const nest of nests) if (nest.alive && hyp(nest.x - t.x, nest.y - t.y) <= t.impactR + nest.r * 1.25) damageNest(nest, Math.round(t.impactDmg * 0.7));
+          for (const en of enemies) { const d = hyp(en.x - t.x, en.y - t.y); if (d <= t.impactR + 26 && d > 1 && en.type !== "boss") { en.kx += (en.x - t.x) / d * 360; en.ky += (en.y - t.y) / d * 360; } }
+          addCrater(t.x, t.y, t.impactR * 0.55, "slam");
+          spawnBurst(t.x, t.y, "#ffd60a", fxN(20), 240); spawnBurst(t.x, t.y, "#8a6742", fxN(12), 170);
+          spawnRing(t.x, t.y, t.impactR * 1.3, "#ffd60a", 4); spawnSmoke(t.x, t.y, fxN(8), 60);
+          shakeTimer = Math.max(shakeTimer, gfxQuality === "low" ? 0.18 : 0.32); shakeMag = Math.max(shakeMag, gfxQuality === "low" ? 5 : 10);
+          hitStopT = Math.max(hitStopT, 0.07);
+          addText(t.x, t.y - 96, "🤖 SENTINELA ULTIMATE!", "#ffd60a");
+        } else { spawnSmoke(t.x, t.y, 5, 34); spawnRing(t.x, t.y, 30, "#ffd60a", 3); sfx.pod(); }
+      }
       if (t.life <= 0) rm(turrets, i);
       continue;
     }
     t.unfold = Math.min(1, (t.unfold || 0) + dt / 0.45);
     if (t.flash > 0) t.flash -= dt;
     if (t.fireCd <= 0) {
-      const tt = findNearestTarget(380);
+      // v0.38.0: Sentinela Ultimate prioriza BOSS > ELITE > mais próximo, alcance maior
+      let tt = null;
+      if (t.big) {
+        let bestScore = -1;
+        for (const en of enemies) {
+          if (en.type === "digger" && en.state === "burrow") continue;
+          const d = hyp(en.x - t.x, en.y - t.y); if (d > 450) continue;
+          const score = (en.type === "boss" ? 10000 : en.elite ? 5000 : 0) - d;
+          if (score > bestScore) { bestScore = score; tt = en; }
+        }
+      } else tt = findNearestTarget(380);
       if (tt) {
         const angT = Math.atan2(tt.y - t.y, tt.x - t.x);
         const angP = Math.atan2(player.y - t.y, player.x - t.x);
         let diff = Math.abs(angT - angP); if (diff > Math.PI) diff = Math.PI * 2 - diff;
         const dP = hyp(player.x - t.x, player.y - t.y), dT = hyp(tt.x - t.x, tt.y - t.y);
         const blocked = diff < 0.38 && dP < dT + 26;
-        if (!blocked) { t.angle = angT; t.aimEn = tt; t.flash = 0.07; bullets.push({ x: t.x + Math.cos(t.angle) * 20, y: t.y - 14 + Math.sin(t.angle) * 6, vx: Math.cos(t.angle) * 560, vy: Math.sin(t.angle) * 560, dmg: t.dmg || 22, friendlyFire: false, turret: true, life: 1.1, kb: 0, kind: "turret" }); sfx.turret(panFor(t.x)); spawnCasing(t.x, t.y - 10, angT); t.fireCd = 0.24; } // v0.29.2: tiro da Sentinela NUNCA acerta o Gordinho (friendlyFire desligado — o projétil atravessa o jogador)
+        if (!blocked) { t.angle = angT; t.aimEn = tt; t.flash = 0.07; bullets.push({ x: t.x + Math.cos(t.angle) * (t.big ? 40 : 20), y: t.y - (t.big ? 54 : 14) + Math.sin(t.angle) * 8, vx: Math.cos(t.angle) * 600, vy: Math.sin(t.angle) * 600, dmg: t.dmg || 22, friendlyFire: false, turret: true, life: 1.15, kb: 0, kind: "turret", weapon: t.big ? "strat" : null, pierce: !!t.big, pierceLeft: t.big ? 2 : 0, hitSet: t.big ? new Set() : undefined }); sfx.turret(panFor(t.x)); spawnCasing(t.x, t.y - (t.big ? 40 : 10), angT); t.fireCd = 0.24; } // v0.29.2: tiro da Sentinela NUNCA acerta o Gordinho (friendlyFire desligado — o projétil atravessa o jogador)
         else t.fireCd = 0.12;
       }
     }
-    if (t.life <= 0) { spawnBurst(t.x, t.y, "#ffa94d", 9, 130); spawnBurst(t.x, t.y, "#ced4da", 5, 80); rm(turrets, i); }
+    if (t.life <= 0) {
+      if (t.big && t.boomDmg) { // v0.38.0: AUTODESTRUIÇÃO ao expirar — último recado da Sentinela
+        sfx.explosion(1.25, panFor(t.x));
+        aoeDamage(t.x, t.y, 128, t.boomDmg, "strat", { bossCap: 0.12, staggerFrac: 0.25 });
+        for (const nest of nests) if (nest.alive && hyp(nest.x - t.x, nest.y - t.y) <= 128 + nest.r * 1.25) damageNest(nest, Math.round(t.boomDmg * 0.7));
+        addCrater(t.x, t.y, 62, "meteor");
+        spawnBurst(t.x, t.y, "#ff922b", fxN(24), 260); spawnBurst(t.x, t.y, "#ffd60a", fxN(12), 190);
+        spawnRing(t.x, t.y, 150, "#ff922b", 4); spawnSmoke(t.x, t.y, fxN(8), 56);
+        shakeTimer = Math.max(shakeTimer, gfxQuality === "low" ? 0.18 : 0.3); shakeMag = Math.max(shakeMag, gfxQuality === "low" ? 5 : 9);
+        addText(t.x, t.y - 80, "💥 AUTODESTRUIÇÃO!", "#ffa94d");
+      } else { spawnBurst(t.x, t.y, "#ffa94d", 9, 130); spawnBurst(t.x, t.y, "#ced4da", 5, 80); }
+      rm(turrets, i);
+    }
   }
 
   for (let i = mines.length - 1; i >= 0; i--) {
     const m = mines[i];
-    // v0.22.1: a cápsula cai do céu antes de armar — poeira e anelzinho no pouso
+    // a cápsula cai do céu antes de armar — poeira e anelzinho no pouso
     if (m.dropT > 0) { m.dropT -= dt; if (m.dropT <= 0) { spawnSmoke(m.x, m.y, 3, 26); spawnRing(m.x, m.y, 20, "rgba(255,214,10,0.7)", 2); } }
-    m.armed = Math.max(0, m.armed - dt); if (m.armed > 0) continue;
-    let boom = false;
-    for (const en of enemies) { const mdx = en.x - m.x, mdy = en.y - m.y, mrr = m.r + en.r * 1.4 + 4; if (mdx * mdx + mdy * mdy <= mrr * mrr) { boom = true; break; } } // v0.25.0: gatilho da mina na borda do corpo
+    m.armed = Math.max(0, m.armed - dt);
+    if ((m.chainT || 0) > 0) m.chainT -= dt; // v0.38.0: elo da cadeia prestes a detonar
+    if (m.armed > 0 && (m.chainT || 0) <= 0) continue;
+    let boom = (m.chain || 0) > 0 && (m.chainT || 0) <= 0 && m.armed <= 0; // elo da cadeia detona sozinho
+    if (m.armed <= 0) for (const en of enemies) { const mdx = en.x - m.x, mdy = en.y - m.y, mrr = m.r + en.r * 1.4 + 4; if (mdx * mdx + mdy * mdy <= mrr * mrr) { boom = true; break; } } // gatilho na borda do corpo (só armada)
     if (!boom) for (const nest of nests) if (nest.alive && hyp(nest.x - m.x, nest.y - m.y) <= m.r + nest.r * 1.25 + 6) { boom = true; break; }
     // v0.29.2: as SUAS minas não disparam mais com o seu pé — só insetos e estruturas detonam
     if (boom) {
-      const mDmg = m.dmg || 120, mRad = m.rad || 56; // v0.22.1: dano/raio do rank da meta
-      sfx.explosion(0.85, panFor(m.x)); shakeTimer = 0.18; shakeMag = 7; addDecal(m.x, m.y, 34, "rgba(20,20,24,0.5)"); spawnBurst(m.x, m.y, "#ff922b", 14, 170); spawnRing(m.x, m.y, 62, "#ff922b"); spawnSmoke(m.x, m.y, 4, 40);
+      const chainMult = 1 + Math.min(0.60, 0.12 * (m.chain || 0)); // v0.38.0: +12% por elo, teto +60%
+      const mDmg = Math.round((m.dmg || 230) * chainMult), mRad = m.rad || 56;
+      if ((m.chain || 0) >= 2) addText(m.x, m.y - 30, `💣 CADEIA ×${chainMult.toFixed(2).replace(".", ",")}!`, "#ffa94d");
+      // agenda os próximos elos: minas vizinhas armadas detonam em sequência amplificada
+      for (const o of mines) {
+        if (o === m || o.armed > 0.35 || (o.chain || 0) > (m.chain || 0)) continue;
+        if (hyp(o.x - m.x, o.y - m.y) <= mRad * 1.75) { o.chain = (m.chain || 0) + 1; o.chainT = 0.10; o.armed = Math.min(o.armed, 0.10); }
+      }
+      sfx.explosion(0.85 + Math.min(0.5, (m.chain || 0) * 0.09), panFor(m.x)); shakeTimer = 0.18; shakeMag = gfxQuality === "low" ? 4 : 7 + Math.min(5, (m.chain || 0)); addCrater(m.x, m.y, 36, "meteor"); spawnBurst(m.x, m.y, "#ff922b", fxN(16), 185); spawnRing(m.x, m.y, mRad * 1.15, "#ff922b"); spawnSmoke(m.x, m.y, fxN(4), 40);
       // v0.22.1 ESPETÁCULO: jato de terra e fogo pra cima + insetos VOANDO com o empurrão radial
       for (let s = 0; s < 8 && particles.length < 390; s++) { const da = Math.random() * Math.PI * 2, ds = 30 + Math.random() * 60; particles.push({ x: m.x, y: m.y, vx: Math.cos(da) * ds, vy: Math.sin(da) * ds - 130, life: 0.4 + Math.random() * 0.3, maxLife: 0.7, color: Math.random() < 0.5 ? "#8a5a2b" : "#ff922b", r: 2.5 + Math.random() * 2.5 }); }
-      for (const en of enemies) { const d = hyp(en.x - m.x, en.y - m.y); if (d <= mRad + 26 && d > 1) { en.kx += (en.x - m.x) / d * 300; en.ky += (en.y - m.y) / d * 300; } }
-      aoeDamage(m.x, m.y, mRad, mDmg, "strat");
+      for (const en of enemies) { const d = hyp(en.x - m.x, en.y - m.y); if (d <= mRad + 26 && d > 1 && en.type !== "boss") { en.kx += (en.x - m.x) / d * 340; en.ky += (en.y - m.y) / d * 340; } }
+      aoeDamage(m.x, m.y, mRad, mDmg, "strat", { bossCap: 0.12, staggerFrac: (m.chain || 0) === 0 ? 0.25 : 0.04 });
       for (const nest of nests) if (nest.alive && hyp(nest.x - m.x, nest.y - m.y) <= mRad + nest.r * 1.1) damageNest(nest, Math.round(mDmg * 0.75));
       // v0.29.2: SEM fogo amigo — a explosão da mina poupa o Gordinho
       rm(mines, i);
@@ -9099,14 +9355,19 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
       st.exploded = true; sfx.explosion(st.orbital ? 1.7 : 1.15, panFor(st.x)); shakeTimer = st.orbital ? 0.5 : 0.34; shakeMag = st.orbital ? 16 : 11;
       addDecal(st.x, st.y, st.r * 0.85, "rgba(20,20,24,0.55)"); spawnBurst(st.x, st.y, st.orbital ? "#74c0fc" : "#ff922b", 24, 250);
       spawnRing(st.x, st.y, st.r * 1.25, st.orbital ? "#74c0fc" : "#ffd60a", 4); spawnSmoke(st.x, st.y, 8, st.r);
-      const stDmg = st.dmg || (st.orbital ? 320 : 260); // v0.22.1: dano vem do rank da meta
-      aoeDamage(st.x, st.y, st.r, stDmg, "strat");
+      const stDmg = st.dmg || (st.orbital ? 850 : 260); // dano vem do rank da meta (régua Ultimate)
+      aoeDamage(st.x, st.y, st.r, stDmg, "strat", st.orbital ? { bossCap: 0.12, staggerFrac: 0.40 } : null);
       for (const nest of nests) if (nest.alive && hyp(nest.x - st.x, nest.y - st.y) <= st.r + nest.r * 1.25) damageNest(nest, st.orbital ? Math.round(stDmg * 0.75) : 180);
       // v0.29.2: SEM fogo amigo — o feixe Orbital é do esquadrão: não fere o Gordinho
-      if (st.orbital) { // v0.22.1 ESPETÁCULO ORBITAL: feixe colossal + anéis + hit-stop + clarão que ilumina a arena
+      if (st.orbital) { // ULTIMATE ORBITAL: feixe + onda de choque (2º acerto) + fissura que queima/desacelera 5s
         stratFx.push({ kind: "beam", t: 0, x: st.x, y: st.y, r: st.r });
+        stratFx.push({ kind: "shock", t: 0, x: st.x, y: st.y, r: st.r, dmg: Math.round(stDmg * 0.35), done: false });
+        if (hazards.length < 72) hazards.push({ x: st.x, y: st.y, r: st.r * 1.12, t: 5, maxT: 5, kind: "stratfissure", dps: 45 * stratDmgMult() });
+        addCrater(st.x, st.y, st.r * 0.72, "meteor");
         spawnRing(st.x, st.y, st.r * 2.1, "#a5d8ff", 5); spawnRing(st.x, st.y, st.r * 1.6, "#ffffff", 3);
-        hitStopT = Math.max(hitStopT, 0.12); flashA = Math.max(flashA, 0.30); flashColor = "190,230,255";
+        hitStopT = Math.max(hitStopT, 0.13);
+        if (gfxQuality !== "low") { flashA = Math.max(flashA, 0.30); flashColor = "190,230,255"; }
+        addText(st.x, st.y - st.r - 18, "☄️ ORBITAL ULTIMATE!", "#a5d8ff");
       }
       st.life = 0.38;
     } else if (st.exploded) { st.life -= dt; if (st.life <= 0) rm(strikes, i); }
@@ -9368,7 +9629,9 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
   for (let i = meleeSwings.length - 1; i >= 0; i--) { meleeSwings[i].life -= dt; if (meleeSwings[i].life <= 0) rmFast(meleeSwings, i); }
   for (let i = pods.length - 1; i >= 0; i--) { pods[i].timer -= dt; if (pods[i].timer <= 0) rmFast(pods, i); }
   for (let i = casings.length - 1; i >= 0; i--) { const c = casings[i]; c.x += c.vx * dt; c.y += c.vy * dt; c.vx *= 0.9; c.vy *= 0.9; c.rot += 12 * dt; c.life -= dt; if (c.life <= 0) rmFast(casings, i); }
-  for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; if (p.smoke) { p.vx *= 0.96; p.vy *= 0.96; } p.life -= dt; if (p.life <= 0) rmFast(particles, i); }
+  for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; if (p.smoke) { p.vx *= 0.96; p.vy *= 0.96; }
+    if (p.grav) { p.vy += p.grav * dt; if (p.bounce && p.vy > 0 && p.y >= p.groundY) { p.y = p.groundY; p.vy *= -0.42; p.vx *= 0.68; if (Math.abs(p.vy) < 46) { p.grav = 0; p.vy = 0; p.vx *= 0.4; } } }
+    p.life -= dt; if (p.life <= 0) rmFast(particles, i); }
   for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.r += (r.maxR / r.maxLife) * dt; r.life -= dt; if (r.life <= 0) rmFast(rings, i); }
   for (let i = floatingTexts.length - 1; i >= 0; i--) { const ft = floatingTexts[i]; ft.y -= 28 * dt; ft.life -= dt; if (ft.life <= 0) rmFast(floatingTexts, i); }
 
@@ -9379,6 +9642,19 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     if (hz.kind === "fire" && hyp(player.x - hz.x, player.y - hz.y) <= hz.r + player.r - 6) damagePlayer(7, false); // invuln do jogador dosifica o dano contínuo
     if (hz.kind === "frost" && hyp(player.x - hz.x, player.y - hz.y) <= hz.r + player.r - 6) { player.slowT = Math.max(player.slowT, 1.1); damagePlayer(5, false); }
     if (hz.kind === "fissure") for (let j = enemies.length - 1; j >= 0; j--) { const en = enemies[j]; if (hyp(en.x - hz.x, en.y - hz.y) <= hz.r + en.r) { damageEnemy(en, 30 * dt, "okylih"); en.lastHitBy = "okylih"; if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); } } }
+    if (hz.kind === "stratfire" || hz.kind === "stratfissure") { // v0.38.0: zona de fogo do Aéreo / fissura do Orbital — só inseto queima
+      for (let j = enemies.length - 1; j >= 0; j--) {
+        const en = enemies[j];
+        if (en.type === "digger" && en.state === "burrow") continue;
+        if (hyp(en.x - hz.x, en.y - hz.y) <= hz.r + en.r) {
+          const eff = damageEnemy(en, (hz.dps || 35) * dt, "strat"); en.lastHitBy = "strat";
+          if (weaponStats && weaponStats.strat) weaponStats.strat.dmg += eff;
+          if (hz.kind === "stratfissure") en.slowT = Math.max(en.slowT || 0, 0.45);
+          if (Math.random() < 0.25 && particles.length < 390) particles.push({ x: en.x + (Math.random() - 0.5) * en.r, y: en.y - 4, vx: 0, vy: -34, life: 0.35, maxLife: 0.35, color: hz.kind === "stratfire" ? "#ff922b" : "#74c0fc", r: 2.4 });
+          if (en.hp <= 0) { registerKill(en); rmFast(enemies, j); }
+        }
+      }
+    }
   }
   for (const pb of pendingBlasts) aoeDamage(pb.x, pb.y, pb.r, pb.dmg, pb.source);
   pendingBlasts.length = 0;
@@ -9581,17 +9857,45 @@ const recX = -Math.cos(aim) * player.recoil * 0.35 + swayX, recY = -Math.sin(aim
     // altura). A largura de cada pose deriva da arte; a altura NUNCA muda.
     // v0.32.0: poses cerimoniais do Martelo e de dano têm prioridade
     if (hammerAnim && spriteReady("heroRaise")) {
+      // v0.38.0: MESMO sprite cerimonial, fluidez nova — erguer com antecipação+easing,
+      // carga com anel fechando e runas orbitando, descida com rastro+squash, recuperação ease-out
       const ha = hammerAnim;
-      const spr = ha.phase === "raise" ? "heroRaise" : ha.phase === "strike" ? "heroSlam" : "heroPull";
       const hFlip = Math.cos(ha.ang) < 0 ? -1 : 1;
-      drawSprite34(spr, player.x, groundY, 66, { flip: hFlip, bobY: ha.phase === "raise" ? -2 : 0, tilt: ha.phase === "raise" ? -0.05 * hFlip : 0.04 * hFlip, flash, fixedH: ha.phase === "strike" ? 74 : 86 });
-      if (ha.phase === "raise") { // runas acendendo na cor da faixa
-        const rk = Math.min(1, ha.t / 0.28);
-        ctx.save(); ctx.globalCompositeOperation = "lighter";
-        drawGlow(player.x - hFlip * 26, groundY - 88, 40 + 46 * rk, 0.25 + 0.5 * rk);
-        ctx.fillStyle = tierColor(ha.lvl); ctx.globalAlpha = 0.35 + 0.65 * rk;
-        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(player.x - hFlip * (20 + i * 7), groundY - 92 + (i % 2) * 9, 2.4 + rk * 1.6, 0, Math.PI * 2); ctx.fill(); }
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      if (ha.phase === "raise") {
+        const rk = Math.min(1, ha.t / 0.38);
+        const antic = rk < 0.22 ? Math.sin((rk / 0.22) * Math.PI) : 0; // agacha antes de erguer
+        const lift = easeOut(Math.max(0, (rk - 0.15) / 0.85));
+        // anel de carga fechando no chão + runas orbitando o soldado
+        ctx.save();
+        ctx.strokeStyle = tierColor(ha.lvl); ctx.globalAlpha = 0.35 + 0.55 * rk; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.ellipse(player.x, groundY + 2, 58 - 26 * easeOut(rk), (58 - 26 * easeOut(rk)) * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalCompositeOperation = "lighter";
+        drawGlow(player.x - hFlip * 24, groundY - 86 - 8 * lift, 42 + 52 * rk, 0.22 + 0.5 * rk);
+        ctx.fillStyle = tierColor(ha.lvl);
+        const runeN = gfxQuality === "low" ? 3 : 6;
+        for (let i = 0; i < runeN; i++) {
+          const ra = fxTime * 5.2 + (i / runeN) * Math.PI * 2;
+          ctx.globalAlpha = (0.25 + 0.75 * rk) * (0.6 + 0.4 * Math.sin(fxTime * 9 + i * 2.1));
+          ctx.beginPath(); ctx.arc(player.x + Math.cos(ra) * 34, groundY - 44 + Math.sin(ra) * 30 - 14 * lift, 2.2 + rk * 1.8, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
+        drawSprite34("heroRaise", player.x, groundY, 66, { flip: hFlip, bobY: 3.5 * antic - 5 * lift, tilt: (-0.02 - 0.07 * lift) * hFlip, squashY: 1 - 0.05 * antic + 0.03 * lift, squashX: 1 + 0.03 * antic, flash, fixedH: 86 });
+      } else if (ha.phase === "strike") {
+        const sk = Math.min(1, ha.t / 0.09);
+        // rastro (smear) da descida: arco varrendo + pose fantasma
+        ctx.save(); ctx.translate(player.x, groundY - 6);
+        ctx.globalAlpha = 0.38 * (1 - sk * 0.5); ctx.fillStyle = tierColor(ha.lvl);
+        const a0 = ha.ang - 1.9 + 1.9 * sk;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, ha.rad * 0.92, Math.min(a0, ha.ang), Math.max(a0, ha.ang)); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        drawSprite34("heroRaise", player.x - hFlip * 5, groundY, 66, { flip: hFlip, bobY: -4 + 4 * sk, tilt: -0.06 * hFlip, alpha: 0.35 * (1 - sk), flash, fixedH: 84 });
+        drawSprite34("heroSlam", player.x, groundY, 66, { flip: hFlip, bobY: -3 * (1 - sk), tilt: 0.05 * hFlip * sk, squashY: 1 - 0.10 * Math.sin(sk * Math.PI), squashX: 1 + 0.06 * Math.sin(sk * Math.PI), flash, fixedH: 74 + 6 * (1 - sk) });
+      } else { // recover: arranca do chão com ease-out, sem corte seco
+        const ck = Math.min(1, ha.t / 0.46), ce = easeOut(ck);
+        drawSprite34("heroPull", player.x, groundY, 66, { flip: hFlip, bobY: 2.5 * (1 - ce), tilt: 0.045 * hFlip * (1 - ce), squashY: 0.95 + 0.05 * ce, squashX: 1.03 - 0.03 * ce, flash, fixedH: 80 + 5 * ce });
+        if (ck < 0.5 && gfxQuality === "high" && Math.random() < 0.35 && particles.length < 400)
+          particles.push({ x: player.x + Math.cos(ha.ang) * ha.rad * 0.5 + (Math.random() - 0.5) * 22, y: groundY - 2, vx: (Math.random() - 0.5) * 26, vy: -16 - Math.random() * 20, life: 0.5, maxLife: 0.5, color: "#6b5a41", r: 3.4, smoke: true, alpha: 0.4 });
       }
     } else if (player.hurtT > 0.12 && spriteReady("heroHurt")) {
       drawSprite34("heroHurt", player.x + recX, groundY + recY, 66, { flip, bobY, tilt: lean - 0.06 * flip, flash, fixedH: 80 });
@@ -10264,21 +10568,21 @@ function drawSupply(sup) {
 // v0.22.1: Sentinela completa — cápsula caindo com feixe, laser de mira, desdobramento e clarão de boca
 function drawTurret(t) {
   if (t.dropT > 0) {
-    const k = Math.max(0, t.dropT / 0.6), cy = t.y - k * 230;
+    const k = Math.max(0, t.dropT / (t.big ? 0.9 : 0.6)), cy = t.y - k * (t.big ? 300 : 230);
     ctx.save();
     const beamGrad = ctx.createLinearGradient(0, cy - 130, 0, t.y);
     beamGrad.addColorStop(0, "rgba(255,214,10,0)"); beamGrad.addColorStop(1, "rgba(255,214,10,0.20)");
-    ctx.fillStyle = beamGrad; ctx.fillRect(t.x - 13, cy - 130, 26, 130 + (t.y - cy));
-    ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(t.x, t.y, 16 * (1.5 - k * 0.5), 6, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#2a2f3a"; ctx.beginPath(); ctx.roundRect(t.x - 9, cy - 13, 18, 26, 5); ctx.fill();
+    ctx.fillStyle = beamGrad; ctx.fillRect(t.x - (t.big ? 22 : 13), cy - 130, t.big ? 44 : 26, 130 + (t.y - cy));
+    ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(t.x, t.y, (t.big ? 34 : 16) * (1.5 - k * 0.5), t.big ? 11 : 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#2a2f3a"; ctx.beginPath(); ctx.roundRect(t.x - (t.big ? 17 : 9), cy - (t.big ? 24 : 13), t.big ? 34 : 18, t.big ? 48 : 26, 6); ctx.fill();
     ctx.strokeStyle = "#ffd60a"; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.fillStyle = Math.sin(fxTime * 16) > 0 ? "#ff5252" : "#7a1f1f"; ctx.beginPath(); ctx.arc(t.x, cy - 16, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = Math.sin(fxTime * 16) > 0 ? "#ff5252" : "#7a1f1f"; ctx.beginPath(); ctx.arc(t.x, cy - (t.big ? 30 : 16), t.big ? 4 : 2.6, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     return;
   }
   if (t.aimEn && t.aimEn.hp > 0 && t.aimEn.alive !== false) { // laser fino de mira até o alvo (sai da altura dos canos no 3/4)
     ctx.save(); ctx.strokeStyle = "rgba(255,60,60,0.32)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(t.x, t.y - 14); ctx.lineTo(t.aimEn.x, t.aimEn.y - t.aimEn.r * 0.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(t.x, t.y - (t.big ? 54 : 14)); ctx.lineTo(t.aimEn.x, t.aimEn.y - t.aimEn.r * 0.4); ctx.stroke();
     ctx.fillStyle = "rgba(255,80,80,0.85)"; ctx.beginPath(); ctx.arc(t.aimEn.x, t.aimEn.y - t.aimEn.r * 0.4, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   const uf = t.unfold == null ? 1 : t.unfold;
@@ -10286,7 +10590,7 @@ function drawTurret(t) {
   drawTurretBody(t);
   ctx.restore();
   if (t.flash > 0) { // clarão de boca a cada rajada (ponta dos canos no 3/4, lado p/ onde ela virou)
-    const bx = t.x + (t._face || 1) * 24, by = t.y - 15 + Math.sin(t.angle || 0) * 5;
+    const bx = t.x + (t._face || 1) * (t.big ? 46 : 24), by = t.y - (t.big ? 56 : 15) + Math.sin(t.angle || 0) * 5;
     ctx.fillStyle = "rgba(255,220,120,0.85)"; ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(255,240,190,0.5)"; ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
   }
@@ -10296,8 +10600,10 @@ function drawTurretBody(t) {
     // v0.24.0: sentinela 3/4 de perfil — os canos apontam p/ direita; ela VIRA por
     // espelhamento animado conforme o lado do alvo (sem girar de cabeça p/ baixo)
     stepFlip(t, t.angle || 0, drawDt, 13);
-    drawGroundShadow(t.x, t.y + 9, 46, 0, 0.4);
-    drawSprite34("sentry", t.x, t.y + 9, 48, { flip: t._flip === undefined ? 1 : t._flip });
+    // v0.38.0: Sentinela Ultimate ~1,3x a altura do soldado (82 -> 107); torreta do mapa mantém o tamanho dela
+    const sentryH = t.big ? 107 : 60;
+    drawGroundShadow(t.x, t.y + 9, t.big ? 96 : 58, 0, 0.42);
+    drawSprite34("sentry", t.x, t.y + 9, 48, { flip: t._flip === undefined ? 1 : t._flip, fixedH: sentryH });
     return;
   }
   ctx.save(); ctx.translate(t.x, t.y);
@@ -10334,10 +10640,7 @@ function drawMapTurret(mt) {
   ctx.strokeStyle = mt.state === "active" ? "rgba(81,207,102,0.85)" : "rgba(255,214,10,0.5)"; ctx.lineWidth = 2; ctx.stroke();
   if (mt.state === "active") {
     ctx.restore();
-    // canhão reaproveita o desenho da sentinela, ampliado ×1,5 em volta da base
-    ctx.save(); ctx.translate(mt.x, mt.y); ctx.scale(1.5, 1.5); ctx.translate(-mt.x, -mt.y);
-    drawTurret(mt); // (o próprio mt guarda o flip animado entre frames)
-    ctx.restore();
+    drawTurret(mt); // v0.38.0: altura fixa própria (60) — sem escala extra, tamanho do mapa intacto
     ctx.save(); ctx.translate(mt.x, mt.y);
     // anel do tempo restante de atividade
     ctx.strokeStyle = "rgba(81,207,102,0.75)"; ctx.lineWidth = 3;
@@ -10555,6 +10858,30 @@ drawCraters();
       ctx.fillStyle = `rgba(116,192,252,${0.20 * fadeF})`; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = `rgba(165,216,255,${0.65 * fadeF})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = `rgba(224,251,255,${0.55 * fadeF})`; ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r * 0.32, 0, Math.PI * 2); ctx.fill();
+      continue;
+    }
+    if (hz.kind === "stratfire" || hz.kind === "stratfissure") { // v0.38.0: zona Ultimate no chão
+      const fadeU = Math.min(1, hz.t / 0.7);
+      const flU = 0.82 + 0.18 * Math.sin(fxTime * 10 + hz.x * 0.6);
+      const _ga2 = ctx.globalAlpha, _RU = hz.r * flU;
+      ctx.globalAlpha = _ga2 * fadeU * (hz.kind === "stratfire" ? 0.95 : 0.55);
+      ctx.drawImage(getFireGlow(), hz.x - _RU, hz.y - _RU, _RU * 2, _RU * 2);
+      ctx.globalAlpha = _ga2;
+      ctx.strokeStyle = hz.kind === "stratfire" ? `rgba(255,146,43,${0.75 * fadeU})` : `rgba(116,192,252,${0.8 * fadeU})`;
+      ctx.lineWidth = 2.6; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -fxTime * 24;
+      ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      if (hz.kind === "stratfissure") { // rachaduras brilhantes estáveis (semente por posição)
+        const rngU = makeRng(Math.floor(hz.x * 7 + hz.y * 13) + 97);
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = `rgba(255,170,60,${0.8 * fadeU})`; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        for (let c = 0; c < 7; c++) {
+          let cxp = hz.x, cyp = hz.y; const ca = (c / 7) * Math.PI * 2 + rngU() * 0.7, cl = hz.r * (0.7 + rngU() * 0.45);
+          ctx.beginPath(); ctx.moveTo(cxp, cyp);
+          for (let sgm = 0; sgm < 3; sgm++) { cxp += Math.cos(ca + (rngU() - 0.5) * 0.8) * cl / 3; cyp += Math.sin(ca + (rngU() - 0.5) * 0.8) * cl / 3; ctx.lineTo(cxp, cyp); }
+          ctx.stroke();
+        }
+        ctx.restore(); ctx.lineCap = "butt";
+      }
       continue;
     }
     if (hz.kind !== "fire") continue;
@@ -11071,7 +11398,10 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
     const k = Math.max(0, p.life / p.maxLife);
     if (p.color !== _pcol) { ctx.fillStyle = p.color; _pcol = p.color; }
     if (p.smoke) { ctx.globalAlpha = k * (p.alpha || 0.32); ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + (1 - k) * 1.8), 0, Math.PI * 2); ctx.fill(); }
-    else { ctx.globalAlpha = k; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+    else {
+      if (p.groundY !== undefined && p.y < p.groundY - 2) { ctx.globalAlpha = 0.32 * k; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(p.x, p.groundY, p.r * 1.15, p.r * 0.42, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = p.color; }
+      ctx.globalAlpha = k; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
   }
   ctx.globalAlpha = 1;
   for (const p of cineParticles) {
@@ -11298,7 +11628,7 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
   }
   { // contador do Soro no HUD (abates até o próximo +1 HP)
     const _soroN = soroStacks();
-    if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro Nv${_soroN}/5 ${Math.min(player.killHealCount || 0, [18, 14, 11, 9, 7][_soroN - 1])}/${[18, 14, 11, 9, 7][_soroN - 1]}</span>`);
+    if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro Nv${_soroN}/5 ${Math.min(player.killHealCount || 0, SORO_NEED[_soroN - 1])}/${SORO_NEED[_soroN - 1]}</span>`);
     if (riskOrdersTaken().length) wTags.push(`<span style="color:#ffa94d;font-weight:700" title="Ordens de Risco assinadas">⚠️×${riskOrdersTaken().length}</span>`);
     const _v = `${wTags.join(" · ")} · FF:${player.ffMult.toFixed(1)}x`; if (_hc.arsenalPillEl !== _v) { _hc.arsenalPillEl = _v; arsenalPillEl.innerHTML = _v; }
   } // v0.29.4
@@ -11463,6 +11793,23 @@ if (/[?&]debug\b/.test(location.search)) {
       return { recipes: (t.match(/baú do mini-boss/g) || []).length, dragao: t.includes("Dragão de Assalto"), tempestade: t.includes("Tempestade de Plasma"),
         lente: t.includes("Lente de Dispersão"), sorte: t.includes("Núcleo de Sorte"), chip: t.includes("Chip Predador"), neural: t.includes("Estimulante Neural"),
         ordens: t.includes("ORDENS DE RISCO"), passivos: t.includes("PASSIVOS") }; },
+    // v0.38.0: Ultimate, fim de campanha, martelo, soro (só ?debug)
+    v380: () => ({ version: VERSION,
+      power: Object.fromEntries(Object.keys(STRAT_POWER).map(k => [k, stratPower(k)])),
+      dmgMult: Math.round(stratDmgMult() * 100) / 100, asc: ascLvl(),
+      ceremony: stratFx.filter(f => f.kind === "ceremony").map(f => [f.key, Math.round(f.r)]),
+      banner: document.getElementById("stratBanner").classList.contains("show"),
+      slowT: Math.round(stratSlowT * 100) / 100, callT: Math.round((player.stratCallT || 0) * 100) / 100,
+      mines: mines.length, turrets: turrets.map(t => ({ big: !!t.big, life: Math.round(t.life), dropT: Math.round((t.dropT || 0) * 100) / 100 })),
+      hazards: hazards.map(h => h.kind), craters: craters.length, craterCap: craterCap(),
+      hammerCraters: craters.filter(c => c.kind === "hammer").map(c => Math.round(c.t * 10) / 10),
+      hammer: hammerAnim ? hammerAnim.phase : null,
+      soro: { need: SORO_NEED.slice(), cap: lifestealCap(), stacks: soroStacks() },
+      campaignEnd: document.getElementById("campaignEndBox").classList.contains("show"),
+      victoryTitle: document.getElementById("victoryTitle").textContent }),
+    fireStrat: (key, rank) => { meta.strat[key] = rank || 5; kills = Math.max(kills, 1500); STRATAGEMS[key].timer = 0; activateStratagem(key); return window.__ghBossTest.v380(); },
+    setGfx: (q) => { gfxQuality = q === "low" ? "low" : "high"; return gfxQuality; },
+    showCampaignEnd: () => { planetKey = PLANET_ORDER[PLANET_ORDER.length - 1]; showVictory(); return window.__ghBossTest.v380(); },
     rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
     rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
     setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },
@@ -11538,7 +11885,7 @@ function pollGamepad(now) {
   }
   for (const i of [0, 1, 2, 3, 4, 5, 9]) padState.prev[i] = padBtn(gp, i);
 }
-function loop(now) { requestAnimationFrame(loop); try { pollGamepad(now); let dt = Math.min(0.05, (now - last) / 1000); last = now; if (hitStopT > 0) { hitStopT -= dt; dt *= 0.16; } fxTime += dt; drawDt = dt; { const _n = Math.min(3, Math.ceil(dt / 0.02)), _sd = dt / _n; for (let _s = 0; _s < _n; _s++) update(_sd); } draw(); /* v0.26: subpassos de no máx. 1/50 s (colisão estável em FPS baixo) */ if (dbgOn) dbgTick(now); } catch (err) { loopFault(err); } } // v0.22.1: hit-stop desacelera o mundo por um instante
+function loop(now) { requestAnimationFrame(loop); try { pollGamepad(now); let dt = Math.min(0.05, (now - last) / 1000); last = now; if (hitStopT > 0) { hitStopT -= dt; dt *= 0.16; } if (stratSlowT > 0) { stratSlowT -= dt; dt *= 0.35; } fxTime += dt; drawDt = dt; { const _n = Math.min(3, Math.ceil(dt / 0.02)), _sd = dt / _n; for (let _s = 0; _s < _n; _s++) update(_sd); } draw(); /* v0.26: subpassos de no máx. 1/50 s (colisão estável em FPS baixo) */ if (dbgOn) dbgTick(now); } catch (err) { loopFault(err); } } // v0.22.1: hit-stop desacelera o mundo por um instante
 requestAnimationFrame(loop);
 
 window.addEventListener("error", (ev) => {
