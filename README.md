@@ -59,3 +59,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.32.4 — Fluidez & Rank: extracao compacta, animacoes fluidas, bugs mobile, boss final metade da vida, rank pronto no cliente.
 - v0.32.5 — Arsenal & Rank Online: Incinerador novo, armas com arte nova, rank online e contador de acessos.
 - v0.32.6 — Requisicao Militar & Controles na Pausa: controles na pausa, itens raros, dano formatado, aleatoriedade, level up novo.
+- v0.33.0 — Armaduras & Nanitas: rank unificado, armaduras por cor, itens novos, revisao grafica, level up, chama, crateras, soldado fluido.
