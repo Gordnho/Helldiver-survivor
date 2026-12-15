@@ -65,3 +65,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.35.0 — Fase 1 itens VS: 4+4, Nanitas/Drones arma, sinergias fundidas, tags aposentadas.
 - v0.35.1 — Arte e efeitos Nanitas/Drones no padrao epico.
 - v0.36.0 — Cards verticais de Requisicao Militar cabendo na tela.
+- v0.37.0 — Fases 2+3+4 itens: eixos novos, Ordens de Risco, unioes, codex completo.

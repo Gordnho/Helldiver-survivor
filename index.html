@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.36.0 — Cards Verticais: Requisição Militar</title>
+  <title>Helldiver Survivor v0.37.0 — Migração Completa: Eixos, Ordens de Risco &amp; Uniões</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1173,7 +1173,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.36.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.37.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1193,7 +1193,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.36.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.37.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1237,7 +1237,7 @@
       <div class="menu-view" id="viewWeapons">
       <h3>🔫 Arsenal — Departamento das Armas</h3>
       <div class="meta-box">
-        <div class="meta-head">🧪 Amostras: <b id="wpnMetaBalance">0</b> · 💜 Raras: <b id="wpnMetaRare">0</b> <span class="meta-sub">— <b>13 armas</b> (tag = família visual, sem bônus escondido), ranks qualitativos, <b>maestria por abates</b> liberando <b>acessórios com troca</b> (1 ativo por arma) e lendárias por <b>feitos</b>. Na run: <b>4 armas + 4 passivos</b>, Nv 3 = escolha de modificação, Nv 6 = assinatura, evolução por receita + baú.</span></div>
+        <div class="meta-head">🧪 Amostras: <b id="wpnMetaBalance">0</b> · 💜 Raras: <b id="wpnMetaRare">0</b> <span class="meta-sub">— <b>13 armas</b> (tag = família visual, sem bônus escondido), ranks qualitativos, <b>maestria por abates</b> liberando <b>acessórios com troca</b> (1 ativo por arma) e lendárias por <b>feitos</b>. Na run: <b>4 armas + 4 passivos</b> (13 passivos no pool, incl. Lente/Sorte/Chip/Neural), Nv 3 = modificação, Nv 6 = assinatura, evolução por receita + baú e <b>união de armas</b> liberando slot.</span></div>
         <div class="meta-prog" id="metaProgWpn"></div>
         <div id="weaponMenuList"></div>
         <button class="refund-btn" id="btnRefundWpn" type="button">↩️ Reembolsar TODA a meta (grátis) e remontar</button>
@@ -1336,6 +1336,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.37.0 — MIGRAÇÃO COMPLETA (FASES 2, 3 E 4):</b> 🔭 <b>EIXOS NOVOS</b> — 4 passivos Nv 1–5 com arte própria entram no pool: <b>Lente de Dispersão</b> (+8% de área/Nv em explosões, arco do Martelo e aura das Nanitas), <b>Núcleo de Sorte</b> (+6% de amostras/Nv e chance de 💜 rara cair de abates), <b>Chip Predador</b> (+3% de crítico/Nv) e <b>Estimulante Neural</b> (+7% de XP/Nv). Receitas novas: <b>Granada evolui com a Lente</b>, <b>Míssil com o Núcleo de Sorte</b> e <b>JokerM com o Chip Predador</b>. ⚠️ <b>ORDENS DE RISCO</b> — as cartas de risco <b>saíram do level-up</b>: agora são escolha de <b>baú do mini-boss, caixa do elite e altar</b> (1 de cada por run, bônus grande com custo). 🔥🌩️ <b>UNIÃO DE ARMAS</b> — duas armas no Nv 6 + baú se fundem e <b>liberam um slot</b>: <b>Incinerador + Breaker = Dragão de Assalto</b> (cone maior + rajada de projéteis incendiários perfurantes) e <b>Tesla + Sickle = Tempestade de Plasma</b> (cadeia maior, mais rápida e queimadura de plasma). 📖 <b>CÓDEX COMPLETO</b> — receitas, uniões, os 13 passivos e as Ordens de Risco abertos desde o início; o <b>acessório de maestria equipado aparece na carta da arma</b> e o briefing foi atualizado pro sistema 4+4 final. Saves, rank online e contador preservados — build de campanha antiga continua valendo.</div>
       <div class="changelog"><b>Novidades da v0.36.0 — CARDS VERTICAIS DE REQUISIÇÃO:</b> 🎴 <b>NOVA APRESENTAÇÃO DO LEVEL UP</b> — os 3 cards agora são <b>verticais, lado a lado e cabendo na tela</b> (retrato, paisagem e PC, sem deslizar): <b>arte grande no topo</b>, tag de raridade/nível, efeito e stats resumidos pra ler em 2 segundos e a <b>receita como requisito de evolução</b> no rodapé. 🪖 <b>IDENTIDADE REQUISIÇÃO MILITAR</b> — cada card é uma ordem com <b>código</b> (REQ-OKY-…), <b>carimbo de raridade</b> sobre a arte e prioridade; o reroll virou <b>“Solicitar novas requisições”</b> e o carimbo REQUISIÇÃO APROVADA continua abrindo a tela. ⓘ <b>DETALHE SEM ESTOURAR</b> — texto longo não aperta mais o card: toque em <b>DETALHES</b> pra abrir a ficha completa (descrição, stats e receita inteiros) e assinar dali ou voltar, sem travar a escolha. 🎁 <b>BAÚ, CAIXA DO ELITE E ALTAR</b> entraram no mesmo formato vertical, mantendo raios, brilho e cerimônia próprios. Banir, pular, balanceamento, saves, rank online e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.35.1 — NANITAS &amp; DRONES DE RESPEITO:</b> 🎨 <b>ARTE NOVA NO PADRÃO ÉPICO</b> — o Campo de Nanitas virou um <b>emissor verde/dourado</b> com anéis orbitais e núcleo vivo, e os Drones Guarda-Costas ganharam corpo <b>preto/dourado com plasma azul</b>, no Arsenal, nas cartas, no HUD e no Códex (nada de ícone pobrinho). ✨ <b>AURA VIVA</b> — véu luminoso com <b>anéis pulsantes</b> saindo do soldado, borda com brilho, <b>partículas verdes</b> subindo e inseto <b>derretendo</b> ao encostar; o <b>Enxame Reparador</b> mostra a cura subindo em cruzes verdes. 🛸 <b>DRONES COM PRESENÇA</b> — corpo detalhado, <b>lâmina de plasma girando</b>, rastro azul, luz própria e arco de plasma no corte; o <b>Enxame Orbital</b> dispara o tiro em cadeia com raio grosso e brilhante. Tudo escala com o nível/evolução e respeita o modo gráfico <b>Leve</b>. Balanceamento, saves, rank online e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.35.0 — FASE 1: BUILD 4+4, NANITAS &amp; DRONES ARMA:</b> 🧰 <b>4 ARMAS + 4 PASSIVOS</b> — a build cresce: pool de cartas, HUD (fileira 4+4 com nível e receita), pausa e briefing atualizados. 🧫 <b>CAMPO DE NANITAS É ARMA</b> (aura Nv 1–6: 14→59/s, raio até 185) e evolui com <b>Regen → Enxame Reparador</b> (a aura cura, +25% dano, empurrão reforçado). 🛸 <b>DRONES SÃO ARMA ORBITAL</b> (Nv 1–6 somam drones e dano de contato) e evoluem com <b>Ímã → Enxame Orbital</b> (+2 drones e <b>tiro em cadeia</b>). Os dois ganharam carta, HUD, <b>13 receitas no Códex</b>, Arsenal completo (ranks, maestria, acessórios, mod Nv3 e assinatura Nv6) e podem ser arma padrão. 🤝 <b>SINERGIAS FUNDIDAS NAS RECEITAS</b> — as de número puro aposentaram; as de identidade viraram evolução (Enxame Reparador/Perímetro, cadeia dos Drones) ou união futura da Fase 3 (Dragão de Assalto, Tempestade de Plasma). O painel da pausa virou <b>Receitas da run</b>. 🏷️ <b>TAG SEM BÔNUS ESCONDIDO</b> — família visual na carta/Arsenal, sem multiplicador. ⚖️ <b>BALANCEAMENTO</b> — 4ª arma compensada pela saída de tags/sinergias, HP da horda com rampa tardia reforçada (+7,5% no fim da missão, início igual), curva de XP um pouco mais gentil e chefões escalando pelo DPS estimado da build (agora contando Nanitas/Drones). Estratagemas e relíquias intactos; Ordens de Risco e união são a Fase 3. Saves, rank online e contador preservados — build de campanha antiga com Nanitas/Drones de item <b>converte pra arma</b> no nível equivalente, sem perder nada.</div>
@@ -1361,11 +1362,11 @@
         <p>🎯 <b>Objetivo:</b> destrua os <b>6 ninhos</b> — ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b> surge o <b>BOSS FINAL</b>: a fase só acaba quando ele cair (vale tempo extra). Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. Depois do boss final, segure a <b>zona de extração</b> até a nave te buscar.</p>
         <p>⏱ Você tem <b>10 minutos</b> e <b>UMA vida só</b> (o Escudo de Emergência da meta é a única segunda chance). <b>Torretas</b> do mapa ativam com sua presença (2,5s). Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto.</p>
         <p>🕹️ <b>Mover:</b> toque e arraste em qualquer ponto amplo do lado do joystick — ele nasce sob o polegar e acompanha o dedo (flutuante, padrão). Também dá pra usar o modo fixo, trocar o lado, sensibilidade, tamanho e opacidade nas Opções. No PC: WASD/setas, arrastar o mouse na zona ou analógico do controle. O tiro é automático — posicione-se bem.</p>
-        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> pra montar a build <b>4 armas (Nv 6) + 4 passivos (Nv 5)</b> — Nanitas e Drones agora são <b>armas</b>. A carta mostra a <b>receita de evolução</b> — arma Nv 6 + passivo parceiro + baú do mini-boss — e o 📖 Códex lista as <b>13 receitas abertas</b> desde o início. Sinergias e bônus de tag aposentaram: o combo agora é a receita. Os 3 cards verticais cabem lado a lado na tela — toque em <b>ⓘ detalhes</b> pra ficha completa. Dá pra <b>solicitar novas requisições</b> (reroll), <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
+        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> pra montar a build <b>4 armas (Nv 6) + 4 passivos (Nv 5)</b> — Nanitas e Drones são <b>armas</b>; os passivos são eixos puros (dano, cadência, área, sorte, crítico, XP, coleta, defesa...). A carta mostra a <b>receita de evolução</b> — arma Nv 6 + passivo parceiro + baú do mini-boss — e o 📖 Códex lista as <b>13 receitas, 2 uniões, 13 passivos e as Ordens de Risco</b> abertos desde o início. <b>União:</b> Incinerador + Breaker (ambos Nv 6) viram o <b>Dragão de Assalto</b> e Tesla + Sickle viram a <b>Tempestade de Plasma</b> no baú — a fusão <b>libera um slot de arma</b>. <b>Ordens de Risco</b> (bônus grande com custo) não vêm mais no level-up: são escolha de <b>baú, caixa do elite e altar</b>. Os 3 cards verticais cabem lado a lado na tela — toque em <b>ⓘ detalhes</b> pra ficha completa (o acessório de maestria equipado aparece na carta da arma). Dá pra <b>solicitar novas requisições</b> (reroll), <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
         <p>👑 <b>Chefões:</b> mini-boss e boss final têm <b>fases (66%/33%)</b>, blindagem e <b>ponto fraco brilhante</b> depois de cada ataque — é ali que o dano rende. Encha o medidor azul de <b>STAGGER</b> (barra sob a vida do boss) pra derrubar o chefão vulnerável por segundos. Cada planeta tem repertório próprio: fuja das marcas no chão, use a brecha dos anéis e destrua os drones que sustentam o escudo na Neo-Cidadela.</p>
         <p>💥 <b>Estratagemas:</b> botões com arte no canto inferior direito — toque e dispara. Desbloqueiam e melhoram na <b>Meta Progressão</b>; dentro da run, liberam por marcos de abates.</p>
         <p>🧪 <b>Amostras</b> viram melhorias permanentes na Meta; 💜 <b>raras</b> caem de ninhos, elites e bosses em Difícil/Inferno.</p>
-        <p>🏺 <b>Relíquias:</b> altares roxos no mapa expandido guardam itens que mudam regras (máx. 2 por run) — escolha 1 de 2 ao encostar. 💎 Cristais verdes quebram com proximidade e pagam amostras.</p>
+        <p>🏺 <b>Relíquias:</b> altares roxos no mapa expandido guardam itens que mudam regras (máx. 2 por run) — escolha entre 2 relíquias ou 1 <b>⚠️ Ordem de Risco</b> ao encostar. 💎 Cristais verdes quebram com proximidade e pagam amostras.</p>
         <p>🔥 <b>Extração com risco:</b> quando a nave pousar, um aviso compacto no topo oferece <b>segurar a posição por +2:00</b> com a horda furiosa pra multiplicar as amostras até ×2 — ou extrair na hora, sem travar nada nem cobrir a luta.</p>
         <p>🌐 <b>Rank:</b> ao fim da run, digite um apelido (sem cadastro) e envie a pontuação. No menu dá pra ver o top geral, por planeta e por Ascensão. A pontuação é recalculada e validada no servidor; se você estiver offline, a run fica guardada neste aparelho pra tentar de novo.</p>
         <p>⬆️ <b>Ascensão:</b> depois de extrair, libere níveis de dificuldade empilhados na tela de missão; cada um paga amostras extras e uma <b>capa nova</b> (vista no 📖 Códex).</p>
@@ -1595,7 +1596,7 @@
 </div>
 
 <script>
-const VERSION = "v0.36.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.37.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -2489,7 +2490,7 @@ function renderArmorList() {
     btn.type = "button";
     btn.className = "armor-btn" + (a.id === active.id ? " active" : "");
     btn.disabled = !unlocked;
-    btn.innerHTML = `<span class="armor-swatch armor-${a.id}" aria-hidden="true"></span><span>${a.icon} ${a.name}<small>${unlocked ? (a.id === active.id ? "vestindo agora" : "toque pra vestir") : `🔒 melhor pontuação de ${a.need.toLocaleString("pt-BR")} pts`}</small></span>`;
+  btn.innerHTML = `<span class="armor-swatch armor-${a.id}" aria-hidden="true"></span><span>${a.icon} ${a.name}<small>${unlocked ? (a.id === active.id ? "vestindo agora" : "toque pra vestir") : `🔒 melhor pontuação de ${a.need.toLocaleString("pt-BR")} pts`}</small></span>`;
     btn.addEventListener("click", () => {
       v32.armor = a.id; saveV32(); renderArmorList();
       try { sfx.click(); } catch (e) {}
@@ -2621,13 +2622,22 @@ function grantRelic(id) {
 }
 function openRelicChoice(shrine) {
   const pool = RELICS.filter(r => !hasRelic(r.id));
-  if (!pool.length || runRelics.length >= 2) { runSamples += 30; announce('🏺 "O altar já deu o que tinha — +30 🧪 amostras."', 5); return; }
+  const _rc4 = (typeof riskOrderCard === "function") ? riskOrderCard("lendario") : null; // v0.37.0: Ordem de Risco no altar
+  if (!pool.length || runRelics.length >= 2) {
+    if (_rc4) { openChoiceBox("relic", "🏺 ALTAR — ESCOLHA 1", [_rc4,
+      { icon: "🧪", rarity: "raro", title: "Amostras do altar", desc: "+30 🧪 amostras comuns.", apply: () => { runSamples += 30; sfx.pickup(); } },
+      { icon: "❤️", rarity: "epico", title: "Cura do altar", desc: "Recupera 60 de HP agora.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 60); sfx.supply(); } }]);
+      try { sfx.shopOpen(); } catch (e) {} return; }
+    runSamples += 30; announce('🏺 "O altar já deu o que tinha — +30 🧪 amostras."', 5); return;
+  }
   fyShuffle(pool);
   const picks = pool.slice(0, 2);
-  openChoiceBox("relic", "🏺 ALTAR DE RELÍQUIA — ESCOLHA 1", picks.map(r => ({
+  const _cards = picks.map(r => ({
     kind: "item", icon: r.icon, rarity: "epico", title: `${r.icon} ${r.name}`, desc: r.desc + ` (relíquia ${runRelics.length + 1} de 2 nesta run)`,
     apply: () => grantRelic(r.id)
-  })));
+  }));
+  if (_rc4) _cards.push(_rc4);
+  openChoiceBox("relic", "🏺 ALTAR DE RELÍQUIA — ESCOLHA 1", _cards);
   try { sfx.shopOpen(); } catch (e) {}
 }
 
@@ -3788,7 +3798,7 @@ function v32HammerTick(dt, target) {
   w.cd -= dt;
   if (w.cd > 0) return;
   // Só ergue o Martelo quando há alvo no arco (ou ninho) — antecipação legível
-  const rad = w.radius;
+  const rad = Math.round(w.radius * ((typeof areaMult === "function") ? areaMult() : 1)); // v0.37.0: Lente amplia o arco
   let near = false;
   for (const en of enemies) {
     if (en.type === "digger" && en.state === "burrow") continue;
@@ -3929,6 +3939,23 @@ function renderCodex() {
     const wn = (cat.find(x => x.key === k) || {}).name || k;
     const pd = PASSIVE_DEFS[ev.partner] || {};
     html += `<div class="codex-card"><img class="codex-img weapon-art weapon-art-${k}" src="${weaponResolvedSrc(k)}" alt="" onerror="this.style.display='none'"/><div class="codex-icon">${pd.icon || "⭐"}</div><b>${ev.name}</b><span class="codex-where">${wn} Nv 6 + ${ev.partnerName} + baú do mini-boss</span><p>${ev.desc}</p></div>`;
+  }
+  // v0.37.0 (Fase 4): códex completo — uniões, passivos e Ordens de Risco abertos
+  html += `</div><div class="codex-sec">🔥 UNIÃO DE ARMAS — duas Nv 6 + baú, libera slot (${UNIONS.length})</div><div class="codex-grid">`;
+  for (const u of UNIONS) {
+    const an = (cat.find(x => x.key === u.primary) || {}).name || u.primary;
+    const bn = (cat.find(x => x.key === u.consumed) || {}).name || u.consumed;
+    html += `<div class="codex-card"><img class="codex-img" src="${UNION_ART[u.id]}" alt=""/><div class="codex-icon">${u.icon}</div><b>${u.name}</b><span class="codex-where">${an} Nv 6 + ${bn} Nv 6 + baú do mini-boss</span><p>${u.desc}</p></div>`;
+  }
+  html += `</div><div class="codex-sec">🧰 PASSIVOS — eixos Nv 1–5 (${Object.keys(PASSIVE_DEFS).length})</div><div class="codex-grid">`;
+  for (const [k, d] of Object.entries(PASSIVE_DEFS)) {
+    const art = PASSIVE_ART[k] ? `<img class="codex-img" src="${PASSIVE_ART[k]}" alt=""/>` : "";
+    const partnerOf = Object.entries(EVOLUTIONS).filter(([, ev]) => ev.partner === k).map(([wk, ev]) => `${(cat.find(x => x.key === wk) || {}).name || wk} → ${ev.name}`).join(" · ");
+    html += `<div class="codex-card">${art}<div class="codex-icon">${d.icon}</div><b>${d.name}</b><span class="codex-where">passivo Nv 1–${d.cap}${partnerOf ? " · evolui: " + partnerOf : ""}</span><p>${d.desc || ""}</p></div>`;
+  }
+  html += `</div><div class="codex-sec">⚠️ ORDENS DE RISCO — baú, caixa do elite e altar (${RISK_ORDERS.length})</div><div class="codex-grid">`;
+  for (const r of RISK_ORDERS) {
+    html += `<div class="codex-card"><div class="codex-icon">${r.icon}</div><b>${r.title.replace("Ordem de Risco: ", "")}</b><span class="codex-where">fora do level-up · 1 de cada por run</span><p>${r.desc}</p></div>`;
   }
   html += `</div><div class="codex-sec">🪐 PLANETAS</div><div class="codex-grid">`;
   for (const id of PLANET_ORDER) {
@@ -5092,7 +5119,7 @@ function resetGame() {
     moveSpeed: 225, pickupRange: 72, invuln: 0, hammerSlowT: 0, level: 1, xp: 0, xpNext: 45,
     aimAngle: 0, walkPhase: 0, moving: false, recoil: 0, vx: 0, vy: 0, dying: false, deathT: 0,
     drones: 0, droneAngle: 0, regen: 0, armorMult: 1, slowT: 0, shield: 0, aimNest: null, itemCounts: {}, synergies: [],
-    stratCdMult: 1, stratRadiusMult: 1, ffMult: 1, weaponDmgMult: 1, weaponRateMult: 1,
+    stratCdMult: 1, stratRadiusMult: 1, ffMult: 1, weaponDmgMult: 1, weaponRateMult: 1, areaMult: 1, luck: 0, xpMult: 1, riskOrders: [],
     weapons: {
       // v0.22: hierarquia de DPS (Carabina Nv 6 sem meta = 1,00): Carabina 0,47→1,00 ·
       // Liberator 0,66→1,45 · Breaker ≈1,54 colada · Tesla ≈1,66 multi-alvo · Granada 0,68/alvo ·
@@ -5246,10 +5273,14 @@ function buildUpgradePool() {
     { kind: "item", key: "dmg", icon: "🎯", title: "Munição Pesada", desc: "+12% de dano de todas as armas.", apply: () => { player.weaponDmgMult *= 1.12; } },
     { kind: "item", key: "magnet", icon: "🧲", title: "Ímã de Amostras+", desc: "+35% de alcance de coleta de amostras.", apply: () => { player.pickupRange *= 1.35; } },
     { kind: "item", key: "armor", icon: "🔰", title: "Placas de Armadura", desc: "-10% de dano recebido dos insetos.", apply: () => { player.armorMult *= 0.90; } },
-{ kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9, 7][Math.min(4, itemCnt("soro"))] + " abates.", apply: () => {} }
+{ kind: "item", key: "lente", icon: "🔭", title: "Lente de Dispersão", desc: "+8% de ÁREA em explosões (Granada/Míssil/Autocanhão), no arco do Martelo e na aura das Nanitas.", apply: () => { player.areaMult *= 1.08; } },
+    { kind: "item", key: "sorte", icon: "🍀", title: "Núcleo de Sorte", desc: "+6% de amostras coletadas e +0,4% de chance de uma 💜 rara cair de cada abate.", apply: () => { player.luck = (player.luck || 0) + 1; } },
+    { kind: "item", key: "chip", icon: "🦅", title: "Chip Predador", desc: "+3% de chance de CRÍTICO (dano ×2) em todas as armas (teto total de 35%).", apply: () => { player.crit = (player.crit || 0) + 0.03; } },
+    { kind: "item", key: "neural", icon: "🧠", title: "Estimulante Neural", desc: "+7% de XP ganho — a build amadurece mais rápido.", apply: () => { player.xpMult *= 1.07; } },
+    { kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9, 7][Math.min(4, itemCnt("soro"))] + " abates.", apply: () => {} }
   ];
   for (const ic of itemCandidates) {
-    const novelty = ic.key === "soro"; // v0.35.0: Nanitas virou arma; Soro segue com peso x2 até a 1ª pilha
+    const novelty = ic.key === "soro"; // v0.35.0: Nanitas virou arma; Soro segue com peso x2 até a 1ª pilha (v0.37.0: eixos novos com peso x1,5 em offerWeight)
     // v0.34.0 (Fase 0): passivo com NÍVEL e TETO claros — Nv1–5 pra todos.
     // No teto, sai das ofertas; a carta mostra atual → próximo.
     const curNv = itemCnt(ic.key), capNv = passiveCap(ic.key);
@@ -5262,12 +5293,9 @@ function buildUpgradePool() {
       pool.push(ic);
     }
   }
-  pool.push(
-{ kind: "normal", icon: "💊", title: "Estimulante de Combate", desc: "Recupera 35 de HP e +18% de velocidade por 6s — pra sair do cerco.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 35); player.stimT = 6; spawnRing(player.x, player.y, 56, "#69db7c", 4); } },
-    { kind: "risk", icon: "🔥", title: "Overclock Democrático (Risco)", desc: "+25% dano e +15% cadência · MAS +30% fogo amigo.", apply: () => { player.weaponDmgMult *= 1.25; player.weaponRateMult *= 1.15; player.ffMult *= 1.30; } },
-    { kind: "risk", icon: "🚀", title: "Botas de Propulsão (Risco)", desc: "+22% velocidade e +35% ímã · MAS -20 HP máx.", apply: () => { player.moveSpeed *= 1.22; player.pickupRange *= 1.35; player.maxHp = Math.max(40, player.maxHp - 20); player.hp = Math.min(player.hp, player.maxHp); } },
-    { kind: "risk", icon: "📦", title: "Logística de Emergência (Risco)", desc: "-25% CD dos Estratagemas · MAS -15% HP máx.", apply: () => { player.stratCdMult *= 0.75; player.maxHp = Math.max(40, Math.round(player.maxHp * 0.85)); player.hp = Math.min(player.hp, player.maxHp); } }
-  );
+  // v0.37.0 (Fase 3): cartas de risco SAÍRAM do pool comum — viraram Ordens
+  // de Risco, escolha de baú/caixa do elite/altar (ver RISK_ORDERS).
+  pool.push({ kind: "normal", icon: "💊", title: "Estimulante de Combate", desc: "Recupera 35 de HP e +18% de velocidade por 6s — pra sair do cerco.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 35); player.stimT = 6; spawnRing(player.x, player.y, 56, "#69db7c", 4); } });
   return pool;
 }
 
@@ -5763,7 +5791,7 @@ function activeHeal(amount, capFrac, kind) {
 // raio 95 +18/nível (Nv6 185); evoluída (Enxame Reparador) +25% dano, empurrão
 // reforçado (ex-Perímetro Vivo) e a aura CURA (ex-sinergia, agora receita).
 function naniteStacks() { return (player && player.weapons && player.weapons.nanites) ? player.weapons.nanites.lvl : 0; }
-function naniteRadius() { const wv = player && player.weapons && player.weapons.nanites; return (!wv || wv.lvl <= 0) ? 0 : wv.radius; }
+function naniteRadius() { const wv = player && player.weapons && player.weapons.nanites; return (!wv || wv.lvl <= 0) ? 0 : Math.round(wv.radius * areaMult()); } // v0.37.0: Lente amplia a aura
 function naniteDps() { const wv = player && player.weapons && player.weapons.nanites; return (!wv || wv.lvl <= 0) ? 0 : wv.dmg * player.weaponDmgMult * (wv.evolved ? 1.25 : 1); }
 // Drones como arma orbital: contagem por nível (Nv1-6 = 1/2/2/3/3/4), evolução +2.
 function droneCountFor(lvl) { return [0, 1, 2, 2, 3, 3, 4][Math.max(0, Math.min(6, lvl || 0))] || 0; }
@@ -5862,6 +5890,7 @@ if (_soro > 0 || player.lifesteal) {
   const table = { boss: 60, brute: 12, lavabrute: 20, glacier: 18, spitter: 7, emberspit: 8, frostspit: 8, runner: 5, digger: 6, skater: 6, bug: 4 };
   const rare = en.type === "brute" || en.type === "boss" || en.type === "lavabrute" || en.type === "glacier";
   samples.push({ x, y, value: table[en.type] || 8, rare, r: rare ? 7 : 5 });
+  if ((player.luck || 0) > 0 && Math.random() < 0.004 * player.luck) { samples.push({ x: x + 14, y: y - 12, value: 1, isRare: true, rare: true, r: 7 }); addText(x, y - 34, "🍀 SORTE! +💜", "#e599f7"); } // v0.37.0: Núcleo de Sorte
   addDecal(x, y, en.type === "boss" ? 34 : rare ? 15 : 9, rare ? "rgba(240,101,149,0.22)" : "rgba(148,216,45,0.18)");
   spawnBurst(x, y, en.type === "spitter" ? "#9775fa" : en.type === "frostspit" ? "#a5d8ff" : en.type === "emberspit" ? "#ff922b" : en.type === "glacier" ? "#a5d8ff" : (en.type === "runner" || en.type === "skater" || en.type === "digger") ? "#ffa94d" : rare ? "#f06595" : "#94d82d", en.type === "boss" ? 30 : 6, en.type === "boss" ? 240 : 95);
   if (en.type === "boss") {
@@ -6105,12 +6134,12 @@ const EVOLUTIONS = {
   liberator: { partner: "rate", partnerName: "Seringa de DPS (Cadência)", name: "Liberator Ricochete", desc: "Cada tiro de precisão que acerta ricocheteia para um segundo inseto próximo, com 60% do dano." },
   breaker: { partner: "dmg", partnerName: "Munição Pesada", name: "Breaker Incendiária", desc: "Os projéteis ATRAVESSAM os insetos e incendeiam cada um que tocam (dano por segundo)." },
   tesla: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Tesla Tempestade", desc: "O arco elétrico salta para +3 alvos em cadeia." },
-  grenade: { partner: "dmg", partnerName: "Munição Pesada", name: "Granada em Cacho", desc: "Cada explosão solta 3 mini-granadas que explodem logo em seguida." },
-  jokerm: { partner: "rate", partnerName: "Seringa de DPS (Cadência)", name: "JokerM Sobrecarga", desc: "As bolas vermelhas de energia ficam maiores e detonam ao dissipar." },
+  grenade: { partner: "lente", partnerName: "Lente de Dispersão", name: "Granada em Cacho", desc: "Cada explosão solta 3 mini-granadas que explodem logo em seguida." },
+  jokerm: { partner: "chip", partnerName: "Chip Predador", name: "JokerM Sobrecarga", desc: "As bolas vermelhas de energia ficam maiores e detonam ao dissipar." },
   okylih: { partner: "armor", partnerName: "Placas de Armadura", name: "Martelo Sísmico de Okylih", desc: "Abre uma fissura sísmica extra em 360° que esmaga e empurra hordas ao redor." },
   incinerator: { partner: "vit", partnerName: "Blindagem Vital", name: "Incinerador Inferno", desc: "Cone 18% mais longo e queimadura quase dobrada — o chão pega fogo junto." },
   sickle: { partner: "rate", partnerName: "Seringa de DPS (Cadência)", name: "Sickle Sobrecarga Fria", desc: "+25% dano do feixe e esquenta 20% mais devagar." },
-  missile: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Míssil Enxame", desc: "+1 míssil teleguiado em cada salva." },
+  missile: { partner: "sorte", partnerName: "Núcleo de Sorte", name: "Míssil Enxame", desc: "+1 míssil teleguiado em cada salva." },
   autocannon: { partner: "dmg", partnerName: "Munição Pesada", name: "Autocanhão Incendiário", desc: "Cada tiro incendeia os atingidos (queimadura contínua)." },
   nanites: { partner: "regen", partnerName: "Seringa de Regeneração", name: "Enxame Reparador", desc: "A aura passa a CURAR (0,8 HP/s por inseto dentro, teto 3 HP/s), +25% de dano e empurrão reforçado." }, // v0.35.0: ex-sinergia vira receita
   drones: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Enxame Orbital", desc: "+2 drones na órbita e cada drone dispara um TIRO EM CADEIA elétrico (salta pra um 2º inseto com 60% do dano)." } // v0.35.0: parceiro Ímã (Sorte é Fase 2)
@@ -6122,31 +6151,109 @@ const EVOLUTIONS = {
 // HUD, pausa, baú e códex. Slots seguem 3+3; fases seguintes vêm depois.
 // ============================================================
 const PASSIVE_DEFS = {
-  shield: { icon: "🛡️", name: "Escudo Tático", cap: 5 },
-  regen: { icon: "💉", name: "Seringa de Regeneração", cap: 5 },
-  boots: { icon: "🧪", name: "Seringa de Velocidade", cap: 5 },
-  rate: { icon: "⚡", name: "Seringa de DPS (Cadência)", cap: 5 },
-  vit: { icon: "❤️", name: "Blindagem Vital", cap: 5 },
-  dmg: { icon: "🎯", name: "Munição Pesada", cap: 5 },
-  magnet: { icon: "🧲", name: "Ímã de Amostras+", cap: 5 },
-  armor: { icon: "🔰", name: "Placas de Armadura", cap: 5 },
+  shield: { icon: "🛡️", name: "Escudo Tático", cap: 5, desc: "+1 Escudo de Emergência (máx. 3) e +15 HP máx. por nível." },
+  regen: { icon: "💉", name: "Seringa de Regeneração", cap: 5, desc: "+1,6 HP/s de regeneração e cura 20 por nível. Parceiro das Nanitas." },
+  boots: { icon: "🧪", name: "Seringa de Velocidade", cap: 5, desc: "+16% de velocidade de movimento por nível. Parceiro da Carabina." },
+  rate: { icon: "⚡", name: "Seringa de DPS (Cadência)", cap: 5, desc: "+18% de cadência e +6% de dano por nível. Parceiro do Liberator e da Sickle." },
+  vit: { icon: "❤️", name: "Blindagem Vital", cap: 5, desc: "+25 HP máx. e cura 25 por nível. Parceiro do Incinerador." },
+  dmg: { icon: "🎯", name: "Munição Pesada", cap: 5, desc: "+12% de dano de todas as armas por nível. Parceiro da Breaker e do Autocanhão." },
+  magnet: { icon: "🧲", name: "Ímã de Amostras+", cap: 5, desc: "+35% de alcance de coleta por nível. Parceiro do Tesla e dos Drones." },
+  armor: { icon: "🔰", name: "Placas de Armadura", cap: 5, desc: "-10% de dano recebido por nível. Parceiro do Martelo." },
+  // v0.37.0 (Fase 2): eixos novos que faltavam na gramática survivors
+  lente: { icon: "🔭", name: "Lente de Dispersão", cap: 5, desc: "+8% de ÁREA/Nv: explosões, arco do Martelo e aura das Nanitas maiores. Parceiro da Granada." },
+  sorte: { icon: "🍀", name: "Núcleo de Sorte", cap: 5, desc: "+6% de amostras/Nv e +0,4%/Nv de chance de 💜 rara cair de abates. Parceiro do Míssil." },
+  chip: { icon: "🦅", name: "Chip Predador", cap: 5, desc: "+3% de crítico (×2)/Nv em todas as armas, teto total 35%. Parceiro do JokerM." },
+  neural: { icon: "🧠", name: "Estimulante Neural", cap: 5, desc: "+7% de XP ganho/Nv — a build amadurece mais rápido." },
   // v0.35.0: Drones e Nanitas saíram dos passivos — agora são armas (Nv1-6)
-  soro: { icon: "🩸", name: "Soro Vampírico", cap: 5 } // v0.34.0: Nv5, tetos de cura intactos
+  soro: { icon: "🩸", name: "Soro Vampírico", cap: 5, desc: "Roubo de vida por abates (teto 2,5 HP/s; não cura acima de 85% do HP)." }
 };
+// v0.37.0: arte pintada (SVG) dos eixos novos e das uniões — padrão épico
+// das cartas: fundo escuro, núcleo luminoso, moldura dourada.
+function epicArtDataUrl(inner, c1, c2) {
+  return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120"><defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="#0b0e14"/></radialGradient><radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient></defs><rect width="240" height="120" fill="url(#bg)"/><rect x="4" y="4" width="232" height="112" rx="10" fill="none" stroke="#ffd60a" stroke-width="2" opacity="0.55"/>' + inner + '</svg>');
+}
+const PASSIVE_ART = {
+  lente: epicArtDataUrl('<circle cx="120" cy="60" r="44" fill="none" stroke="#67e8f9" stroke-width="3"/><circle cx="120" cy="60" r="30" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.8"/><circle cx="120" cy="60" r="17" fill="url(#core)"/><path d="M120 6v26M120 88v26M66 60h26M148 60h26" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/><path d="M84 24l14 14M156 24l-14 14M84 96l14-14M156 96l-14-14" stroke="#67e8f9" stroke-width="2" opacity="0.7"/>', "#12303a", "#67e8f9"),
+  sorte: epicArtDataUrl('<g fill="#2fbf71" stroke="#b7f4c7" stroke-width="2"><ellipse cx="104" cy="42" rx="17" ry="21" transform="rotate(-24 104 42)"/><ellipse cx="136" cy="42" rx="17" ry="21" transform="rotate(24 136 42)"/><ellipse cx="104" cy="72" rx="17" ry="21" transform="rotate(24 104 72)"/><ellipse cx="136" cy="72" rx="17" ry="21" transform="rotate(-24 136 72)"/></g><path d="M120 66q4 26-12 40" fill="none" stroke="#2fbf71" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="57" r="13" fill="url(#core)"/><circle cx="186" cy="34" r="15" fill="#ffd60a" stroke="#fff3bf" stroke-width="3"/><text x="186" y="41" font-size="17" font-weight="bold" text-anchor="middle" fill="#7a5200">★</text><path d="M48 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM196 82l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff3bf"/>', "#0e2e1c", "#7bf1a8"),
+  chip: epicArtDataUrl('<g stroke="#c084fc" stroke-width="4" stroke-linecap="round"><path d="M92 22v14M120 22v14M148 22v14M92 84v14M120 84v14M148 84v14M62 42h16M62 60h16M62 78h16M162 42h16M162 60h16M162 78h16"/></g><rect x="78" y="36" width="84" height="48" rx="8" fill="#1d1030" stroke="#e879f9" stroke-width="3"/><circle cx="120" cy="60" r="17" fill="none" stroke="#ff2e4c" stroke-width="3"/><circle cx="120" cy="60" r="6" fill="url(#core)"/><path d="M120 40v8M120 72v8M100 60h8M132 60h8" stroke="#ff2e4c" stroke-width="3" stroke-linecap="round"/>', "#241040", "#ff5d8f"),
+  neural: epicArtDataUrl('<g stroke="#8b5cf6" stroke-width="2.5" opacity="0.9"><path d="M70 78L96 44l30 12 26-22 24 30M96 44l8 42 34-8M70 78l34 8 34-8 38-14M126 56l12 22"/></g><g fill="#67e8f9" stroke="#e0fbff" stroke-width="2"><circle cx="70" cy="78" r="7"/><circle cx="96" cy="44" r="8"/><circle cx="126" cy="56" r="10"/><circle cx="152" cy="34" r="7"/><circle cx="176" cy="64" r="8"/><circle cx="104" cy="86" r="7"/><circle cx="138" cy="78" r="7"/></g><circle cx="126" cy="56" r="20" fill="url(#core)" opacity="0.65"/>', "#1b1440", "#a78bfa")
+};
+const UNION_ART = {
+  dragao: epicArtDataUrl('<path d="M30 88Q70 30 128 26l14-14-2 20q34 2 52 26-26-4-40 8 18 4 24 18-30 14-66 8-44-6-80-4z" fill="#3a1408" stroke="#ff922b" stroke-width="3"/><path d="M52 84Q96 52 150 50" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><circle cx="158" cy="46" r="6" fill="#ffe066"/><path d="M176 62q34 4 44 20-24 8-46-2z" fill="#ff6b35" opacity="0.9"/><path d="M40 100q60-18 120-10" fill="none" stroke="#ff2e4c" stroke-width="3" opacity="0.7"/><g fill="#fff3bf"><circle cx="66" cy="96" r="3"/><circle cx="92" cy="100" r="3"/><circle cx="118" cy="102" r="3"/></g>', "#38160a", "#ffb35c"),
+  tempestade: epicArtDataUrl('<path d="M132 8L74 68h34l-16 44 62-66h-36z" fill="#facc15" stroke="#fff7cc" stroke-width="3"/><path d="M40 96q40-34 80-30t80-22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.9"/><path d="M34 66q46-26 92-18" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" opacity="0.8"/><circle cx="196" cy="40" r="17" fill="url(#core)"/><g stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"><path d="M52 34l-8 14M78 24l-8 14M186 78l-8 14"/></g>', "#101d3d", "#7dd3fc")
+};
+// v0.37.0 (Fase 3): UNIÃO DE ARMAS — duas armas Nv6 + baú se fundem numa só
+// e LIBERAM um slot (a consumida sai da build; pode ser pega de novo depois).
+const UNIONS = [
+  { id: "dragao", icon: "🔥", name: "Dragão de Assalto", primary: "incinerator", consumed: "breaker",
+    desc: "Incinerador + Breaker fundidos: cone de chamas maior e mais forte e, a cada ~1s, uma RAJADA de projéteis incendiários que PERFURAM a horda. Libera 1 slot de arma!" },
+  { id: "tempestade", icon: "🌩️", name: "Tempestade de Plasma", primary: "tesla", consumed: "sickle",
+    desc: "Tesla + Sickle fundidos: cadeia elétrica maior e mais rápida que deixa QUEIMADURA DE PLASMA e desacelera forte. Libera 1 slot de arma!" }
+];
+function unionDefFor(key) { return UNIONS.find(u => u.primary === key || u.consumed === key) || null; }
+function availableUnions() {
+  return UNIONS.filter(u => {
+    const a = player.weapons[u.primary], b = player.weapons[u.consumed];
+    return a && b && a.lvl >= a.max && b.lvl >= b.max && !a.union;
+  });
+}
+function applyUnion(u) {
+  const a = player.weapons[u.primary], b = player.weapons[u.consumed];
+  a.union = u.id; a.evolved = true;
+  if (u.id === "dragao") { a.unionDmg = Math.round(b.dmg * 1.15); a.unionPellets = Math.max(5, b.pellets || 5); a.unionCd = 0.4; a.range = Math.round(a.range * 1.12); a.cone += 0.10; a.burnDps = Math.round(a.burnDps * 1.3); }
+  if (u.id === "tempestade") { a.chains += 3; a.dmg = Math.round(a.dmg * 1.15); a.interval = Math.max(0.72, a.interval * 0.82); a.slowDur = Math.max(a.slowDur || 0.9, 1.4); }
+  b.lvl = 0; b.evolved = false; b.cd = 0; // slot liberado
+  try { showBossBanner(u.icon + " UNIÃO DE ARMAS!", u.name); } catch (e) {}
+  try { announce(`${u.icon} "UNIÃO: ${u.name}! Duas armas viraram uma — slot liberado pra próxima requisição!"`, 8); } catch (e) {}
+  try { sfx.levelup(); } catch (e) {}
+  try { codexDiscover("weapons", u.primary); } catch (e) {}
+}
+// v0.37.0 (Fase 3): ORDENS DE RISCO — fora do pool comum; escolha de
+// baú do mini-boss, caixa do elite e altar. 1 de cada por run.
+const RISK_ORDERS = [
+  { id: "overclock", icon: "🔥", title: "Ordem de Risco: Overclock Democrático", desc: "+25% dano e +15% cadência · MAS +30% fogo amigo.", apply: () => { player.weaponDmgMult *= 1.25; player.weaponRateMult *= 1.15; player.ffMult *= 1.30; } },
+  { id: "botas", icon: "🚀", title: "Ordem de Risco: Botas de Propulsão", desc: "+22% velocidade e +35% ímã · MAS -20 HP máx.", apply: () => { player.moveSpeed = Math.round(player.moveSpeed * 1.22); player.pickupRange *= 1.35; player.maxHp = Math.max(40, player.maxHp - 20); player.hp = Math.min(player.hp, player.maxHp); } },
+  { id: "logistica", icon: "📦", title: "Ordem de Risco: Logística de Emergência", desc: "-25% CD dos Estratagemas · MAS -15% HP máx.", apply: () => { player.stratCdMult *= 0.75; player.maxHp = Math.max(40, Math.round(player.maxHp * 0.85)); player.hp = Math.min(player.hp, player.maxHp); } }
+];
+function riskOrdersTaken() { return (player && player.riskOrders) || []; }
+function availableRiskOrders() { return RISK_ORDERS.filter(r => riskOrdersTaken().indexOf(r.id) < 0); }
+function riskOrderCard(rarity) {
+  const pool = availableRiskOrders();
+  if (!pool.length) return null;
+  const r = pool[Math.floor(Math.random() * pool.length)];
+  return { kind: "risk", icon: r.icon, rarity: rarity || "epico", title: r.title,
+    desc: r.desc + " (Ordem de Risco: bônus grande com custo — 1 de cada por run.)",
+    apply: () => { if (!player.riskOrders) player.riskOrders = []; player.riskOrders.push(r.id); r.apply();
+      try { announce(`⚠️ "ORDEM DE RISCO ASSINADA: ${r.title.replace("Ordem de Risco: ", "")}!"`, 6); } catch (e) {} } };
+}
 function passiveCap(key) { return (PASSIVE_DEFS[key] && PASSIVE_DEFS[key].cap) || 5; }
+function areaMult() { return (typeof player !== "undefined" && player && player.areaMult) || 1; } // v0.37.0: Lente de Dispersão
 // Receita escrita na carta: arma mostra o parceiro que falta/tem; passivo mostra
 // quais armas ele evolui. Dourado = parceiro na build; cinza tracejado = falta.
-const REQ_SHORT_PARTNERS = { boots: "Seringa Vel.", rate: "Seringa DPS", dmg: "Munição Pesada", magnet: "Ímã", armor: "Placas", vit: "Blindagem", regen: "Regen" };
+const REQ_SHORT_PARTNERS = { boots: "Seringa Vel.", rate: "Seringa DPS", dmg: "Munição Pesada", magnet: "Ímã", armor: "Placas", vit: "Blindagem", regen: "Regen", lente: "Lente", sorte: "Núcleo Sorte", chip: "Chip Predador", neural: "Neural" };
 const REQ_SHORT_NAMES = { carbine: "Carabina", liberator: "Liberator", breaker: "Breaker", tesla: "Tesla", grenade: "Granada", incinerator: "Incinerador", sickle: "Sickle", missile: "Míssil Guiado", autocannon: "Autocanhão", jokerm: "JokerM", okylih: "Martelo de Okylih", nanites: "Nanitas", drones: "Drones" };
 function recipeHintForCard(up, compact) {
-  if (!up || up.tag === "EVOLUÇÃO" || typeof player === "undefined" || !player || !player.weapons) return "";
+  if (!up || up.tag === "EVOLUÇÃO" || up.tag === "UNIÃO" || typeof player === "undefined" || !player || !player.weapons) return "";
   if (up.weapon && EVOLUTIONS[up.weapon]) {
     const ev = EVOLUTIONS[up.weapon], wv = player.weapons[up.weapon];
-    if (wv && wv.evolved) return `<div class="card-evo ready">⭐ EVOLUÍDA: ${ev.name}</div>`;
+    const _u = (typeof UNIONS !== "undefined") ? unionDefFor(up.weapon) : null;
+    let _uHtml = "";
+    if (_u) {
+      const _prim = player.weapons[_u.primary];
+      if (_prim && _prim.union === _u.id) _uHtml = `<div class="card-evo ready">${_u.icon} UNIÃO ATIVA: ${_u.name}</div>`;
+      else {
+        const _other = _u.primary === up.weapon ? _u.consumed : _u.primary;
+        const _ov = player.weapons[_other];
+        const _both = _ov && _ov.lvl >= _ov.max && wv && (wv.lvl + 1 >= wv.max);
+        _uHtml = `<div class="card-evo ${_both ? "ready" : "missing"}">${_u.icon} <b>União:</b> + ${REQ_SHORT_NAMES[_other] || _other} Nv 6 → ${_u.name}${_both ? " · PRONTO PRO BAÚ!" : ""}</div>`;
+      }
+    }
+    if (wv && wv.evolved && !(wv.union)) return `<div class="card-evo ready">⭐ EVOLUÍDA: ${ev.name}</div>` + _uHtml;
+    if (wv && wv.union) return _uHtml;
     const has = itemCnt(ev.partner) > 0;
     const ready = has && wv && (wv.lvl + 1 >= wv.max);
-    if (compact) { const _pn = REQ_SHORT_PARTNERS[ev.partner] || ev.partnerName; const _en = ev.name.replace(/ de Okylih$/, ""); return `<div class="card-evo ${has ? "ready" : "missing"}">📋 <b>Req. evolução:</b> ${_pn} → ${_en}${ready ? " · PRONTO PRO BAÚ!" : has ? " ✔ parceiro na build" : " · falta parceiro"}</div>`; }
-    return `<div class="card-evo ${has ? "ready" : "missing"}">⭐ Evolui com ${ev.partnerName} → ${ev.name} ${ready ? "· parceiro ✔ — PRONTO PRO BAÚ ao fechar o Nv 6!" : has ? "· parceiro ✔ na build (Nv 6 + baú)" : "· falta o parceiro (Nv 6 + baú)"}</div>`;
+    if (compact) { const _pn = REQ_SHORT_PARTNERS[ev.partner] || ev.partnerName; const _en = ev.name.replace(/ de Okylih$/, ""); return `<div class="card-evo ${has ? "ready" : "missing"}">📋 <b>Req. evolução:</b> ${_pn} → ${_en}${ready ? " · PRONTO PRO BAÚ!" : has ? " ✔ parceiro na build" : " · falta parceiro"}</div>` + _uHtml; }
+    return `<div class="card-evo ${has ? "ready" : "missing"}">⭐ Evolui com ${ev.partnerName} → ${ev.name} ${ready ? "· parceiro ✔ — PRONTO PRO BAÚ ao fechar o Nv 6!" : has ? "· parceiro ✔ na build (Nv 6 + baú)" : "· falta o parceiro (Nv 6 + baú)"}</div>` + _uHtml;
   }
   if (up.key) {
     const list = Object.entries(EVOLUTIONS).filter(([, ev]) => ev.partner === up.key);
@@ -6164,7 +6271,9 @@ function renderBuildPause() {
     const nm = (typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[k]) || k;
     if (!ev) return `🔫 <b>${nm} Nv ${wv.lvl}/${wv.max}</b>`;
     const has = itemCnt(ev.partner) > 0;
-    const state = wv.evolved ? `<span style="color:#ffd60a">⭐ ${ev.name}</span>`
+    const _ud = (typeof UNIONS !== "undefined") ? UNIONS.find(u => u.id === wv.union) : null;
+    const state = _ud ? `<span style="color:#ffd60a">${_ud.icon} UNIÃO: ${_ud.name}</span>`
+      : wv.evolved ? `<span style="color:#ffd60a">⭐ ${ev.name}</span>`
       : has ? `<span style="color:#ffd60a">◆ parceiro ✔ ${ev.partnerName} → ${ev.name}${wv.lvl >= wv.max ? " · PRONTO PRO BAÚ" : ""}</span>`
       : `<span style="color:#8fa3bf">◆ falta: ${ev.partnerName} → ${ev.name}</span>`;
     return `🔫 <b>${nm} Nv ${wv.lvl}/${wv.max}</b> — ${state}`;
@@ -6173,7 +6282,9 @@ function renderBuildPause() {
     const d = PASSIVE_DEFS[k] || { icon: "🧰", name: k, cap: 5 };
     return `${d.icon} <b>${d.name} Nv ${Math.min(n, d.cap)}/${d.cap}</b>${n >= d.cap ? ' <span style="color:#ffd60a">MÁXIMO</span>' : ""}`;
   });
+  const _orders = (typeof RISK_ORDERS !== "undefined") ? riskOrdersTaken().map(id => { const r = RISK_ORDERS.find(x => x.id === id); return r ? r.icon + " " + r.title.replace("Ordem de Risco: ", "") : id; }) : [];
   el.innerHTML = (wLines.join("<br/>") || "Sem arma ainda")
+    + (_orders.length ? `<br/><span style="color:#ffa94d">⚠️ Ordens de Risco assinadas: ${_orders.join(" · ")}</span>` : "")
     + `<br/><span style="color:#8fa3bf">Passivos (${equippedItemCount()}/4 slots) · Armas (${equippedWeaponCount()}/4 slots):</span> `
     + (iLines.join(" · ") || "nenhum ainda — pegue um no level up");
 }
@@ -6202,16 +6313,26 @@ function renderSynergyLists() {
         : `<span style="color:#8fa3bf">falta: ${wv.lvl < wv.max ? (WEAPON_NAMES[k] || k) + " Nv " + wv.max + " (hoje " + wv.lvl + ")" : ""}${wv.lvl < wv.max && !has ? " + " : ""}${!has ? ev.partnerName : ""}</span>`;
       return `▸ <b style="color:#ffd60a">${ev.name}</b> — ${(WEAPON_NAMES[k] || k)} Nv 6 + ${ev.partnerName} + baú ${state}`;
     });
+    const uLines = UNIONS.map(u => {
+      const a = player.weapons[u.primary], b = player.weapons[u.consumed];
+      const st = (a && a.union === u.id) ? `<span style="color:#ffd60a">${u.icon} UNIÃO ATIVA — slot liberado</span>`
+        : (a && b && a.lvl >= a.max && b.lvl >= b.max) ? `<span style="color:#ffd60a">⭐ PRONTO PRO BAÚ</span>`
+        : `<span style="color:#8fa3bf">falta: ${WEAPON_NAMES[u.primary]} Nv ${a ? a.lvl : 0}/6 + ${WEAPON_NAMES[u.consumed]} Nv ${b ? b.lvl : 0}/6</span>`;
+      return `▸ <b style="color:#ffa94d">${u.icon} ${u.name} (UNIÃO)</b> — ${WEAPON_NAMES[u.primary]} Nv 6 + ${WEAPON_NAMES[u.consumed]} Nv 6 + baú ${st}`;
+    });
+    const oTaken = riskOrdersTaken().map(id => { const r = RISK_ORDERS.find(x => x.id === id); return r ? r.icon + " " + r.title.replace("Ordem de Risco: ", "") : id; });
     html = (lines.join("<br/>") || "Pegue uma arma no level up pra ver a receita dela aqui.")
-      + `<br/><span style="color:#8fa3bf">🔮 Uniões futuras (Fase 3): Incinerador + Breaker = Dragão de Assalto · Tesla + Sickle = Tempestade de Plasma.</span>`
-      + `<br/><span style="color:#8fa3bf">Códex tem as ${Object.keys(EVOLUTIONS).length} receitas abertas desde o início.</span>`;
+      + "<br/>" + uLines.join("<br/>")
+      + `<br/><span style="color:#8fa3bf">⚠️ Ordens de Risco: escolha de baú/caixa do elite/altar${oTaken.length ? " · assinadas: " + oTaken.join(" · ") : " · nenhuma assinada ainda"}.</span>`
+      + `<br/><span style="color:#8fa3bf">Códex tem as ${Object.keys(EVOLUTIONS).length} receitas + ${UNIONS.length} uniões abertas desde o início.</span>`;
   } else {
     html = Object.entries(EVOLUTIONS).map(([k, ev]) => `▸ <b style="color:#ffd60a">${ev.name}</b> — ${(typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[k]) || k} Nv 6 + ${ev.partnerName} + baú do mini-boss`).join("<br/>")
-      + `<br/><span style="color:#8fa3bf">🔮 Uniões futuras (Fase 3): Dragão de Assalto · Tempestade de Plasma.</span>`;
+      + "<br/>" + UNIONS.map(u => `▸ <b style="color:#ffa94d">${u.icon} ${u.name} (UNIÃO)</b> — ${(typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[u.primary]) || u.primary} Nv 6 + ${(typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[u.consumed]) || u.consumed} Nv 6 + baú (libera slot)`).join("<br/>")
+      + `<br/><span style="color:#8fa3bf">⚠️ Ordens de Risco: escolha de baú/caixa do elite/altar, fora do level-up.</span>`;
   }
   for (const id of ["synergyListPause", "synergyListMenu"]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
   try {
-    const ready = hasP ? availableEvolutions().length : 0;
+    const ready = hasP ? availableEvolutions().length + availableUnions().length : 0;
     const btn = document.getElementById("btnSynergyPause");
     if (btn) { btn.dataset.label = `⭐ Receitas da run${ready ? ` (${ready} pronta${ready > 1 ? "s" : ""} pro baú!)` : ""}`; setPauseSynergy(pauseSynergyOpen()); }
   } catch (e) {}
@@ -6253,7 +6374,7 @@ levelupBox.classList.remove("ceremony", "ceremony-chest", "ceremony-crate", "cer
 // carimbo de raridade, receita como requisito no rodapé. O essencial fica na
 // frente (efeito/stats/receita resumidos); o texto completo abre no painel
 // ⓘ sem escolher. Escolha/banir/reroll/baú: comportamento intocado.
-const REQ_CODES = { carbine: "CAR", liberator: "LIB", breaker: "BRK", tesla: "TES", grenade: "GRN", incinerator: "INC", sickle: "SIC", missile: "MSL", autocannon: "AUT", jokerm: "JKR", okylih: "OKY", nanites: "NAN", drones: "DRN", shield: "ESC", regen: "MED", boots: "VEL", rate: "DPS", vit: "VIT", dmg: "MUN", magnet: "IMA", armor: "ARM", soro: "SOR" };
+const REQ_CODES = { carbine: "CAR", liberator: "LIB", breaker: "BRK", tesla: "TES", grenade: "GRN", incinerator: "INC", sickle: "SIC", missile: "MSL", autocannon: "AUT", jokerm: "JKR", okylih: "OKY", nanites: "NAN", drones: "DRN", shield: "ESC", regen: "MED", boots: "VEL", rate: "DPS", vit: "VIT", dmg: "MUN", magnet: "IMA", armor: "ARM", soro: "SOR", lente: "LEN", sorte: "SRT", chip: "CHP", neural: "NEU" };
 function reqCodeFor(up) {
   const k = String(up.weapon || up.key || up.kind || "item");
   const base = REQ_CODES[k] || k.slice(0, 3).toUpperCase();
@@ -6290,7 +6411,7 @@ function buildCardButton(up, withBanish, cerIdx) {
   const _legendaryWpn = up.weapon === "jokerm" || up.weapon === "okylih";
   // tag de raridade/nível, carimbo e prioridade da requisição
   let tagText = "SUPRIMENTO", tagCls = "", stampText = "APOIO", stampCls = "", prioText = "APOIO";
-  if (_rar) { tagText = up.tag === "EVOLUÇÃO" ? "⭐ EVOLUÇÃO" : _rar.label; stampText = _rar.label; prioText = "PRÊMIO"; }
+  if (_rar) { tagText = up.tag === "EVOLUÇÃO" ? "⭐ EVOLUÇÃO" : up.tag === "UNIÃO" ? "🔥 UNIÃO DE ARMAS" : up.kind === "risk" ? "⚠ ORDEM DE RISCO" : _rar.label; stampText = up.kind === "risk" ? "RISCO" : _rar.label; stampCls = up.kind === "risk" ? "stamp-risk" : stampCls; prioText = up.kind === "risk" ? "RISCO" : "PRÊMIO"; }
   else if (up.tag) { tagText = up.tag; stampText = "MOD NV3"; prioText = "NV 3"; }
   else if (up.weapon && _curLvl === 0) {
     tagText = _legendaryWpn ? "★ LENDÁRIO NV1" : "NOVA ARMA NV1";
@@ -6306,7 +6427,7 @@ function buildCardButton(up, withBanish, cerIdx) {
     tagText = `PASSIVO ${c}→${c + 1}/${cap}`; tagCls = "tag-pas";
     stampText = "PASSIVO"; stampCls = "stamp-pas"; prioText = `NV ${c}→${c + 1}`;
   } else if (up.kind === "risk") {
-    tagText = "⚠ CARTA DE RISCO"; tagCls = "tag-risk";
+    tagText = "⚠ ORDEM DE RISCO"; tagCls = "tag-risk";
     stampText = "RISCO"; stampCls = "stamp-risk"; prioText = "RISCO";
   }
   // faixa que a arma vai ganhar (resumo no card, texto cheio no detalhe)
@@ -6315,6 +6436,16 @@ function buildCardButton(up, withBanish, cerIdx) {
     const td = tierDef(_nextLvl);
     faixaFull = _curLvl === 0 ? "Faixa inicial COMUM — a cor do tiro sobe a cada nível e ele cresce!" : _nextLvl >= 6 ? "★ NÍVEL MÁXIMO — tiro DOURADO incandescente, anel e faíscas orbitais!" : _nextLvl === 5 ? "Marco Nv5: o tiro ganha HALO permanente na cor LENDÁRIA!" : _nextLvl === 3 ? "Marco Nv3: o tiro ganha RASTRO de partículas e muda pra cor RARA!" : `Nova faixa: ${td.name} — tiro muda de cor e cresce!`;
     faixaShort = _curLvl === 0 ? "Faixa COMUM → cores por nível!" : _nextLvl >= 6 ? "★ Nv MÁXIMO — tiro dourado!" : _nextLvl === 5 ? "Marco Nv5: halo lendário!" : _nextLvl === 3 ? "Marco Nv3: rastro + cor rara!" : `Nova faixa: ${td.name} — tiro muda de cor!`;
+  }
+    // v0.37.0 (Fase 4): acessório de maestria equipado aparece na carta da arma
+  let accHtml = "";
+  if (up.weapon && typeof ACCESSORIES !== "undefined" && ACCESSORIES[up.weapon] && typeof wpnMeta !== "undefined") {
+    try {
+      const _sel = wpnMeta.acc && wpnMeta.acc[up.weapon];
+      const _acc = _sel ? ACCESSORIES[up.weapon][_sel] : null;
+      if (_acc && masteryKills(up.weapon) >= accNeed(up.weapon, _sel))
+        accHtml = `<div class="card-evo ready" style="border-style:solid">🔧 <b>Acessório:</b> ${_acc.slot}: ${_acc.name} (${_acc.desc})</div>`;
+    } catch (e) {}
   }
   btn.innerHTML =
     `<div class="req-head"><span class="req-code">${reqCodeFor(up)}</span><span class="req-prio">${prioText}</span></div>` +
@@ -6325,12 +6456,18 @@ function buildCardButton(up, withBanish, cerIdx) {
       `<div class="card-desc">${up.desc || ""}</div>` +
       (up.stats ? `<div class="card-stats">${up.stats}</div>` : "") +
       (faixaShort ? `<div><span class="card-syn faixa-pill">${faixaShort}</span></div>` : "") +
-      recipeHintForCard(up, true) +
+      recipeHintForCard(up, true) + accHtml +
       `<span class="card-detail-btn" role="button" aria-label="Ver detalhe completo">ⓘ DETALHES</span>` +
     `</div>`;
   // arte grande no topo (arma pintada; passivo/risco/suprimento = ícone grande)
   const art = btn.querySelector(".card-art");
-  if (up.weapon && WEAPON_IMG[up.weapon]) {
+  if (up.art) {
+    art.classList.add("card-weapon-frame");
+    const _im = new Image(); _im.src = up.art; _im.className = "card-weapon-img"; _im.alt = up.title || ""; art.appendChild(_im);
+  } else if (up.key && typeof PASSIVE_ART !== "undefined" && PASSIVE_ART[up.key]) {
+    art.classList.add("card-weapon-frame");
+    const _im = new Image(); _im.src = PASSIVE_ART[up.key]; _im.className = "card-weapon-img"; _im.alt = up.title || ""; art.appendChild(_im);
+  } else if (up.weapon && WEAPON_IMG[up.weapon]) {
     art.classList.add("card-weapon-frame");
     art.appendChild(weaponImgNode(up.weapon, "card-weapon-img", up.title));
   } else {
@@ -6416,13 +6553,14 @@ function buildCardButton(up, withBanish, cerIdx) {
 }
 // v0.32.6 — ALEATORIEDADE APROVADA (auditoria + pesquisinha do gênero):
 // peso ×2 pra arma já equipada e pra carta que fecha evolução,
-// cartas de risco em ~1 de cada 6 level ups (trocam a carta de item),
+// v0.37.0: cartas de risco viraram Ordens de Risco (baú/caixa/altar), fora daqui;
 // anti-repetição leve (recusada volta com metade do peso no próximo nível)
 // e reroll nunca devolve o trio inteiro. Fisher-Yates segue como base justa;
 // reroll/banish/skip intactos. Só a OFERTA muda — dano/balanceamento não.
 function offerWeight(up) {
   let wt = 1;
   if (up.key === "soro" && itemCnt(up.key) === 0) wt *= 2; // Soro aparece — peso dobrado até a primeira pilha
+  if ((up.key === "lente" || up.key === "sorte" || up.key === "chip" || up.key === "neural") && itemCnt(up.key) === 0) wt *= 1.5; // v0.37.0: eixos novos aparecem na oferta
   if ((up.weapon === "nanites" || up.weapon === "drones") && player.weapons[up.weapon].lvl === 0) wt *= 1.5; // v0.35.0: armas novas aparecem na oferta
   if (up.weapon && player && player.weapons && player.weapons[up.weapon] && player.weapons[up.weapon].lvl > 0) wt *= 2; // já é sua: a build anda
   else if (up.key && player && player.weapons) {
@@ -6450,15 +6588,12 @@ function renderUpgradeCards(isReroll) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const weaponPicks = poolAll.filter(u => u.kind === "weapon");
     const itemPicks = poolAll.filter(u => u.kind === "item");
-    const riskPicks = poolAll.filter(u => u.kind === "risk");
-    const otherPicks = poolAll.filter(u => u.kind !== "weapon" && u.kind !== "item" && u.kind !== "risk");
+    const otherPicks = poolAll.filter(u => u.kind !== "weapon" && u.kind !== "item");
     picks = [];
     while (picks.length < Math.min(2, weaponPicks.length) && weaponPicks.length) picks.push(weightedPick(weaponPicks));
-    if (picks.length < 3 && riskPicks.length && Math.random() < 1 / 6) picks.push(weightedPick(riskPicks)); // risco de verdade, ~1 em 6
-    else if (picks.length < 3 && itemPicks.length) picks.push(weightedPick(itemPicks));
+    if (picks.length < 3 && itemPicks.length) picks.push(weightedPick(itemPicks)); // v0.37.0: risco fora do level-up (Ordens de Risco no baú/altar)
     while (picks.length < 3 && itemPicks.length) picks.push(weightedPick(itemPicks));
     while (picks.length < 3 && otherPicks.length) picks.push(weightedPick(otherPicks));
-    while (picks.length < 3 && riskPicks.length) picks.push(weightedPick(riskPicks));
     while (picks.length < 3 && weaponPicks.length) picks.push(weightedPick(weaponPicks));
     if (!isReroll) break;
     const ks = picks.map(upBkey); // reroll nunca repete o trio inteiro
@@ -6517,10 +6652,14 @@ function openChoiceBox(mode, title, cards) {
 }
 function openEvoChest() {
   const evos = availableEvolutions();
+  const unions = availableUnions(); // v0.37.0 (Fase 3)
   let cards;
-  if (evos.length) {
-    cards = evos.map(k => ({ weapon: k, tag: "EVOLUÇÃO", rarity: "epico", title: `⭐ EVOLUÇÃO: ${EVOLUTIONS[k].name}`, desc: `${EVOLUTIONS[k].desc} Receita completa ✔: ${WEAPON_NAMES[k]} Nv 6 + ${EVOLUTIONS[k].partnerName} + este baú.`, apply: () => { player.weapons[k].evolved = true; showBossBanner("⭐ EVOLUÇÃO!", EVOLUTIONS[k].name); announce(`⭐ "EVOLUÇÃO DESBLOQUEADA: ${EVOLUTIONS[k].name}! O comportamento da arma mudou!"`, 7); sfx.levelup(); } }));
-    cards.push({ icon: "🧪", rarity: "lendario", title: "Pegar as amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } });
+  if (evos.length || unions.length) {
+    cards = unions.map(u => ({ weapon: u.primary, art: UNION_ART[u.id], tag: "UNIÃO", rarity: "lendario", title: `${u.icon} UNIÃO: ${u.name}`, desc: `${u.desc} Receita completa ✔: ${WEAPON_NAMES[u.primary]} Nv 6 + ${WEAPON_NAMES[u.consumed]} Nv 6 + este baú.`, apply: () => applyUnion(u) }));
+    cards = cards.concat(evos.map(k => ({ weapon: k, tag: "EVOLUÇÃO", rarity: "epico", title: `⭐ EVOLUÇÃO: ${EVOLUTIONS[k].name}`, desc: `${EVOLUTIONS[k].desc} Receita completa ✔: ${WEAPON_NAMES[k]} Nv 6 + ${EVOLUTIONS[k].partnerName} + este baú.`, apply: () => { player.weapons[k].evolved = true; showBossBanner("⭐ EVOLUÇÃO!", EVOLUTIONS[k].name); announce(`⭐ "EVOLUÇÃO DESBLOQUEADA: ${EVOLUTIONS[k].name}! O comportamento da arma mudou!"`, 7); sfx.levelup(); } })));
+    if (cards.length < 3) { const _rc = riskOrderCard("epico"); if (_rc) cards.push(_rc); }
+    if (cards.length < 3) cards.push({ icon: "🧪", rarity: "lendario", title: "Pegar as amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } });
+    cards = cards.slice(0, 3);
   } else {
     // v0.29.0: sem evolução pronta, o baú EXPLICA a mais perto (o que falta) em vez de silêncio
     let evoCard = null;
@@ -6538,9 +6677,10 @@ function openEvoChest() {
         evoCard = { icon: "⭐", rarity: "raro", title: `Evolução no radar: ${best.ev.name}`, desc: `Falta: ${falta.join(" + ")}. Receita: ${WEAPON_NAMES[best.k]} Nv 6 + ${best.ev.partnerName} + baú do mini-boss — feche os dois e o próximo baú libera na hora. Enquanto isso: +12 🧪 de consolação.`, apply: () => { runSamples += 12; sfx.pickup(); } };
       }
     }
+    const _rc2 = riskOrderCard("epico"); // v0.37.0: Ordem de Risco é escolha de baú
     cards = [
       { icon: "❤️", rarity: "raro", title: "Cura de emergência", desc: "Recupera 60 de HP agora.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 60); sfx.supply(); } },
-      { icon: "⚡", rarity: "epico", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
+      _rc2 || { icon: "⚡", rarity: "epico", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
       evoCard || { icon: "🧪", rarity: "lendario", title: "Amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } }
     ];
   }
@@ -6548,9 +6688,10 @@ function openEvoChest() {
   sfx.shopOpen();
 }
 function openCrateChoice() {
+  const _rc3 = riskOrderCard("epico"); // v0.37.0: Ordem de Risco também na caixa do elite
   openChoiceBox("crate", "📦 CAIXA DO ELITE — ESCOLHA 1", [
     { icon: "❤️", rarity: "raro", title: "Cura forte", desc: "Recupera 60 de HP agora.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 60); sfx.supply(); } },
-    { icon: "⚡", rarity: "epico", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
+    _rc3 || { icon: "⚡", rarity: "epico", title: "Estratagemas recarregados", desc: "Zera o cooldown de todos os estratagemas.", apply: () => { for (const s of Object.values(STRATAGEMS)) s.timer = 0; syncStratButtons(); sfx.supply(); } },
     { icon: "💜", rarity: "lendario", title: "Amostras raras", desc: "+5 💜 amostras raras pra meta progressão.", apply: () => { runRare += 5; sfx.pickup(); } }
   ]);
   sfx.shopOpen();
@@ -6560,7 +6701,7 @@ document.getElementById("cardDetailClose").addEventListener("click", () => hideC
 document.getElementById("cardDetailChoose").addEventListener("click", () => { const b = cardDetailBtn; hideCardDetail(); if (b) b.click(); });
 document.getElementById("btnSkipUp").addEventListener("click", () => { if (choiceMode !== "level") return; runSamples += 3; sfx.pickup(); pausedForLevel = false; hideCardDetail(); hideReqStamp(); levelupBox.classList.remove("show"); gainXp(12); });
 
-function gainXp(amount) { player.xp += amount; while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.42 + 14); /* v0.35.0: curva um pouco mais gentil — build 4+4 precisa de mais escolhas */ openLevelUp(); break; } } // v0.14: curva de XP mais íngreme — teto prático de nível numa run de 10 min
+function gainXp(amount) { player.xp += amount * (player.xpMult || 1); /* v0.37.0: Estimulante Neural */ while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.42 + 14); /* v0.35.0: curva um pouco mais gentil — build 4+4 precisa de mais escolhas */ openLevelUp(); break; } } // v0.14: curva de XP mais íngreme — teto prático de nível numa run de 10 min
 
 // v0.14: objetivo secundário sorteado por run — progresso e recompensa
 function objProgressVal() {
@@ -6678,9 +6819,9 @@ function estimateBuildDps() {
   add("carbine", w.carbine.dmg / w.carbine.interval * (w.carbine.projectiles || 1) * (w.carbine.evolved ? 1.8 : 1), 0.92 * critAvg); // v0.34.0: rajada dupla da Carabina de Assalto
   add("liberator", w.liberator.dmg / w.liberator.interval * (w.liberator.projectiles || 1), 1.32 * critAvg); // bônus anti-alvo grande
   add("breaker", w.breaker.dmg * w.breaker.pellets / w.breaker.interval, 0.62 * critAvg); // pellets que erram / queda por distância
-  add("tesla", w.tesla.dmg / w.tesla.interval, 1.15); // no boss é um salto; o resto é controle
+  add("tesla", w.tesla.dmg / w.tesla.interval * (w.tesla.union === "tempestade" ? 1.45 : 1), 1.15); // no boss é um salto; Tempestade soma plasma+cadeia
   add("grenade", w.grenade.dmg / w.grenade.interval, 0.92 * critAvg);
-  add("incinerator", w.incinerator.dmg / w.incinerator.interval + (w.incinerator.burnDps || 0), 0.72 * critAvg); // alcance curto
+  add("incinerator", (w.incinerator.dmg / w.incinerator.interval + (w.incinerator.burnDps || 0)) * (w.incinerator.union === "dragao" ? 1.2 : 1) + (w.incinerator.union === "dragao" ? (w.incinerator.unionDmg || 26) * (w.incinerator.unionPellets || 6) / 0.95 * 0.45 : 0), 0.72 * critAvg); // alcance curto; Dragão soma a rajada
   add("sickle", w.sickle.dmg * 1.25 / w.sickle.interval, 0.82 * critAvg); // rampa média, descontada a ventilação
   add("missile", w.missile.dmg / w.missile.interval * (w.missile.projectiles || 1), 1.38 * critAvg); // teleguiado + bônus anti-grande
   add("autocannon", w.autocannon.dmg * w.autocannon.burst / (w.autocannon.interval + w.autocannon.burst * 0.13), 0.90 * critAvg);
@@ -7659,7 +7800,7 @@ function endSummaryHtml(beaten) {
   for (const t of picksHistory) pickCounts[t] = (pickCounts[t] || 0) + 1;
   const picksLine = Object.entries(pickCounts).map(([t, n]) => n > 1 ? `${t} ×${n}` : t).join(" · ") || "nenhuma escolha registrada";
   const w = player.weapons;
-  const armasLine = Object.keys(w).filter(k => w[k].lvl > 0).map(k => `${WEAPON_NAMES[k]} Nv ${w[k].lvl}${w[k].evolved ? " ⭐" : ""}`).join(" · ") + (typeof tagBonusText === "function" && tagBonusText() ? `<br/>🏷️ Tags: ${tagBonusText()}` : "");
+  const armasLine = Object.keys(w).filter(k => w[k].lvl > 0).map(k => { const _u3 = w[k].union ? UNIONS.find(u => u.id === w[k].union) : null; return _u3 ? `${_u3.icon} ${_u3.name} (UNIÃO)` : `${WEAPON_NAMES[k]} Nv ${w[k].lvl}${w[k].evolved ? " ⭐" : ""}`; }).join(" · ") + (typeof tagBonusText === "function" && tagBonusText() ? `<br/>🏷️ Tags: ${tagBonusText()}` : "");
   return `🪐 Missão em <b>${planet().name}</b> · ⚔️ <b>${diff().name}</b> (bônus ${diff().multLabel} · planeta ${planet().multLabel})<br/>🎯 ${structLabel()}: <b>${nestsDown}/${nests.length}</b> · Mini-boss: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "sobreviveu" : "nem apareceu"}</b> · Boss final ${planet().boss.finalName}: <b>${finalBossDefeated ? "DERROTADO ✔" : finalBossSpawned ? "sobreviveu" : "não surgiu"}</b><br/>⏱ Tempo: <b>${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, "0")}</b> · ⚠ Ameaça máxima: <b>${maxThreat}</b> · 🧪 Amostras da run: <b>+${runSamples}</b> (saldo: <b>${meta.samples}</b>) · 💜 Raras: <b>+${runRare}</b> (saldo: <b>${meta.rareSamples}</b>)<br/>📋 Objetivo secundário: <b>${objective ? `${objective.text} — ${objective.done ? "CUMPRIDO ✔ (bônus aplicado)" : "não cumprido"}` : "—"}</b>${player.synergies.length ? `<br/>🤝 Sinergias fechadas: <b>${player.synergies.map(id => (SYNERGIES.find(s2 => s2.id === id) || {}).name || id).join(" · ")}</b>` : ""}${Object.keys(EVOLUTIONS).some(k => player.weapons[k].evolved) ? `<br/>⭐ Evoluções: <b>${Object.keys(EVOLUTIONS).filter(k => player.weapons[k].evolved).map(k => EVOLUTIONS[k].name).join(" · ")}</b>` : ""}` +
   `<div class="end-stats"><div class="es-title">💀 ABATES — ${kills} NO TOTAL</div>${typeLine}` +
   `<div class="es-title">🔫 ARMA MAIS EFICAZ</div>${bestHtml}` +
@@ -7678,6 +7819,7 @@ function snapshotBuild() {
       drones: player.drones, regen: player.regen, armorMult: player.armorMult,
       stratCdMult: player.stratCdMult, stratRadiusMult: player.stratRadiusMult, ffMult: player.ffMult,
       weaponDmgMult: player.weaponDmgMult, weaponRateMult: player.weaponRateMult,
+      areaMult: player.areaMult, luck: player.luck, xpMult: player.xpMult, crit: player.crit, riskOrders: (player.riskOrders || []).slice(), // v0.37.0
       maxHp: player.maxHp, moveSpeed: player.moveSpeed, pickupRange: player.pickupRange,
       picks: (typeof picksHistory !== "undefined" ? picksHistory : []).slice()
     };
@@ -7703,6 +7845,9 @@ function applyCarry(snap) {
   player.drones = droneCount(); player.regen = snap.regen; player.armorMult = snap.armorMult;
   player.stratCdMult = snap.stratCdMult; player.stratRadiusMult = snap.stratRadiusMult; player.ffMult = snap.ffMult;
   player.weaponDmgMult = snap.weaponDmgMult; player.weaponRateMult = snap.weaponRateMult;
+  player.areaMult = snap.areaMult || 1; player.luck = snap.luck || 0; player.xpMult = snap.xpMult || 1; // v0.37.0: build antiga sem os campos = neutro
+  if (typeof snap.crit === "number") player.crit = snap.crit;
+  player.riskOrders = (snap.riskOrders || []).slice();
   player.maxHp = snap.maxHp; player.hp = player.maxHp; // desce pro próximo planeta de HP CHEIO
   player.moveSpeed = snap.moveSpeed; player.pickupRange = snap.pickupRange;
   picksHistory = snap.picks.slice();
@@ -7742,7 +7887,7 @@ function showVictory() {
   }
   victoryBox.classList.add("show");
 }
-const ITEM_TITLES = { shield: "Escudo Tático", regen: "Seringa de Regeneração", boots: "Seringa de Velocidade", rate: "Seringa de DPS (Cadência)", vit: "Blindagem Vital", dmg: "Munição Pesada", magnet: "Ímã de Amostras+", armor: "Placas de Armadura", soro: "Soro Vampírico" }; // v0.35.0: sem Drones/Nanitas (armas)
+const ITEM_TITLES = { shield: "Escudo Tático", regen: "Seringa de Regeneração", boots: "Seringa de Velocidade", rate: "Seringa de DPS (Cadência)", vit: "Blindagem Vital", dmg: "Munição Pesada", magnet: "Ímã de Amostras+", armor: "Placas de Armadura", soro: "Soro Vampírico", lente: "Lente de Dispersão", sorte: "Núcleo de Sorte", chip: "Chip Predador", neural: "Estimulante Neural" }; // v0.37.0: + eixos novos
 // v0.29.0: GAME OVER no padrão do gênero — cartões com o que importa (tempo, abates,
 // nível, amostras ganhas + saldo, estruturas, objetivo, build) e o detalhe cru
 // (abates por tipo, atributos, escolhas) recolhido num <details> opcional.
@@ -7752,7 +7897,7 @@ function gameOverSummaryHtml(beaten, earned, earnedR) {
   const badge = beaten.length ? `<div class="go-sec" style="text-align:center;"><span class="rec-badge">🏆 NOVO RECORDE: ${beaten.join(" · ")}!</span></div>` : "";
   const objLine = objective ? (objective.done ? `📋 Objetivo secundário: <b style="color:#51cf66;">CUMPRIDO ✔</b> (+25 🧪 de bônus)` : `📋 Objetivo secundário: ${objective.text} — <b>${objProgressVal()}/${objective.target}</b>`) : "";
   const bossLine = `${planet().boss.icon} Mini-boss: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "sobreviveu" : "não apareceu"}</b> · ${planet().boss.finalIcon} Boss final: <b>${finalBossDefeated ? "DERROTADO ✔" : finalBossSpawned ? "sobreviveu" : "não surgiu"}</b>`;
-  const wLines = Object.keys(player.weapons).filter(k => player.weapons[k].lvl > 0).map(k => `${WEAPON_NAMES[k]} Nv ${player.weapons[k].lvl}${player.weapons[k].evolved ? " ⭐EVOLUÍDA" : ""}`); // v0.35.0: Drones/Nanitas já entram como arma
+  const wLines = Object.keys(player.weapons).filter(k => player.weapons[k].lvl > 0).map(k => { const _u4 = player.weapons[k].union ? UNIONS.find(u => u.id === player.weapons[k].union) : null; return _u4 ? `${_u4.icon} ${_u4.name} (UNIÃO)` : `${WEAPON_NAMES[k]} Nv ${player.weapons[k].lvl}${player.weapons[k].evolved ? " ⭐EVOLUÍDA" : ""}`; }); // v0.37.0: união no resumo
   const iLines = Object.entries(player.itemCounts || {}).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_TITLES[k] || k} Nv ${Math.min(n, passiveCap(k))}/${passiveCap(k)}`); // v0.34.0: nível/teto também no resumo
   const buildLine = `<b>🔫 Build (4+4):</b> ${wLines.join(" · ") || "—"}${iLines.length ? `<br/><b>🧰 Passivos:</b> ${iLines.join(" · ")}` : ""}`; // v0.35.0
   const TN = planetKey === "future" ? { bug: "Soldados robôs", runner: "Corredores robôs", spitter: "Drones atiradores", brute: "Brutos mecânicos", boss: "Chefões robôs" } : TYPE_NAMES;
@@ -8654,11 +8799,12 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
         }
         if (!bestEn) break;
         used.add(bestIdx);
-        arcs.push({ x1: curr.x, y1: curr.y, x2: bestEn.x, y2: bestEn.y, life: 0.16, lvl: w.tesla.lvl });
+        arcs.push({ x1: curr.x, y1: curr.y, x2: bestEn.x, y2: bestEn.y, life: w.tesla.union === "tempestade" ? 0.22 : 0.16, lvl: w.tesla.union === "tempestade" ? 6 : w.tesla.lvl }); // v0.37.0: arco dourado da Tempestade
         if (c < 3) impactFx(bestEn.x, bestEn.y, w.tesla.lvl, "#74c0fc"); // v0.29.2: cada salto do Tesla estoura faíscas que crescem com o nível
         const teslaDmg = damageEnemy(bestEn, w.tesla.dmg * player.weaponDmgMult * tagMult("tesla"), "tesla");
         bestEn.hitFlash = 0.09; addDmg(bestEn.x, bestEn.y - bestEn.r, teslaDmg);
         bestEn.slowT = Math.max(bestEn.slowT || 0, w.tesla.slowDur || 0.9); // Tesla desacelera (mod Nv3/assinatura alongam)
+        if (w.tesla.union === "tempestade") { bestEn.burnT = Math.max(bestEn.burnT || 0, 2); bestEn.burnDps = Math.max(bestEn.burnDps || 0, 26 * player.weaponDmgMult); bestEn.burnSrc = "tesla"; } // v0.37.0: queimadura de plasma
         bestEn.lastHitBy = "tesla"; if (weaponStats) weaponStats.tesla.dmg += teslaDmg;
         curr = bestEn;
       }
@@ -8675,7 +8821,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
       // v0.14: prevê o ponto de pouso da granada (mesma física de voo) pra marcar a sombra no chão
       let pvx = Math.cos(ang) * 280, pvy = Math.sin(ang) * 280, ppx = player.x, ppy = player.y;
       for (let s = 0; s < 47; s++) { ppx += pvx / 60; ppy += pvy / 60; pvx *= 0.94; pvy *= 0.94; }
-      grenades.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, timer: 0.78, dur: 0.78, tx: ppx, ty: ppy, dmg: w.grenade.dmg * player.weaponDmgMult * tagMult("grenade"), radius: w.grenade.radius, lvl: w.grenade.lvl });
+      grenades.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 280, vy: Math.sin(ang) * 280, timer: 0.78, dur: 0.78, tx: ppx, ty: ppy, dmg: w.grenade.dmg * player.weaponDmgMult * tagMult("grenade"), radius: Math.round(w.grenade.radius * areaMult()), lvl: w.grenade.lvl }); // v0.37.0: Lente
       sfx.grenadeLaunch(panFor(player.x));
       w.grenade.cd = w.grenade.interval / (player.weaponRateMult * tagRateMult("grenade"));
     }
@@ -8714,6 +8860,23 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
   // 7. INCINERADOR (v0.30) — cone de chamas contínuo + queimadura (DoT)
   if (w.incinerator.lvl > 0) {
     const wi = w.incinerator;
+    // v0.37.0: DRAGÃO DE ASSALTO (união) — rajada de projéteis incendiários perfurantes
+    if (wi.union === "dragao") {
+      wi.unionCd = (wi.unionCd || 0) - dt;
+      if (wi.unionCd <= 0 && target) {
+        const dang = Math.atan2(target.y - player.y, target.x - player.x);
+        player.recoil = 8; muzzleFlash = 0.09;
+        muzzleFx(player.x + Math.cos(dang) * 32, player.y - 12 + Math.sin(dang) * 10, dang, 6, "#ff922b");
+        const _np = wi.unionPellets || 6;
+        for (let i = 0; i < _np; i++) {
+          const ang = dang + (i - (_np - 1) / 2) * 0.11 + (Math.random() - 0.5) * 0.05;
+          bullets.push({ x: player.x + Math.cos(ang) * 26, y: player.y - 12 + Math.sin(ang) * 9, vx: Math.cos(ang) * 470, vy: Math.sin(ang) * 470, dmg: (wi.unionDmg || 26) * player.weaponDmgMult, friendlyFire: false, life: 0.5, life0: 0.5, kb: 220, kind: "pellet", weapon: "breaker", lvl: 6, pierce: true, hitSet: new Set(), dragon: true });
+        }
+        spawnRing(player.x + Math.cos(dang) * 40, player.y - 10 + Math.sin(dang) * 14, 46, "#ff922b", 3);
+        sfx.breaker(panFor(player.x));
+        wi.unionCd = 0.95 / player.weaponRateMult;
+      }
+    }
     wi.cd -= dt;
     if (wi.cd <= 0) {
       const ft = findPlayerTarget(wi.range + 60);
@@ -8721,7 +8884,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
         const fang = Math.atan2(ft.y - player.y, ft.x - player.x);
         player.aimAngle = fang; muzzleFlash = Math.max(muzzleFlash, 0.05);
         flameFx = { ang: fang, range: wi.range * (wi.evolved ? 1.18 : 1), cone: wi.cone, lvl: wi.lvl, evolved: !!wi.evolved, age: (flameFx && !flameFx.dying) ? flameFx.age : 0, t: 0.12, dying: false, seed: (flameFx && flameFx.seed) || Math.random() * 1000 };
-        const tickDmg = wi.dmg * player.weaponDmgMult * tagMult("incinerator");
+        const tickDmg = wi.dmg * (wi.union === "dragao" ? 1.2 : 1) * player.weaponDmgMult * tagMult("incinerator"); // v0.37.0: cone do Dragão
         const burn = wi.burnDps * (wi.evolved ? 1.8 : 1) * player.weaponDmgMult;
         for (let j = enemies.length - 1; j >= 0; j--) {
           const en = enemies[j];
@@ -8831,7 +8994,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
         const nMiss = wm.projectiles + (wm.evolved ? 1 : 0);
         for (let p = 0; p < nMiss; p++) {
           const ang = mang + (p - (nMiss - 1) / 2) * 0.35;
-          bullets.push({ x: player.x + Math.cos(ang) * 26, y: player.y - 14 + Math.sin(ang) * 9, vx: Math.cos(ang) * 290, vy: Math.sin(ang) * 290, dmg: wm.dmg * player.weaponDmgMult * tagMult("missile"), friendlyFire: false, life: 3.4, kb: 120, kind: "missile", weapon: "missile", lvl: wm.lvl, splash: wm.radius, homing: mt2, turn: 3.4, spd: 430 });
+          bullets.push({ x: player.x + Math.cos(ang) * 26, y: player.y - 14 + Math.sin(ang) * 9, vx: Math.cos(ang) * 290, vy: Math.sin(ang) * 290, dmg: wm.dmg * player.weaponDmgMult * tagMult("missile"), friendlyFire: false, life: 3.4, kb: 120, kind: "missile", weapon: "missile", lvl: wm.lvl, splash: Math.round(wm.radius * areaMult()), homing: mt2, turn: 3.4, spd: 430 });
         }
         if (!throttle("missile", 300)) { noiseHit({ dur: 0.3, vol: 0.09, freq: 500, freqEnd: 1600, pan: panFor(player.x) }); tone({ freq: 180, dur: 0.22, type: "triangle", vol: 0.08, slideTo: 90, pan: panFor(player.x) }); }
         wm.cd = wm.interval / (player.weaponRateMult * tagRateMult("missile"));
@@ -8848,7 +9011,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
         const aang = Math.atan2(target.y - player.y, target.x - player.x) + (Math.random() - 0.5) * 0.05;
         player.recoil = 8; muzzleFlash = 0.08; spawnCasing(player.x, player.y, aang);
         muzzleFx(player.x + Math.cos(aang) * 32, player.y - 12 + Math.sin(aang) * 10, aang, wa.lvl, "#ffd43b");
-        bullets.push({ x: player.x + Math.cos(aang) * 28, y: player.y - 12 + Math.sin(aang) * 9, vx: Math.cos(aang) * 780, vy: Math.sin(aang) * 780, dmg: wa.dmg * player.weaponDmgMult * tagMult("autocannon"), friendlyFire: false, life: 0.6, kb: wa.knockback, kind: "autocannon", weapon: "autocannon", lvl: wa.lvl, splash: wa.radius });
+        bullets.push({ x: player.x + Math.cos(aang) * 28, y: player.y - 12 + Math.sin(aang) * 9, vx: Math.cos(aang) * 780, vy: Math.sin(aang) * 780, dmg: wa.dmg * player.weaponDmgMult * tagMult("autocannon"), friendlyFire: false, life: 0.6, kb: wa.knockback, kind: "autocannon", weapon: "autocannon", lvl: wa.lvl, splash: Math.round(wa.radius * areaMult()) });
         if (!throttle("autocannon", 120)) { tone({ freq: 130 * rp(), dur: 0.14, type: "triangle", vol: 0.13, slideTo: 55, pan: panFor(player.x) }); noiseHit({ dur: 0.1, vol: 0.07, freq: 700, freqEnd: 160, pan: panFor(player.x) }); }
         shakeTimer = Math.max(shakeTimer, 0.07); shakeMag = Math.max(shakeMag, 3);
         wa.burstLeft--; wa.burstT = 0.13 / (player.weaponRateMult * tagRateMult("autocannon"));
@@ -8992,7 +9155,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
         effDmg = damageEnemy(en, effDmg, b.weapon); en.hitFlash = 0.09; remove = true; sfx.hit(panFor(en.x)); impactFx(b.x, b.y, b.lvl || 1, b.kind === "snp" ? "#67e8f9" : b.kind === "jokerm" ? "#ff4d6d" : b.kind === "pellet" ? "#ffb35c" : "#ffd43b"); addDmg(en.x, en.y - en.r, effDmg);
         if (b.weapon) { en.lastHitBy = b.weapon; if (weaponStats && weaponStats[b.weapon]) weaponStats[b.weapon].dmg += effDmg; }
         if (b.kb) { const len = hyp(b.vx, b.vy) || 1; const kbF = en.type === "boss" ? (en.isFinal ? 0.06 : 0.14) : 1; en.kx += (b.vx / len) * b.kb * kbF; en.ky += (b.vy / len) * b.kb * kbF; }
-        if (b.kind === "pellet" && (player.weapons.breaker.evolved || player.weapons.breaker.ignite)) { en.burnT = 2.5; en.burnDps = Math.max(en.burnDps || 0, (player.weapons.breaker.evolved ? 16 : 9) * player.weaponDmgMult); en.burnSrc = "breaker"; } // Breaker Incendiária / assinatura Nv6
+        if (b.kind === "pellet" && (b.dragon || player.weapons.breaker.evolved || player.weapons.breaker.ignite)) { en.burnT = 2.5; en.burnDps = Math.max(en.burnDps || 0, (b.dragon ? 22 : player.weapons.breaker.evolved ? 16 : 9) * player.weaponDmgMult); en.burnSrc = b.dragon ? "incinerator" : "breaker"; } // Breaker Incendiária / assinatura / Dragão de Assalto
         if (en.hp <= 0) { registerKill(en); rmFast(enemies, enemies.indexOf(en)); }
         if (b.pierce) {
           b.hitSet.add(en);
@@ -9042,7 +9205,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     if (dist < player.pickupRange) { const ang = Math.atan2(player.y - s.y, player.x - s.x); s.x += Math.cos(ang) * 320 * dt; s.y += Math.sin(ang) * 320 * dt; }
     if (dist <= player.r + s.r + 4) {
       if (s.isRare) { runRare += s.value; addText(player.x, player.y - 26, "+💜 RARA!", "#e599f7"); }
-      else { runSamples += Math.round(s.value * diff().samples * planetSamplesMult() * ascSamplesMult()); trackObjective(); }
+      else { runSamples += Math.round(s.value * diff().samples * planetSamplesMult() * ascSamplesMult() * (1 + 0.06 * (player.luck || 0))); trackObjective(); } // v0.37.0: Núcleo de Sorte
       gainXp(s.value); sfx.pickup(); rm(samples, i);
     }
   }
@@ -11121,7 +11284,8 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
   const _tag = (abbr, key) => { const wv = w[key]; if (wv && wv.lvl) { const _t = tierDef(wv.lvl);
     // v0.34.0: parceiro de evolução no HUD — cinza = falta, dourado = tem, ⭐ = pronto pro baú
     let _partner = ""; const _ev = EVOLUTIONS[key];
-    if (_ev && !wv.evolved) { const _has = itemCnt(_ev.partner) > 0; const _ready = _has && wv.lvl >= wv.max;
+    if (wv.union) { const _ud2 = UNIONS.find(u => u.id === wv.union); _partner = ` <span title="União: ${_ud2 ? _ud2.name : wv.union}" style="color:#ffa94d">${_ud2 ? _ud2.icon : "🔥"}</span>`; }
+    else if (_ev && !wv.evolved) { const _has = itemCnt(_ev.partner) > 0; const _ready = _has && wv.lvl >= wv.max;
       _partner = ` <span title="Evolui com ${_ev.partnerName} → ${_ev.name}" style="color:${_has ? "#ffd60a" : "#7d8590"};opacity:${_has ? 1 : 0.75}">${_ready ? "⭐" : "◆"}${(PASSIVE_DEFS[_ev.partner] || {}).icon || ""}</span>`; }
     wTags.push(`<span style="color:${_t.color};font-weight:700;text-shadow:0 0 6px rgba(${_t.rgb},0.8)">${abbr} Nv${wv.lvl}${wv.evolved ? "⭐" : ""}${_partner}</span>`); } };
   _tag("CRB", "carbine"); _tag("LIB", "liberator"); _tag("BRK", "breaker"); _tag("TSL", "tesla"); _tag("GRN", "grenade"); _tag("INC", "incinerator"); _tag("SCK", "sickle"); _tag("MSL", "missile"); _tag("ATC", "autocannon"); _tag("JKM", "jokerm"); _tag("OKY", "okylih"); _tag("🧫NAN", "nanites"); _tag("🛸DRN", "drones"); // v0.35.0: fileira 4+4
@@ -11135,6 +11299,7 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
   { // contador do Soro no HUD (abates até o próximo +1 HP)
     const _soroN = soroStacks();
     if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro Nv${_soroN}/5 ${Math.min(player.killHealCount || 0, [18, 14, 11, 9, 7][_soroN - 1])}/${[18, 14, 11, 9, 7][_soroN - 1]}</span>`);
+    if (riskOrdersTaken().length) wTags.push(`<span style="color:#ffa94d;font-weight:700" title="Ordens de Risco assinadas">⚠️×${riskOrdersTaken().length}</span>`);
     const _v = `${wTags.join(" · ")} · FF:${player.ffMult.toFixed(1)}x`; if (_hc.arsenalPillEl !== _v) { _hc.arsenalPillEl = _v; arsenalPillEl.innerHTML = _v; }
   } // v0.29.4
   const topWeapon = ["okylih","jokerm","missile","autocannon","sickle","incinerator","grenade","tesla","breaker","liberator","drones","nanites","carbine"].find(k => w[k] && w[k].lvl > 0) || "carbine"; // HUD mostra a arte da arma mais forte equipada
@@ -11281,6 +11446,23 @@ if (/[?&]debug\b/.test(location.search)) {
       pool: buildUpgradePool().map(u => u.weapon || u.key || u.title),
       dps: Math.round(estimateBuildDps()), miniHp: bossHpFor(false), finalHp: bossHpFor(true),
       hud: arsenalPillEl ? arsenalPillEl.textContent.replace(/\s+/g, " ").trim() : "" }),
+    // v0.37.0: Fases 2+3+4 — eixos, Ordens de Risco, uniões, códex, balanceamento
+    v370: () => ({ version: VERSION,
+      passives: Object.keys(PASSIVE_DEFS), recipes: Object.entries(EVOLUTIONS).map(([k, ev]) => [k, ev.partner]),
+      pool: buildUpgradePool().map(u => u.weapon || u.key || u.kind),
+      riskInPool: buildUpgradePool().filter(u => u.kind === "risk").length,
+      orders: availableRiskOrders().map(r => r.id), ordersTaken: riskOrdersTaken().slice(),
+      unionsAvail: availableUnions().map(u => u.id),
+      unions: UNIONS.map(u => [u.id, player.weapons[u.primary].lvl, player.weapons[u.consumed].lvl, player.weapons[u.primary].union || null]),
+      weaponSlots: equippedWeaponCount(), passiveSlots: equippedItemCount(),
+      area: areaMult(), luck: player.luck || 0, xpMult: player.xpMult || 1, crit: player.crit || 0,
+      dps: Math.round(estimateBuildDps()), miniHp: bossHpFor(false), finalHp: bossHpFor(true),
+      cards: [...document.querySelectorAll("#upgradeCards .card")].map(c => c.textContent.replace(/\s+/g, " ").trim()),
+      hud: arsenalPillEl ? arsenalPillEl.textContent.replace(/\s+/g, " ").trim() : "" }),
+    codexFull: () => { renderCodex(); const t = document.getElementById("codexBox").textContent;
+      return { recipes: (t.match(/baú do mini-boss/g) || []).length, dragao: t.includes("Dragão de Assalto"), tempestade: t.includes("Tempestade de Plasma"),
+        lente: t.includes("Lente de Dispersão"), sorte: t.includes("Núcleo de Sorte"), chip: t.includes("Chip Predador"), neural: t.includes("Estimulante Neural"),
+        ordens: t.includes("ORDENS DE RISCO"), passivos: t.includes("PASSIVOS") }; },
     rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
     rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
     setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },
