@@ -64,3 +64,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.34.0 — Fase 0 itens VS: passivos Nv1-5, receita visivel, Carabina de Assalto, codex de receitas.
 - v0.35.0 — Fase 1 itens VS: 4+4, Nanitas/Drones arma, sinergias fundidas, tags aposentadas.
 - v0.35.1 — Arte e efeitos Nanitas/Drones no padrao epico.
+- v0.36.0 — Cards verticais de Requisicao Militar cabendo na tela.

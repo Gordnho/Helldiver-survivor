@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.35.1 — Nanitas &amp; Drones: Arte Épica e Efeitos Vivos</title>
+  <title>Helldiver Survivor v0.36.0 — Cards Verticais: Requisição Militar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -574,7 +574,7 @@
     .card-evo.ready { color: #ffd60a; background: rgba(58,44,3,0.92); border: 1px solid rgba(255,214,10,0.75); }
     .card-evo.missing { color: #aeb8c6; background: rgba(20,24,32,0.88); border: 1px dashed rgba(160,170,190,0.55); }
     /* v0.32.3 — CAIXAS RARAS CERIMONIAIS: baú dourado / elite verde-militar / altar violeta */
-    #levelupBox.ceremony { overflow-x: hidden; }
+    #levelupBox.ceremony { overflow-x: clip; }
     #levelupBox.ceremony::before { content: ""; position: absolute; left: 50%; top: -320px; width: 760px; height: 760px; margin-left: -380px; border-radius: 50%; pointer-events: none; animation: cerRays 46s linear infinite; }
     #levelupBox.ceremony-chest { background: radial-gradient(circle at 50% 0%, rgba(58,44,16,0.97), rgba(16,12,6,0.97) 72%); }
     #levelupBox.ceremony-chest::before { background: repeating-conic-gradient(from 0deg, rgba(255,205,80,0.10) 0 9deg, transparent 9deg 22deg); }
@@ -669,6 +669,201 @@
       #levelupBox.req .cards .card, #levelupBox.req .cards .card.req-glow-epico,
       #levelupBox.req .cards .card.req-glow-lendario { animation: none; }
     }
+
+    /* v0.36.0 — CARDS VERTICAIS (direção A vestindo identidade B): os 3 cards
+       lado a lado CABENDO na tela em retrato/paisagem/PC (sem carrossel, sem
+       deslizar), arte grande no topo, código de requisição + carimbo de
+       raridade, receita como requisito no rodapé e detalhe completo no
+       painel ⓘ. Baú/caixa/altar usam a mesma estrutura mantendo a cerimônia
+       (raios, brilho e cabeçalho próprios). */
+    #levelupBox { padding-left: 12px; padding-right: 12px; gap: 9px; }
+    #levelupBox .cards, #levelupBox .cards.ceremony {
+      flex-direction: row; align-items: stretch; justify-content: center;
+      width: 100%; max-width: 920px; gap: 8px;
+    }
+    #levelupBox .card {
+      flex: 1 1 0; min-width: 0; max-width: 330px; width: auto;
+      flex-direction: column; align-items: stretch; gap: 0; padding: 0;
+      border-radius: 10px; border-width: 2px; overflow: hidden; text-align: left;
+      background: linear-gradient(180deg, #141c28, #0c121b);
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    #levelupBox .card.weapon { border-color: #3a5a7f; background: linear-gradient(180deg, #12202f, #0a121c); }
+    #levelupBox .card.item { border-color: #2f9e44; background: linear-gradient(180deg, #10231a, #0a140c); }
+    #levelupBox .card.risk { border-color: #ff922b; background: linear-gradient(180deg, #241708, #171106); }
+    #levelupBox .card.normal { border-color: rgba(255, 214, 10, 0.55); }
+    #levelupBox .card.ceremony-card { padding: 0; border-radius: 12px; text-align: left; align-items: stretch; }
+    .req-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; border-bottom: 1px solid #3c4c28;
+      background: repeating-linear-gradient(45deg, #1d2617 0 14px, #192114 14px 28px);
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.14em; color: #b7c99a;
+      white-space: nowrap;
+    }
+    .req-head .req-code { overflow: hidden; text-overflow: ellipsis; }
+    .req-head .req-prio { color: #ffd43b; flex: 0 0 auto; }
+    #levelupBox .card .card-art {
+      position: relative; flex: 0 0 auto; width: 100%;
+      height: clamp(64px, 20vw, 148px);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    #levelupBox .card .card-weapon-frame {
+      border: 0; border-radius: 0; padding: 8px 6px;
+      background: radial-gradient(85% 105% at 50% 40%, #f7e8b0 0%, #cbb26a 58%, #8a7434 100%);
+      box-shadow: inset 0 -14px 22px rgba(0,0,0,0.28);
+    }
+    #levelupBox .card .card-weapon-img { max-height: 100%; }
+    #levelupBox .card .card-weapon-frame:has(> .weapon-art-nanites),
+    #levelupBox .card .card-weapon-frame:has(> .weapon-art-drones) { padding: 0; background: #070b07; }
+    #levelupBox .card .card-item-frame {
+      border: 0; border-radius: 0; font-size: clamp(40px, 12vw, 72px);
+      background: radial-gradient(85% 105% at 50% 40%, #17402a 0%, #0a1f14 72%);
+      box-shadow: inset 0 -14px 22px rgba(0,0,0,0.4);
+    }
+    #levelupBox .card.risk .card-item-frame { background: radial-gradient(85% 105% at 50% 40%, #4a2a08 0%, #1d1002 72%); }
+    #levelupBox .card.normal .card-item-frame { background: radial-gradient(85% 105% at 50% 40%, #14424a 0%, #08202a 72%); }
+    #levelupBox .card.ceremony-card .card-item-frame,
+    #levelupBox .card.ceremony-card .card-weapon-frame { width: 100%; margin: 0; border-radius: 0; }
+    .req-stamp {
+      position: absolute; right: 7px; bottom: 8px; z-index: 2; pointer-events: none;
+      transform: rotate(-8deg); padding: 2px 8px; border: 2px solid #adb5bd; border-radius: 5px;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: #ced4da;
+      background: rgba(8, 10, 6, 0.62); text-shadow: 0 1px 2px #000;
+    }
+    .req-stamp.stamp-leg { border-color: #ff922b; color: #ffa94d; }
+    .req-stamp.stamp-epi { border-color: #b197fc; color: #d0bfff; }
+    .req-stamp.stamp-pas { border-color: #51cf66; color: #69db7c; }
+    .req-stamp.stamp-risk { border-color: #ff6b6b; color: #ffa8a8; }
+    .card-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: 9px 9px 9px; min-width: 0; }
+    .card-tag {
+      align-self: flex-start; max-width: 100%; padding: 2.5px 7px; border-radius: 99px;
+      font-size: 8px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: #223041; color: #c7d2de;
+    }
+    .card-tag.tag-leg { background: #ff922b; color: #1a1005; }
+    .card-tag.tag-epi { background: #b197fc; color: #1d1030; }
+    .card-tag.tag-pas { background: #2f9e44; color: #06130a; }
+    .card-tag.tag-risk { background: #e8590c; color: #fff4e6; }
+    .card.ceremony-card .card-tag { color: rgb(var(--rar-rgb)); border: 1px solid rgba(var(--rar-rgb), 0.85); background: rgba(var(--rar-rgb), 0.14); margin: 0; }
+    #levelupBox .card .card-title {
+      margin-top: 7px; font-size: clamp(12.5px, 3.7vw, 17px); line-height: 1.15;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #levelupBox .card .card-desc {
+      margin-top: 4px; font-size: clamp(10.5px, 3vw, 13.5px); line-height: 1.4; color: #d5dcc4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #levelupBox .card.ceremony-card .card-desc { -webkit-line-clamp: 4; color: #d8cba6; }
+    #levelupBox .card .card-stats {
+      margin-top: 5px; font-size: clamp(9.5px, 2.7vw, 12px); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #levelupBox .card .card-syn { font-size: clamp(9px, 2.6vw, 11px); line-height: 1.35; }
+    #levelupBox .card .card-evo {
+      margin-top: auto; padding-top: 7px; border-top: 1px dashed rgba(160,170,190,0.4);
+      background: none; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0;
+      font-size: clamp(9.5px, 2.7vw, 12px); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #levelupBox .card .card-evo.ready { color: #ffd43b; }
+    .card-detail-btn {
+      margin-top: 8px; padding: 7px 4px; text-align: center; border-radius: 6px;
+      border: 1px solid rgba(155, 231, 255, 0.45); background: rgba(10, 26, 38, 0.75);
+      color: #9be7ff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em;
+      cursor: pointer; -webkit-user-select: none; user-select: none;
+    }
+    .card-detail-btn:active { background: rgba(20, 50, 70, 0.9); }
+    #levelupBox .banish-x {
+      top: 30px; right: 6px; width: 32px; height: 32px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; border-radius: 8px; border: 1px solid rgba(255, 107, 107, 0.8);
+      background: rgba(40, 8, 8, 0.88);
+    }
+    #levelupTools { max-width: 680px !important; }
+    #levelupTools .btn-row { flex-wrap: nowrap; align-items: stretch; }
+    #btnReroll { flex: 1.45 1 0; }
+    #btnSkipUp { flex: 1 1 0; }
+    #levelupTools .secondary-btn { padding: 11px 8px; font-size: clamp(11px, 3.1vw, 14px); letter-spacing: 0.6px; line-height: 1.3; }
+    #btnReroll:disabled { opacity: 0.4; }
+    /* painel de detalhe completo: folha sobre os cards, sem empurrar o layout */
+    #cardDetail {
+      position: fixed; left: 50%; transform: translateX(-50%) translateY(14px);
+      bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      width: min(640px, calc(100% - 20px)); max-height: 74dvh; overflow-y: auto;
+      z-index: 40; display: none; text-align: left;
+      background: linear-gradient(180deg, #171d16, #101410);
+      border: 2px solid rgba(255, 214, 10, 0.75); border-radius: 12px;
+      padding: 14px 16px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      box-shadow: 0 18px 50px rgba(0,0,0,0.75); opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      touch-action: pan-y; overscroll-behavior: contain;
+    }
+    #cardDetail.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+    .cd-code { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; color: #b7c99a; }
+    .cd-title { font-size: 19px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #ffd60a; margin: 3px 0 6px; line-height: 1.2; }
+    .cd-desc { font-size: 14.5px; line-height: 1.5; color: #e8ecdc; }
+    .cd-stats { margin-top: 7px; font-size: 13px; line-height: 1.5; color: #9be7ff; }
+    .cd-extra { margin-top: 8px; }
+    .cd-extra .card-evo { display: block; margin-top: 6px; }
+    .cd-actions { display: flex; gap: 9px; margin-top: 14px; }
+    .cd-actions button { flex: 1; padding: 13px 8px; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; border-radius: 8px; cursor: pointer; }
+    #cardDetailChoose { background: #ffd60a; color: #0a0a05; border: 1px solid #ffe45e; }
+    #cardDetailClose { flex: 0 0 34%; background: #0d1a10; color: #8ce99a; border: 1px solid #51cf66; }
+    @media (min-width: 700px) {
+      .req-head { font-size: 10px; padding: 7px 11px; }
+      .card-body { padding: 13px 14px 13px; }
+      .card-tag { font-size: 10px; }
+      .req-stamp { font-size: 12px; padding: 3px 11px; }
+      #levelupBox .banish-x { top: 38px; }
+    }
+    @media (max-width: 430px) { .req-head .req-prio { display: none; } .req-stamp { right: auto; left: 6px; } }
+    @media (max-width: 340px) {
+      #levelupBox .card .card-title { font-size: 11.5px; }
+      #levelupBox .card .card-desc { font-size: 10px; }
+      .card-tag { font-size: 7.5px; padding: 2.5px 5px; }
+      .card-body { padding: 8px 7px 8px; }
+    }
+    @media (orientation: portrait) and (min-height: 701px) {
+      #levelupBox .card .card-evo { -webkit-line-clamp: 4; }
+    }
+    /* retrato baixo (ex.: 320x640): tudo cabe sem rolar */
+    @media (max-height: 700px) and (orientation: portrait) {
+      #levelupBox { padding-top: 14px; gap: 7px; }
+      #lvlSub { display: none; }
+      #levelupBox .card .card-art { height: 54px; }
+      #levelupBox .card .card-item-frame { font-size: 36px; }
+      #levelupBox .card .card-stats { -webkit-line-clamp: 2; }
+      #levelupTools .hint { font-size: 11px; margin-top: 6px !important; }
+      #levelupTools .secondary-btn { padding: 9px 6px; }
+    }
+    /* dica da 1a vez nao empurra as ferramentas pra fora da tela */
+    #lvlTip { max-width: 680px !important; font-size: 12px !important; padding: 7px 10px !important; }
+    @media (max-height: 780px) {
+      #levelupBox:has(> #lvlTip[style*="block"]) #lvlSub { display: none; }
+      #levelupBox:has(> #lvlTip[style*="block"]) .card .card-art { height: 54px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #levelupBox { padding-top: 8px; padding-bottom: 10px; gap: 6px; }
+      #levelupBox .card .card-art { height: 48px; }
+      #levelupBox .card .card-item-frame { font-size: 30px; }
+      #lvlSub, #lvlTip { display: none !important; }
+      .req-head { padding: 4px 8px; font-size: 8px; }
+      .card-body { padding: 7px 10px 8px; }
+      .card-tag { font-size: 8.5px; }
+      #levelupBox .card .card-title { font-size: 14.5px; margin-top: 5px; }
+      #levelupBox .card .card-desc { font-size: 11.5px; -webkit-line-clamp: 2; }
+      #levelupBox .card.ceremony-card .card-desc { -webkit-line-clamp: 3; }
+      #levelupBox .card .card-stats { font-size: 10.5px; -webkit-line-clamp: 2; }
+      #levelupBox .card .card-syn { display: none; }
+      #levelupBox .card .card-evo { font-size: 10.5px; -webkit-line-clamp: 2; padding-top: 5px; }
+      .card-detail-btn { margin-top: 6px; padding: 4px 4px; font-size: 10px; }
+      #levelupTools .hint { display: none; }
+      #levelupTools .secondary-btn { padding: 7px 8px; font-size: 12px; }
+      .cer-icon { font-size: 22px; } .cer-title { font-size: 18px; } .cer-kicker { font-size: 10px; }
+      #lvlHead { font-size: 17px; padding: 4px 14px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { #cardDetail { transition: none; } }
 
     .go-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; width: min(560px, 94vw); margin: 8px auto; }
     .go-kpi { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 12px; padding: 8px 4px; text-align: center; }
@@ -978,7 +1173,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.35.1</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.36.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -998,7 +1193,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.35.1 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.36.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1141,6 +1336,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.36.0 — CARDS VERTICAIS DE REQUISIÇÃO:</b> 🎴 <b>NOVA APRESENTAÇÃO DO LEVEL UP</b> — os 3 cards agora são <b>verticais, lado a lado e cabendo na tela</b> (retrato, paisagem e PC, sem deslizar): <b>arte grande no topo</b>, tag de raridade/nível, efeito e stats resumidos pra ler em 2 segundos e a <b>receita como requisito de evolução</b> no rodapé. 🪖 <b>IDENTIDADE REQUISIÇÃO MILITAR</b> — cada card é uma ordem com <b>código</b> (REQ-OKY-…), <b>carimbo de raridade</b> sobre a arte e prioridade; o reroll virou <b>“Solicitar novas requisições”</b> e o carimbo REQUISIÇÃO APROVADA continua abrindo a tela. ⓘ <b>DETALHE SEM ESTOURAR</b> — texto longo não aperta mais o card: toque em <b>DETALHES</b> pra abrir a ficha completa (descrição, stats e receita inteiros) e assinar dali ou voltar, sem travar a escolha. 🎁 <b>BAÚ, CAIXA DO ELITE E ALTAR</b> entraram no mesmo formato vertical, mantendo raios, brilho e cerimônia próprios. Banir, pular, balanceamento, saves, rank online e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.35.1 — NANITAS &amp; DRONES DE RESPEITO:</b> 🎨 <b>ARTE NOVA NO PADRÃO ÉPICO</b> — o Campo de Nanitas virou um <b>emissor verde/dourado</b> com anéis orbitais e núcleo vivo, e os Drones Guarda-Costas ganharam corpo <b>preto/dourado com plasma azul</b>, no Arsenal, nas cartas, no HUD e no Códex (nada de ícone pobrinho). ✨ <b>AURA VIVA</b> — véu luminoso com <b>anéis pulsantes</b> saindo do soldado, borda com brilho, <b>partículas verdes</b> subindo e inseto <b>derretendo</b> ao encostar; o <b>Enxame Reparador</b> mostra a cura subindo em cruzes verdes. 🛸 <b>DRONES COM PRESENÇA</b> — corpo detalhado, <b>lâmina de plasma girando</b>, rastro azul, luz própria e arco de plasma no corte; o <b>Enxame Orbital</b> dispara o tiro em cadeia com raio grosso e brilhante. Tudo escala com o nível/evolução e respeita o modo gráfico <b>Leve</b>. Balanceamento, saves, rank online e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.35.0 — FASE 1: BUILD 4+4, NANITAS &amp; DRONES ARMA:</b> 🧰 <b>4 ARMAS + 4 PASSIVOS</b> — a build cresce: pool de cartas, HUD (fileira 4+4 com nível e receita), pausa e briefing atualizados. 🧫 <b>CAMPO DE NANITAS É ARMA</b> (aura Nv 1–6: 14→59/s, raio até 185) e evolui com <b>Regen → Enxame Reparador</b> (a aura cura, +25% dano, empurrão reforçado). 🛸 <b>DRONES SÃO ARMA ORBITAL</b> (Nv 1–6 somam drones e dano de contato) e evoluem com <b>Ímã → Enxame Orbital</b> (+2 drones e <b>tiro em cadeia</b>). Os dois ganharam carta, HUD, <b>13 receitas no Códex</b>, Arsenal completo (ranks, maestria, acessórios, mod Nv3 e assinatura Nv6) e podem ser arma padrão. 🤝 <b>SINERGIAS FUNDIDAS NAS RECEITAS</b> — as de número puro aposentaram; as de identidade viraram evolução (Enxame Reparador/Perímetro, cadeia dos Drones) ou união futura da Fase 3 (Dragão de Assalto, Tempestade de Plasma). O painel da pausa virou <b>Receitas da run</b>. 🏷️ <b>TAG SEM BÔNUS ESCONDIDO</b> — família visual na carta/Arsenal, sem multiplicador. ⚖️ <b>BALANCEAMENTO</b> — 4ª arma compensada pela saída de tags/sinergias, HP da horda com rampa tardia reforçada (+7,5% no fim da missão, início igual), curva de XP um pouco mais gentil e chefões escalando pelo DPS estimado da build (agora contando Nanitas/Drones). Estratagemas e relíquias intactos; Ordens de Risco e união são a Fase 3. Saves, rank online e contador preservados — build de campanha antiga com Nanitas/Drones de item <b>converte pra arma</b> no nível equivalente, sem perder nada.</div>
       <div class="changelog"><b>Novidades da v0.34.0 — FASE 0: RECEITAS &amp; PASSIVOS LEGÍVEIS:</b> 🧭 <b>GRAMÁTICA NOVA, SEM CIRURGIA</b> — primeira fase da migração de itens estilo survivors: <b>nenhum slot muda</b> (segue <b>3 armas + 3 passivos</b>), estratagemas, relíquias, sinergias e tags intactos, saves, rank online e contador preservados. 🧰 <b>PASSIVOS COM NÍVEL E TETO</b> — todo item agora é passivo com nível visível <b>Nv 1–5</b> (Nanitas e Soro ganham o <b>Nv 5</b>, com os tetos de cura mantidos): a carta mostra <b>Nv atual → próximo/teto</b>, o <b>HUD</b> lista os passivos da build e a <b>pausa</b> ganhou o painel <b>Build da run</b>. No teto, o passivo sai das ofertas. ⭐ <b>RECEITA NA CARTA</b> — carta de arma mostra <b>“evolui com [parceiro] → [evolução]”</b> e se o parceiro já está na build; carta de passivo mostra <b>quais armas ele evolui</b>. No HUD, o parceiro de cada arma aparece <b>cinza quando falta</b> e <b>dourado quando você tem</b> (⭐ quando está pronto pro baú). 🔫 <b>CARABINA DE ASSALTO</b> — a Carabina finalmente evolui: <b>Nv 6 + Seringa de Velocidade + baú do mini-boss</b> = <b>rajada dupla</b> (dois tiros em sequência rápida) com <b>perfuração</b> reforçada. 📖 <b>CÓDEX DE RECEITAS ABERTO</b> — todas as <b>11 receitas de evolução</b> visíveis desde o início no Códex, pra montar a run mirando a evolução. 🎁 <b>BAÚ QUE EXPLICA</b> — sem evolução pronta, o baú diz <b>“Falta: …”</b> com a receita completa da evolução mais perto. Próximas fases (4+4, Nanitas/Drones como arma, Ordens de Risco e união) vêm depois do seu playtest.</div>
@@ -1165,7 +1361,7 @@
         <p>🎯 <b>Objetivo:</b> destrua os <b>6 ninhos</b> — ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b> surge o <b>BOSS FINAL</b>: a fase só acaba quando ele cair (vale tempo extra). Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. Depois do boss final, segure a <b>zona de extração</b> até a nave te buscar.</p>
         <p>⏱ Você tem <b>10 minutos</b> e <b>UMA vida só</b> (o Escudo de Emergência da meta é a única segunda chance). <b>Torretas</b> do mapa ativam com sua presença (2,5s). Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto.</p>
         <p>🕹️ <b>Mover:</b> toque e arraste em qualquer ponto amplo do lado do joystick — ele nasce sob o polegar e acompanha o dedo (flutuante, padrão). Também dá pra usar o modo fixo, trocar o lado, sensibilidade, tamanho e opacidade nas Opções. No PC: WASD/setas, arrastar o mouse na zona ou analógico do controle. O tiro é automático — posicione-se bem.</p>
-        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> pra montar a build <b>4 armas (Nv 6) + 4 passivos (Nv 5)</b> — Nanitas e Drones agora são <b>armas</b>. A carta mostra a <b>receita de evolução</b> — arma Nv 6 + passivo parceiro + baú do mini-boss — e o 📖 Códex lista as <b>13 receitas abertas</b> desde o início. Sinergias e bônus de tag aposentaram: o combo agora é a receita. Dá pra dar <b>reroll</b>, <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
+        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> pra montar a build <b>4 armas (Nv 6) + 4 passivos (Nv 5)</b> — Nanitas e Drones agora são <b>armas</b>. A carta mostra a <b>receita de evolução</b> — arma Nv 6 + passivo parceiro + baú do mini-boss — e o 📖 Códex lista as <b>13 receitas abertas</b> desde o início. Sinergias e bônus de tag aposentaram: o combo agora é a receita. Os 3 cards verticais cabem lado a lado na tela — toque em <b>ⓘ detalhes</b> pra ficha completa. Dá pra <b>solicitar novas requisições</b> (reroll), <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
         <p>👑 <b>Chefões:</b> mini-boss e boss final têm <b>fases (66%/33%)</b>, blindagem e <b>ponto fraco brilhante</b> depois de cada ataque — é ali que o dano rende. Encha o medidor azul de <b>STAGGER</b> (barra sob a vida do boss) pra derrubar o chefão vulnerável por segundos. Cada planeta tem repertório próprio: fuja das marcas no chão, use a brecha dos anéis e destrua os drones que sustentam o escudo na Neo-Cidadela.</p>
         <p>💥 <b>Estratagemas:</b> botões com arte no canto inferior direito — toque e dispara. Desbloqueiam e melhoram na <b>Meta Progressão</b>; dentro da run, liberam por marcos de abates.</p>
         <p>🧪 <b>Amostras</b> viram melhorias permanentes na Meta; 💜 <b>raras</b> caem de ninhos, elites e bosses em Difícil/Inferno.</p>
@@ -1229,15 +1425,26 @@
         <div class="cer-sub" id="cerSub"></div>
       </div>
       <h3 id="lvlHead" style="color:#ffd43b;"><span id="lvlPrefix">REQUISIÇÃO APROVADA — NÍVEL</span> <span id="lvlNum">2</span></h3>
-      <p id="lvlSub" style="font-size:12px;color:#b8c4d6;">Escolha arma, passivo ou carta de risco — a receita de evolução vem escrita na carta:</p>
+      <p id="lvlSub" style="font-size:12px;color:#b8c4d6;">Comando aprova <b>1 item</b> — toque no card pra assinar a requisição:</p>
       <p id="lvlTip" style="display:none;width:100%;max-width:450px;font-size:13px;font-weight:700;color:#ffe45e;background:rgba(43,33,3,0.9);border:1px solid rgba(255,214,10,0.6);border-radius:3px;padding:7px 10px;">💡 Primeira vez aqui? Escolha <b>1 carta</b> pra fortalecer sua build — armas sobem até o Nv 6, passivos até o Nv 5 e a carta mostra com qual parceiro a arma evolui no baú!</p>
       <div class="cards" id="upgradeCards"></div>
-      <div id="levelupTools" style="width:100%;max-width:450px;">
+      <div id="cardDetail" role="dialog" aria-label="Detalhe da requisição">
+        <div class="cd-code" id="cardDetailCode">REQ-000 · DETALHE DA REQUISIÇÃO</div>
+        <div class="cd-title" id="cardDetailTitle"></div>
+        <div class="cd-desc" id="cardDetailDesc"></div>
+        <div class="cd-stats" id="cardDetailStats"></div>
+        <div class="cd-extra" id="cardDetailExtra"></div>
+        <div class="cd-actions">
+          <button id="cardDetailChoose" type="button">✔ Assinar esta requisição</button>
+          <button id="cardDetailClose" type="button">Fechar</button>
+        </div>
+      </div>
+      <div id="levelupTools" style="width:100%;">
         <div class="btn-row">
-          <button class="secondary-btn" id="btnReroll" type="button">🔄 Reroll (1)</button>
+          <button class="secondary-btn" id="btnReroll" type="button">↻ Solicitar novas requisições (1)</button>
           <button class="secondary-btn" id="btnSkipUp" type="button">⏭ Pular (+12 XP · +3 🧪)</button>
         </div>
-        <p class="hint" style="margin-top:8px;">🚫 no canto de uma carta = <b>banir</b> ela desta run (cargas: <span id="banishCount">1</span>). Cargas extras de reroll/banish: na Meta Progressão.</p>
+        <p class="hint" style="margin-top:8px;">🚫 <b>banir</b> da run (cargas: <span id="banishCount">1</span>) · <b>ⓘ detalhes</b> abre o texto completo sem escolher</p>
       </div>
     </div>
 
@@ -1388,7 +1595,7 @@
 </div>
 
 <script>
-const VERSION = "v0.35.1"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.36.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -5056,10 +5263,10 @@ function buildUpgradePool() {
     }
   }
   pool.push(
-{ kind: "normal", title: "Estimulante de Combate", desc: "Recupera 35 de HP e +18% de velocidade por 6s — pra sair do cerco.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 35); player.stimT = 6; spawnRing(player.x, player.y, 56, "#69db7c", 4); } },
-    { kind: "risk", title: "Overclock Democrático (Risco)", desc: "+25% dano e +15% cadência · MAS +30% fogo amigo.", apply: () => { player.weaponDmgMult *= 1.25; player.weaponRateMult *= 1.15; player.ffMult *= 1.30; } },
-    { kind: "risk", title: "Botas de Propulsão (Risco)", desc: "+22% velocidade e +35% ímã · MAS -20 HP máx.", apply: () => { player.moveSpeed *= 1.22; player.pickupRange *= 1.35; player.maxHp = Math.max(40, player.maxHp - 20); player.hp = Math.min(player.hp, player.maxHp); } },
-    { kind: "risk", title: "Logística de Emergência (Risco)", desc: "-25% CD dos Estratagemas · MAS -15% HP máx.", apply: () => { player.stratCdMult *= 0.75; player.maxHp = Math.max(40, Math.round(player.maxHp * 0.85)); player.hp = Math.min(player.hp, player.maxHp); } }
+{ kind: "normal", icon: "💊", title: "Estimulante de Combate", desc: "Recupera 35 de HP e +18% de velocidade por 6s — pra sair do cerco.", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 35); player.stimT = 6; spawnRing(player.x, player.y, 56, "#69db7c", 4); } },
+    { kind: "risk", icon: "🔥", title: "Overclock Democrático (Risco)", desc: "+25% dano e +15% cadência · MAS +30% fogo amigo.", apply: () => { player.weaponDmgMult *= 1.25; player.weaponRateMult *= 1.15; player.ffMult *= 1.30; } },
+    { kind: "risk", icon: "🚀", title: "Botas de Propulsão (Risco)", desc: "+22% velocidade e +35% ímã · MAS -20 HP máx.", apply: () => { player.moveSpeed *= 1.22; player.pickupRange *= 1.35; player.maxHp = Math.max(40, player.maxHp - 20); player.hp = Math.min(player.hp, player.maxHp); } },
+    { kind: "risk", icon: "📦", title: "Logística de Emergência (Risco)", desc: "-25% CD dos Estratagemas · MAS -15% HP máx.", apply: () => { player.stratCdMult *= 0.75; player.maxHp = Math.max(40, Math.round(player.maxHp * 0.85)); player.hp = Math.min(player.hp, player.maxHp); } }
   );
   return pool;
 }
@@ -5929,17 +6136,21 @@ const PASSIVE_DEFS = {
 function passiveCap(key) { return (PASSIVE_DEFS[key] && PASSIVE_DEFS[key].cap) || 5; }
 // Receita escrita na carta: arma mostra o parceiro que falta/tem; passivo mostra
 // quais armas ele evolui. Dourado = parceiro na build; cinza tracejado = falta.
-function recipeHintForCard(up) {
+const REQ_SHORT_PARTNERS = { boots: "Seringa Vel.", rate: "Seringa DPS", dmg: "Munição Pesada", magnet: "Ímã", armor: "Placas", vit: "Blindagem", regen: "Regen" };
+const REQ_SHORT_NAMES = { carbine: "Carabina", liberator: "Liberator", breaker: "Breaker", tesla: "Tesla", grenade: "Granada", incinerator: "Incinerador", sickle: "Sickle", missile: "Míssil Guiado", autocannon: "Autocanhão", jokerm: "JokerM", okylih: "Martelo de Okylih", nanites: "Nanitas", drones: "Drones" };
+function recipeHintForCard(up, compact) {
   if (!up || up.tag === "EVOLUÇÃO" || typeof player === "undefined" || !player || !player.weapons) return "";
   if (up.weapon && EVOLUTIONS[up.weapon]) {
     const ev = EVOLUTIONS[up.weapon], wv = player.weapons[up.weapon];
     if (wv && wv.evolved) return `<div class="card-evo ready">⭐ EVOLUÍDA: ${ev.name}</div>`;
     const has = itemCnt(ev.partner) > 0;
     const ready = has && wv && (wv.lvl + 1 >= wv.max);
+    if (compact) { const _pn = REQ_SHORT_PARTNERS[ev.partner] || ev.partnerName; const _en = ev.name.replace(/ de Okylih$/, ""); return `<div class="card-evo ${has ? "ready" : "missing"}">📋 <b>Req. evolução:</b> ${_pn} → ${_en}${ready ? " · PRONTO PRO BAÚ!" : has ? " ✔ parceiro na build" : " · falta parceiro"}</div>`; }
     return `<div class="card-evo ${has ? "ready" : "missing"}">⭐ Evolui com ${ev.partnerName} → ${ev.name} ${ready ? "· parceiro ✔ — PRONTO PRO BAÚ ao fechar o Nv 6!" : has ? "· parceiro ✔ na build (Nv 6 + baú)" : "· falta o parceiro (Nv 6 + baú)"}</div>`;
   }
   if (up.key) {
     const list = Object.entries(EVOLUTIONS).filter(([, ev]) => ev.partner === up.key);
+    if (list.length && compact) return `<div class="card-evo ready">📋 <b>Fecha receita de:</b> ${list.map(([k]) => REQ_SHORT_NAMES[k] || k).join(" · ")}</div>`;
     if (list.length) return `<div class="card-evo ready">⭐ Parceiro de evolução: ${list.map(([k, ev]) => `${(typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[k]) || k} → ${ev.name}`).join(" · ")}</div>`;
   }
   return "";
@@ -6031,72 +6242,148 @@ function showReqStamp(level) {
   setTimeout(hideReqStamp, 1080);
 }
 function ceremonyClear() {
-hideReqStamp();
+hideReqStamp(); if (typeof hideCardDetail === "function") hideCardDetail();
 levelupBox.classList.remove("ceremony", "ceremony-chest", "ceremony-crate", "ceremony-relic", "req"); // req = Requisição Militar
   upgradeCardsEl.classList.remove("ceremony");
   const head = document.getElementById("ceremonyHead"); if (head) head.style.display = "none";
   const lh = document.getElementById("lvlHead"); if (lh) lh.style.display = "";
   const ls = document.getElementById("lvlSub"); if (ls) ls.style.display = "";
 }
+// v0.36.0 — CARDS VERTICAIS: arte grande no topo, código de requisição,
+// carimbo de raridade, receita como requisito no rodapé. O essencial fica na
+// frente (efeito/stats/receita resumidos); o texto completo abre no painel
+// ⓘ sem escolher. Escolha/banir/reroll/baú: comportamento intocado.
+const REQ_CODES = { carbine: "CAR", liberator: "LIB", breaker: "BRK", tesla: "TES", grenade: "GRN", incinerator: "INC", sickle: "SIC", missile: "MSL", autocannon: "AUT", jokerm: "JKR", okylih: "OKY", nanites: "NAN", drones: "DRN", shield: "ESC", regen: "MED", boots: "VEL", rate: "DPS", vit: "VIT", dmg: "MUN", magnet: "IMA", armor: "ARM", soro: "SOR" };
+function reqCodeFor(up) {
+  const k = String(up.weapon || up.key || up.kind || "item");
+  const base = REQ_CODES[k] || k.slice(0, 3).toUpperCase();
+  let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 900;
+  return `REQ-${base}-${100 + h}`;
+}
+function cleanCardTitle(up) {
+  return String(up.title || "")
+    .replace(/^Nova Arma LENDÁRIA:\s*/i, "").replace(/^Nova Arma:\s*/i, "").replace(/^EVOLUÇÃO:\s*/i, "")
+    .replace(/^[^\p{L}\p{N}]+/u, "")
+    .replace(/\s*\(Cadência\)/i, "")
+    .replace(/\s*\((Nv[^)]*|Risco)\)\s*$/i, "").trim();
+}
+let cardDetailBtn = null;
+function hideCardDetail() { const d = document.getElementById("cardDetail"); if (d) d.classList.remove("show"); cardDetailBtn = null; }
+function showCardDetail(up, extraHtml, btn) {
+  const d = document.getElementById("cardDetail"); if (!d) return;
+  cardDetailBtn = btn;
+  document.getElementById("cardDetailCode").textContent = reqCodeFor(up) + " · DETALHE DA REQUISIÇÃO";
+  document.getElementById("cardDetailTitle").textContent = up.title;
+  document.getElementById("cardDetailDesc").textContent = up.desc || "";
+  const st = document.getElementById("cardDetailStats");
+  st.textContent = up.stats || ""; st.style.display = up.stats ? "" : "none";
+  document.getElementById("cardDetailExtra").innerHTML = (extraHtml || "") + recipeHintForCard(up);
+  d.classList.add("show"); d.scrollTop = 0;
+}
 function buildCardButton(up, withBanish, cerIdx) {
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = `card ${up.kind || (up.weapon ? "weapon" : "item")}`;
-  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}${recipeHintForCard(up)}</div>`; // v0.35.0: receita na carta, sem camada de sinergia
-  if (up.icon) {
-    const frame = document.createElement("div"); frame.className = "card-item-frame";
-    frame.innerHTML = `<span aria-hidden="true">${up.icon}</span>`;
-    const _rt = btn.querySelector(".card-rarity");
-    if (_rt) _rt.after(frame); else btn.insertBefore(frame, btn.firstChild);
-  }
   const _rar = (cerIdx !== undefined && up.rarity && RARITY[up.rarity]) ? RARITY[up.rarity] : null;
+  const _wv = (up.weapon && typeof player !== "undefined" && player && player.weapons) ? player.weapons[up.weapon] : null;
+  const _curLvl = _wv ? (_wv.lvl || 0) : 0;
+  const _nextLvl = Math.min(6, _curLvl + 1);
+  const _legendaryWpn = up.weapon === "jokerm" || up.weapon === "okylih";
+  // tag de raridade/nível, carimbo e prioridade da requisição
+  let tagText = "SUPRIMENTO", tagCls = "", stampText = "APOIO", stampCls = "", prioText = "APOIO";
+  if (_rar) { tagText = up.tag === "EVOLUÇÃO" ? "⭐ EVOLUÇÃO" : _rar.label; stampText = _rar.label; prioText = "PRÊMIO"; }
+  else if (up.tag) { tagText = up.tag; stampText = "MOD NV3"; prioText = "NV 3"; }
+  else if (up.weapon && _curLvl === 0) {
+    tagText = _legendaryWpn ? "★ LENDÁRIO NV1" : "NOVA ARMA NV1";
+    tagCls = _legendaryWpn ? "tag-leg" : "";
+    stampText = _legendaryWpn ? "LENDÁRIO" : "COMUM"; stampCls = _legendaryWpn ? "stamp-leg" : "";
+    prioText = _legendaryWpn ? "PRIOR. MÁX" : "NOVO";
+  } else if (up.weapon) {
+    const td = tierDef(_nextLvl);
+    tagText = `NV ${_nextLvl} · ${td.name}`; stampText = td.name;
+    prioText = `NV ${_curLvl}→${_nextLvl}`;
+  } else if (up.key && typeof PASSIVE_DEFS !== "undefined" && PASSIVE_DEFS[up.key]) {
+    const c = itemCnt(up.key), cap = passiveCap(up.key);
+    tagText = `PASSIVO ${c}→${c + 1}/${cap}`; tagCls = "tag-pas";
+    stampText = "PASSIVO"; stampCls = "stamp-pas"; prioText = `NV ${c}→${c + 1}`;
+  } else if (up.kind === "risk") {
+    tagText = "⚠ CARTA DE RISCO"; tagCls = "tag-risk";
+    stampText = "RISCO"; stampCls = "stamp-risk"; prioText = "RISCO";
+  }
+  // faixa que a arma vai ganhar (resumo no card, texto cheio no detalhe)
+  let faixaShort = "", faixaFull = "";
+  if (!_rar && up.weapon && _wv && !up.tag) {
+    const td = tierDef(_nextLvl);
+    faixaFull = _curLvl === 0 ? "Faixa inicial COMUM — a cor do tiro sobe a cada nível e ele cresce!" : _nextLvl >= 6 ? "★ NÍVEL MÁXIMO — tiro DOURADO incandescente, anel e faíscas orbitais!" : _nextLvl === 5 ? "Marco Nv5: o tiro ganha HALO permanente na cor LENDÁRIA!" : _nextLvl === 3 ? "Marco Nv3: o tiro ganha RASTRO de partículas e muda pra cor RARA!" : `Nova faixa: ${td.name} — tiro muda de cor e cresce!`;
+    faixaShort = _curLvl === 0 ? "Faixa COMUM → cores por nível!" : _nextLvl >= 6 ? "★ Nv MÁXIMO — tiro dourado!" : _nextLvl === 5 ? "Marco Nv5: halo lendário!" : _nextLvl === 3 ? "Marco Nv3: rastro + cor rara!" : `Nova faixa: ${td.name} — tiro muda de cor!`;
+  }
+  btn.innerHTML =
+    `<div class="req-head"><span class="req-code">${reqCodeFor(up)}</span><span class="req-prio">${prioText}</span></div>` +
+    `<div class="card-art"></div>` +
+    `<div class="card-body">` +
+      `<span class="card-tag ${tagCls}">${tagText}</span>` +
+      `<div class="card-title">${cleanCardTitle(up)}</div>` +
+      `<div class="card-desc">${up.desc || ""}</div>` +
+      (up.stats ? `<div class="card-stats">${up.stats}</div>` : "") +
+      (faixaShort ? `<div><span class="card-syn faixa-pill">${faixaShort}</span></div>` : "") +
+      recipeHintForCard(up, true) +
+      `<span class="card-detail-btn" role="button" aria-label="Ver detalhe completo">ⓘ DETALHES</span>` +
+    `</div>`;
+  // arte grande no topo (arma pintada; passivo/risco/suprimento = ícone grande)
+  const art = btn.querySelector(".card-art");
+  if (up.weapon && WEAPON_IMG[up.weapon]) {
+    art.classList.add("card-weapon-frame");
+    art.appendChild(weaponImgNode(up.weapon, "card-weapon-img", up.title));
+  } else {
+    art.classList.add("card-item-frame");
+    art.innerHTML = `<span aria-hidden="true">${up.icon || (up.kind === "risk" ? "⚠️" : "📦")}</span>`;
+  }
+  const stamp = document.createElement("span");
+  stamp.className = "req-stamp " + stampCls; stamp.textContent = stampText;
+  art.appendChild(stamp);
   if (_rar) {
     btn.classList.add("ceremony-card");
     btn.style.setProperty("--rar-rgb", _rar.rgb);
     btn.style.animationDelay = (0.05 + cerIdx * 0.13) + "s, " + (cerIdx * 0.4) + "s";
-    const tag = document.createElement("div"); tag.className = "card-rarity"; tag.textContent = _rar.label;
-    btn.insertBefore(tag, btn.firstChild);
   }
-  if (up.weapon && WEAPON_IMG[up.weapon]) {
-    const frame = document.createElement("div"); frame.className = "card-weapon-frame";
-    const tag = document.createElement("span"); tag.className = "card-weapon-tag"; tag.textContent = up.tag || ((typeof WEAPON_TAGS !== "undefined" && WEAPON_TAGS[up.weapon]) ? WEAPON_TAGS[up.weapon].toUpperCase() : "ARMA");
-    frame.appendChild(tag); frame.appendChild(weaponImgNode(up.weapon, "card-weapon-img", up.title));
-    const _rt2 = btn.querySelector(".card-rarity");
-    if (_rt2) _rt2.after(frame); else btn.insertBefore(frame, btn.firstChild);
-  }
-  // v0.29.3: a CARTA veste a faixa que a arma vai GANHAR — moldura, brilho e selo
-  // na cor do próximo nível (a escada de cores começa na decisão, não só no tiro)
-  if (!_rar && up.weapon && typeof player !== "undefined" && player && player.weapons && player.weapons[up.weapon]) {
-    const _nextLvl = Math.min(6, (player.weapons[up.weapon].lvl || 0) + 1);
+  // v0.29.3: a carta veste a faixa que a arma vai GANHAR (moldura/carimbo/tag)
+  if (!_rar && up.weapon && _wv) {
     const _td = tierDef(_nextLvl);
     btn.style.borderColor = _td.color;
     btn.style.boxShadow = `0 0 14px rgba(${_td.rgb},0.45), inset 0 0 12px rgba(${_td.rgb},0.10)`;
     const _tt = btn.querySelector(".card-title"); if (_tt) _tt.style.color = _td.color;
-    const _tg = btn.querySelector(".card-weapon-tag");
-    if (_tg) { _tg.textContent = `Nv ${_nextLvl} · ${_td.name}`; _tg.style.background = _td.color; }
-    // v0.32.6 (C): brilho pulsante SÓ em carta épica/lendária — faixa ÉPICA (Nv4),
-    // LENDÁRIA/MÍTICA (Nv5+) ou arma lendária (JokerM/Martelo). O resto fica limpo.
-    const _glow = (_nextLvl >= 5 || up.weapon === "jokerm" || up.weapon === "okylih") ? "lendario" : _nextLvl === 4 ? "epico" : null;
+    const _tg = btn.querySelector(".card-tag");
+    if (_tg && _curLvl > 0) { _tg.style.background = _td.color; _tg.style.color = "#141414"; }
+    if (!stampCls) { stamp.style.borderColor = _td.color; stamp.style.color = _td.color; }
+    const _fp = btn.querySelector(".faixa-pill");
+    if (_fp) { _fp.style.borderColor = _td.color; _fp.style.color = _td.color; }
+    // brilho pulsante SÓ em carta épica/lendária (v0.32.6)
+    const _glow = (_nextLvl >= 5 || _legendaryWpn) ? "lendario" : _nextLvl === 4 ? "epico" : null;
     if (_glow) {
       btn.classList.add("req-glow-" + _glow);
       btn.style.setProperty("--rar-rgb", RARITY[_glow].rgb);
-      const _rp = document.createElement("span"); _rp.className = "req-rarity";
-      _rp.textContent = _glow === "lendario" ? "★ LENDÁRIO" : "◆ ÉPICO";
-      const _ct0 = btn.querySelector(".card-text"); if (_ct0) _ct0.insertBefore(_rp, _ct0.firstChild);
+      if (_glow === "epico" && _curLvl > 0) { stamp.className = "req-stamp stamp-epi"; }
     }
-    const _ct = btn.querySelector(".card-text");
-    if (_ct && !up.tag) { const _pill = document.createElement("div"); _pill.className = "card-syn"; _pill.style.borderColor = _td.color; _pill.style.color = _td.color; _pill.textContent = _nextLvl >= 6 ? "★ NÍVEL MÁXIMO — tiro DOURADO incandescente, anel e faíscas orbitais!" : _nextLvl === 5 ? "Marco Nv5: o tiro ganha HALO permanente na cor LENDÁRIA!" : _nextLvl === 3 ? "Marco Nv3: o tiro ganha RASTRO de partículas e muda pra cor RARA!" : `Nova faixa: ${_td.name} — tiro muda de cor e cresce!`; _ct.appendChild(_pill); }
   }
   if (withBanish) {
     const bx = document.createElement("span");
     bx.className = "banish-x"; bx.textContent = "🚫"; bx.title = "Banir esta carta pelo resto da run";
+    bx.setAttribute("role", "button"); bx.setAttribute("aria-label", "Banir esta carta");
     bx.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (runBanish > 0) { runBanish--; banishedKeys.add(upBkey(up)); sfx.deny(); renderUpgradeCards(); }
+      if (runBanish > 0) { runBanish--; banishedKeys.add(upBkey(up)); sfx.deny(); hideCardDetail(); renderUpgradeCards(); }
       else sfx.error();
     });
     btn.appendChild(bx);
   }
+  const detBtn = btn.querySelector(".card-detail-btn");
+  if (detBtn) detBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const extra = faixaFull ? `<div><span class="card-syn">${faixaFull}</span></div>` : "";
+    showCardDetail(up, extra, btn);
+  });
+  btn.addEventListener("contextmenu", (e) => e.preventDefault());
   btn.addEventListener("click", () => {
+    hideCardDetail();
     picksHistory.push(up.title);
     try { lastOfferKeys.delete(upBkey(up)); } catch (e) {} // v0.32.6: carta escolhida não sofre anti-repetição
     if (up.key) player.itemCounts[up.key] = (player.itemCounts[up.key] || 0) + 1;
@@ -6106,17 +6393,17 @@ function buildCardButton(up, withBanish, cerIdx) {
     up.apply();
     if (_wKey) codexDiscover("weapons", _wKey);
     if (_wKey && player.weapons[_wKey]) {
-      const _wv = player.weapons[_wKey];
+      const _wv2 = player.weapons[_wKey];
       // v0.30.0: MARCO Nv6 — assinatura da arma entra junto do nível máximo
-      if (_wv.lvl >= 6 && !_wv.sigApplied && typeof SIGNATURES !== "undefined" && SIGNATURES[_wKey]) {
-        _wv.sigApplied = true; SIGNATURES[_wKey].apply(_wv);
+      if (_wv2.lvl >= 6 && !_wv2.sigApplied && typeof SIGNATURES !== "undefined" && SIGNATURES[_wKey]) {
+        _wv2.sigApplied = true; SIGNATURES[_wKey].apply(_wv2);
         setTimeout(() => { try { announce(`⭐ "${SIGNATURES[_wKey].name} — ${SIGNATURES[_wKey].desc}"`, 6.5); } catch (e) {} }, 400);
       }
-      if (_wv.lvl > _wBefore) weaponUpCeremony(_wKey, _wv.lvl, false);
-      else if (!!_wv.evolved !== _eBefore) weaponUpCeremony(_wKey, _wv.lvl || 6, true);
+      if (_wv2.lvl > _wBefore) weaponUpCeremony(_wKey, _wv2.lvl, false);
+      else if (!!_wv2.evolved !== _eBefore) weaponUpCeremony(_wKey, _wv2.lvl || 6, true);
       // v0.35.0: tag é só dica visual de família — sem bônus escondido
       // v0.30.0: MARCO Nv3 — escolha de modificação logo em seguida
-      if (_wv.lvl === 3 && !_wv.modChoice && typeof MOD_CHOICES !== "undefined" && MOD_CHOICES[_wKey]) pendingModChoice.push(_wKey);
+      if (_wv2.lvl === 3 && !_wv2.modChoice && typeof MOD_CHOICES !== "undefined" && MOD_CHOICES[_wKey]) pendingModChoice.push(_wKey);
     }
     // v0.35.0: sem check de sinergia — a evolução fecha no baú, pela receita
     sfx.card(); pausedForLevel = false; hideReqStamp(); levelupBox.classList.remove("show"); ceremonyClear();
@@ -6182,7 +6469,7 @@ function renderUpgradeCards(isReroll) {
   upgradeCardsEl.innerHTML = "";
   for (const up of picks) upgradeCardsEl.appendChild(buildCardButton(up, true));
   const rb = document.getElementById("btnReroll");
-  if (rb) { rb.textContent = `🔄 Reroll (${runRerolls})`; rb.disabled = runRerolls <= 0; }
+  if (rb) { rb.textContent = `↻ Solicitar novas requisições (${runRerolls})`; rb.disabled = runRerolls <= 0; }
   const bc = document.getElementById("banishCount");
   if (bc) bc.textContent = runBanish;
 }
@@ -6268,8 +6555,10 @@ function openCrateChoice() {
   ]);
   sfx.shopOpen();
 }
-document.getElementById("btnReroll").addEventListener("click", () => { if (choiceMode !== "level" || runRerolls <= 0) return; runRerolls--; sfx.arrow(); renderUpgradeCards(true); });
-document.getElementById("btnSkipUp").addEventListener("click", () => { if (choiceMode !== "level") return; runSamples += 3; sfx.pickup(); pausedForLevel = false; hideReqStamp(); levelupBox.classList.remove("show"); gainXp(12); });
+document.getElementById("btnReroll").addEventListener("click", () => { if (choiceMode !== "level" || runRerolls <= 0) return; runRerolls--; sfx.arrow(); hideCardDetail(); renderUpgradeCards(true); });
+document.getElementById("cardDetailClose").addEventListener("click", () => hideCardDetail());
+document.getElementById("cardDetailChoose").addEventListener("click", () => { const b = cardDetailBtn; hideCardDetail(); if (b) b.click(); });
+document.getElementById("btnSkipUp").addEventListener("click", () => { if (choiceMode !== "level") return; runSamples += 3; sfx.pickup(); pausedForLevel = false; hideCardDetail(); hideReqStamp(); levelupBox.classList.remove("show"); gainXp(12); });
 
 function gainXp(amount) { player.xp += amount; while (player.xp >= player.xpNext) { player.xp -= player.xpNext; player.level += 1; player.xpNext = Math.round(player.xpNext * 1.42 + 14); /* v0.35.0: curva um pouco mais gentil — build 4+4 precisa de mais escolhas */ openLevelUp(); break; } } // v0.14: curva de XP mais íngreme — teto prático de nível numa run de 10 min
 
