@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.33.1 — Soldado 8 Vias, Armaduras Pretas &amp; Nanitas</title>
+  <title>Helldiver Survivor v0.34.0 — Fase 0: Receitas &amp; Passivos Legíveis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -69,7 +69,7 @@
     }
     .radio-msg { color: #ffe45e; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .radio-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
-    .arsenal-pill { color: #9be7ff; font-weight: 700; white-space: nowrap; font-size: 11px; letter-spacing: 0.4px; }
+    .arsenal-pill { color: #9be7ff; font-weight: 700; white-space: normal; font-size: 11px; letter-spacing: 0.4px; line-height: 1.45; } /* v0.34.0: build completa (armas+passivos) pode quebrar em 2 linhas no celular */
     #stratStatus { white-space: normal; font-weight: 600; min-width: 0; }
     @media (min-width: 900px) {
       .radio-bar { flex-direction: row; align-items: center; gap: 10px; }
@@ -561,6 +561,10 @@
     #padIndicator.show { display: block; }
     .pad-focus { outline: 3px solid #22d3ee !important; outline-offset: 2px; }
     .card-syn.close { color: #51cf66; font-weight: 800; }
+    /* v0.34.0 — Fase 0: receita de evolução na carta (dourado = parceiro na build, cinza = falta) */
+    .card-evo { display: block; margin-top: 4px; padding: 2.5px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.35; }
+    .card-evo.ready { color: #ffd60a; background: rgba(58,44,3,0.92); border: 1px solid rgba(255,214,10,0.75); }
+    .card-evo.missing { color: #aeb8c6; background: rgba(20,24,32,0.88); border: 1px dashed rgba(160,170,190,0.55); }
     /* v0.32.3 — CAIXAS RARAS CERIMONIAIS: baú dourado / elite verde-militar / altar violeta */
     #levelupBox.ceremony { overflow-x: hidden; }
     #levelupBox.ceremony::before { content: ""; position: absolute; left: 50%; top: -320px; width: 760px; height: 760px; margin-left: -380px; border-radius: 50%; pointer-events: none; animation: cerRays 46s linear infinite; }
@@ -964,7 +968,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.33.1</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.34.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -984,7 +988,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.33.1 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.34.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1127,6 +1131,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.34.0 — FASE 0: RECEITAS &amp; PASSIVOS LEGÍVEIS:</b> 🧭 <b>GRAMÁTICA NOVA, SEM CIRURGIA</b> — primeira fase da migração de itens estilo survivors: <b>nenhum slot muda</b> (segue <b>3 armas + 3 passivos</b>), estratagemas, relíquias, sinergias e tags intactos, saves, rank online e contador preservados. 🧰 <b>PASSIVOS COM NÍVEL E TETO</b> — todo item agora é passivo com nível visível <b>Nv 1–5</b> (Nanitas e Soro ganham o <b>Nv 5</b>, com os tetos de cura mantidos): a carta mostra <b>Nv atual → próximo/teto</b>, o <b>HUD</b> lista os passivos da build e a <b>pausa</b> ganhou o painel <b>Build da run</b>. No teto, o passivo sai das ofertas. ⭐ <b>RECEITA NA CARTA</b> — carta de arma mostra <b>“evolui com [parceiro] → [evolução]”</b> e se o parceiro já está na build; carta de passivo mostra <b>quais armas ele evolui</b>. No HUD, o parceiro de cada arma aparece <b>cinza quando falta</b> e <b>dourado quando você tem</b> (⭐ quando está pronto pro baú). 🔫 <b>CARABINA DE ASSALTO</b> — a Carabina finalmente evolui: <b>Nv 6 + Seringa de Velocidade + baú do mini-boss</b> = <b>rajada dupla</b> (dois tiros em sequência rápida) com <b>perfuração</b> reforçada. 📖 <b>CÓDEX DE RECEITAS ABERTO</b> — todas as <b>11 receitas de evolução</b> visíveis desde o início no Códex, pra montar a run mirando a evolução. 🎁 <b>BAÚ QUE EXPLICA</b> — sem evolução pronta, o baú diz <b>“Falta: …”</b> com a receita completa da evolução mais perto. Próximas fases (4+4, Nanitas/Drones como arma, Ordens de Risco e união) vêm depois do seu playtest.</div>
       <div class="changelog"><b>Novidades da v0.33.1 — SOLDADO 8 VIAS, ARMADURAS PRETAS &amp; NANITAS VISÍVEIS:</b> 🪖 <b>SEM 4 BRAÇOS</b> — o soldado agora é <b>um único corpo opaco por quadro</b>: acabou o fantasma de andar+correr+idle sobrepostos e a pose fatiada na cintura. Ciclo de <b>6 poses andando / 8 correndo</b>, cadência casada à distância, peso no passo, inclinação, poeira e sombra viva. 🧭 <b>DIREÇÃO EM 8 VIAS</b> — frente, costas, laterais e diagonais, com a arma acompanhando a mira e virada com antecipação do tronco; andar pra cima/baixo não desliza mais de lado. 👑 <b>BOSSES NO MESMO TRATAMENTO</b> — mini e final sem fantasma, com direção, peso e virada própria. 🛡️ <b>ARMADURAS COM DETALHES PRETOS</b> — bronze, prata, ouro e lendária agora são placas coloridas sobre <b>farda militar escura</b>: juntas, colete, cinto, joelheiras e tecido pretos, visor âmbar intacto — nada de cor chapada. 🧫 <b>NANITAS &amp; SORO APARECEM</b> — peso dobrado até a primeira pilha, entram <b>mesmo com os slots de item cheios</b> (slot de novidade), aura bem mais visível e <b>contador do Soro no HUD</b> (abates até o próximo +1 HP), tetos de cura mantidos. Saves, rank online e contador preservados.<br/><br/><b>Novidades da v0.33.0 — RANK UNIFICADO, ARMADURAS &amp; NANITAS:</b> 🏆 <b>RANK UNIFICADO POR NICK</b> — cada soldado aparece <b>uma vez só</b>, com sua melhor pontuação (geral, planeta e Ascensão); <b>toque num nick</b> pra abrir o histórico completo das runs dele. Todas as runs continuam gravadas. 🛡️ <b>ARMADURAS POR COR</b> — o soldado começa de <b>bronze</b> e libera <b>prata (20 mil)</b>, <b>ouro (80 mil)</b> e a <b>lendária incandescente (175 mil)</b> conforme sua melhor pontuação; vista a sua nas Opções (visor e silhueta são os mesmos em todas). 🧫 <b>CAMPO DE NANITAS</b> — aura de dano + empurrão ao redor do soldado (o nosso “alho”); com Regen vira <b>Enxame Reparador</b> e também cura. 🩸 <b>SORO VAMPÍRICO</b> — roubo de vida de run com tetos duros (2,5 HP/s, não passa de 85% do HP), pra sustentar nos níveis difíceis sem quebrar a dificuldade. 🤝 <b>CONSOLIDAÇÃO</b> — Drone e Ímã moram só no slot de item, Escudo de Emergência tem teto único de 3 guardados e o estimulante virou <b>Estimulante de Combate</b> (cura + velocidade). ⏸️ <b>PAUSA LIMPA</b> — a sinergia da run foi pra trás de um botão, igual Orientação/Gráficos/Zoom. 🏺 <b>REVISÃO GRÁFICA</b> — altar de relíquia e cristais sem o retângulo escuro do recorte, sombra/anel/base alinhados ao solo no PC e no mobile, e o <b>zoom do PC um pouco mais perto</b>. 🎖️ <b>LEVEL UP IMPOSSÍVEL DE PERDER</b> — carimbo gigante “REQUISIÇÃO APROVADA” no centro da tela (e a tela não abre mais rolada escondendo a transição). 🔥 <b>CHAMA NOVA DO INCINERADOR</b> — línguas separadas e turbulentas, núcleo branco-amarelo maior, fumaça nas bordas e luz no chão. 🕳️ <b>CRATERAS</b> — pisão, meteoro e míssil dos chefões deixam marca rachada no solo, que some aos poucos. 🏃 <b>SOLDADO MAIS FLUIDO</b> — ciclo de andar/correr com poses intermediárias, inclinação ao arrancar e correr, balanço lateral e poeira nos dois pés.<br/><br/><b>Novidades da v0.32.6 — REQUISIÇÃO MILITAR &amp; CONTROLES NA PAUSA:</b> 🕹️ <b>CONTROLES NA PAUSA</b> — sensibilidade, tamanho, opacidade, flutuante × fixo e lado do joystick agora se ajustam <b>no menu de pausa</b>, no meio da run: salvou, retomou, já vale. 🏺 <b>RELÍQUIAS VISÍVEIS</b> — os itens raros pegos não ficam mais escondidos atrás do botão de zoom; os chips desceram pra baixo dele (retrato, paisagem e PC). 🔢 <b>NÚMEROS LIMPOS</b> — o “Dano 89.67999999999999/tiro” era só exibição (o dano aplicado sempre esteve certo: 76 × 1,18 = 89,68); agora os cards e o HUD mostram <b>Dano 90/tiro</b>, com vírgula decimal pt-BR onde há casa decimal — balanceamento intocado. 🎲 <b>OFERTAS MAIS JUSTAS</b> — arma que você já tem e item que fecha evolução/sinergia têm <b>peso dobrado</b> no level up, as <b>cartas de risco</b> aparecem em ~1 de cada 6 level ups, carta recusada volta com metade do peso no próximo nível e o reroll nunca devolve o mesmo trio. ⭐ <b>REQUISIÇÃO MILITAR</b> — o level up virou ordem de missão: carimbo <b>REQUISIÇÃO APROVADA</b>, cartas caindo em sequência (rápido, sem travar o toque) e <b>brilho pulsante</b> só quando a carta é épica ou lendária; baú, caixa do elite e altar mantêm a cerimônia própria. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.32.5 — ARSENAL &amp; RANK ONLINE:</b> 🔥 <b>INCINERADOR DE RESPEITO</b> — arte nova com tanque brilhante, bobinas de cobre e <b>bocal de dragão</b>; a chama virou um jato em camadas com <b>núcleo branco-amarelo, brasas, fumaça e luz no chão</b>, crescendo com o nível da arma. 🔫 <b>ARSENAL RENOVADO</b> — Liberator, Breaker, Sickle e Míssil Guiado ganharam artes novas nos cards, no Arsenal e no HUD; a Carabina virou uma variante militar simples da Liberator. 🌐 <b>RANK ONLINE AO VIVO</b> — termine a run, digite um apelido (sem cadastro) e sua pontuação sobe pra nuvem, com top geral, por planeta e por Ascensão; a pontuação é recalculada e validada no servidor. 📊 <b>CONTADOR DE ACESSOS</b> — acessos, partidas e extrações são contados sem coletar nenhum dado pessoal. Saves preservados, como sempre.</div>
       <div class="changelog"><b>Novidades da v0.32.4 — FLUIDEZ &amp; RANK:</b> 🔥 <b>EXTRAÇÃO COM RISCO COMPACTA</b> — a decisão virou uma faixa fina no topo, sem tomar a tela nem roubar o polegar; segurando a posição, fica só o indicador de bônus/tempo e o botão de extrair. 🪖 <b>SOLDADO SEM PAPA-LÉGUAS</b> — a passada agora casa com a distância real percorrida, com transição parado → andando → correndo, peso no passo e inclinação suave (os quadros atuais são 2 de andar + 2 de correr, então cadência, crossfade, bob e tilt foram afinados por código). 👑 <b>CHEFÕES COM PESO</b> — mini e final aceleram, freiam e viram com mais inércia, a investida embala e desacelera, e o ciclo das patas acompanha o chão. 📱 <b>BUG MOBILE CORRIGIDO</b> — arrastar o dedo na gameplay não seleciona mais texto nem abre callout que travava o movimento; menus continuam rolando normalmente. 🩸 <b>BARRA DO BOSS NA HORIZONTAL</b> colada e compacta no topo, fora do meio da luta — e o <b>HP do boss final caiu pela metade</b> (fases, blindagem e stagger intactos; mini-boss igual). 🌐 <b>RANK PRONTO NO CLIENTE</b> — tela no menu com top geral, por planeta e por Ascensão, apelido sem cadastro e envio ao fim da run; enquanto o servidor não é ligado, ele guarda <b>só neste aparelho</b> e avisa “rank online em breve”, sem fingir que subiu.</div>
@@ -1148,7 +1153,7 @@
         <p>🎯 <b>Objetivo:</b> destrua os <b>6 ninhos</b> — ao se aproximar, sua mira <b>foca o ninho</b> automaticamente. No <b>último ninho</b> surge o <b>BOSS FINAL</b>: a fase só acaba quando ele cair (vale tempo extra). Aos <b>5:00</b> ou no <b>3º ninho</b>, um <b>mini-boss</b> aparece. Depois do boss final, segure a <b>zona de extração</b> até a nave te buscar.</p>
         <p>⏱ Você tem <b>10 minutos</b> e <b>UMA vida só</b> (o Escudo de Emergência da meta é a única segunda chance). <b>Torretas</b> do mapa ativam com sua presença (2,5s). Demorou pros ninhos? A <b>⚠ ameaça</b> sobe a cada minuto.</p>
         <p>🕹️ <b>Mover:</b> toque e arraste em qualquer ponto amplo do lado do joystick — ele nasce sob o polegar e acompanha o dedo (flutuante, padrão). Também dá pra usar o modo fixo, trocar o lado, sensibilidade, tamanho e opacidade nas Opções. No PC: WASD/setas, arrastar o mouse na zona ou analógico do controle. O tiro é automático — posicione-se bem.</p>
-        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> (armas até Nv 6, itens e sinergias). Dá pra dar <b>reroll</b>, <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
+        <p>⭐ <b>Level-up:</b> colete XP dos insetos mortos e, ao subir de nível, escolha <b>1 de 3 cartas</b> (armas até Nv 6, passivos até Nv 5 e sinergias). A carta mostra a <b>receita de evolução</b> — arma Nv 6 + passivo parceiro + baú do mini-boss — e o 📖 Códex lista <b>todas as receitas abertas</b> desde o início. Dá pra dar <b>reroll</b>, <b>banir</b> uma carta da run ou <b>pular</b> por XP/amostras.</p>
         <p>👑 <b>Chefões:</b> mini-boss e boss final têm <b>fases (66%/33%)</b>, blindagem e <b>ponto fraco brilhante</b> depois de cada ataque — é ali que o dano rende. Encha o medidor azul de <b>STAGGER</b> (barra sob a vida do boss) pra derrubar o chefão vulnerável por segundos. Cada planeta tem repertório próprio: fuja das marcas no chão, use a brecha dos anéis e destrua os drones que sustentam o escudo na Neo-Cidadela.</p>
         <p>💥 <b>Estratagemas:</b> botões com arte no canto inferior direito — toque e dispara. Desbloqueiam e melhoram na <b>Meta Progressão</b>; dentro da run, liberam por marcos de abates.</p>
         <p>🧪 <b>Amostras</b> viram melhorias permanentes na Meta; 💜 <b>raras</b> caem de ninhos, elites e bosses em Difícil/Inferno.</p>
@@ -1212,8 +1217,8 @@
         <div class="cer-sub" id="cerSub"></div>
       </div>
       <h3 id="lvlHead" style="color:#ffd43b;"><span id="lvlPrefix">REQUISIÇÃO APROVADA — NÍVEL</span> <span id="lvlNum">2</span></h3>
-      <p id="lvlSub" style="font-size:12px;color:#b8c4d6;">Escolha arma, item de personagem ou build com risco — compare os números:</p>
-      <p id="lvlTip" style="display:none;width:100%;max-width:450px;font-size:13px;font-weight:700;color:#ffe45e;background:rgba(43,33,3,0.9);border:1px solid rgba(255,214,10,0.6);border-radius:3px;padding:7px 10px;">💡 Primeira vez aqui? Escolha <b>1 carta</b> pra fortalecer sua build — armas sobem até o Nv 6 e itens combinam em sinergias!</p>
+      <p id="lvlSub" style="font-size:12px;color:#b8c4d6;">Escolha arma, passivo ou carta de risco — a receita de evolução vem escrita na carta:</p>
+      <p id="lvlTip" style="display:none;width:100%;max-width:450px;font-size:13px;font-weight:700;color:#ffe45e;background:rgba(43,33,3,0.9);border:1px solid rgba(255,214,10,0.6);border-radius:3px;padding:7px 10px;">💡 Primeira vez aqui? Escolha <b>1 carta</b> pra fortalecer sua build — armas sobem até o Nv 6, passivos até o Nv 5 e a carta mostra com qual parceiro a arma evolui no baú!</p>
       <div class="cards" id="upgradeCards"></div>
       <div id="levelupTools" style="width:100%;max-width:450px;">
         <div class="btn-row">
@@ -1263,6 +1268,10 @@
           <span class="audio-val" id="joyOpacityValP">85%</span>
         </div>
         <div class="audio-hint">Ajuste sem sair da missão: salvou aqui, já vale ao retomar — e fica guardado pras próximas runs.</div>
+      </div>
+      <div class="audio-box">
+        <div class="audio-row"><span class="audio-label">🧰 BUILD DA RUN — 3 ARMAS + 3 PASSIVOS</span></div>
+        <div id="buildListPause" style="text-align:left;font-size:12.5px;line-height:1.55;color:#ccd2ba;margin-top:6px;"></div>
       </div>
       <div class="btn-row">
         <button class="secondary-btn" id="btnSynergyPause" type="button" aria-expanded="false">🤝 Sinergias da run ▸</button>
@@ -1367,7 +1376,7 @@
 </div>
 
 <script>
-const VERSION = "v0.33.1"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.34.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -3695,6 +3704,13 @@ function renderCodex() {
       ? `<div class="codex-card"><b>${w.name}</b><span class="codex-where">${w.role}</span></div>`
       : `<div class="codex-card locked"><b>???</b><span class="codex-where">Arma não registrada — pegue numa run ou no Arsenal.</span></div>`;
   }
+  // v0.34.0 (Fase 0): códex de receitas ABERTO desde o início — plano de run, sem mistério
+  html += `</div><div class="codex-sec">⭐ RECEITAS DE EVOLUÇÃO — abertas desde o início (${Object.keys(EVOLUTIONS).length})</div><div class="codex-grid">`;
+  for (const [k, ev] of Object.entries(EVOLUTIONS)) {
+    const wn = (cat.find(x => x.key === k) || {}).name || k;
+    const pd = PASSIVE_DEFS[ev.partner] || {};
+    html += `<div class="codex-card"><div class="codex-icon">${pd.icon || "⭐"}</div><b>${ev.name}</b><span class="codex-where">${wn} Nv 6 + ${ev.partnerName} + baú do mini-boss</span><p>${ev.desc}</p></div>`;
+  }
   html += `</div><div class="codex-sec">🪐 PLANETAS</div><div class="codex-grid">`;
   for (const id of PLANET_ORDER) {
     const p = PLANETS[id];
@@ -4995,16 +5011,21 @@ function buildUpgradePool() {
     { kind: "item", key: "magnet", icon: "🧲", title: "Ímã de Amostras+", desc: "+35% de alcance de coleta de amostras.", apply: () => { player.pickupRange *= 1.35; } },
     { kind: "item", key: "armor", icon: "🔰", title: "Placas de Armadura", desc: "-10% de dano recebido dos insetos.", apply: () => { player.armorMult *= 0.90; } },
     { kind: "item", key: "drones", icon: "🛸", title: "Drones Guarda-Costas", desc: "+1 drone orbital que ataca insetos e ninhos. (identidade única: mora só no slot de item)", apply: () => { player.drones++; } },
-{ kind: "item", key: "nanites", icon: "🧫", title: "Campo de Nanitas", desc: itemCnt("nanites") === 0 ? "Aura ao redor do soldado: 14 de dano/s + empurrão em quem encostar. Com Regen vira Enxame Reparador (a aura também cura)." : "+9 de dano/s na aura, raio maior e empurrão mais forte (teto ~41/s com 4 pilhas).", apply: () => {} },
-{ kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9][Math.min(3, itemCnt("soro"))] + " abates.", apply: () => {} }
+{ kind: "item", key: "nanites", icon: "🧫", title: "Campo de Nanitas", desc: itemCnt("nanites") === 0 ? "Aura ao redor do soldado: 14 de dano/s + empurrão em quem encostar. Com Regen vira Enxame Reparador (a aura também cura)." : "+9 de dano/s na aura, raio maior e empurrão mais forte (Nv 5: ~50/s e raio máximo).", apply: () => {} },
+{ kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9, 7][Math.min(4, itemCnt("soro"))] + " abates.", apply: () => {} }
   ];
   for (const ic of itemCandidates) {
     const novelty = ic.key === "nanites" || ic.key === "soro"; // v0.33.1: correção aprovada
-    if (novelty && itemCnt(ic.key) >= 4) continue; // teto de 4 pilhas mantido
+    // v0.34.0 (Fase 0): passivo com NÍVEL e TETO claros — Nv1–5 pra todos.
+    // No teto, sai das ofertas; a carta mostra atual → próximo.
+    const curNv = itemCnt(ic.key), capNv = passiveCap(ic.key);
+    if (curNv >= capNv) continue;
     // Nanitas/Soro são ofertáveis MESMO com os 3 slots de item cheios (slot de
     // novidade): era o furo que fazia os dois sumirem da run pra sempre.
-    if (itemCnt(ic.key) > 0 || canAddNewItem || novelty) {
-      if (novelty && itemCnt(ic.key) === 0 && !canAddNewItem) ic.desc += " Entra mesmo com os slots de item cheios (slot de novidade).";
+    if (curNv > 0 || canAddNewItem || novelty) {
+      ic.title += curNv > 0 ? ` (Nv ${curNv} → ${curNv + 1}/${capNv})` : ` (Nv 1/${capNv})`;
+      ic.stats = `Passivo Nv ${curNv}/${capNv} → ${curNv + 1}/${capNv}${curNv + 1 >= capNv ? " · MÁXIMO" : ""}`;
+      if (novelty && curNv === 0 && !canAddNewItem) ic.desc += " Entra mesmo com os slots de item cheios (slot de novidade).";
       pool.push(ic);
     }
   }
@@ -5265,7 +5286,7 @@ function pauseSynergyOpen() {
   const panel = document.getElementById("synergyPanelPause");
   return !!(panel && panel.style.display !== "none");
 }
-function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); syncQualityUI(); syncControlUI(); setPauseSynergy(false); } pauseBox.classList.toggle("show", manualPause); } // pausa abre limpa, com os controles atuais
+function togglePause() { if (!started || gameOver || pausedForLevel || exitOpen) return; releaseJoystick(true); manualPause = !manualPause; if (manualPause) { renderSynergyLists(); try { renderBuildPause(); } catch (e) {} syncQualityUI(); syncControlUI(); setPauseSynergy(false); } pauseBox.classList.toggle("show", manualPause); } // pausa abre limpa, com os controles atuais
 for (const qid of ["btnQualityMenu", "btnQualityPause"]) { const qel = document.getElementById(qid); if (qel) qel.addEventListener("click", toggleGfxQuality); }
 syncQualityUI();
 document.addEventListener("visibilitychange", () => {
@@ -5505,11 +5526,11 @@ function activeHeal(amount, capFrac, kind) {
   if (kind === "lifesteal") player.lifeBucket = (player.lifeBucket || 0) + allowed;
   return allowed;
 }
-// Campo de Nanitas (o "alho"): raio 95/+18 teto ~150; dano 14/s +9/pilha teto ~41/s
-function naniteStacks() { return Math.min(4, itemCnt("nanites")); }
-function naniteRadius() { const s = naniteStacks(); return s <= 0 ? 0 : Math.min(150, 95 + (s - 1) * 18); }
-function naniteDps() { const s = naniteStacks(); return s <= 0 ? 0 : Math.min(41, 14 + (s - 1) * 9); }
-function soroStacks() { return Math.min(4, itemCnt("soro")); }
+// Campo de Nanitas (o "alho"): raio 95/+18 teto ~168; dano 14/s +9/nível, Nv5 ~50/s (v0.34.0)
+function naniteStacks() { return Math.min(5, itemCnt("nanites")); } // v0.34.0: Nv5
+function naniteRadius() { const s = naniteStacks(); return s <= 0 ? 0 : Math.min(168, 95 + (s - 1) * 18); }
+function naniteDps() { const s = naniteStacks(); return s <= 0 ? 0 : Math.min(50, 14 + (s - 1) * 9); } // Nv5 ≈ 50/s
+function soroStacks() { return Math.min(5, itemCnt("soro")); } // v0.34.0: Nv5 (7 abates/HP, teto 2,5 HP/s intacto)
 function updateNanites(dt) {
   const stacks = naniteStacks();
   if (stacks <= 0 || !player || player.hp <= 0) return;
@@ -5573,7 +5594,7 @@ function registerKill(en) {
   { // v0.33.0: roubo de vida unificado — Soro (18→14→11→9 abates/HP) e meta (25) dividem contador e tetos; Soro não cura acima de 85%
 const _soro = soroStacks();
 if (_soro > 0 || player.lifesteal) {
-  const _need = _soro > 0 ? [18, 14, 11, 9][_soro - 1] : 25;
+  const _need = _soro > 0 ? [18, 14, 11, 9, 7][_soro - 1] : 25;
   player.killHealCount = (player.killHealCount || 0) + 1;
   if (player.killHealCount >= _need) {
     player.killHealCount = 0;
@@ -5835,6 +5856,7 @@ function drawStratFx() {
 // reroll/banish no level-up e baús de escolha (mini-boss e elite)
 // ============================================================
 const EVOLUTIONS = {
+  carbine: { partner: "boots", partnerName: "Seringa de Velocidade", name: "Carabina de Assalto", desc: "RAJADA DUPLA: cada disparo vira dois tiros em sequência rápida, e os projéteis PERFURAM a fila de insetos." }, // v0.34.0: a Carabina finalmente evolui
   liberator: { partner: "rate", partnerName: "Seringa de DPS (Cadência)", name: "Liberator Ricochete", desc: "Cada tiro de precisão que acerta ricocheteia para um segundo inseto próximo, com 60% do dano." },
   breaker: { partner: "dmg", partnerName: "Munição Pesada", name: "Breaker Incendiária", desc: "Os projéteis ATRAVESSAM os insetos e incendeiam cada um que tocam (dano por segundo)." },
   tesla: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Tesla Tempestade", desc: "O arco elétrico salta para +3 alvos em cadeia." },
@@ -5846,6 +5868,65 @@ const EVOLUTIONS = {
   missile: { partner: "magnet", partnerName: "Ímã de Amostras+", name: "Míssil Enxame", desc: "+1 míssil teleguiado em cada salva." },
   autocannon: { partner: "dmg", partnerName: "Munição Pesada", name: "Autocanhão Incendiário", desc: "Cada tiro incendeia os atingidos (queimadura contínua)." }
 };
+
+// ============================================================
+// v0.34.0 — FASE 0 da migração de itens (gramática survivors, sem cirurgia):
+// passivos com nível/teto visíveis e receita de evolução legível em carta,
+// HUD, pausa, baú e códex. Slots seguem 3+3; fases seguintes vêm depois.
+// ============================================================
+const PASSIVE_DEFS = {
+  shield: { icon: "🛡️", name: "Escudo Tático", cap: 5 },
+  regen: { icon: "💉", name: "Seringa de Regeneração", cap: 5 },
+  boots: { icon: "🧪", name: "Seringa de Velocidade", cap: 5 },
+  rate: { icon: "⚡", name: "Seringa de DPS (Cadência)", cap: 5 },
+  vit: { icon: "❤️", name: "Blindagem Vital", cap: 5 },
+  dmg: { icon: "🎯", name: "Munição Pesada", cap: 5 },
+  magnet: { icon: "🧲", name: "Ímã de Amostras+", cap: 5 },
+  armor: { icon: "🔰", name: "Placas de Armadura", cap: 5 },
+  drones: { icon: "🛸", name: "Drones Guarda-Costas", cap: 5 },
+  nanites: { icon: "🧫", name: "Campo de Nanitas", cap: 5 }, // v0.34.0: Nv5 (vira arma na Fase 1)
+  soro: { icon: "🩸", name: "Soro Vampírico", cap: 5 } // v0.34.0: Nv5, tetos de cura intactos
+};
+function passiveCap(key) { return (PASSIVE_DEFS[key] && PASSIVE_DEFS[key].cap) || 5; }
+// Receita escrita na carta: arma mostra o parceiro que falta/tem; passivo mostra
+// quais armas ele evolui. Dourado = parceiro na build; cinza tracejado = falta.
+function recipeHintForCard(up) {
+  if (!up || up.tag === "EVOLUÇÃO" || typeof player === "undefined" || !player || !player.weapons) return "";
+  if (up.weapon && EVOLUTIONS[up.weapon]) {
+    const ev = EVOLUTIONS[up.weapon], wv = player.weapons[up.weapon];
+    if (wv && wv.evolved) return `<div class="card-evo ready">⭐ EVOLUÍDA: ${ev.name}</div>`;
+    const has = itemCnt(ev.partner) > 0;
+    const ready = has && wv && (wv.lvl + 1 >= wv.max);
+    return `<div class="card-evo ${has ? "ready" : "missing"}">⭐ Evolui com ${ev.partnerName} → ${ev.name} ${ready ? "· parceiro ✔ — PRONTO PRO BAÚ ao fechar o Nv 6!" : has ? "· parceiro ✔ na build (Nv 6 + baú)" : "· falta o parceiro (Nv 6 + baú)"}</div>`;
+  }
+  if (up.key) {
+    const list = Object.entries(EVOLUTIONS).filter(([, ev]) => ev.partner === up.key);
+    if (list.length) return `<div class="card-evo ready">⭐ Parceiro de evolução: ${list.map(([k, ev]) => `${(typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[k]) || k} → ${ev.name}`).join(" · ")}</div>`;
+  }
+  return "";
+}
+// Pausa: build inteira numa tela — armas com receita (falta/pronto) e passivos Nv/teto.
+function renderBuildPause() {
+  const el = document.getElementById("buildListPause");
+  if (!el || typeof player === "undefined" || !player || !player.weapons) return;
+  const wLines = Object.keys(player.weapons).filter(k => player.weapons[k].lvl > 0).map(k => {
+    const wv = player.weapons[k], ev = EVOLUTIONS[k];
+    const nm = (typeof WEAPON_NAMES !== "undefined" && WEAPON_NAMES[k]) || k;
+    if (!ev) return `🔫 <b>${nm} Nv ${wv.lvl}/${wv.max}</b>`;
+    const has = itemCnt(ev.partner) > 0;
+    const state = wv.evolved ? `<span style="color:#ffd60a">⭐ ${ev.name}</span>`
+      : has ? `<span style="color:#ffd60a">◆ parceiro ✔ ${ev.partnerName} → ${ev.name}${wv.lvl >= wv.max ? " · PRONTO PRO BAÚ" : ""}</span>`
+      : `<span style="color:#8fa3bf">◆ falta: ${ev.partnerName} → ${ev.name}</span>`;
+    return `🔫 <b>${nm} Nv ${wv.lvl}/${wv.max}</b> — ${state}`;
+  });
+  const iLines = Object.entries(player.itemCounts || {}).filter(([, n]) => n > 0).map(([k, n]) => {
+    const d = PASSIVE_DEFS[k] || { icon: "🧰", name: k, cap: 5 };
+    return `${d.icon} <b>${d.name} Nv ${Math.min(n, d.cap)}/${d.cap}</b>${n >= d.cap ? ' <span style="color:#ffd60a">MÁXIMO</span>' : ""}`;
+  });
+  el.innerHTML = (wLines.join("<br/>") || "Sem arma ainda")
+    + `<br/><span style="color:#8fa3bf">Passivos (${equippedItemCount()}/3 slots):</span> `
+    + (iLines.join(" · ") || "nenhum ainda — pegue um no level up");
+}
 function availableEvolutions() {
   return Object.keys(EVOLUTIONS).filter(k => player.weapons[k].lvl >= player.weapons[k].max && !player.weapons[k].evolved && (player.itemCounts[EVOLUTIONS[k].partner] || 0) > 0);
 }
@@ -5982,7 +6063,7 @@ function buildCardButton(up, withBanish, cerIdx) {
   btn.type = "button"; btn.className = `card ${up.kind || (up.weapon ? "weapon" : "item")}`;
   const synTxt = synergyHintForCard(up);
   const closes = cardClosesSynergy(up); // v0.29.0: esta carta fecha um combo?
-  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}${closes ? `<div class="card-syn close">🤝 ESTA CARTA FECHA A SINERGIA: ${closes.name}!</div>` : synTxt ? `<div class="card-syn">${synTxt}</div>` : ""}</div>`;
+  btn.innerHTML = `<div class="card-text"><div class="card-title">${up.title}</div><div class="card-desc">${up.desc}</div>${up.stats ? `<div class="card-stats">${up.stats}</div>` : ""}${recipeHintForCard(up)}${closes ? `<div class="card-syn close">🤝 ESTA CARTA FECHA A SINERGIA: ${closes.name}!</div>` : synTxt ? `<div class="card-syn">${synTxt}</div>` : ""}</div>`;
   if (up.icon) {
     const frame = document.createElement("div"); frame.className = "card-item-frame";
     frame.innerHTML = `<span aria-hidden="true">${up.icon}</span>`;
@@ -6177,23 +6258,23 @@ function openEvoChest() {
   const evos = availableEvolutions();
   let cards;
   if (evos.length) {
-    cards = evos.map(k => ({ weapon: k, tag: "EVOLUÇÃO", rarity: "epico", title: `⭐ EVOLUÇÃO: ${EVOLUTIONS[k].name}`, desc: `${EVOLUTIONS[k].desc} (arma no nível máximo + ${EVOLUTIONS[k].partnerName})`, apply: () => { player.weapons[k].evolved = true; showBossBanner("⭐ EVOLUÇÃO!", EVOLUTIONS[k].name); announce(`⭐ "EVOLUÇÃO DESBLOQUEADA: ${EVOLUTIONS[k].name}! O comportamento da arma mudou!"`, 7); sfx.levelup(); } }));
+    cards = evos.map(k => ({ weapon: k, tag: "EVOLUÇÃO", rarity: "epico", title: `⭐ EVOLUÇÃO: ${EVOLUTIONS[k].name}`, desc: `${EVOLUTIONS[k].desc} Receita completa ✔: ${WEAPON_NAMES[k]} Nv 6 + ${EVOLUTIONS[k].partnerName} + este baú.`, apply: () => { player.weapons[k].evolved = true; showBossBanner("⭐ EVOLUÇÃO!", EVOLUTIONS[k].name); announce(`⭐ "EVOLUÇÃO DESBLOQUEADA: ${EVOLUTIONS[k].name}! O comportamento da arma mudou!"`, 7); sfx.levelup(); } }));
     cards.push({ icon: "🧪", rarity: "lendario", title: "Pegar as amostras do baú", desc: "+20 amostras comuns e +3 💜 raras (raras só em Difícil/Inferno).", apply: () => { runSamples += 20; if (diffKey !== "normal") runRare += 3; sfx.pickup(); } });
   } else {
     // v0.29.0: sem evolução pronta, o baú EXPLICA a mais perto (o que falta) em vez de silêncio
     let evoCard = null;
     { let best = null;
       for (const [k, ev] of Object.entries(EVOLUTIONS)) {
-        const wv = player.weapons[k]; if (!wv || wv.evolved) continue;
+        const wv = player.weapons[k]; if (!wv || wv.lvl <= 0 || wv.evolved) continue; // v0.34.0: só arma da build entra no radar
         const pOk = (player.itemCounts[ev.partner] || 0) > 0;
         const score = wv.lvl / wv.max + (pOk ? 0.5 : 0);
         if (!best || score > best.score) best = { k, ev, wv, pOk, score };
       }
       if (best) {
         const falta = [];
-        if (best.wv.lvl < best.wv.max) falta.push(`${WEAPON_NAMES[best.k]} no Nv ${best.wv.max} (hoje ${best.wv.lvl})`);
-        if (!best.pOk) falta.push(`o item ${best.ev.partnerName}`);
-        evoCard = { icon: "⭐", rarity: "raro", title: `Evolução no radar: ${best.ev.name}`, desc: `Falta ${falta.join(" e ")} — o baú do próximo mini-boss libera na hora. Enquanto isso: +12 🧪 de consolação.`, apply: () => { runSamples += 12; sfx.pickup(); } };
+        if (best.wv.lvl < best.wv.max) falta.push(`${WEAPON_NAMES[best.k]} Nv ${best.wv.max} (hoje ${best.wv.lvl})`);
+        if (!best.pOk) falta.push(best.ev.partnerName);
+        evoCard = { icon: "⭐", rarity: "raro", title: `Evolução no radar: ${best.ev.name}`, desc: `Falta: ${falta.join(" + ")}. Receita: ${WEAPON_NAMES[best.k]} Nv 6 + ${best.ev.partnerName} + baú do mini-boss — feche os dois e o próximo baú libera na hora. Enquanto isso: +12 🧪 de consolação.`, apply: () => { runSamples += 12; sfx.pickup(); } };
       }
     }
     cards = [
@@ -6331,7 +6412,7 @@ function estimateBuildDps() {
     if (!wv || wv.lvl <= 0 || !(raw > 0)) return;
     dps += raw * player.weaponDmgMult * player.weaponRateMult * tagMult(key) * tagRateMult(key) * factor * (wv.evolved ? 1.12 : 1);
   };
-  add("carbine", w.carbine.dmg / w.carbine.interval * (w.carbine.projectiles || 1), 0.92 * critAvg);
+  add("carbine", w.carbine.dmg / w.carbine.interval * (w.carbine.projectiles || 1) * (w.carbine.evolved ? 1.8 : 1), 0.92 * critAvg); // v0.34.0: rajada dupla da Carabina de Assalto
   add("liberator", w.liberator.dmg / w.liberator.interval * (w.liberator.projectiles || 1), 1.32 * critAvg); // bônus anti-alvo grande
   add("breaker", w.breaker.dmg * w.breaker.pellets / w.breaker.interval, 0.62 * critAvg); // pellets que erram / queda por distância
   add("tesla", w.tesla.dmg / w.tesla.interval, 1.15); // no boss é um salto; o resto é controle
@@ -7387,7 +7468,7 @@ function gameOverSummaryHtml(beaten, earned, earnedR) {
   const bossLine = `${planet().boss.icon} Mini-boss: <b>${bossDefeated ? "derrotado ✔" : bossSpawned ? "sobreviveu" : "não apareceu"}</b> · ${planet().boss.finalIcon} Boss final: <b>${finalBossDefeated ? "DERROTADO ✔" : finalBossSpawned ? "sobreviveu" : "não surgiu"}</b>`;
   const wLines = Object.keys(player.weapons).filter(k => player.weapons[k].lvl > 0).map(k => `${WEAPON_NAMES[k]} Nv ${player.weapons[k].lvl}${player.weapons[k].evolved ? " ⭐EVOLUÍDA" : ""}`);
   if (player.drones > 0) wLines.push(`Drones Guarda-Costas ×${player.drones}`);
-  const iLines = Object.entries(player.itemCounts || {}).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_TITLES[k] || k}${n > 1 ? " ×" + n : ""}`);
+  const iLines = Object.entries(player.itemCounts || {}).filter(([, n]) => n > 0).map(([k, n]) => `${ITEM_TITLES[k] || k} Nv ${Math.min(n, passiveCap(k))}/${passiveCap(k)}`); // v0.34.0: nível/teto também no resumo
   const synNames = (player.synergies || []).map(id => { const s = SYNERGIES.find(x => x.id === id); return s ? s.name : id; });
   const buildLine = `<b>🔫 Build:</b> ${wLines.join(" · ") || "—"}${iLines.length ? `<br/><b>🧰 Itens:</b> ${iLines.join(" · ")}` : ""}${synNames.length ? `<br/><b>🤝 Sinergias:</b> ${synNames.join(" · ")}` : ""}`;
   const TN = planetKey === "future" ? { bug: "Soldados robôs", runner: "Corredores robôs", spitter: "Drones atiradores", brute: "Brutos mecânicos", boss: "Chefões robôs" } : TYPE_NAMES;
@@ -7903,6 +7984,21 @@ function findNearestTarget(range = 420) {
   return target;
 }
 
+// v0.34.0: um disparo da Carabina (a evolução Carabina de Assalto chama 2x em
+// sequência rápida e perfura a fila — ver bloco da Carabina no update).
+function fireCarbineShot(target) {
+  const wc = player.weapons.carbine;
+  player.recoil = 5; muzzleFlash = 0.06; spawnCasing(player.x, player.y, player.aimAngle);
+  muzzleFx(player.x + Math.cos(player.aimAngle) * 30, player.y - 12 + Math.sin(player.aimAngle) * 10, player.aimAngle, wc.lvl, wc.evolved ? "#ffd60a" : "#ffd43b");
+  for (let p = 0; p < wc.projectiles; p++) {
+    const ang = player.aimAngle + (p - (wc.projectiles - 1) / 2) * 0.09;
+    const cb = { x: player.x + Math.cos(ang) * 24, y: player.y - 12 + Math.sin(ang) * 9, vx: Math.cos(ang) * 630, vy: Math.sin(ang) * 630, dmg: wc.dmg * player.weaponDmgMult * tagMult("carbine"), friendlyFire: false, life: 0.8, kb: 22, kind: "carb", light: true, weapon: "carbine", lvl: wc.lvl, evolved: !!wc.evolved };
+    const pierceN = wc.evolved ? Math.max(2, wc.pierce || 0) : (wc.pierce || 0); // Assalto: perfura a fila
+    if (pierceN > 0) { cb.pierce = true; cb.pierceLeft = pierceN + 1; cb.hitSet = new Set(); }
+    bullets.push(cb);
+  }
+  if (shotSfxCd <= 0) { sfx.liberator(panFor(target ? target.x : player.x)); shotSfxCd = 0.14; }
+}
 function update(dt) {
   // v0.29.0: sequência de morte — o mundo congela em volta, as partículas assentam
   // e, ao fim da queda (~2,3s), a tela de game over entra.
@@ -8178,18 +8274,16 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
   player.aimNest = (target && nests.indexOf(target) >= 0) ? target : null; // v0.14: ninho em foco ganha mira travada desenhada na tela
   if (target) player.aimAngle = Math.atan2(target.y - player.y, target.x - player.x);
 
-  // 0. Carabina Padrão (arma base)
+  // 0. Carabina Padrão (arma base) — v0.34.0: evoluída (Carabina de Assalto)
+  // dispara RAJADA DUPLA: segundo tiro 0,07s depois, perfurando a fila.
   if (w.carbine.lvl > 0) {
     w.carbine.cd -= dt;
-    if (w.carbine.cd <= 0 && target) {
-      player.recoil = 5; muzzleFlash = 0.06; spawnCasing(player.x, player.y, player.aimAngle); muzzleFx(player.x + Math.cos(player.aimAngle) * 30, player.y - 12 + Math.sin(player.aimAngle) * 10, player.aimAngle, w.carbine.lvl, "#ffd43b");
-      for (let p = 0; p < w.carbine.projectiles; p++) {
-        const ang = player.aimAngle + (p - (w.carbine.projectiles - 1) / 2) * 0.09;
-        const cb = { x: player.x + Math.cos(ang) * 24, y: player.y - 12 + Math.sin(ang) * 9, vx: Math.cos(ang) * 630, vy: Math.sin(ang) * 630, dmg: w.carbine.dmg * player.weaponDmgMult * tagMult("carbine"), friendlyFire: false, life: 0.8, kb: 22, kind: "carb", light: true, weapon: "carbine", lvl: w.carbine.lvl }; // v0.24.0: tiro nasce na ponta da arma (altura do cano no 3/4) · v0.22.1: tracer curto amarelo
-        if (w.carbine.pierce > 0) { cb.pierce = true; cb.pierceLeft = w.carbine.pierce + 1; cb.hitSet = new Set(); } // v0.22: salto qualitativo do Nv 6
-        bullets.push(cb);
-      }
-      if (shotSfxCd <= 0) { sfx.liberator(panFor(target.x)); shotSfxCd = 0.14; }
+    if (w.carbine.burstLeft > 0) {
+      w.carbine.burstT -= dt;
+      if (w.carbine.burstT <= 0 && target) { fireCarbineShot(target); w.carbine.burstLeft--; w.carbine.burstT = 0.07; }
+    } else if (w.carbine.cd <= 0 && target) {
+      fireCarbineShot(target);
+      if (w.carbine.evolved) { w.carbine.burstLeft = 1; w.carbine.burstT = 0.07; }
       w.carbine.cd = w.carbine.interval / (player.weaponRateMult * tagRateMult("carbine"));
     }
   }
@@ -10615,12 +10709,24 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
   // v0.29.3: HUD do arsenal na ESCADA DE CORES — cada arma aparece com o nível
   // pintado na cor da sua faixa (branco→verde→azul→roxo→laranja→dourado)
   const wTags = [];
-  const _tag = (abbr, wv) => { if (wv && wv.lvl) { const _t = tierDef(wv.lvl); wTags.push(`<span style="color:${_t.color};font-weight:700;text-shadow:0 0 6px rgba(${_t.rgb},0.8)">${abbr} Nv${wv.lvl}${wv.evolved ? "⭐" : ""}</span>`); } };
-  _tag("CRB", w.carbine); _tag("LIB", w.liberator); _tag("BRK", w.breaker); _tag("TSL", w.tesla); _tag("GRN", w.grenade); _tag("INC", w.incinerator); _tag("SCK", w.sickle); _tag("MSL", w.missile); _tag("ATC", w.autocannon); _tag("JKM", w.jokerm); _tag("OKY", w.okylih);
+  const _tag = (abbr, key) => { const wv = w[key]; if (wv && wv.lvl) { const _t = tierDef(wv.lvl);
+    // v0.34.0: parceiro de evolução no HUD — cinza = falta, dourado = tem, ⭐ = pronto pro baú
+    let _partner = ""; const _ev = EVOLUTIONS[key];
+    if (_ev && !wv.evolved) { const _has = itemCnt(_ev.partner) > 0; const _ready = _has && wv.lvl >= wv.max;
+      _partner = ` <span title="Evolui com ${_ev.partnerName} → ${_ev.name}" style="color:${_has ? "#ffd60a" : "#7d8590"};opacity:${_has ? 1 : 0.75}">${_ready ? "⭐" : "◆"}${(PASSIVE_DEFS[_ev.partner] || {}).icon || ""}</span>`; }
+    wTags.push(`<span style="color:${_t.color};font-weight:700;text-shadow:0 0 6px rgba(${_t.rgb},0.8)">${abbr} Nv${wv.lvl}${wv.evolved ? "⭐" : ""}${_partner}</span>`); } };
+  _tag("CRB", "carbine"); _tag("LIB", "liberator"); _tag("BRK", "breaker"); _tag("TSL", "tesla"); _tag("GRN", "grenade"); _tag("INC", "incinerator"); _tag("SCK", "sickle"); _tag("MSL", "missile"); _tag("ATC", "autocannon"); _tag("JKM", "jokerm"); _tag("OKY", "okylih");
+  // v0.34.0: passivos da build no HUD com Nv/teto (Nanitas/Soro têm tag própria abaixo)
+  for (const [_pk, _pn] of Object.entries(player.itemCounts || {})) {
+    if (_pn > 0 && _pk !== "nanites" && _pk !== "soro" && PASSIVE_DEFS[_pk]) {
+      const _pd = PASSIVE_DEFS[_pk];
+      wTags.push(`<span style="color:${_pn >= _pd.cap ? "#ffd60a" : "#c5d0e3"};font-weight:700">${_pd.icon}Nv${Math.min(_pn, _pd.cap)}/${_pd.cap}</span>`);
+    }
+  }
   { // v0.33.1: contador do Soro no HUD (abates até o próximo +1 HP) + pilhas das Nanitas
     const _soroN = soroStacks(), _nanN = naniteStacks();
-    if (_nanN > 0) wTags.push(`<span style="color:#63e6be;font-weight:700;text-shadow:0 0 6px rgba(99,230,190,0.8)">🧫 Nanitas Nv${_nanN}</span>`);
-    if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro ${Math.min(player.killHealCount || 0, [18, 14, 11, 9][_soroN - 1])}/${[18, 14, 11, 9][_soroN - 1]}</span>`);
+    if (_nanN > 0) wTags.push(`<span style="color:#63e6be;font-weight:700;text-shadow:0 0 6px rgba(99,230,190,0.8)">🧫 Nanitas Nv${_nanN}/5</span>`);
+    if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro Nv${_soroN}/5 ${Math.min(player.killHealCount || 0, [18, 14, 11, 9, 7][_soroN - 1])}/${[18, 14, 11, 9, 7][_soroN - 1]}</span>`);
     const _v = `${wTags.join(" · ")} · FF:${player.ffMult.toFixed(1)}x`; if (_hc.arsenalPillEl !== _v) { _hc.arsenalPillEl = _v; arsenalPillEl.innerHTML = _v; }
   } // v0.29.4
   const topWeapon = ["okylih","jokerm","missile","autocannon","sickle","incinerator","grenade","tesla","breaker","liberator","carbine"].find(k => w[k] && w[k].lvl > 0) || "carbine"; // HUD mostra a arte da arma mais forte equipada
@@ -10748,6 +10854,15 @@ if (/[?&]debug\b/.test(location.search)) {
     // v0.33.1: direção 8 vias, gait, pesos das novidades e HUD do Soro (só ?debug)
     v331: () => { const b = window.__ghBossTest.boss(); return { dir8: player._dir8, gait: player._gaitState || "idle", dSX: Math.round((player._dSX || 1) * 100) / 100, dSY: Math.round((player._dSY || 1) * 100) / 100, dShade: Math.round((player._dShade || 0) * 100) / 100, bossDir8: b ? b._dir8 : null, itemSlots: equippedItemCount(), weights: buildUpgradePool().filter(u => u.key === "nanites" || u.key === "soro").map(u => [u.key, offerWeight(u)]), soroHud: arsenalPillEl ? arsenalPillEl.textContent : "" }; },
     setDir: (ang) => { player.aimAngle = ang; updateDir8(player, ang, 0.6, false); return player._dir8; },
+    // v0.34.0: Fase 0 — receitas, tetos, cartas, HUD, pausa, códex e Carabina de Assalto (só ?debug)
+    v340: () => ({ recipes: Object.entries(EVOLUTIONS).map(([k, ev]) => [k, ev.partner, ev.name]),
+      caps: Object.fromEntries(Object.entries(PASSIVE_DEFS).map(([k, d]) => [k, d.cap])),
+      pool: buildUpgradePool().map(u => u.title),
+      hud: arsenalPillEl ? arsenalPillEl.textContent : "",
+      cards: [...document.querySelectorAll("#upgradeCards .card")].map(c => c.textContent.replace(/\s+/g, " ").trim()),
+      carbine: { lvl: player.weapons.carbine.lvl, evolved: !!player.weapons.carbine.evolved, burstLeft: player.weapons.carbine.burstLeft || 0 } }),
+    codexRecipes: () => { renderCodex(); const t = document.getElementById("codexBox").textContent; return { hasSection: t.includes("RECEITAS DE EVOLUÇÃO"), carbine: t.includes("Carabina de Assalto"), count: (t.match(/baú do mini-boss/g) || []).length }; },
+    pauseBuild: () => { if (!manualPause) togglePause(); const el = document.getElementById("buildListPause"); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; },
     rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
     rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
     setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },

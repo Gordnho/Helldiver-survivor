@@ -61,3 +61,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.32.6 — Requisicao Militar & Controles na Pausa: controles na pausa, itens raros, dano formatado, aleatoriedade, level up novo.
 - v0.33.0 — Armaduras & Nanitas: rank unificado, armaduras por cor, itens novos, revisao grafica, level up, chama, crateras, soldado fluido.
 - v0.33.1 — Soldado 8 vias: sem fantasma, bosses fluidos, armaduras com detalhes pretos, Nanitas/Soro visiveis.
+- v0.34.0 — Fase 0 itens VS: passivos Nv1-5, receita visivel, Carabina de Assalto, codex de receitas.
