@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.33.0 — Rank Unificado, Armaduras &amp; Nanitas</title>
+  <title>Helldiver Survivor v0.33.1 — Soldado 8 Vias, Armaduras Pretas &amp; Nanitas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -832,10 +832,10 @@
     .armor-btn:disabled { opacity: .48; cursor: default; }
     .armor-swatch { width: 30px; height: 38px; flex: 0 0 auto; border: 2px solid rgba(255,255,255,0.35);
       border-radius: 8px 8px 12px 12px; }
-    .armor-bronze { background: linear-gradient(160deg, #e2b680, #a87442 45%, #4a2e18); }
-    .armor-prata { background: linear-gradient(160deg, #f4f8fc, #b2c0ce 45%, #46566a); }
-    .armor-ouro { background: linear-gradient(160deg, #ffe896, #d8a42c 48%, #6e4a0c); }
-    .armor-lendaria { background: linear-gradient(160deg, #3a2226, #16090a 55%, #e05414 130%); border-color: rgba(255,120,40,0.7); }
+    .armor-bronze { background: linear-gradient(160deg, #f0c48a, #b97e46 38%, #14100c 39%, #14100c 52%, #8a5a30 53%, #3a2412); }
+    .armor-prata { background: linear-gradient(160deg, #f8fcff, #c2d2e0 38%, #10141a 39%, #10141a 52%, #7e92a6 53%, #33404e); }
+    .armor-ouro { background: linear-gradient(160deg, #fff0a8, #eab93a 38%, #161106 39%, #161106 52%, #b8860f 53%, #5c3d06); }
+    .armor-lendaria { background: linear-gradient(160deg, #241a1e, #0c0a0e 42%, #0c0a0e 58%, #7a2c10 78%, #f06418 115%); border-color: rgba(255,120,40,0.7); }
     #synergyPanelPause { width: min(450px, 100%); }
     #reqStamp { position: absolute; inset: 0; z-index: 13; display: none; align-items: center; justify-content: center;
       pointer-events: none; padding: 20px; }
@@ -964,7 +964,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.33.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.33.1</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -984,7 +984,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.33.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.33.1 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1127,7 +1127,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
-      <div class="changelog"><b>Novidades da v0.33.0 — RANK UNIFICADO, ARMADURAS &amp; NANITAS:</b> 🏆 <b>RANK UNIFICADO POR NICK</b> — cada soldado aparece <b>uma vez só</b>, com sua melhor pontuação (geral, planeta e Ascensão); <b>toque num nick</b> pra abrir o histórico completo das runs dele. Todas as runs continuam gravadas. 🛡️ <b>ARMADURAS POR COR</b> — o soldado começa de <b>bronze</b> e libera <b>prata (20 mil)</b>, <b>ouro (80 mil)</b> e a <b>lendária incandescente (175 mil)</b> conforme sua melhor pontuação; vista a sua nas Opções (visor e silhueta são os mesmos em todas). 🧫 <b>CAMPO DE NANITAS</b> — aura de dano + empurrão ao redor do soldado (o nosso “alho”); com Regen vira <b>Enxame Reparador</b> e também cura. 🩸 <b>SORO VAMPÍRICO</b> — roubo de vida de run com tetos duros (2,5 HP/s, não passa de 85% do HP), pra sustentar nos níveis difíceis sem quebrar a dificuldade. 🤝 <b>CONSOLIDAÇÃO</b> — Drone e Ímã moram só no slot de item, Escudo de Emergência tem teto único de 3 guardados e o estimulante virou <b>Estimulante de Combate</b> (cura + velocidade). ⏸️ <b>PAUSA LIMPA</b> — a sinergia da run foi pra trás de um botão, igual Orientação/Gráficos/Zoom. 🏺 <b>REVISÃO GRÁFICA</b> — altar de relíquia e cristais sem o retângulo escuro do recorte, sombra/anel/base alinhados ao solo no PC e no mobile, e o <b>zoom do PC um pouco mais perto</b>. 🎖️ <b>LEVEL UP IMPOSSÍVEL DE PERDER</b> — carimbo gigante “REQUISIÇÃO APROVADA” no centro da tela (e a tela não abre mais rolada escondendo a transição). 🔥 <b>CHAMA NOVA DO INCINERADOR</b> — línguas separadas e turbulentas, núcleo branco-amarelo maior, fumaça nas bordas e luz no chão. 🕳️ <b>CRATERAS</b> — pisão, meteoro e míssil dos chefões deixam marca rachada no solo, que some aos poucos. 🏃 <b>SOLDADO MAIS FLUIDO</b> — ciclo de andar/correr com poses intermediárias, inclinação ao arrancar e correr, balanço lateral e poeira nos dois pés.<br/><br/><b>Novidades da v0.32.6 — REQUISIÇÃO MILITAR &amp; CONTROLES NA PAUSA:</b> 🕹️ <b>CONTROLES NA PAUSA</b> — sensibilidade, tamanho, opacidade, flutuante × fixo e lado do joystick agora se ajustam <b>no menu de pausa</b>, no meio da run: salvou, retomou, já vale. 🏺 <b>RELÍQUIAS VISÍVEIS</b> — os itens raros pegos não ficam mais escondidos atrás do botão de zoom; os chips desceram pra baixo dele (retrato, paisagem e PC). 🔢 <b>NÚMEROS LIMPOS</b> — o “Dano 89.67999999999999/tiro” era só exibição (o dano aplicado sempre esteve certo: 76 × 1,18 = 89,68); agora os cards e o HUD mostram <b>Dano 90/tiro</b>, com vírgula decimal pt-BR onde há casa decimal — balanceamento intocado. 🎲 <b>OFERTAS MAIS JUSTAS</b> — arma que você já tem e item que fecha evolução/sinergia têm <b>peso dobrado</b> no level up, as <b>cartas de risco</b> aparecem em ~1 de cada 6 level ups, carta recusada volta com metade do peso no próximo nível e o reroll nunca devolve o mesmo trio. ⭐ <b>REQUISIÇÃO MILITAR</b> — o level up virou ordem de missão: carimbo <b>REQUISIÇÃO APROVADA</b>, cartas caindo em sequência (rápido, sem travar o toque) e <b>brilho pulsante</b> só quando a carta é épica ou lendária; baú, caixa do elite e altar mantêm a cerimônia própria. Saves, rank online e contador preservados.</div>
+      <div class="changelog"><b>Novidades da v0.33.1 — SOLDADO 8 VIAS, ARMADURAS PRETAS &amp; NANITAS VISÍVEIS:</b> 🪖 <b>SEM 4 BRAÇOS</b> — o soldado agora é <b>um único corpo opaco por quadro</b>: acabou o fantasma de andar+correr+idle sobrepostos e a pose fatiada na cintura. Ciclo de <b>6 poses andando / 8 correndo</b>, cadência casada à distância, peso no passo, inclinação, poeira e sombra viva. 🧭 <b>DIREÇÃO EM 8 VIAS</b> — frente, costas, laterais e diagonais, com a arma acompanhando a mira e virada com antecipação do tronco; andar pra cima/baixo não desliza mais de lado. 👑 <b>BOSSES NO MESMO TRATAMENTO</b> — mini e final sem fantasma, com direção, peso e virada própria. 🛡️ <b>ARMADURAS COM DETALHES PRETOS</b> — bronze, prata, ouro e lendária agora são placas coloridas sobre <b>farda militar escura</b>: juntas, colete, cinto, joelheiras e tecido pretos, visor âmbar intacto — nada de cor chapada. 🧫 <b>NANITAS &amp; SORO APARECEM</b> — peso dobrado até a primeira pilha, entram <b>mesmo com os slots de item cheios</b> (slot de novidade), aura bem mais visível e <b>contador do Soro no HUD</b> (abates até o próximo +1 HP), tetos de cura mantidos. Saves, rank online e contador preservados.<br/><br/><b>Novidades da v0.33.0 — RANK UNIFICADO, ARMADURAS &amp; NANITAS:</b> 🏆 <b>RANK UNIFICADO POR NICK</b> — cada soldado aparece <b>uma vez só</b>, com sua melhor pontuação (geral, planeta e Ascensão); <b>toque num nick</b> pra abrir o histórico completo das runs dele. Todas as runs continuam gravadas. 🛡️ <b>ARMADURAS POR COR</b> — o soldado começa de <b>bronze</b> e libera <b>prata (20 mil)</b>, <b>ouro (80 mil)</b> e a <b>lendária incandescente (175 mil)</b> conforme sua melhor pontuação; vista a sua nas Opções (visor e silhueta são os mesmos em todas). 🧫 <b>CAMPO DE NANITAS</b> — aura de dano + empurrão ao redor do soldado (o nosso “alho”); com Regen vira <b>Enxame Reparador</b> e também cura. 🩸 <b>SORO VAMPÍRICO</b> — roubo de vida de run com tetos duros (2,5 HP/s, não passa de 85% do HP), pra sustentar nos níveis difíceis sem quebrar a dificuldade. 🤝 <b>CONSOLIDAÇÃO</b> — Drone e Ímã moram só no slot de item, Escudo de Emergência tem teto único de 3 guardados e o estimulante virou <b>Estimulante de Combate</b> (cura + velocidade). ⏸️ <b>PAUSA LIMPA</b> — a sinergia da run foi pra trás de um botão, igual Orientação/Gráficos/Zoom. 🏺 <b>REVISÃO GRÁFICA</b> — altar de relíquia e cristais sem o retângulo escuro do recorte, sombra/anel/base alinhados ao solo no PC e no mobile, e o <b>zoom do PC um pouco mais perto</b>. 🎖️ <b>LEVEL UP IMPOSSÍVEL DE PERDER</b> — carimbo gigante “REQUISIÇÃO APROVADA” no centro da tela (e a tela não abre mais rolada escondendo a transição). 🔥 <b>CHAMA NOVA DO INCINERADOR</b> — línguas separadas e turbulentas, núcleo branco-amarelo maior, fumaça nas bordas e luz no chão. 🕳️ <b>CRATERAS</b> — pisão, meteoro e míssil dos chefões deixam marca rachada no solo, que some aos poucos. 🏃 <b>SOLDADO MAIS FLUIDO</b> — ciclo de andar/correr com poses intermediárias, inclinação ao arrancar e correr, balanço lateral e poeira nos dois pés.<br/><br/><b>Novidades da v0.32.6 — REQUISIÇÃO MILITAR &amp; CONTROLES NA PAUSA:</b> 🕹️ <b>CONTROLES NA PAUSA</b> — sensibilidade, tamanho, opacidade, flutuante × fixo e lado do joystick agora se ajustam <b>no menu de pausa</b>, no meio da run: salvou, retomou, já vale. 🏺 <b>RELÍQUIAS VISÍVEIS</b> — os itens raros pegos não ficam mais escondidos atrás do botão de zoom; os chips desceram pra baixo dele (retrato, paisagem e PC). 🔢 <b>NÚMEROS LIMPOS</b> — o “Dano 89.67999999999999/tiro” era só exibição (o dano aplicado sempre esteve certo: 76 × 1,18 = 89,68); agora os cards e o HUD mostram <b>Dano 90/tiro</b>, com vírgula decimal pt-BR onde há casa decimal — balanceamento intocado. 🎲 <b>OFERTAS MAIS JUSTAS</b> — arma que você já tem e item que fecha evolução/sinergia têm <b>peso dobrado</b> no level up, as <b>cartas de risco</b> aparecem em ~1 de cada 6 level ups, carta recusada volta com metade do peso no próximo nível e o reroll nunca devolve o mesmo trio. ⭐ <b>REQUISIÇÃO MILITAR</b> — o level up virou ordem de missão: carimbo <b>REQUISIÇÃO APROVADA</b>, cartas caindo em sequência (rápido, sem travar o toque) e <b>brilho pulsante</b> só quando a carta é épica ou lendária; baú, caixa do elite e altar mantêm a cerimônia própria. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.32.5 — ARSENAL &amp; RANK ONLINE:</b> 🔥 <b>INCINERADOR DE RESPEITO</b> — arte nova com tanque brilhante, bobinas de cobre e <b>bocal de dragão</b>; a chama virou um jato em camadas com <b>núcleo branco-amarelo, brasas, fumaça e luz no chão</b>, crescendo com o nível da arma. 🔫 <b>ARSENAL RENOVADO</b> — Liberator, Breaker, Sickle e Míssil Guiado ganharam artes novas nos cards, no Arsenal e no HUD; a Carabina virou uma variante militar simples da Liberator. 🌐 <b>RANK ONLINE AO VIVO</b> — termine a run, digite um apelido (sem cadastro) e sua pontuação sobe pra nuvem, com top geral, por planeta e por Ascensão; a pontuação é recalculada e validada no servidor. 📊 <b>CONTADOR DE ACESSOS</b> — acessos, partidas e extrações são contados sem coletar nenhum dado pessoal. Saves preservados, como sempre.</div>
       <div class="changelog"><b>Novidades da v0.32.4 — FLUIDEZ &amp; RANK:</b> 🔥 <b>EXTRAÇÃO COM RISCO COMPACTA</b> — a decisão virou uma faixa fina no topo, sem tomar a tela nem roubar o polegar; segurando a posição, fica só o indicador de bônus/tempo e o botão de extrair. 🪖 <b>SOLDADO SEM PAPA-LÉGUAS</b> — a passada agora casa com a distância real percorrida, com transição parado → andando → correndo, peso no passo e inclinação suave (os quadros atuais são 2 de andar + 2 de correr, então cadência, crossfade, bob e tilt foram afinados por código). 👑 <b>CHEFÕES COM PESO</b> — mini e final aceleram, freiam e viram com mais inércia, a investida embala e desacelera, e o ciclo das patas acompanha o chão. 📱 <b>BUG MOBILE CORRIGIDO</b> — arrastar o dedo na gameplay não seleciona mais texto nem abre callout que travava o movimento; menus continuam rolando normalmente. 🩸 <b>BARRA DO BOSS NA HORIZONTAL</b> colada e compacta no topo, fora do meio da luta — e o <b>HP do boss final caiu pela metade</b> (fases, blindagem e stagger intactos; mini-boss igual). 🌐 <b>RANK PRONTO NO CLIENTE</b> — tela no menu com top geral, por planeta e por Ascensão, apelido sem cadastro e envio ao fim da run; enquanto o servidor não é ligado, ele guarda <b>só neste aparelho</b> e avisa “rank online em breve”, sem fingir que subiu.</div>
       <div class="changelog"><b>Novidades da v0.32.3 — CAIXAS &amp; ALTAR:</b> 🎁 <b>CAIXAS RARAS COM CERIMÔNIA</b> — baú do mini-boss, caixa do elite e altar de relíquia ganharam tela própria: baú <b>dourado com raios girando</b>, caixa do elite <b>verde-militar</b> e altar <b>violeta</b>, com <b>selo de raridade</b> em cada carta (<b>RARO</b> azul · <b>ÉPICO</b> roxo · <b>LENDÁRIO</b> laranja, na mesma escada de cores das armas), medalhão pro ícone e cartas subindo em cascata com brilho pulsante. 🏺 <b>ALTAR E CRISTAIS EM ARTE ÉPICA</b> — o altar de relíquia (pedra esculpida, runas violetas, artefato flutuante) e o aglomerado de cristais verdes viraram <b>sprites pintados</b> no padrão do resto do jogo; acabaram os polígonos. Altar usado apaga as runas. 🦸 <b>CAPA REMOVIDA por enquanto</b> — a pedido do Gordinho, o soldado volta a lutar <b>sem capa</b> até acharmos uma solução à altura; a coleção de capas da Ascensão fica guardada no Códex e no save. ⚙️ Base <b>otimizada</b> incorporada (sprites sem duplicação, terreno só do planeta atual e só o trecho visível, HUD econômico) — saves e recordes preservados.</div>
@@ -1367,7 +1367,7 @@
 </div>
 
 <script>
-const VERSION = "v0.33.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.33.1"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -2155,13 +2155,13 @@ function capeDef() { const c = CAPES.find(x => x.id === v32.cape); return (c && 
 // armadura), preservando visor âmbar, granadas verdes, silhueta e animações.
 const ARMORS = [
   { id: "bronze",   name: "Bronze de Recruta",       need: 0,      icon: "🥉",
-    stops: [[0,[38,24,16]],[0.35,[110,72,40]],[0.65,[168,116,66]],[1,[226,182,128]]] },
+    stops: [[0,[52,30,16]],[0.35,[140,84,42]],[0.65,[196,130,70]],[1,[248,198,138]]] },
   { id: "prata",    name: "Prata do Comando",        need: 20000,  icon: "🥈",
-    stops: [[0,[28,34,44]],[0.35,[105,118,134]],[0.65,[178,192,206]],[1,[240,247,252]]] },
+    stops: [[0,[34,42,54]],[0.35,[122,136,154]],[0.65,[196,210,224]],[1,[248,252,255]]] },
   { id: "ouro",     name: "Ouro da Democracia",      need: 80000,  icon: "🥇",
-    stops: [[0,[52,36,8]],[0.35,[150,104,20]],[0.65,[216,164,44]],[1,[255,232,150]]] },
+    stops: [[0,[66,44,8]],[0.35,[178,124,22]],[0.65,[240,186,52]],[1,[255,238,168]]] },
   { id: "lendaria", name: "Lendária Incandescente",  need: 175000, icon: "🔥",
-    stops: [[0,[8,8,12]],[0.35,[30,24,28]],[0.62,[78,30,16]],[0.82,[214,76,18]],[1,[255,200,88]]] }
+    stops: [[0,[10,10,14]],[0.35,[38,26,30]],[0.62,[104,38,18]],[0.82,[238,88,20]],[1,[255,214,100]]] }
 ];
 function armorBestScore() {
   let best = Math.max(0, Math.floor(v32.bestScore || 0));
@@ -2205,7 +2205,9 @@ function _armorInterp(stops, tt) {
   return stops[stops.length - 1][1];
 }
 // Recolore um sprite do herói pra armadura atual (cache por pose+armadura).
-// Visor âmbar e granadas verdes ficam; juntas/arma escuras misturam com o original.
+// v0.33.1 (prévia aprovada): SÓ as placas ganham a cor da armadura. Juntas,
+// colete, cinto, joelheiras, tecido da farda e o rifle ficam PRETOS/gunmetal
+// como no desenho — nada de cor chapada. Visor âmbar e granadas verdes intactos.
 function getArmorSprite(name) {
   const armor = armorDef();
   const key = armor.id + ":" + name;
@@ -2225,11 +2227,21 @@ function getArmorSprite(name) {
       const visor = r > 110 && gg > 55 && b < 95 && r > b * 1.8 && gg > b * 1.35;
       if (visor) continue; // visor âmbar é identidade do soldado
       const lum = (0.2126 * r + 0.7152 * gg + 0.0722 * b) / 255;
-      const col = _armorInterp(armor.stops, Math.pow(lum, 0.82));
       const green = gg > r * 1.22 && gg > b * 1.15 && gg > 60;
-      if (green) { px[i] = col[0] * 0.35 + r * 0.65; px[i + 1] = col[1] * 0.35 + gg * 0.65; px[i + 2] = col[2] * 0.35 + b * 0.65; }
-      else if (lum < 0.16) { px[i] = col[0] * 0.5 + r * 0.5; px[i + 1] = col[1] * 0.5 + gg * 0.5; px[i + 2] = col[2] * 0.5 + b * 0.5; }
-      else { px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; }
+      if (green) continue; // granadas verdes são equipamento, não placa
+      // detalhe preto: pixel escuro (junta/colete/cinto/tecido) ou gunmetal
+      // de baixa saturação (rifle, fivelas) fica como desenhado, só aprofunda
+      let darkK = 1;
+      if (lum >= 0.30) darkK = Math.max(0, 1 - (lum - 0.30) / 0.16);
+      const sat = Math.max(r, gg, b) - Math.min(r, gg, b);
+      if (sat < 20 && lum < 0.52) darkK = Math.max(darkK, 0.82);
+      // placa: paleta da armadura com o sombreado original por cima (volume)
+      const t = Math.pow(Math.max(0, Math.min(1, (lum - 0.22) / 0.78)), 0.75);
+      const col = _armorInterp(armor.stops, t);
+      const shade = 0.86 + 0.34 * Math.min(1, lum * 1.6);
+      px[i]     = Math.min(255, col[0] * shade) * (1 - darkK) + r * 0.88 * darkK;
+      px[i + 1] = Math.min(255, col[1] * shade) * (1 - darkK) + gg * 0.88 * darkK;
+      px[i + 2] = Math.min(255, col[2] * shade) * (1 - darkK) + b * 0.88 * darkK;
     }
     g.putImageData(data, 0, 0);
     out = c;
@@ -2262,7 +2274,7 @@ function renderArmorList() {
     const next = ARMORS.find(a => best < a.need);
     hint.innerHTML = `Sua melhor pontuação conhecida: <b>${best.toLocaleString("pt-BR")} pts</b>.` +
       (next ? ` Faltam <b>${(next.need - best).toLocaleString("pt-BR")} pts</b> pra ${next.icon} <b>${next.name}</b>.` : " Você já liberou <b>todas</b> as armaduras, lenda! 🔥") +
-      " Cosmético: visor e silhueta são os mesmos em todas.";
+      " Cosmético: placas coloridas sobre farda preta — visor âmbar e silhueta são os mesmos em todas.";
   }
   // heróis do menu vestem a mesma armadura
   try {
@@ -4171,6 +4183,18 @@ function getWhiteSprite(name) { // v0.29.4: silhueta branca criada na 1ª vez qu
   } catch (e) { c = null; }
   SPRITES_WHITE[name] = c; return c;
 }
+const SPRITES_SHADE = {};
+function getShadeSprite(name) { // v0.33.1: silhueta preta do sprite (sombrear as costas nas 8 vias)
+  if (name in SPRITES_SHADE) return SPRITES_SHADE[name];
+  const rec = SPRITES[name]; if (!rec || !rec.ok) return null;
+  let c = null;
+  try {
+    c = document.createElement("canvas"); c.width = rec.img.naturalWidth; c.height = rec.img.naturalHeight;
+    const g = c.getContext("2d"); g.drawImage(rec.img, 0, 0);
+    g.globalCompositeOperation = "source-in"; g.fillStyle = "#05070a"; g.fillRect(0, 0, c.width, c.height);
+  } catch (e) { c = null; }
+  SPRITES_SHADE[name] = c; return c;
+}
 function loadSprites() {
   for (const [name, src] of Object.entries(SPRITE_SRC)) {
     const img = new Image();
@@ -4307,6 +4331,36 @@ function faceTargetFromAng(ent, ang, thresh = 0.22) {
   if (c < -thresh) return -1;
   return ent._face || 1;
 }
+// v0.33.1 — DIREÇÃO EM 8 VIAS (soldado e bosses): o setor (E,SE,S,SO,O,NO,N,NE)
+// muda a leitura do corpo inteiro — frente mais larga e alta, costas mais
+// estreita, baixa e sombreada, diagonais no meio — com histerese pra não
+// tremular na fronteira e antecipação do tronco ao virar. Um corpo só.
+const DIR8_HERO = { sx: [1, 0.92, 0.76, 0.92, 1, 0.92, 0.76, 0.92], sy: [1, 1.02, 1.04, 1.02, 1, 0.97, 0.95, 0.97], shade: [0, 0, 0, 0, 0, 0.13, 0.27, 0.13] };
+const DIR8_BOSS = { sx: [1, 0.95, 0.86, 0.95, 1, 0.95, 0.86, 0.95], sy: [1, 1.01, 1.02, 1.01, 1, 0.98, 0.97, 0.98], shade: [0, 0, 0, 0, 0, 0.10, 0.20, 0.10] };
+function dir8Sector(ang) { return ((Math.round(ang / (Math.PI / 4)) % 8) + 8) % 8; }
+function updateDir8(ent, ang, dt, isBoss) {
+  const table = isBoss ? DIR8_BOSS : DIR8_HERO;
+  if (ent._dir8 === undefined) { ent._dir8 = dir8Sector(ang); ent._dSX = table.sx[ent._dir8]; ent._dSY = table.sy[ent._dir8]; ent._dShade = table.shade[ent._dir8]; ent._turnT = 0; ent._turnSign = 1; }
+  const center = ent._dir8 * Math.PI / 4;
+  let diff = ang - center;
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+  if (Math.abs(diff) > Math.PI / 8 + 0.07) { // cruzou a fronteira com folga: vira
+    const next = dir8Sector(ang);
+    if (next !== ent._dir8) { ent._dir8 = next; ent._turnT = isBoss ? 0.30 : 0.20; ent._turnSign = diff >= 0 ? 1 : -1; }
+  }
+  if (ent._turnT > 0) ent._turnT = Math.max(0, ent._turnT - dt);
+  const k = 1 - Math.exp(-dt * (isBoss ? 6 : 11)); // tronco acompanha sem tranco
+  ent._dSX += (table.sx[ent._dir8] - ent._dSX) * k;
+  ent._dSY += (table.sy[ent._dir8] - ent._dSY) * k;
+  ent._dShade += (table.shade[ent._dir8] - ent._dShade) * k;
+  return ent._dir8;
+}
+function turnLean(ent, mag) { // antecipação: inclina pro lado da virada e volta
+  if (!ent || !(ent._turnT > 0)) return 0;
+  const dur = ent.type === "boss" ? 0.30 : 0.20;
+  return Math.sin(Math.PI * (1 - ent._turnT / dur)) * mag * (ent._turnSign || 1);
+}
 function stepFlip(ent, ang, dt, rate = 15) {
   ent._face = faceTargetFromAng(ent, ang);
   if (ent._flip === undefined) ent._flip = ent._face;
@@ -4336,12 +4390,12 @@ function drawSprite34(name, x, groundY, w, o = {}) {
   let h = w * (img.naturalHeight / img.naturalWidth);
   if (o.fixedH) { h = o.fixedH; w = h * (img.naturalWidth / img.naturalHeight); }
   const flip = o.flip === undefined ? 1 : o.flip;
-  // v0.33.0: poses do herói passam pela armadura por cor (e pela pose derivada, se pedida)
+  // v0.33.1: poses do herói passam pela armadura (placas coloridas, pretos
+  // preservados). Sem pose derivada fatiada: um corpo inteiro, sempre.
   let drawImg = img;
   if (HERO_SPRITE_NAMES[name]) {
     const armored = getArmorSprite(name);
     if (armored) drawImg = armored;
-    if (o.poseVariant) { const derived = getHeroPoseVariant(name, o.poseVariant); if (derived) drawImg = derived; }
   }
   const midTurn = 1 - Math.min(1, Math.abs(flip));
   const sx = flip * (o.squashX || 1);
@@ -4350,6 +4404,11 @@ function drawSprite34(name, x, groundY, w, o = {}) {
   if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
   ctx.drawImage(drawImg, -w / 2, -h, w, h);
   if (!o.flash && planet().tint && TINTED_SPRITES[name]) { const tc = getTintCanvas(name); if (tc) { ctx.globalAlpha = (o.alpha !== undefined ? o.alpha : 1) * planet().tintAlpha; ctx.drawImage(tc, -w / 2, -h, w, h); ctx.globalAlpha = o.alpha !== undefined ? o.alpha : 1; } }
+  if (o.backShade > 0 && getShadeSprite(name)) { // costas/diagonal de costas: mesma pose, só escurece (visor some)
+    ctx.globalAlpha = (o.alpha !== undefined ? o.alpha : 1) * Math.min(0.4, o.backShade);
+    ctx.drawImage(getShadeSprite(name), -w / 2, -h, w, h);
+    ctx.globalAlpha = o.alpha !== undefined ? o.alpha : 1;
+  }
   if (o.flash && getWhiteSprite(name)) { ctx.globalAlpha = 0.85; ctx.drawImage(getWhiteSprite(name), -w / 2, -h, w, h); ctx.globalAlpha = 1; }
   ctx.restore(); return true;
 }
@@ -4370,8 +4429,8 @@ for (const b of ["bug", "brute", "spitter", "runner", "boss"]) for (let i = 0; i
 for (const b of ["bossE", "miniE"]) for (let i = 0; i < 6; i++) TINTED_SPRITES[b + i] = 1; // v0.28.0: tint também nos quadros épicos
 function animReady(base) { const s = SPRITES[base + "F0"]; return !!(s && s.ok); }
 function heroFramesReady() { return spriteReady("heroW0") && spriteReady("heroI0"); }
-const _animO = { flip: 1, bobY: 0, tilt: 0, squashX: 1, squashY: 1, alpha: 1, flash: false, fixedH: 0, poseVariant: 0 };
-function _animCopy(o, alpha) { _animO.flip = o.flip; _animO.bobY = o.bobY; _animO.tilt = o.tilt; _animO.squashX = o.squashX; _animO.squashY = o.squashY; _animO.alpha = alpha; _animO.flash = false; _animO.fixedH = o.fixedH || 0; _animO.poseVariant = o.poseVariant || 0; }
+const _animO = { flip: 1, bobY: 0, tilt: 0, squashX: 1, squashY: 1, alpha: 1, flash: false, fixedH: 0, backShade: 0 };
+function _animCopy(o, alpha) { _animO.flip = o.flip; _animO.bobY = o.bobY; _animO.tilt = o.tilt; _animO.squashX = o.squashX; _animO.squashY = o.squashY; _animO.alpha = alpha; _animO.flash = !!o.flash; _animO.fixedH = o.fixedH || 0; _animO.backShade = o.backShade || 0; }
 // Inseto animado: mesma assinatura do drawSprite34, trocando o sprite pelo quadro
 // do ciclo. Se os quadros não carregaram, cai no sprite único (e dele pro procedural).
 function drawAnim34(base, en, x, groundY, w, o = {}) {
@@ -4387,106 +4446,76 @@ function drawAnim34(base, en, x, groundY, w, o = {}) {
   if (blendA > 0.01) { _animCopy(o, (o.alpha === undefined ? 1 : o.alpha) * blendA); ok = drawSprite34(base + "F" + ((i + 1) % 6), x, groundY, w, _animO) || ok; }
   return ok;
 }
-// v0.28.0: chefes épicos — mesmo ritmo do drawAnim34 (fase pelo deslocamento real,
-// crossfade curto entre quadros), mas com os ciclos pintados bossE/miniE.
-// Flash de dano ou ciclo não carregado cai no caminho antigo sem quebrar.
+// v0.28.0: chefes épicos — fase pelo deslocamento real, ciclos pintados
+// bossE/miniE. v0.33.1: UM corpo opaco por quadro (sem crossfade/fantasma),
+// igual ao soldado; peso e direção vêm das transformações do corpo inteiro.
 function epicBase(en) { if (planetKey === "future") return "roboBoss"; return en.isFinal ? "bossE" : "miniE"; } // v0.29.0: na Neo-Cidadela, mini e final usam o ciclo do boss robô
 function epicReady(en) { const s = SPRITES[epicBase(en) + "0"]; return !!(s && s.ok); }
 function drawEpicBoss34(en, x, groundY, w, o = {}) {
   const base = epicBase(en);
   if (!epicReady(en)) return drawSprite34("boss", x, groundY, w, o); // v0.28.0 parte 2: fallback = Rei épico (sprite único)
-  const ph = en._fPhase || 0, fl = Math.floor(ph);
-  const i = ((fl % 6) + 6) % 6;
-  if (o.flash) return drawSprite34(base + i, x, groundY, w, o);
-  const f = ph - fl, bT = f < 0.66 ? 0 : (f - 0.66) / 0.34, blendA = bT * bT * (3 - 2 * bT);
-  let ok = drawSprite34(base + i, x, groundY, w, o);
-  if (blendA > 0.01) { _animCopy(o, (o.alpha === undefined ? 1 : o.alpha) * blendA); ok = drawSprite34(base + ((i + 1) % 6), x, groundY, w, _animO) || ok; }
-  return ok;
+  const i = ((Math.floor(en._fPhase || 0) % 6) + 6) % 6;
+  return drawSprite34(base + i, x, groundY, w, o); // quadro único e opaco: zero fantasma
 }
 
 
-// v0.33.0 — POSES DERIVADAS do soldado: as poses pintadas de andar/correr são
-// 2+2; derivamos a pose intermediária de cada uma (pernas passando uma pela
-// outra + corpo no ar) fatiando o sprite na cintura — ciclo de 4 poses por
-// gait sem arquivo novo e sem custo por quadro (cache em canvas, por armadura).
-const _heroPoseCache = {};
-function getHeroPoseVariant(name, variant) {
-  const armor = armorDef();
-  const key = armor.id + ":" + name + ":v" + variant;
-  if (_heroPoseCache[key] !== undefined) return _heroPoseCache[key];
-  const base = getArmorSprite(name);
-  const rec = SPRITES[name];
-  if (!base || !rec || !rec.ok) return null;
-  let out = null;
-  try {
-    const w = base.width, h = base.height;
-    const c = document.createElement("canvas"); c.width = w; c.height = h;
-    const g = c.getContext("2d");
-    const dir = variant === 1 ? 1 : -1;
-    const splitY = Math.floor(h * 0.56);
-    // tronco/arma: leve avanço + respiro pra cima (antecipação do passo)
-    g.drawImage(base, 0, 0, w, splitY + 6, dir * w * 0.012, -h * 0.012, w, splitY + 6);
-    // pernas: cruzam por baixo do tronco, pé de apoio recua
-    g.drawImage(base, 0, splitY, w, h - splitY, -dir * w * 0.030, h * 0.004, w, h - splitY);
-    out = c;
-  } catch (e) { out = null; }
-  _heroPoseCache[key] = out;
-  return out;
-}
-// Herói animado: mistura idle (respiração) x walk (ciclo) pelo blend de movimento,
-// com crossfade dentro de cada ciclo e a pose de tiro heroI2 (clarão desenhado na
-// ponta da arma) por cima enquanto o disparo é recente e ele está quase parado.
-// Andando, quem carrega o tiro é o recuo do corpo + o clarão procedural de sempre.
+// v0.33.1 — SOLDADO SEM 4 BRAÇOS (estudo + prévia aprovados): UM único corpo
+// opaco por quadro. Removidos o crossfade entre poses, andar+correr simultâneos,
+// idle sobre a passada, tiro sobre idle/passada e a derivação fatiada na cintura
+// — era essa sobreposição que duplicava braços/arma, sobretudo acelerando/freando.
+// Fluidez agora: ciclo de 6 poses andando / 8 correndo (poses pintadas +
+// transformações do corpo INTEIRO: contato afunda, passagem neutra, voo sobe e
+// estica), cadência casada à distância real, histerese de gait, direção em
+// 8 vias (updateDir8) e poeira/sombra nos apoios.
+const HERO_WALK_SEQ = ["heroW0", "heroW1", "heroW0", "heroW1", "heroW1", "heroW0"];
+const HERO_WALK_TR = [
+  { bob: 1.2, sy: 0.978, tilt: 0.010 },  // contato: peso no pé da frente
+  { bob: -0.6, sy: 1.0, tilt: -0.006 },  // passagem: pernas se cruzam sob o corpo
+  { bob: 1.2, sy: 0.978, tilt: -0.010 }, // contato do outro pé
+  { bob: -0.6, sy: 1.0, tilt: 0.006 },   // passagem
+  { bob: -2.0, sy: 1.018, tilt: 0.004 }, // subida: corpo alto, estica
+  { bob: 0.4, sy: 0.988, tilt: -0.004 }  // descida pro próximo contato
+];
+const HERO_RUN_SEQ = ["heroW2", "heroW3", "heroW2", "heroW3", "heroW3", "heroW2", "heroW3", "heroW2"];
+const HERO_RUN_TR = [
+  { bob: 1.6, sy: 0.962, tilt: 0.014 },  // contato: absorve o impacto
+  { bob: 0.8, sy: 0.985, tilt: 0.006 },  // descida/peso
+  { bob: -1.0, sy: 1.010, tilt: -0.006 },// passagem
+  { bob: -3.4, sy: 1.035, tilt: -0.010 },// voo: os dois pés fora do chão
+  { bob: 1.6, sy: 0.962, tilt: -0.014 }, // contato da outra perna
+  { bob: 0.8, sy: 0.985, tilt: -0.006 }, // descida
+  { bob: -1.0, sy: 1.010, tilt: 0.006 }, // passagem
+  { bob: -3.4, sy: 1.035, tilt: 0.010 }  // voo
+];
 function drawHeroFrames(x, groundY, w, o) {
-  const blend = o.blend === undefined ? 0 : o.blend;
-  const fireA = player._fireA || 0;
   const baseA = o.alpha === undefined ? 1 : o.alpha;
-  // idle: ping-pong lento entre heroI0 (postura) e heroI1 (mirando) = respiração
-  const iu = (fxTime * 0.5) % 2, ii = Math.floor(iu), iFrac = iu - ii;
-  const iT = iFrac < 0.6 ? 0 : (iFrac - 0.6) / 0.4;
-  const iBlend = iT * iT * (3 - 2 * iT);
-  const iCur = "heroI" + (ii % 2), iNxt = "heroI" + ((ii + 1) % 2);
-  // v0.32.4: só há 2 poses de andar + 2 de correr. A fluidez vem da cadência
-  // por distância real (update), do crossfade suave entre poses e da mistura
-  // andar↔correr por _runBlend — sem troca seca a 205px/s.
-  const wp = player._fPhase || 0;
-  // v0.33.0: ciclo de 4 poses por gait (pintada → derivada → pintada → derivada),
-  // fase guiada pela distância real; crossfade curto entre poses vizinhas.
-  const posePos = ((wp % 2) + 2) % 2 * 2; // 0..4
-  const poseIdx = Math.floor(posePos) % 4, poseFrac = posePos - Math.floor(posePos);
-  const wT = poseFrac < 0.62 ? 0 : (poseFrac - 0.62) / 0.38;
-  const wBlend = wT * wT * (3 - 2 * wT);
-  const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
-  const walkCyc = [["heroW0", 0], ["heroW0", 1], ["heroW1", 0], ["heroW1", 2]];
-  const runCyc = [["heroW2", 0], ["heroW2", 1], ["heroW3", 0], ["heroW3", 2]];
-  let drew = false;
-  const drawGaitCycle = (cyc, alpha) => {
-    if (alpha <= 0.01) return;
-    const cur = cyc[poseIdx], nxt = cyc[(poseIdx + 1) % 4];
-    _animCopy(o, alpha); _animO.poseVariant = cur[1];
-    drew = drawSprite34(cur[0], x, groundY, w, _animO) || drew;
-    if (wBlend > 0.01) { _animCopy(o, alpha * wBlend); _animO.poseVariant = nxt[1]; drew = drawSprite34(nxt[0], x, groundY, w, _animO) || drew; }
-    _animO.poseVariant = 0;
+  const dirSX = player._dSX === undefined ? 1 : player._dSX;
+  const dirSY = player._dSY === undefined ? 1 : player._dSY;
+  const flipSign = (o.flip === undefined || o.flip >= 0) ? 1 : -1;
+  const mk = (tr) => {
+    _animCopy(o, baseA);
+    _animO.squashX = (o.squashX || 1) * dirSX;
+    _animO.squashY = (o.squashY || 1) * dirSY * (tr && tr.sy ? tr.sy : 1);
+    _animO.bobY = (o.bobY || 0) + (tr && tr.bob ? tr.bob : 0);
+    _animO.tilt = (o.tilt || 0) + (tr && tr.tilt ? tr.tilt * flipSign : 0);
+    _animO.backShade = player._dShade || 0;
+    return _animO;
   };
-  const drawGait = (alpha) => {
-    if (alpha <= 0.01) return;
-    const dominant = runBlend >= 0.5 ? runCyc : walkCyc;
-    const other = runBlend >= 0.5 ? walkCyc : runCyc;
-    const otherA = runBlend >= 0.5 ? 1 - runBlend : runBlend;
-    drawGaitCycle(dominant, alpha);
-    if (otherA > 0.01) drawGaitCycle(other, alpha * otherA);
-  };
-  if (blend < 0.5) { // base = idle (opaco); a passada entra por cima conforme acelera
-    drew = drawSprite34(iCur, x, groundY, w, o) || drew;
-    if (iBlend > 0.01) { _animCopy(o, baseA * iBlend); drew = drawSprite34(iNxt, x, groundY, w, _animO) || drew; }
-    drawGait(baseA * blend);
-  } else { // base = passada (opaca); o idle some por cima conforme ele para
-    drawGait(baseA);
-    if (blend < 0.99) { _animCopy(o, baseA * (1 - blend)); drew = drawSprite34(iCur, x, groundY, w, _animO) || drew; }
+  const gait = player._gaitState || ((o.blend || 0) > 0.45 ? "walk" : "idle");
+  if (gait === "idle") {
+    // parado: UMA pose — tiro substitui o idle (nunca soma); respiração é
+    // troca seca e lenta entre postura/mira + squash do drawSoldier.
+    if ((player._fireA || 0) > 0.35) return drawSprite34("heroI2", x, groundY, w, mk(null));
+    const pose = Math.floor(fxTime * 0.5) % 2 ? "heroI1" : "heroI0";
+    return drawSprite34(pose, x, groundY, w, mk(null));
   }
-  // pose de tiro: heroI2 entra rápido a cada disparo e sai em ~110ms (via _fireA)
-  if (fireA > 0.02 && blend < 0.6) { _animCopy(o, baseA * fireA * (1 - blend)); _animO.flash = o.flash && fireA > 0.5; drew = drawSprite34("heroI2", x, groundY, w, _animO) || drew; _animO.flash = false; }
-  return drew;
+  const phase = (((player._fPhase || 0) % 2) + 2) % 2; // 0..2 = um ciclo completo
+  if (gait === "run") {
+    const idx = Math.floor(phase * 4) % 8; // 8 poses por ciclo de corrida
+    return drawSprite34(HERO_RUN_SEQ[idx], x, groundY, w, mk(HERO_RUN_TR[idx]));
+  }
+  const idx = Math.floor(phase * 3) % 6; // 6 poses por ciclo de caminhada
+  return drawSprite34(HERO_WALK_SEQ[idx], x, groundY, w, mk(HERO_WALK_TR[idx]));
 }
 
 function buildVignette() {
@@ -4970,8 +4999,14 @@ function buildUpgradePool() {
 { kind: "item", key: "soro", icon: "🩸", title: "Soro Vampírico", desc: itemCnt("soro") === 0 ? "Roubo de vida: +1 HP a cada 18 abates (teto 2,5 HP/s; não cura acima de 85% do HP)." : "Roubo de vida mais frequente: +1 HP a cada " + [18, 14, 11, 9][Math.min(3, itemCnt("soro"))] + " abates.", apply: () => {} }
   ];
   for (const ic of itemCandidates) {
-    if ((ic.key === "nanites" || ic.key === "soro") && itemCnt(ic.key) >= 4) continue; // v0.33.0: teto de 4 pilhas
-    if (itemCnt(ic.key) > 0 || canAddNewItem) pool.push(ic);
+    const novelty = ic.key === "nanites" || ic.key === "soro"; // v0.33.1: correção aprovada
+    if (novelty && itemCnt(ic.key) >= 4) continue; // teto de 4 pilhas mantido
+    // Nanitas/Soro são ofertáveis MESMO com os 3 slots de item cheios (slot de
+    // novidade): era o furo que fazia os dois sumirem da run pra sempre.
+    if (itemCnt(ic.key) > 0 || canAddNewItem || novelty) {
+      if (novelty && itemCnt(ic.key) === 0 && !canAddNewItem) ic.desc += " Entra mesmo com os slots de item cheios (slot de novidade).";
+      pool.push(ic);
+    }
   }
   pool.push(
 { kind: "normal", title: "Estimulante de Combate", desc: "Recupera 35 de HP e +18% de velocidade por 6s — pra sair do cerco. (v0.33.0: Drone e Ímã moram só no slot de item)", apply: () => { player.hp = Math.min(player.maxHp, player.hp + 35); player.stimT = 6; spawnRing(player.x, player.y, 56, "#69db7c", 4); } },
@@ -6045,6 +6080,7 @@ function buildCardButton(up, withBanish, cerIdx) {
 // reroll/banish/skip intactos. Só a OFERTA muda — dano/balanceamento não.
 function offerWeight(up) {
   let wt = 1;
+  if ((up.key === "nanites" || up.key === "soro") && itemCnt(up.key) === 0) wt *= 2; // v0.33.1: novidade aparece — peso dobrado até a primeira pilha
   if (up.weapon && player && player.weapons && player.weapons[up.weapon] && player.weapons[up.weapon].lvl > 0) wt *= 2; // já é sua: a build anda
   else if (up.key && player && player.weapons) {
     for (const k of Object.keys(EVOLUTIONS)) { // item parceiro que FECHA uma evolução pronta
@@ -8002,6 +8038,7 @@ if (player._runBlend > 0.5 && particles.length < 380) particles.push({ x: player
     }
     if (player._skidT > 0) player._skidT -= dt;
     stepFlip(player, faceAng, dt, 11 + speedRatio * 4); // virada com peso; correndo vira mais rápido
+    updateDir8(player, faceAng, dt, false); // v0.33.1: frente/costas/diagonais pela mira (ou pelo movimento sem alvo)
 { // v0.33.0: inclinação por aceleração (antecipação ao arrancar/frear)
 const _acc = dt > 0 ? (heroSpeed - (player._prevHeroSpeed || 0)) / dt : 0;
 player._prevHeroSpeed = heroSpeed;
@@ -8012,6 +8049,15 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     const blendTgt = blendRaw * blendRaw * (3 - 2 * blendRaw);
     const blendTau = blendTgt > player._blend ? 0.09 : 0.13;
     player._blend += (blendTgt - player._blend) * (1 - Math.exp(-dt / blendTau));
+    { // v0.33.1: gait com HISTERESE — idle/andar/correr trocam por limiares
+      // diferentes pra entrar e sair; nunca dois gaits no mesmo quadro.
+      const gs = player._gaitState || "idle";
+      if (gs === "idle" && player._blend > 0.45) player._gaitState = player._runBlend > 0.58 ? "run" : "walk";
+      else if (gs !== "idle" && player._blend < 0.22) player._gaitState = "idle";
+      else if (gs === "walk" && player._runBlend > 0.58) player._gaitState = "run";
+      else if (gs === "run" && player._runBlend < 0.36) player._gaitState = "walk";
+      else player._gaitState = gs;
+    }
     if (player._wasMoving && !player.moving) player._landT = 0.18;
     player._wasMoving = player.moving;
     if (player._landT > 0) player._landT -= dt;
@@ -8606,6 +8652,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     const ang = Math.atan2(aimY - en.y, aimX - en.x);
     en.faceAng = en.type === "boss" ? (en.heading !== undefined ? en.heading : ang) : ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
     stepFlip(en, en.faceAng, dt, en.type === "boss" ? (en.isFinal ? 5.2 : 6) : 12); // v0.32.4: boss vira com ainda mais peso
+    if (en.type === "boss") updateDir8(en, en.faceAng, dt, true); // v0.33.1: mini e final nas 8 vias, sem fantasma
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
       // v0.13: Escavador — telegrafado debaixo da terra, emerge e investe
@@ -8813,6 +8860,8 @@ function drawLegs(en, color, width, reach) {
 
 // v0.33.0: aura do Campo de Nanitas — anel achatado no chão, véu translúcido
 // e pontos orbitais (menos no modo Leve). Enxame Reparador ganha tom verde.
+// v0.33.1: aura BEM mais visível (véu, anel duplo, marcas de borda e pontos
+// maiores) — pegar o item tem que se ver na tela, não só no dano.
 function drawNanites() {
   const stacks = naniteStacks();
   if (stacks <= 0 || !player || player.hp <= 0) return;
@@ -8820,18 +8869,26 @@ function drawNanites() {
   const heal = synergyActive("enxameReparador");
   const pulse = 0.5 + 0.5 * Math.sin(fxTime * 3.4);
   ctx.save(); ctx.translate(player.x, player.y + 8);
-  ctx.fillStyle = heal ? `rgba(81,207,102,${0.05 + 0.03 * pulse})` : `rgba(99,230,190,${0.05 + 0.03 * pulse})`;
+  ctx.fillStyle = heal ? `rgba(81,207,102,${0.11 + 0.05 * pulse})` : `rgba(99,230,190,${0.11 + 0.05 * pulse})`;
   ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = heal ? `rgba(140,233,154,${0.4 + 0.25 * pulse})` : `rgba(99,230,190,${0.38 + 0.25 * pulse})`;
-  ctx.lineWidth = 2; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -fxTime * 26;
+  ctx.strokeStyle = heal ? `rgba(140,233,154,${0.70 + 0.28 * pulse})` : `rgba(99,230,190,${0.68 + 0.28 * pulse})`;
+  ctx.lineWidth = 3.5; ctx.setLineDash([11, 7]); ctx.lineDashOffset = -fxTime * 30;
   ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-  const dots = gfxQuality === "low" ? 8 : 16 + stacks * 3;
-  ctx.fillStyle = heal ? "rgba(178,242,187,0.9)" : "rgba(150,242,215,0.9)";
+  ctx.strokeStyle = heal ? "rgba(178,242,187,0.35)" : "rgba(150,242,215,0.32)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 0.72, r * 0.72 * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
+  // marcas de borda girando: o perímetro da aura se lê mesmo no meio da horda
+  ctx.fillStyle = heal ? "rgba(178,242,187,0.95)" : "rgba(150,242,215,0.95)";
+  for (let i = 0; i < 10; i++) {
+    const a = fxTime * 0.7 + (i / 10) * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(Math.cos(a) * r, Math.sin(a) * r * 0.62, 2.6, 0, Math.PI * 2); ctx.fill();
+  }
+  const dots = gfxQuality === "low" ? 10 : 18 + stacks * 4;
   for (let i = 0; i < dots; i++) {
     const a = fxTime * (0.9 + (i % 3) * 0.22) + (i / dots) * Math.PI * 2;
-    const rr = r * (0.55 + 0.4 * ((i * 37) % 10) / 10);
+    const rr = r * (0.45 + 0.5 * ((i * 37) % 10) / 10);
     const dx = Math.cos(a) * rr, dy = Math.sin(a) * rr * 0.62 - 6 - Math.sin(fxTime * 2.6 + i * 1.7) * 5;
-    ctx.beginPath(); ctx.arc(dx, dy, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(dx, dy, 2.4, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
@@ -8880,7 +8937,7 @@ function drawSoldier() {
     const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
     const step = Math.abs(Math.sin(wPh));
     const bobY = -step * (0.7 + 1.5 * runBlend) * blend + Math.sin(fxTime * 2.2) * 0.7 * (1 - blend);
-    drawGroundShadow(player.x, groundY, 64, -bobY, 0.45);
+    drawGroundShadow(player.x, groundY, 64 * (0.80 + 0.20 * (player._dSX === undefined ? 1 : player._dSX)), -bobY, 0.45); // v0.33.1: sombra estreita de frente/costas
 if (armorDef().id === "lendaria") { // v0.33.0: armadura lendária incandescente respira brasa
   ctx.save(); ctx.globalCompositeOperation = "lighter";
   drawGlow(player.x, groundY - 38, 62 + Math.sin(fxTime * 2.6) * 7, 0.16 + 0.05 * Math.sin(fxTime * 3.1));
@@ -8893,6 +8950,8 @@ if (armorDef().id === "lendaria") { // v0.33.0: armadura lendária incandescente
     let lean = Math.max(-0.055, Math.min(0.055, (player.vx || 0) * 0.00022)) * blend + Math.sin(wPh) * (0.012 + 0.014 * runBlend) * blend
 + flip * ((player._speedRatio || 0) * 0.045 * blend + (player._accelLean || 0) * 0.05); // v0.33.0: inclina pra frente correndo/arrancando
     if (player._skidT > 0) lean += Math.sin((player._skidT / 0.22) * Math.PI) * 0.085 * (player._skidLean || 1); // derrapagem: corpo segura a direção antiga
+    lean += turnLean(player, 0.055); // v0.33.1: antecipação do tronco ao trocar de direção (8 vias)
+    lean += Math.sin(aim) * 0.028 * flip * blend; // arma/mira pra cima ou pra baixo inclina o conjunto tronco+rifle
     const swayX = Math.sin(wPh) * 1.7 * blend; // v0.33.0: balanço lateral do tronco a cada passo
 const recX = -Math.cos(aim) * player.recoil * 0.35 + swayX, recY = -Math.sin(aim) * player.recoil * 0.2;
     const anim = heroFramesReady();
@@ -8917,7 +8976,7 @@ const recX = -Math.cos(aim) * player.recoil * 0.35 + swayX, recY = -Math.sin(aim
       drawSprite34("heroHurt", player.x + recX, groundY + recY, 66, { flip, bobY, tilt: lean - 0.06 * flip, flash, fixedH: 80 });
     } else if (anim) drawHeroFrames(player.x + recX, groundY + recY, 66, { flip, bobY, tilt: lean, squashX, squashY, flash, blend, fixedH: 82 });
     else drawSprite34("player", player.x + recX, groundY + recY, 66, { flip, bobY, tilt: lean, squashX, squashY, flash });
-    if (muzzleFlash > 0 && !(anim && (player._fireA || 0) > 0.35 && blend < 0.6)) { // clarão procedural na ponta da arma (some quando a pose de tiro desenhada está em cena)
+    if (muzzleFlash > 0 && !(anim && (player._fireA || 0) > 0.35 && player._gaitState === "idle")) { // clarão procedural na ponta da arma (some quando a pose de tiro desenhada está em cena)
       const tipX = player.x + Math.cos(aim) * 30 - player.recoil * 0.4, tipY = player.y - 13 + Math.sin(aim) * 10;
       ctx.save(); ctx.translate(tipX, tipY); ctx.rotate(aim);
       ctx.fillStyle = "#fff3bf"; ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(14, -6); ctx.lineTo(9, 0); ctx.lineTo(14, 6); ctx.closePath(); ctx.fill();
@@ -9312,8 +9371,8 @@ function drawBoss(en) {
     const bBobY = -Math.abs(Math.sin(gaitPh)) * (en.isFinal ? 4.2 : 3.2) * gaitBlend + Math.sin(fxTime * 1.7) * 0.8 * (1 - gaitBlend) + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
     drawGroundShadow(0, bGroundY, en.r * 4.9 * (0.45 + 0.55 * eEase), -bBobY, 0.5);
     const breathe = Math.sin(fxTime * 1.7) * 0.014;
-    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB;
-    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe * (1 - gaitBlend * 0.6) - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1), flash });
+    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB + turnLean(en, 0.045); // v0.33.1: antecipação ao virar
+    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe * (1 - gaitBlend * 0.6) - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (en._dSY === undefined ? 1 : en._dSY), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1) * (en._dSX === undefined ? 1 : en._dSX), backShade: en._dShade || 0, flash }); // v0.33.1: 8 vias no corpo inteiro
     // v0.13: aura do boss por planeta + telegrafia da nova glacial do Monarca
     ctx.globalCompositeOperation = "lighter";
     if (planetKey === "mars") drawGlow(0, 0, en.r * 6.4, 0.15 + 0.05 * Math.sin(fxTime * 4));
@@ -10558,7 +10617,12 @@ drawTongue(fRange * (0.55 + (i % 4) * 0.13), fHalf * 0.13, 0.30 + (i % 2) * 0.10
   const wTags = [];
   const _tag = (abbr, wv) => { if (wv && wv.lvl) { const _t = tierDef(wv.lvl); wTags.push(`<span style="color:${_t.color};font-weight:700;text-shadow:0 0 6px rgba(${_t.rgb},0.8)">${abbr} Nv${wv.lvl}${wv.evolved ? "⭐" : ""}</span>`); } };
   _tag("CRB", w.carbine); _tag("LIB", w.liberator); _tag("BRK", w.breaker); _tag("TSL", w.tesla); _tag("GRN", w.grenade); _tag("INC", w.incinerator); _tag("SCK", w.sickle); _tag("MSL", w.missile); _tag("ATC", w.autocannon); _tag("JKM", w.jokerm); _tag("OKY", w.okylih);
-  { const _v = `${wTags.join(" · ")} · FF:${player.ffMult.toFixed(1)}x`; if (_hc.arsenalPillEl !== _v) { _hc.arsenalPillEl = _v; arsenalPillEl.innerHTML = _v; } } // v0.29.4
+  { // v0.33.1: contador do Soro no HUD (abates até o próximo +1 HP) + pilhas das Nanitas
+    const _soroN = soroStacks(), _nanN = naniteStacks();
+    if (_nanN > 0) wTags.push(`<span style="color:#63e6be;font-weight:700;text-shadow:0 0 6px rgba(99,230,190,0.8)">🧫 Nanitas Nv${_nanN}</span>`);
+    if (_soroN > 0) wTags.push(`<span style="color:#ff8787;font-weight:700;text-shadow:0 0 6px rgba(255,135,135,0.8)">🩸 Soro ${Math.min(player.killHealCount || 0, [18, 14, 11, 9][_soroN - 1])}/${[18, 14, 11, 9][_soroN - 1]}</span>`);
+    const _v = `${wTags.join(" · ")} · FF:${player.ffMult.toFixed(1)}x`; if (_hc.arsenalPillEl !== _v) { _hc.arsenalPillEl = _v; arsenalPillEl.innerHTML = _v; }
+  } // v0.29.4
   const topWeapon = ["okylih","jokerm","missile","autocannon","sickle","incinerator","grenade","tesla","breaker","liberator","carbine"].find(k => w[k] && w[k].lvl > 0) || "carbine"; // HUD mostra a arte da arma mais forte equipada
   const _topSig = topWeapon + ":" + ((w[topWeapon] && w[topWeapon].lvl) || 1); // v0.29.3: a arte do HUD também muda quando a arma TOP sobe de faixa (brilho na cor dela)
   if (_topSig !== lastArsenalWeapon) { lastArsenalWeapon = _topSig; if (arsenalImgEl) { arsenalImgEl.src = weaponResolvedSrc(topWeapon); arsenalImgEl.className = "arsenal-img weapon-art weapon-art-" + topWeapon; arsenalImgEl.style.display = ""; const _tt2 = tierDef((w[topWeapon] && w[topWeapon].lvl) || 1); arsenalImgEl.style.filter = `drop-shadow(0 0 7px ${_tt2.color}) drop-shadow(0 0 3px rgba(0,0,0,0.8))`; arsenalPillEl.style.borderColor = _tt2.color; arsenalPillEl.style.boxShadow = `0 0 10px rgba(${_tt2.rgb},0.45)`; } }
@@ -10640,7 +10704,7 @@ if (/[?&]debug\b/.test(location.search)) {
         playerHp: Math.round(player.hp), playerMaxHp: player.maxHp,
         enemies: enemies.length, marks: bossSlams.map(m => m.kind), hazards: hazards.length, spit: spitBalls.length,
         boss: b ? { isFinal: !!b.isFinal, hp: Math.round(b.hp), maxHp: b.maxHp, phase: b.bossPhase, state: b.bossState, attack: b.attackKind, stagger: Math.round(b.stagger), staggerMax: b.staggerMax, shield: !!b.shieldActive, shieldDrones: b.shieldDrones || 0, enraged: !!b.enraged, weak: bossWeak(b), dmgMult: bossDamageMult(b), x: Math.round(b.x), y: Math.round(b.y), gaitPhase: Math.round((b._fPhase || 0) * 100) / 100, gaitBlend: Math.round((b._gaitBlend || 0) * 100) / 100, moveSpeed: Math.round(b._moveSpeed || 0), orbitDir: Math.round((b.orbitDir || 0) * 100) / 100 } : null,
-        hero: { x: Math.round(player.x), y: Math.round(player.y), speed: Math.round(hyp(player.vx || 0, player.vy || 0)), phase: Math.round((player._fPhase || 0) * 100) / 100, blend: Math.round((player._blend || 0) * 100) / 100, runBlend: Math.round((player._runBlend || 0) * 100) / 100, speedRatio: Math.round((player._speedRatio || 0) * 100) / 100 },
+        hero: { x: Math.round(player.x), y: Math.round(player.y), speed: Math.round(hyp(player.vx || 0, player.vy || 0)), phase: Math.round((player._fPhase || 0) * 100) / 100, blend: Math.round((player._blend || 0) * 100) / 100, runBlend: Math.round((player._runBlend || 0) * 100) / 100, speedRatio: Math.round((player._speedRatio || 0) * 100) / 100, dir8: player._dir8, gait: player._gaitState || "idle" },
         rank: { online: rankOnlineReady(), state: rankConfigState(), pending: rankPending ? { score: rankPending.score, submitted: !!rankPending.submitted, extracted: !!rankPending.extracted } : null, localEntries: (rankStore.entries || []).length, nickname: rankStore.nickname || "" },
         counter: { visit: counterVisitSent, run: Object.assign({}, counterRunState) },
         flame: flameFx ? { lvl: flameFx.lvl, evolved: !!flameFx.evolved, range: Math.round(flameFx.range), cone: Math.round(flameFx.cone * 100) / 100, dying: !!flameFx.dying } : null,
@@ -10681,6 +10745,9 @@ if (/[?&]debug\b/.test(location.search)) {
     crater: (n) => { for (let i = 0; i < (n || 1); i++) addCrater(player.x + (i % 7) * 46 - 120, player.y + Math.floor(i / 7) * 40 - 40, 54, i % 3 ? "slam" : "meteor"); return { craters: craters.length, cap: craterCap() }; },
     levelUp: () => { gainXp(player.xpNext); return { level: player.level, stamp: document.getElementById("reqStamp").classList.contains("show"), scrollTop: levelupBox.scrollTop }; },
     pool: () => buildUpgradePool().map(u => u.key || u.weapon || u.title),
+    // v0.33.1: direção 8 vias, gait, pesos das novidades e HUD do Soro (só ?debug)
+    v331: () => { const b = window.__ghBossTest.boss(); return { dir8: player._dir8, gait: player._gaitState || "idle", dSX: Math.round((player._dSX || 1) * 100) / 100, dSY: Math.round((player._dSY || 1) * 100) / 100, dShade: Math.round((player._dShade || 0) * 100) / 100, bossDir8: b ? b._dir8 : null, itemSlots: equippedItemCount(), weights: buildUpgradePool().filter(u => u.key === "nanites" || u.key === "soro").map(u => [u.key, offerWeight(u)]), soroHud: arsenalPillEl ? arsenalPillEl.textContent : "" }; },
+    setDir: (ang) => { player.aimAngle = ang; updateDir8(player, ang, 0.6, false); return player._dir8; },
     rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
     rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
     setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },
