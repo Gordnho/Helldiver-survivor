@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.38.0 — Estratagemas Ultimate, Fim de Campanha &amp; Martelo</title>
+  <title>Helldiver Survivor v0.38.1 — Correção urgente do rank (teto de amostras)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1189,7 +1189,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.38.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.38.1</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1209,7 +1209,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.38.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.38.1 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1352,6 +1352,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.38.1 — CORREÇÃO URGENTE DO RANK:</b> 🚨 O teto anti-fraude de amostras ignorava os multiplicadores de coleta e bloqueava run legítima em planeta avançado ("Amostras incompatíveis com a run."). Agora o limite escala de verdade: <b>dificuldade × planeta × Ascensão</b>, com folga — quanto melhor a run, mais amostras ela pode enviar, sem abrir brecha pra fraude. 🏆 <b>Tem pontuação pendente esperando envio?</b> Ela continua guardada no aparelho: é só abrir o jogo e tocar em <b>ENVIAR</b>. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.38.0 — ESTRATAGEMAS ULTIMATE, FIM DE CAMPANHA &amp; MARTELO:</b> 💥 <b>ULTIMATE DE VERDADE</b> — chamar estratagema virou <b>super evento</b>: <b>câmera lenta curta</b>, <b>banner de Requisição Militar</b>, <b>mira gigante com anel fechando no raio real</b> e o soldado <b>30% mais lento</b> enquanto chama pelo rádio. ✈️ <b>AÉREO</b> — tapete de <b>9 bombas</b> em duas passagens (central 520→950) + <b>zona de fogo</b> de 4s. ☄️ <b>ORBITAL</b> — feixe 850→1.800, <b>onda de choque</b> em anel e <b>fissura</b> que queima e desacelera por 5s. 💣 <b>MINAS</b> — anel duplo <b>no aglomerado</b> (8→14 minas, 230→430) detonando <b>em cadeia +12% por elo</b>. 🤖 <b>SENTINELA</b> — cápsula de <b>impacto na mira inteligente</b>, torreta <b>maior que o soldado</b> (1,3×), tiro perfurante com prioridade elite/boss e <b>autodestruição</b> ao expirar. ⚖️ <b>PREÇO DE ULTIMATE</b> — cooldown ~35% mais longo; contra chefão, teto de <b>12% do HP por impacto</b> + <b>stagger grande</b> (guarde pra janela do ponto fraco!); dano escala <b>+8% por Ascensão</b>. 🏁 <b>FIM DE CAMPANHA</b> — ao extrair do último planeta, transição avisando que <b>mais fases e conteúdo vêm aí</b>, com botão pra <b>compartilhar o game</b>, voltar ao menu ou seguir no <b>infinito</b>. 🔨 <b>MARTELO MELHORADO</b> — mesmo sprite e mesmos números, fluidez nova: erguer com antecipação e runas, descida com rastro, recuperação suave e <b>cratera a cada martelada sumindo em 4,0s</b>, com fissuras ramificadas, onda de poeira e destroços quicando. 🩸 <b>SORO VAMPÍRICO EQUILIBRADO</b> — roubo de vida ~1,8× mais presente (10→4 abates/HP, teto 3,0 HP/s, trava de 85% mantida): sustenta sem virar imortalidade. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.37.0 — MIGRAÇÃO COMPLETA (FASES 2, 3 E 4):</b> 🔭 <b>EIXOS NOVOS</b> — 4 passivos Nv 1–5 com arte própria entram no pool: <b>Lente de Dispersão</b> (+8% de área/Nv em explosões, arco do Martelo e aura das Nanitas), <b>Núcleo de Sorte</b> (+6% de amostras/Nv e chance de 💜 rara cair de abates), <b>Chip Predador</b> (+3% de crítico/Nv) e <b>Estimulante Neural</b> (+7% de XP/Nv). Receitas novas: <b>Granada evolui com a Lente</b>, <b>Míssil com o Núcleo de Sorte</b> e <b>JokerM com o Chip Predador</b>. ⚠️ <b>ORDENS DE RISCO</b> — as cartas de risco <b>saíram do level-up</b>: agora são escolha de <b>baú do mini-boss, caixa do elite e altar</b> (1 de cada por run, bônus grande com custo). 🔥🌩️ <b>UNIÃO DE ARMAS</b> — duas armas no Nv 6 + baú se fundem e <b>liberam um slot</b>: <b>Incinerador + Breaker = Dragão de Assalto</b> (cone maior + rajada de projéteis incendiários perfurantes) e <b>Tesla + Sickle = Tempestade de Plasma</b> (cadeia maior, mais rápida e queimadura de plasma). 📖 <b>CÓDEX COMPLETO</b> — receitas, uniões, os 13 passivos e as Ordens de Risco abertos desde o início; o <b>acessório de maestria equipado aparece na carta da arma</b> e o briefing foi atualizado pro sistema 4+4 final. Saves, rank online e contador preservados — build de campanha antiga continua valendo.</div>
       <div class="changelog"><b>Novidades da v0.36.0 — CARDS VERTICAIS DE REQUISIÇÃO:</b> 🎴 <b>NOVA APRESENTAÇÃO DO LEVEL UP</b> — os 3 cards agora são <b>verticais, lado a lado e cabendo na tela</b> (retrato, paisagem e PC, sem deslizar): <b>arte grande no topo</b>, tag de raridade/nível, efeito e stats resumidos pra ler em 2 segundos e a <b>receita como requisito de evolução</b> no rodapé. 🪖 <b>IDENTIDADE REQUISIÇÃO MILITAR</b> — cada card é uma ordem com <b>código</b> (REQ-OKY-…), <b>carimbo de raridade</b> sobre a arte e prioridade; o reroll virou <b>“Solicitar novas requisições”</b> e o carimbo REQUISIÇÃO APROVADA continua abrindo a tela. ⓘ <b>DETALHE SEM ESTOURAR</b> — texto longo não aperta mais o card: toque em <b>DETALHES</b> pra abrir a ficha completa (descrição, stats e receita inteiros) e assinar dali ou voltar, sem travar a escolha. 🎁 <b>BAÚ, CAIXA DO ELITE E ALTAR</b> entraram no mesmo formato vertical, mantendo raios, brilho e cerimônia próprios. Banir, pular, balanceamento, saves, rank online e contador intactos.</div>
@@ -1620,7 +1621,7 @@
 </div>
 
 <script>
-const VERSION = "v0.38.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.38.1"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -3053,7 +3054,14 @@ function rankValidateEntry(e, online) {
   if (e.time_sec > 3600) return "Tempo da run fora do limite do rank.";
   if (e.kills > 250 + e.time_sec * 10) return "Abates incompatíveis com o tempo da run.";
   if (e.level > Math.min(60, 3 + Math.floor(e.time_sec / 12) + 8)) return "Nível incompatível com o tempo da run.";
-  if (e.samples > 600 + e.kills * 25 + e.time_sec * 8) return "Amostras incompatíveis com a run.";
+  // v0.38.1: o teto escala pelos multiplicadores REAIS de coleta (dificuldade x planeta x Ascensao)
+  // + 30% de folga (Sorte etc.). O bonus de risco ja esta dentro de samples: sai da conta do teto
+  // e ganha trava propria (risco legitimo no maximo dobra as amostras, nunca passa da metade).
+  const diffSamples = (DIFFICULTIES[e.difficulty] && DIFFICULTIES[e.difficulty].samples) || 1;
+  const planetSamples = (PLANETS[e.planet] && PLANETS[e.planet].samples) || 1;
+  const ascSamples = 1 + 0.25 * e.ascension + (e.ascension >= 5 ? 0.25 : 0); // espelho de ascSamplesMult()
+  if (e.risk_bonus > e.samples / 2) return "Amostras incompatíveis com a run.";
+  if ((e.samples - e.risk_bonus) > (600 + e.kills * 25 + e.time_sec * 8) * diffSamples * planetSamples * ascSamples * 1.30) return "Amostras incompatíveis com a run.";
   if (e.rare_samples > 120) return "Amostras raras fora do limite do rank.";
   if (e.extracted && (!e.final_boss || e.nests !== 6)) return "Extração exige boss final derrotado e 6 estruturas.";
   if (rankScoreFor(e) !== e.score) return "Pontuação não confere com os dados da run.";

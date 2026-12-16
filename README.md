@@ -67,3 +67,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.36.0 — Cards verticais de Requisicao Militar cabendo na tela.
 - v0.37.0 — Fases 2+3+4 itens: eixos novos, Ordens de Risco, unioes, codex completo.
 - v0.38.0 — Estratagemas Ultimate, tela de fim de campanha, Martelo melhorado com cratera de 4s, Soro Vampirico equilibrado.
+- v0.38.1 — Correcao do teto anti-fraude de amostras do rank (escala por planeta/dificuldade/Ascensao/Sorte e bonus de risco).
