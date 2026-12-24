@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.42.0 — Soldado em 16 direções</title>
+  <title>Helldiver Survivor v0.43.0 — Chefões em 16 direções</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1189,7 +1189,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.42.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.43.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1209,7 +1209,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.42.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.43.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1352,6 +1352,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.43.0 — CHEFÕES EM 16 DIREÇÕES:</b> 👑 <b>GIRO DE VERDADE PROS CHEFÕES</b> — mini-boss e boss final de <b>todas as fases</b> ganharam <b>16 vistas pré-renderizadas</b>, igual ao soldado: rondando a arena eles mostram <b>perfil, diagonais e costas</b> de verdade, sem espelhar e sem virar folha de papel. 🦂 <b>POSE POR ESTADO</b> — na telegrafia o mini <b>agacha e brilha</b>, o final <b>empina de boca aberta</b> e o robô da Neo-Cidadela <b>carrega os canhões</b>; andando e investindo eles pisam na cadência do chão, e na recuperação respiram expostos na vista em que estiverem. 🪐 <b>CADA FASE COM A SUA CARA</b> — Veridiana na arte base, Rubra e Glaciem com o tint de sempre sobre as vistas novas, e a Neo-Cidadela com o robô em 16 direções no mini e no final. ⚡ <b>SEM CUSTO NOVO</b> — continua <b>um drawImage por quadro</b>, idle e governador de FPS intactos, e se alguma folha falhar ao carregar o jogo volta sozinho pros sprites antigos. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.42.0 — SOLDADO EM 16 DIREÇÕES:</b> 🪖 <b>GIRO DE VERDADE</b> — o soldado agora tem <b>16 vistas pré-renderizadas</b> (frente, costas, perfis e todas as diagonais), no caminho do Halls of Torment: virar é <b>passar pelas direções do meio</b>, nunca espelhar nem virar folha de papel. 🧭 <b>CORPO ACOMPANHA</b> — andando, ele encara o <b>deslocamento</b> (inclusive de costas e nas diagonais); <b>atirando, gira com a mira</b> em 360°, com a virada suavizada e sem tremular na fronteira entre direções. 👣 <b>PASSO E RESPIRAÇÃO</b> — uma pose de passada por direção alternando com a pose pronta, na <b>cadência do chão</b> (sem patinar), e parado ele <b>respira e transfere o peso</b> na vista em que estiver, visor âmbar pulsando quando aparece. 🎨 <b>ARMADURAS VESTEM O NOVO MODELO</b> — bronze, prata, ouro e lendária recolorem as 16 vistas (visor e granadas intactos) e os soldados do menu também são do modelo novo. ⚡ <b>SEM CUSTO NOVO</b> — continua <b>um drawImage por quadro</b>, idle em cache e governador de FPS intactos pros chefões, que seguem com a virada híbrida da v0.41.0 junto dos inimigos. Se a folha nova falhar ao carregar, o jogo volta sozinho pro sprite antigo. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.41.0 — VIRADA HÍBRIDA: FIM DA FOLHA DE PAPEL:</b> 🪖 <b>O PAPEL MORREU</b> — ao virar pra direita/esquerda o soldado <b>estreitava até virar uma linha</b>: o jogo interpolava a largura do sprite de +100% até −100%, <b>passando pelo zero</b>. Estudo nos jogos parecidos (Vampire Survivors, Brotato, Survivor.io, Halls of Torment, Deep Rock Survivor): <b>nenhum deles faz isso</b> — ou espelha seco num frame, ou tem ângulos desenhados, ou gira modelo 3D. 🔄 <b>O HÍBRIDO</b> — agora o flip é <b>seco e instantâneo</b> (padrão do gênero, largura sempre 100%, custo zero) vestido com <b>peso de corpo</b>: <b>inclinação breve</b> na direção da virada com overshoot ao assentar, <b>dip</b> (afunda uns pixels e volta, como passo de pivô), <b>poeira/skid nos pés</b> e a <b>arma assentando um instante depois</b> do corpo. Vale <b>parado, andando, correndo e atirando</b>. 👹 <b>CHEFÕES COM MASSA</b> — mini-boss e boss final ganham o mesmo híbrido, <b>mais lento e com dip mais fundo</b> (a Neo-Cidadela inclusa); <b>inimigos pequenos e a sentinela</b> espelham seco puro, igual ao gênero. ⚡ <b>SEM CUSTO</b> — só transformações que já existiam: sem malha por frame, idle em cache e governador de FPS da v0.40.1 intactos. Se o híbrido não convencer no playtest, o próximo passo estudado é <b>3D</b>. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.40.1 — IDLE LEVE: PERFORMANCE DE VOLTA:</b> ⚡ <b>CORREÇÃO DO IDLE</b> — a v0.40 deformava a malha do soldado e dos chefões <b>todo frame</b> e pesou no celular (principalmente o <b>flash branco do chefão</b>). Agora o ciclo de respiração é <b>pré-renderizado uma vez e guardado em cache</b>: em jogo é só um <b>drawImage</b> por personagem, igual ao sprite comum. 🪖 <b>MOVIMENTO CONTIDO</b> — amplitude <b>pela metade ou menos</b>, sem torção visível na escala do jogo: o soldado só respira <b>parado</b> (andando, correndo ou atirando volta o sprite limpo) e os chefões só ganham presença nos <b>estados calmos</b> (recuperando, telegrafando, trocando de fase) — investida, perseguição e flash usam o desenho simples, sem deformação. 📉 <b>GOVERNADOR DE FPS</b> — se o aparelho cair de FPS, o jogo <b>reduz e depois desliga</b> o idle sozinho até o desempenho voltar. Saves, rank e contador intactos.</div>
@@ -1626,8 +1627,9 @@
   </div>
 </div>
 
+<script src="bosses16.js"></script>
 <script>
-const VERSION = "v0.42.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.43.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -4709,7 +4711,7 @@ function stepFlip(ent, ang, dt, kind = "mob") {
   const prev = ent._face;
   ent._face = faceTargetFromAng(ent, ang);
   if (ent._flip === undefined) { ent._flip = ent._face; ent._turnFxT = 0; ent._turnFxDur = 0.17; ent._turnFxDir = ent._face; ent._turnFxKind = kind; return ent._flip; }
-  if (prev !== undefined && ent._face !== prev && (kind === "mini" || kind === "final" || (kind === "hero" && !hero16Ready()))) { // v0.42.0: soldado 16 dir gira de verdade, sem envelope de flip
+  if (prev !== undefined && ent._face !== prev && (((kind === "mini" || kind === "final") && !boss16ReadyEnt(ent)) || (kind === "hero" && !hero16Ready()))) { // v0.42.0: soldado 16 dir gira de verdade, sem envelope de flip
     ent._turnFxKind = kind;
     ent._turnFxDur = kind === "final" ? 0.38 : kind === "mini" ? 0.30 : 0.17;
     ent._turnFxT = ent._turnFxDur;
@@ -4875,6 +4877,117 @@ function getHero16White() { // silhueta branca da folha (flash de dano), sob dem
     hero16.white = c;
   } catch (e) { hero16.white = null; }
   return hero16.white;
+}
+
+// ============================================================
+// v0.43.0 — CHEFÕES EM 16 DIREÇÕES (pré-renderizado, aprovado em prévia)
+// Mesma técnica do soldado v0.42.0, agora pros chefões de TODAS as fases:
+// mini e final orgânicos (Veridiana base; Rubra/Glaciem pelo tint de sempre)
+// e o robô da Neo-Cidadela (mini e final na mesma folha, escala pelo raio).
+// Folhas 16 colunas × 3 linhas — pronta / passada / telegraph-ataque —
+// célula 192 (mini) / 256 (final e robô), WebP embutido (~1,83 MB somadas).
+// Direção suavizada com histerese (sem papel, sem tremular na fronteira);
+// linha pelo estado: telegraph/fase/ataque parado = pose de ataque, andando
+// e investindo = passada alternando com a pronta, recuperação = pronta
+// respirando (transformação barata, amplitude pelo governador de FPS; o
+// cache do idle segue valendo pro soldado e pro fallback). Um drawImage por
+// quadro (+ tint/flash quando pedem); se a folha falhar, o caminho antigo
+// (sprites épicos + idle em cache + virada híbrida) assume sozinho.
+// ============================================================
+const BOSS16 = {
+  mini:  { cell: 192, anchor: 184 / 192, k: 5.93 / 4.6, img: null, ok: false, failed: false, sils: {} },
+  final: { cell: 256, anchor: 249 / 256, k: 5.30 / 4.6, img: null, ok: false, failed: false, sils: {} },
+  robo:  { cell: 256, anchor: 254 / 256, k: 5.42 / 4.6, img: null, ok: false, failed: false, sils: {} }
+};
+const BOSS16_SRC = window.BOSS16_SRC || {};
+function boss16Key(en) { return planetKey === "future" ? "robo" : en.isFinal ? "final" : "mini"; }
+function boss16ReadyEnt(en) { const r = BOSS16[boss16Key(en)]; return !!(r && r.ok && r.img); }
+(function loadBoss16() {
+  for (const key in BOSS16) {
+    try {
+      const rec = BOSS16[key], img = new Image();
+      img.decoding = "async";
+      img.onload = () => { rec.img = img; rec.ok = true; };
+      img.onerror = () => { rec.failed = true; rec.ok = false; }; // fallback: sprites antigos
+      img.src = BOSS16_SRC[key];
+    } catch (e) { BOSS16[key].failed = true; }
+  }
+})();
+// Direção do chefão: perseguição exponencial com teto de giro (mini vira
+// mais rápido que o final — massa) e histerese na troca de setor, igual ao
+// soldado: passa pelas vistas do meio, nunca espelha, nunca vira papel.
+function updateBoss16Dir(en, ang, dt) {
+  if (en._dir16 === undefined) { en._dir16Ang = ang; en._dir16 = hero16Sector(ang); }
+  const maxStep = (en.isFinal ? 2.5 : 3.4) * Math.max(0, dt);
+  const diff = _angDiff(ang, en._dir16Ang);
+  let step = diff * (1 - Math.exp(-Math.max(0, dt) / (en.isFinal ? 0.13 : 0.09)));
+  if (Math.abs(step) > maxStep) step = Math.sign(diff) * maxStep;
+  if (Math.abs(diff) < 0.0015) step = diff;
+  en._dir16Ang += step;
+  const center = en._dir16 * Math.PI / 8;
+  if (Math.abs(_angDiff(en._dir16Ang, center)) > Math.PI / 16 + 0.03)
+    en._dir16 = hero16Sector(en._dir16Ang);
+  return en._dir16;
+}
+function boss16Silhouette(rec, color) { // silhueta da folha (tint do planeta / flash branco), sob demanda
+  if (rec.sils[color]) return rec.sils[color];
+  let out = null;
+  try {
+    const c = document.createElement("canvas");
+    c.width = rec.img.naturalWidth; c.height = rec.img.naturalHeight;
+    const g = c.getContext("2d"); g.drawImage(rec.img, 0, 0);
+    g.globalCompositeOperation = "source-in"; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+    out = c;
+  } catch (e) { out = null; }
+  rec.sils[color] = out;
+  return out;
+}
+function drawBoss16(en, x, groundY, w, o, idleS) {
+  const key = boss16Key(en), rec = BOSS16[key];
+  if (!rec || !rec.ok || !rec.img) return false;
+  const dir = en._dir16 === undefined ? hero16Sector(en.faceAng || 0) : en._dir16;
+  // Linha pelo estado: telegraph, transição de fase e ataque parado mostram
+  // a pose de ataque (mini agachado brilhando, final empinado, robô atirando);
+  // andando/investindo alterna passada e pronta na cadência do chão;
+  // recuperação e emersão ficam na pronta.
+  let row = 0;
+  if (en.enterT > 0) row = 0;
+  else if (en.bossState === "telegraph" || en.bossState === "phase") row = 2;
+  else if (en.bossState === "attack") row = en.attackKind === "charge" ? -1 : 2;
+  else if ((en._gaitBlend || 0) > 0.35) row = -1;
+  if (row < 0) {
+    const phase = (((en._fPhase || 0) % 2) + 2) % 2; // 0..2 = ciclo completo (2 apoios)
+    const seg = Math.floor(phase * 2) % 4;
+    row = seg % 2 === 0 ? 1 : 0;
+  }
+  en._dir16Row = row;
+  const dest = w * rec.k; // célula desenhada (presença casada com o sprite antigo)
+  let bobY = o.bobY || 0, tilt = o.tilt || 0;
+  let squashX = o.squashX || 1, squashY = o.squashY || 1;
+  // Respiração nos estados calmos (idleS.amt só sobe neles): transformação
+  // do corpo inteiro sobre a vista atual, amplitude pelo governador.
+  if (idleS && idleS.amt > 0.03) {
+    const govK = idleGov.level >= 2 ? 0 : idleGov.level === 1 ? 0.45 : 1;
+    const amt = idleS.amt * govK, amp = en.isFinal ? 2.6 : 1.7;
+    bobY += (-idleS.breath * amp + idleS.weight * amp * 0.35) * amt;
+    squashY *= 1 + idleS.breath * 0.010 * amt;
+    squashX *= 1 + idleS.breath * 0.007 * amt;
+    tilt += idleS.weight * 0.005 * amt * (o.flip || 1);
+  }
+  const sx = dir * rec.cell, sy = row * rec.cell;
+  ctx.save();
+  ctx.translate(x, groundY + bobY); ctx.rotate(tilt); ctx.scale(squashX, squashY);
+  ctx.drawImage(rec.img, sx, sy, rec.cell, rec.cell, -dest / 2, -dest * rec.anchor, dest, dest);
+  if (!o.flash && key !== "robo" && planet().tint) { // Rubra/Glaciem: tint de sempre sobre a arte base
+    const tc = boss16Silhouette(rec, planet().tint);
+    if (tc) { ctx.globalAlpha = planet().tintAlpha; ctx.drawImage(tc, sx, sy, rec.cell, rec.cell, -dest / 2, -dest * rec.anchor, dest, dest); ctx.globalAlpha = 1; }
+  }
+  if (o.flash) {
+    const wc = boss16Silhouette(rec, "#ffffff");
+    if (wc) { ctx.globalAlpha = 0.85; ctx.drawImage(wc, sx, sy, rec.cell, rec.cell, -dest / 2, -dest * rec.anchor, dest, dest); ctx.globalAlpha = 1; }
+  }
+  ctx.restore();
+  return true;
 }
 // Soldados do menu saem da folha nova (vistas ESE e OSO, virados um pro outro)
 function updateMenuHero16() {
@@ -10210,7 +10323,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     const ang = Math.atan2(aimY - en.y, aimX - en.x);
     en.faceAng = en.type === "boss" ? (en.heading !== undefined ? en.heading : ang) : ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
     stepFlip(en, en.faceAng, dt, en.type === "boss" ? (en.isFinal ? "final" : "mini") : "mob"); // v0.41.0: boss híbrido lento/pesado, pequeno seco puro
-    if (en.type === "boss") updateDir8(en, en.faceAng, dt, true); // v0.33.1: mini e final nas 8 vias, sem fantasma
+    if (en.type === "boss") { updateDir8(en, en.faceAng, dt, true); updateBoss16Dir(en, en.faceAng, dt); } // v0.43.0: 16 vias (8 vias segue pro fallback)
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
       // v0.13: Escavador — telegrafado debaixo da terra, emerge e investe
@@ -11008,7 +11121,7 @@ function drawBossOverlays(en) {
 
 function drawBoss(en) {
   const flash = en.hitFlash > 0;
-  if (spriteReady("boss") || animReady("boss") || epicReady(en)) { // v0.24.1: quadros do boss bastam (o sprite único nem existe no pacote)
+  if (spriteReady("boss") || animReady("boss") || epicReady(en) || boss16ReadyEnt(en)) { // v0.24.1: quadros do boss bastam (o sprite único nem existe no pacote)
     ctx.save(); ctx.translate(en.x, en.y);
     ctx.globalCompositeOperation = "lighter";
     drawGlow(0, 0, en.r * 5.2, 0.13 + 0.04 * Math.sin(fxTime * 2.4));
@@ -11019,6 +11132,7 @@ function drawBoss(en) {
     // legível da investida); no dash, inclina pra frente e estica o corpo.
     const winding = en.state === "windup", dashing = en.state === "dash";
     const flipB = en._flip === undefined ? 1 : en._flip;
+    const b16 = boss16ReadyEnt(en); // v0.43.0: folha 16 direções manda no desenho
     // v0.29.2: EMERSÃO (o corpo sobe do chão: escala cresce de 62%, afundado, e a
     // sombra nasce junto) + ANDAR COM PESO (balanço lateral sincronizado ao ciclo
     // das patas e afundada maior a cada passo; no windup, tremor de energia contida)
@@ -11035,11 +11149,11 @@ function drawBoss(en) {
       + idleS.weight * (en.isFinal ? 0.004 : 0.006) * idleS.amt * flipB
       + (en.bossState === "stagger" ? Math.sin(idleS.t * 2.2) * 0.02 * flipB : 0); // v0.33.1: antecipação ao virar · v0.40.0: peso + tontura do stagger
     const bossW = en.r * 4.6 * (0.62 + 0.38 * eEase);
-    const bossO = { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (en._dSY === undefined ? 1 : en._dSY), squashX: (winding ? 1.05 : dashing ? 1.07 : 1) * (en._dSX === undefined ? 1 : en._dSX), backShade: en._dShade || 0, flash }; // v0.33.1: 8 vias · v0.40.0: respiração saiu do bloco rígido
+    const bossO = { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? (b16 ? 0.97 : 0.93) : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (b16 ? 1 : en._dSY === undefined ? 1 : en._dSY), squashX: (winding ? 1.05 : dashing ? 1.07 : 1) * (b16 ? 1 : en._dSX === undefined ? 1 : en._dSX), backShade: b16 ? 0 : en._dShade || 0, flash }; // v0.33.1: 8 vias · v0.40.0: respiração saiu do bloco rígido
     // v0.41.0: virada híbrida do chefão — flip seco, inclinação contida e dip
     // fundo (massa): mini 300ms, final 380ms. Vale também sobre o frame do
     // cache do idle (é só transformação do drawImage).
-    const tFxB = turnFx(en);
+    const tFxB = b16 ? null : turnFx(en); // v0.43.0: giro real dispensa o envelope do flip
     if (tFxB) { bossO.tilt += tFxB.lean; bossO.bobY += tFxB.dip; bossO.squashY *= 1 - 0.03 * tFxB.dipK; bossO.squashX *= 1 + 0.02 * tFxB.dipK; }
     // micro-ações como transformação do corpo inteiro (sem malha)
     const mEnv = (idleS.microEnvVal || 0) * idleS.amt;
@@ -11053,9 +11167,12 @@ function drawBoss(en) {
     }
     // v0.40.1: estado calmo e sem flash = frame do cache; todo o resto
     // (perseguição, investida, entrada, flash branco) = sprite simples.
-    const idleDrew = epicReady(en) && bossIdleCalm(en) && !flash
-      && drawIdleCached(epicBase(en) + "0", 0, bGroundY, bossW, bossO, en.isFinal ? "final" : "mini", idleS.cyclePh, idleS.amt);
-    if (!idleDrew) drawEpicBoss34(en, 0, bGroundY, bossW, bossO);
+    const drew16 = b16 && drawBoss16(en, 0, bGroundY, bossW, bossO, idleS);
+    if (!drew16) { // fallback: cache do idle nos estados calmos, sprite épico no resto
+      const idleDrew = epicReady(en) && bossIdleCalm(en) && !flash
+        && drawIdleCached(epicBase(en) + "0", 0, bGroundY, bossW, bossO, en.isFinal ? "final" : "mini", idleS.cyclePh, idleS.amt);
+      if (!idleDrew) drawEpicBoss34(en, 0, bGroundY, bossW, bossO);
+    }
     // v0.40.0: presença respirando — aura do final / núcleo da Neo no ritmo do idle
     ctx.globalCompositeOperation = "lighter";
     if (planetKey === "future") {
@@ -12673,6 +12790,11 @@ if (/[?&]debug\b/.test(location.search)) {
         fireA: Math.round((player._fireA || 0) * 100) / 100, phase: Math.round((player._fPhase || 0) * 100) / 100 },
       gov: { level: idleGov.level, fps: Math.round(idleGov.fps) }, cache: [...idleCache.keys()] }),
     setDir16: (ang, dt) => { player.aimAngle = ang; updateHero16Dir(ang, dt === undefined ? 0.6 : dt, "debug"); return window.__ghBossTest.v420().hero; },
+    // v0.43.0: chefões 16 direções (só ?debug)
+    v430: () => ({ version: VERSION, planet: planetKey,
+      sheets: Object.fromEntries(Object.entries(BOSS16).map(([k, r]) => [k, { ok: r.ok, failed: r.failed, cell: r.cell, w: r.img ? r.img.naturalWidth : 0, h: r.img ? r.img.naturalHeight : 0 }])),
+      boss: (() => { const b = enemies.find(e => e.type === "boss"); return b ? { isFinal: !!b.isFinal, state: b.bossState, attack: b.attackKind, dir16: b._dir16, row: b._dir16Row, ang: Math.round((b._dir16Ang || 0) * 1000) / 1000, face: Math.round((b.faceAng || 0) * 1000) / 1000, gait: Math.round((b._gaitBlend || 0) * 100) / 100, flip: b._flip } : null; })(),
+      gov: { level: idleGov.level, fps: Math.round(idleGov.fps) } }),
     start: () => { resetGame(); beginMission(); return started; },
     drawOnce: () => { draw(); return true; },
     setElapsed: (s) => { elapsed = s; },
