@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.39.0 — Arco Tesla de verdade + itens corrigidos</title>
+  <title>Helldiver Survivor v0.40.0 — Idle orgânico: soldado e chefões vivos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1189,7 +1189,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.39.0</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.40.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1209,7 +1209,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.39.0 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.40.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1352,6 +1352,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.40.0 — IDLE ORGÂNICO: SOLDADO E CHEFÕES VIVOS:</b> 🪖 <b>SOLDADO EM ALERTA</b> — parado, ele agora <b>respira pelo peito com os pés plantados</b>, alterna o <b>peso entre os apoios</b> (quadril desliza, ombros contra-inclinam, cabeça atrasa), a <b>arma segue o corpo com atraso e overshoot</b>, o <b>visor âmbar</b> respira num relógio próprio e, a cada vários segundos, ele faz uma <b>micro-ação</b>: varre o perímetro ou ajusta a arma. Sair do idle tem <b>antecipação</b> e parar tem <b>assentamento</b> — nada de corte seco, e continua <b>um corpo opaco só</b> (sem fantasma, sem 4 braços). 👹 <b>MINI-BOSS NERVOSO</b> — respiração pesada e assimétrica (~2,9s: inspira rápido, segura, expira devagar), abdômen respondendo atrasado, <b>onda viajando pela espinha</b>, tremor contido, <b>farejada de ameaça</b> e <b>garra riscando o chão com poeira</b> antes do bote. 👑 <b>BOSS FINAL MAJESTOSO</b> — o mesmo tratamento em câmera lenta (~4,9s): a <b>carapaça expande em camadas</b>, a cabeça ergue com peso e a <b>aura respira junto</b>; hierarquia de ameaça visível sem ler um número. 🤖 <b>NEO-CIDADELA</b> — a gramática vira máquina: <b>núcleo pulsando</b>, <b>canhões assentando atrasados</b> e ombros de aço com inércia. Tudo por <b>deformação contínua do sprite real</b> (nenhuma pose nova, nenhum fantasma), com malha simplificada no modo <b>Leve</b> pra segurar o FPS no celular. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.39.0 — ARCO TESLA DE VERDADE + ITENS CORRIGIDOS:</b> ⚡ <b>TESLA NOVO</b> — o arco virou <b>raio fractal ramificado</b> com núcleo branco, halo azul-violeta, faíscas, luz no chão e <b>bobina carregando</b> na arma entre descargas; fino no Nv1, grosso no Nv6 e mais grosso ainda evoluído/Tempestade. <b>Dano, cadência e saltos não mudam</b> — é só o efeito (modo Leve com versão simplificada). 🦅 <b>CHIP PREDADOR DE VERDADE</b> — agora crita em <b>todas as armas</b> como a carta prometia (Tesla, Martelo, Nanitas, Drones, Granada, JokerM e queimadura inclusos) e subiu pra <b>+5%/Nv</b>; o HP dos chefões passou a contar esse crítico que agora acontece. 🔥 <b>ORDEM OVERCLOCK COM CUSTO REAL</b> — o “+30% fogo amigo” não existia no jogo (buff de graça); o custo virou <b>−15% HP máx</b>, como as outras Ordens. 🩸 <b>SORO VAMPÍRICO</b> — <b>8→3 abates/HP</b> (era 10→4; teto de 3,0 HP/s e trava de 85% mantidos), proc bloqueado <b>não se perde mais</b> e o meta <b>Vampirismo Controlado soma</b> com o Soro (−2 abates/HP e cura até 100%) em vez de ser anulado. ⚖️ <b>REBALANCEAMENTO HONESTO</b> — Seringa de DPS <b>+12% cadência/+4% dano</b> (era +18%/+6%, e a carta nem contava o dano), Regen <b>+1,0 HP/s/Nv</b> (era 1,6), Núcleo de Sorte 💜 <b>0,1%/Nv/abate</b> (era 0,4% — quebrava a economia), Neural <b>+10% XP/Nv</b> (era 7%) e Lente ampliando também <b>cone da Breaker/Incinerador e órbita dos Drones</b>. Descrições das cartas corrigidas pra dizer exatamente o que fazem. Saves, rank online e contador preservados.</div>
       <div class="changelog"><b>Novidades da v0.38.2 — SENTINELA CONSERTADA (TIRO RETO E PODEROSO):</b> 🤖 <b>ELA ATIRA DE NOVO</b> — a Sentinela travava mirando o alvo prioritário com o soldado na linha de tiro e ficava muda; agora a mira <b>troca de alvo</b> se a linha estiver bloqueada e o projétil nasce <b>alinhado</b> com o alvo. 💥 <b>TIRO BEM PODEROSO EM ÁREA</b> — <b>carga visível de 0,34s</b> na boca do canhão, projétil <b>grande e luminoso em LINHA RETA</b> até o alvo (sem arco), com rastro, e <b>explosão splash ampla</b>: dano alto no centro caindo até a borda, ondas de choque, <b>craterinha que some em 4s</b>, brasas, tremor e insetos arremessados. Cadência de <b>~1,1s</b> pra cada disparo ter peso, com recuo da torreta. Cápsula de impacto, torreta 1,3× o soldado e autodestruição seguem; preço/cooldown Ultimate e teto de 12% contra chefão mantidos. Saves, rank online, contador e pontuação pendente preservados.</div>
       <div class="changelog"><b>Novidades da v0.38.1 — CORREÇÃO URGENTE DO RANK:</b> 🚨 O teto anti-fraude de amostras ignorava os multiplicadores de coleta e bloqueava run legítima em planeta avançado ("Amostras incompatíveis com a run."). Agora o limite escala de verdade: <b>dificuldade × planeta × Ascensão</b>, com folga — quanto melhor a run, mais amostras ela pode enviar, sem abrir brecha pra fraude. 🏆 <b>Tem pontuação pendente esperando envio?</b> Ela continua guardada no aparelho: é só abrir o jogo e tocar em <b>ENVIAR</b>. Saves, rank online e contador preservados.</div>
@@ -1623,7 +1624,7 @@
 </div>
 
 <script>
-const VERSION = "v0.39.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.40.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -4785,6 +4786,338 @@ function drawEpicBoss34(en, x, groundY, w, o = {}) {
   return drawSprite34(base + i, x, groundY, w, o); // quadro único e opaco: zero fantasma
 }
 
+// ============================================================
+// v0.40.0 — IDLE ORGÂNICO (estudo + prévias aprovados pelo Gordinho):
+// deformação CONTÍNUA por malha sobre o sprite real — um corpo opaco por
+// quadro, sem crossfade/fantasma/4 braços. Respiração assimétrica com
+// holds (inspira rápido, segura, expira devagar), peso em contrapposto,
+// relógios desencontrados (respiração × peso × visor/núcleo × micro-ações
+// raras) e secondary motion por molas (cabeça/arma/canhões atrasam e
+// passam um pouco do ponto antes de assentar). Pés sempre plantados:
+// toda deformação morre antes da linha do chão. Modo Leve usa malha
+// menor; parado/andando/telegrafando, o idle entra e sai por amplitude
+// (amt), nunca por corte seco.
+// ============================================================
+const _warpCells = new Float32Array(16 * 20 * 5); // offsets reusados entre camadas (sem alocação/quadro)
+const _warpOut = { x: 0, y: 0, sx: 1, sy: 1, rot: 0 };
+function _clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+function _sstep(a, b, v) { const t = _clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
+function _gauss(v, c, w) { const d = (v - c) / w; return Math.exp(-d * d); }
+// Respiração viva: sobe em `inhale` do ciclo, SEGURA no topo, desce devagar
+// e descansa embaixo. Sine puro lê como metrônomo; isto lê como pulmão.
+function breathCurve(ph, inhale) {
+  ph = ((ph % 1) + 1) % 1;
+  const holdTop = inhale + 0.12, exhaleEnd = 0.90;
+  if (ph < inhale) return _sstep(0, 1, ph / inhale);
+  if (ph < holdTop) return 1;
+  if (ph < exhaleEnd) return 1 - _sstep(0, 1, (ph - holdTop) / (exhaleEnd - holdTop));
+  return 0;
+}
+// Micro-ação com antecipação (contra-movimento), ação, hold e retorno com
+// overshoot pequeno — a assinatura de movimento orgânico dos indies.
+function microEnv(k) {
+  if (k <= 0 || k >= 1) return 0;
+  if (k < 0.16) return -0.32 * Math.sin(Math.PI * k / 0.16);
+  if (k < 0.42) return _sstep(0.16, 0.42, k);
+  if (k < 0.68) return 1;
+  if (k < 0.88) return 1 - _sstep(0.68, 0.88, k);
+  return -0.18 * Math.sin(Math.PI * (k - 0.88) / 0.12);
+}
+function springStep(s, target, k, damp, dt) { // mola sub-amortecida: atrasa e passa do ponto
+  s.v += (target - s.x) * k * dt;
+  s.v *= Math.exp(-damp * dt);
+  s.x += s.v * dt;
+}
+// Desenha o sprite deformado por malha (cols×rows). warp(u,v,out) devolve
+// deslocamento/escala/rotação locais da célula (u: 0 esq→1 dir do desenho,
+// v: 0 topo→1 pés). Mesma geometria do drawSprite34 (fixedH, flip, tilt,
+// squash, tint/shade/flash deformam junto — uma silhueta só).
+function drawSpriteOrganic(name, x, groundY, w, o, cols, rows, warp) {
+  const rec = SPRITES[name]; if (!rec || !rec.ok) return false;
+  const img = rec.img, iw = img.naturalWidth, ih = img.naturalHeight;
+  let h = w * (ih / iw);
+  if (o.fixedH) { h = o.fixedH; w = h * (iw / ih); }
+  const flip = o.flip === undefined ? 1 : o.flip;
+  let drawImg = img;
+  if (HERO_SPRITE_NAMES[name]) { const armored = getArmorSprite(name); if (armored) drawImg = armored; }
+  const baseA = o.alpha === undefined ? 1 : o.alpha;
+  const cellW = w / cols, cellH = h / rows, srcW = iw / cols, srcH = ih / rows;
+  for (let r = 0; r < rows; r++) {
+    const v = (r + 0.5) / rows;
+    for (let c = 0; c < cols; c++) {
+      _warpOut.x = 0; _warpOut.y = 0; _warpOut.sx = 1; _warpOut.sy = 1; _warpOut.rot = 0;
+      warp((c + 0.5) / cols, v, _warpOut);
+      const i = (r * cols + c) * 5;
+      _warpCells[i] = _warpOut.x; _warpCells[i + 1] = _warpOut.y;
+      _warpCells[i + 2] = _warpOut.sx; _warpCells[i + 3] = _warpOut.sy; _warpCells[i + 4] = _warpOut.rot;
+    }
+  }
+  const midTurn = 1 - Math.min(1, Math.abs(flip));
+  ctx.save(); ctx.translate(x, groundY + (o.bobY || 0)); ctx.rotate(o.tilt || 0);
+  ctx.scale(flip * (o.squashX || 1), (o.squashY || 1) * (1 + midTurn * 0.06));
+  const layers = [[drawImg, baseA]];
+  if (!o.flash && planet().tint && TINTED_SPRITES[name]) { const tc = getTintCanvas(name); if (tc) layers.push([tc, baseA * planet().tintAlpha]); }
+  if (o.backShade > 0 && getShadeSprite(name)) layers.push([getShadeSprite(name), baseA * Math.min(0.4, o.backShade)]);
+  if (o.flash && getWhiteSprite(name)) layers.push([getWhiteSprite(name), 0.85]);
+  // camada base (opaca): células com overlap escondem a emenda sem custo visual
+  ctx.globalAlpha = layers[0][1];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const i = (r * cols + c) * 5;
+      const dw = cellW * _warpCells[i + 2] + 1.3, dh = cellH * _warpCells[i + 3] + 1.3;
+      const cx = -w / 2 + (c + 0.5) * cellW + _warpCells[i];
+      const cy = -h + (r + 0.5) * cellH + _warpCells[i + 1];
+      const rot = _warpCells[i + 4];
+      if (rot > 0.001 || rot < -0.001) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+        ctx.drawImage(layers[0][0], c * srcW, r * srcH, srcW, srcH, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.drawImage(layers[0][0], c * srcW, r * srcH, srcW, srcH, cx - dw / 2, cy - dh / 2, dw, dh);
+      }
+    }
+  }
+  // camadas translúcidas (flash/tint/costas): malha TRIANGULAR com vértices
+  // compartilhados — overlap aqui desenharia a grade da malha (alpha soma).
+  // Resolução menor: silhueta aproximada basta pra brilho/sombra.
+  for (let li = 1; li < layers.length; li++) {
+    const oCols = Math.max(3, Math.round(cols / 2)), oRows = Math.max(4, Math.round(rows / 2));
+    const vx = [], vy = [];
+    for (let r = 0; r <= oRows; r++) {
+      for (let c = 0; c <= oCols; c++) {
+        _warpOut.x = 0; _warpOut.y = 0; _warpOut.sx = 1; _warpOut.sy = 1; _warpOut.rot = 0;
+        warp(c / oCols, r / oRows, _warpOut);
+        vx.push(-w / 2 + (c / oCols) * w + _warpOut.x);
+        vy.push(-h + (r / oRows) * h + _warpOut.y);
+      }
+    }
+    ctx.globalAlpha = layers[li][1];
+    const outer = ctx.getTransform();
+    const tri = (x0, y0, x1, y1, x2, y2, u0, v0, u1, v1, u2, v2) => {
+      const den = (u1 - u0) * (v2 - v0) - (u2 - u0) * (v1 - v0);
+      if (!den) return;
+      const a = ((x1 - x0) * (v2 - v0) - (x2 - x0) * (v1 - v0)) / den;
+      const b = ((y1 - y0) * (v2 - v0) - (y2 - y0) * (v1 - v0)) / den;
+      const cc = ((x2 - x0) * (u1 - u0) - (x1 - x0) * (u2 - u0)) / den;
+      const d = ((y2 - y0) * (u1 - u0) - (y1 - y0) * (u2 - u0)) / den;
+      const e = x0 - a * u0 - cc * v0, f = y0 - b * u0 - d * v0;
+      const gx = (x0 + x1 + x2) / 3, gy = (y0 + y1 + y2) / 3; // expande 0,35px: mata hairline sem somar alpha
+      const ex = (px, py) => { const dx = px - gx, dy = py - gy, l = Math.hypot(dx, dy) || 1; return [px + dx / l * 0.35, py + dy / l * 0.35]; };
+      const [ax, ay] = ex(x0, y0), [bx, by] = ex(x1, y1), [cx2, cy2] = ex(x2, y2);
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx2, cy2); ctx.closePath(); ctx.clip();
+      ctx.setTransform(outer.multiply(new DOMMatrix([a, b, cc, d, e, f])));
+      ctx.drawImage(layers[li][0], 0, 0);
+      ctx.restore();
+    };
+    for (let r = 0; r < oRows; r++) {
+      for (let c = 0; c < oCols; c++) {
+        const i00 = r * (oCols + 1) + c, i10 = i00 + 1, i01 = i00 + oCols + 1, i11 = i01 + 1;
+        const u0 = c / oCols * iw, u1 = (c + 1) / oCols * iw, v0 = r / oRows * ih, v1 = (r + 1) / oRows * ih;
+        tri(vx[i00], vy[i00], vx[i10], vy[i10], vx[i01], vy[i01], u0, v0, u1, v0, u0, v1);
+        tri(vx[i10], vy[i10], vx[i11], vy[i11], vx[i01], vy[i01], u1, v0, u1, v1, u0, v1);
+      }
+    }
+  }
+  ctx.restore(); return true;
+}
+
+// ---------- idle do soldado: alerta, não descanso (modelo Hades) ----------
+function heroIdleState() {
+  if (!player._idle) player._idle = {
+    t: 0, amt: 0, prevGait: "idle",
+    breathPh: Math.random(), breathPer: 2.6, breath: 0,      // ~23/min: respiração de combate
+    weightPh: Math.random(), weight: 0,                       // contrapposto ~4,5s, desencontrado
+    visorPh: Math.random(),                                   // visor ~3,7s, terceiro relógio
+    microT: 4.5 + Math.random() * 3.5, microKind: null, microK: 0, microDur: 1, lastMicro: null,
+    scan: 0, scanSweep: 0, adjust: 0, anticT: 0, settleT: 0,
+    breathD: { x: 0, v: 0 }, weightD: { x: 0, v: 0 },        // cabeça/abdômen atrasados
+    weapon: { x: 0, v: 0 }, weaponY: { x: 0, v: 0 }           // arma secondary com overshoot
+  };
+  return player._idle;
+}
+function updateHeroIdle(dt, heroSpeed) {
+  const s = heroIdleState(); s.t += dt;
+  const gait = player._gaitState || "idle";
+  const idleNow = gait === "idle" && heroSpeed < 26;
+  const amtTgt = idleNow ? 1 : Math.max(0, 0.55 - (player._blend || 0) * 0.75); // respira até andando devagar
+  s.amt += (amtTgt - s.amt) * (1 - Math.exp(-dt / (amtTgt > s.amt ? 0.34 : 0.13)));
+  if (s.prevGait === "idle" && gait !== "idle") s.anticT = 0.22;       // antecipação ao arrancar
+  if (s.prevGait !== "idle" && gait === "idle") s.settleT = 0.62;      // assentamento ao parar
+  s.prevGait = gait;
+  if (s.anticT > 0) s.anticT -= dt;
+  if (s.settleT > 0) s.settleT -= dt;
+  s.breathPh += dt / s.breathPer;
+  if (s.breathPh >= 1) { s.breathPh %= 1; s.breathPer = 2.6 * (0.9 + Math.random() * 0.2); } // período varia ±10%
+  s.breath = breathCurve(s.breathPh, 0.36);
+  s.weightPh = (s.weightPh + dt / 4.5) % 1;
+  s.weight = Math.tanh(Math.sin(s.weightPh * Math.PI * 2) * 1.55) / Math.tanh(1.55); // dwell nos apoios
+  s.visorPh = (s.visorPh + dt / 3.7) % 1;
+  springStep(s.breathD, s.breath, 42, 9, dt);
+  springStep(s.weightD, s.weight, 26, 7.5, dt);
+  const firing = (player._fireA || 0) > 0.35;
+  if (s.microKind) {
+    s.microK += dt / s.microDur * ((idleNow && !firing) ? 1 : 3.2); // interrompida: retorna rápido, sem corte
+    if (s.microK >= 1) { s.microKind = null; s.microK = 0; s.microT = 6 + Math.random() * 4; }
+  } else if (idleNow && !firing && s.amt > 0.72) {
+    s.microT -= dt;
+    if (s.microT <= 0) {
+      s.microKind = s.lastMicro === "scan" ? "adjust" : "scan"; // alterna: varredura ↔ ajuste da arma
+      s.lastMicro = s.microKind;
+      s.microDur = s.microKind === "scan" ? 1.7 : 1.15;
+      s.microK = 0;
+    }
+  }
+  const env = s.microKind ? microEnv(s.microK) : 0;
+  s.scan = s.microKind === "scan" ? env : 0;
+  s.adjust = s.microKind === "adjust" ? env : 0;
+  s.scanSweep = s.microKind === "scan" ? Math.sin(Math.min(1, s.microK) * Math.PI * 2) * env : 0;
+  springStep(s.weapon, (s.weightD.x - s.weight) * 3.2 + s.scanSweep * 1.5, 55, 8.5, dt);
+  springStep(s.weaponY, (s.breathD.x - s.breath) * 1.9 + s.adjust * 2.7, 55, 8.5, dt);
+}
+function heroIdleWarp(u, v, out) {
+  const s = heroIdleState(), amt = s.amt;
+  const head = _gauss(v, 0.13, 0.11), chest = _gauss(v, 0.32, 0.17);
+  const belly = _gauss(v, 0.47, 0.10), hips = _gauss(v, 0.56, 0.13);
+  const feet = 1 - _sstep(0.72, 0.98, v); // pés plantados: deformação morre no chão
+  const settle = s.settleT > 0 ? Math.sin((0.62 - s.settleT) * 17) * Math.exp(-(0.62 - s.settleT) * 5.5) * 1.5 : 0;
+  out.y = (-s.breath * 1.45 * (chest * 0.95 + head * 0.75)          // ombros/peito sobem, cabeça acompanha
+    + s.adjust * 1.1 * (chest + head * 0.6)                          // ajuste: tronco baixa um pouco
+    + settle * (chest + head * 0.7)) * Math.max(amt, s.settleT > 0 ? 0.7 : 0);
+  out.x = (hips * 1.7 * s.weight - chest * 1.15 * s.weight - head * 1.5 * s.weightD.x) * feet * amt
+    + s.scanSweep * (head * 2.3 + chest * 0.9) * amt;                // varredura: cabeça lidera, tronco segue
+  const weaponMask = _sstep(0.40, 0.58, u) * (1 - _sstep(0.30, 0.42, v)) * _sstep(0.06, 0.14, v);
+  out.x += weaponMask * s.weapon.x * amt;                            // cano atrasa o corpo (mola)
+  out.y += weaponMask * s.weaponY.x * amt;
+  out.sx = 1 + (s.breath * 0.038 * chest + s.breathD.x * 0.020 * belly
+    - Math.abs(s.scan) * 0.045 * chest - Math.abs(s.scan) * 0.03 * head) * amt; // peito expande; varredura torce
+  out.sy = 1 + s.breath * 0.012 * chest * amt;
+  out.rot = (weaponMask * (s.weaponY.x * 0.016 + s.adjust * 0.045) + head * s.scanSweep * 0.02) * amt;
+}
+
+// ---------- idle dos chefões: mini nervoso, final majestoso, Neo mecânica ----------
+function bossIdleState(en) {
+  if (!en._idle) en._idle = {
+    t: Math.random() * 10, amt: 0,
+    breathPh: Math.random(), breathPer: en.isFinal ? 4.9 : 2.9, breath: 0,
+    weightPh: Math.random(), weight: 0, wavePh: Math.random() * 6,
+    microT: 3.5 + Math.random() * 3.5, microKind: null, microK: 0, microDur: 1, lastMicro: null,
+    microEnvVal: 0, dustDone: false,
+    breathD: { x: 0, v: 0 }, weightD: { x: 0, v: 0 },
+    head: { x: 0, v: 0 }, headY: { x: 0, v: 0 }, cannon: { x: 0, v: 0 }
+  };
+  return en._idle;
+}
+function updateBossIdle(en, dt) {
+  const s = bossIdleState(en); s.t += dt;
+  const robo = planetKey === "future";
+  const basePer = robo ? (en.isFinal ? 4.4 : 3.4) : (en.isFinal ? 4.9 : 2.9); // mini ~2,9s nervoso · final ~4,9s majestoso
+  const speedK = (en.enraged ? 0.82 : 1) * ((en.bossPhase || 1) === 3 ? 0.9 : 1); // fúria respira mais rápido
+  s.breathPh += dt / (s.breathPer * speedK);
+  if (s.breathPh >= 1) { s.breathPh %= 1; s.breathPer = basePer * (0.92 + Math.random() * 0.16); }
+  s.breath = breathCurve(s.breathPh, en.isFinal ? 0.42 : 0.30); // mini inspira curto; final, longo e contido
+  s.weightPh = (s.weightPh + dt / (en.isFinal ? 7.3 : 4.7)) % 1;
+  s.weight = Math.tanh(Math.sin(s.weightPh * Math.PI * 2) * 1.4) / Math.tanh(1.4);
+  s.wavePh += dt * (en.isFinal ? 1.5 : 2.6) * (0.6 + s.breath * 0.7); // onda da espinha anda com a respiração
+  springStep(s.breathD, s.breath, en.isFinal ? 14 : 30, en.isFinal ? 5.5 : 8, dt);   // abdômen atrasado
+  springStep(s.weightD, s.weight, en.isFinal ? 10 : 20, 6.5, dt);
+  springStep(s.head, (s.weightD.x - s.weight) * 0.9 + (s.breathD.x - s.breath) * 0.5, en.isFinal ? 16 : 34, 7, dt);
+  springStep(s.headY, (s.breathD.x - s.breath) * 0.9, en.isFinal ? 16 : 34, 7, dt);
+  springStep(s.cannon, s.breath, 22, 6.5, dt); // canhões da Neo assentam atrasados
+  // amplitude por estado: rondando respira contido; telegrafando/recuperando,
+  // o idle vira presença; investida/entrada quase zeram (quem manda é a ação)
+  let amtTgt;
+  if (en.enterT > 0) amtTgt = 0.25;
+  else if (en.bossState === "attack") amtTgt = 0.08;
+  else if (en.bossState === "telegraph") amtTgt = 0.78;
+  else if (en.bossState === "recover") amtTgt = 1;
+  else if (en.bossState === "phase") amtTgt = 0.85;
+  else if (en.bossState === "stagger") amtTgt = 0.55;
+  else amtTgt = 0.38 + 0.5 * (1 - Math.max(0, Math.min(1, en._gaitBlend || 0)));
+  s.amt += (amtTgt - s.amt) * (1 - Math.exp(-dt / 0.3));
+  // micro-ações raras, em caráter — nunca durante investida/entrada/stagger
+  const eligible = !(en.enterT > 0) && en.bossState !== "attack" && en.bossState !== "stagger"
+    && (s.amt > 0.34 || en.bossState === "telegraph" || en.bossState === "recover");
+  if (s.microKind) {
+    const prevK = s.microK;
+    s.microK += dt / s.microDur * (eligible ? 1 : 3.2);
+    if (s.microKind === "scrape" && !s.dustDone && prevK < 0.48 && s.microK >= 0.48) {
+      s.dustDone = true; // a garra morde o chão: poeira voa pra trás
+      const flip = en._flip === undefined ? 1 : en._flip;
+      const cx = en.x + flip * (0.47 - 0.5) * en.r * 4.6 * (en._dSX || 1), cy = en.y + en.r * 0.72;
+      const n = gfxQuality === "low" ? 3 : 6;
+      for (let i = 0; i < n && particles.length < 390; i++)
+        particles.push({ x: cx + (Math.random() - 0.5) * en.r * 0.5, y: cy, vx: -flip * (24 + Math.random() * 42), vy: -14 - Math.random() * 22, life: 0.55, maxLife: 0.55, color: "#6b5a41", r: 3.6, smoke: true });
+    }
+    if (s.microK >= 1) { s.microKind = null; s.microK = 0; s.microT = (en.isFinal ? 7 : 5) + Math.random() * (en.isFinal ? 5 : 4); }
+  } else if (eligible) {
+    s.microT -= dt;
+    if (s.microT <= 0) {
+      const kinds = robo ? ["cannon", "core"] : en.isFinal ? ["flare", "head"] : ["sniff", "scrape"];
+      s.microKind = s.lastMicro === kinds[0] ? kinds[1] : kinds[0];
+      s.lastMicro = s.microKind; s.dustDone = false; s.microK = 0;
+      s.microDur = { sniff: 1.5, scrape: 1.3, flare: 2.0, head: 2.2, cannon: 1.4, core: 1.6 }[s.microKind] || 1.5;
+    }
+  }
+  s.microEnvVal = s.microKind ? microEnv(s.microK) : 0;
+}
+function bossIdleWarp(en) {
+  const s = bossIdleState(en), robo = planetKey === "future", R = en.r, amt = s.amt;
+  const env = s.microEnvVal || 0, kind = s.microKind, k = Math.min(1, s.microK || 0);
+  const microAmt = Math.max(amt, kind ? 0.68 : 0); // micro-ação lê mesmo rondando
+  return function (u, v, out) {
+    const carap = _gauss(v, 0.34, 0.24), belly = _gauss(v, 0.54, 0.16), hips = _gauss(v, 0.62, 0.15);
+    const feet = 1 - _sstep(0.74, 0.97, v);
+    const headMask = robo ? _gauss(u, 0.5, 0.17) * _gauss(v, 0.18, 0.13)
+      : _sstep(0.58, 0.74, u) * (1 - _sstep(0.62, 0.78, v)) * _sstep(0.10, 0.24, v);
+    const clawMask = _sstep(0.30, 0.44, u) * (1 - _sstep(0.58, 0.70, u)) * _sstep(0.60, 0.78, v);
+    const cannonMask = robo ? Math.min(1, (1 - _sstep(0.24, 0.38, u)) + _sstep(0.62, 0.76, u)) * (1 - _sstep(0.20, 0.32, v)) : 0;
+    const coreMask = robo ? _gauss(u, 0.52, 0.16) * _gauss(v, 0.42, 0.16) : 0;
+    // onda viajando pela espinha + peso em contrapposto + tremor contido do mini
+    const wave = Math.sin(v * 4.4 - s.wavePh) * R * 0.020 * amt * (0.35 + 0.65 * feet);
+    const tremor = (!robo && !en.isFinal)
+      ? Math.sin(s.t * 23 + u * 3.1) * 0.55 * amt * (en.enraged ? 1.6 : 1) * (carap + headMask)
+      : robo ? Math.sin(s.t * 31) * 0.18 * amt * cannonMask : 0;
+    out.x = (s.weight * R * 0.035 * (hips - carap * 0.7) * feet + wave + tremor
+      + headMask * s.head.x * R * 0.22) * 1;
+    out.y = (-s.breath * R * (en.isFinal ? 0.055 : 0.045) * _gauss(v, 0.30, 0.30)  // carapaça sobe respirando
+      + s.breathD.x * R * 0.018 * belly                                            // abdômen responde atrasado
+      + headMask * s.headY.x * R * 0.20) * amt;
+    out.x *= amt; out.x += headMask * s.head.x * R * 0.10 * amt; // cabeça com atraso próprio (mola)
+    out.sx = 1 + (s.breath * (en.isFinal ? 0.034 : 0.030) * carap + s.breathD.x * 0.022 * belly) * amt;
+    out.sy = 1 + s.breath * 0.014 * carap * amt;
+    out.rot = headMask * s.headY.x * 0.05 * amt;
+    if (robo) { // máquina: canhões/ombros assentam atrasados, núcleo expande
+      out.y += cannonMask * (s.cannon.x - s.breath) * R * 0.10 * amt;
+      out.x += cannonMask * s.head.x * R * 0.06 * amt;
+      out.sx += coreMask * s.breath * 0.02 * amt;
+    }
+    if (kind === "sniff") { // farejada: cabeça mergulha pra frente em dois pulsos curtos
+      const pulse = env * (0.72 + 0.28 * Math.sin(k * Math.PI * 4));
+      out.x += headMask * pulse * R * 0.10 * microAmt;
+      out.y += headMask * pulse * R * 0.09 * microAmt;
+      out.rot += headMask * pulse * 0.05 * microAmt;
+    } else if (kind === "scrape") { // garra risca o chão pra trás e levanta na volta
+      out.x += clawMask * (-env * R * 0.16 + Math.sin(k * Math.PI * 3) * env * R * 0.03) * microAmt;
+      out.y += clawMask * (-Math.sin(k * Math.PI) * R * 0.045) * microAmt;
+      out.y += carap * env * R * 0.02 * microAmt; // corpo inteiro carrega a garra
+    } else if (kind === "flare") { // final: carapaça abre em camadas (aura acompanha no drawBoss)
+      out.sx += env * 0.045 * carap * microAmt;
+      out.y += -env * R * 0.05 * carap * microAmt;
+    } else if (kind === "head") { // final: cabeça ergue devagar, majestosa
+      out.y += headMask * -env * R * 0.07 * microAmt;
+      out.x += headMask * env * R * 0.04 * microAmt;
+      out.rot += headMask * env * 0.03 * microAmt;
+    } else if (kind === "cannon") { // Neo: canhões assentam com overshoot da mola
+      out.y += cannonMask * env * R * 0.05 * microAmt;
+      out.rot += cannonMask * env * 0.02 * (u < 0.5 ? -1 : 1) * microAmt;
+    } else if (kind === "core") { // Neo: núcleo expande (brilho acompanha no drawBoss)
+      out.sx += coreMask * env * 0.035 * microAmt;
+      out.sy += coreMask * env * 0.03 * microAmt;
+    }
+  };
+}
+
 
 // v0.33.1 — SOLDADO SEM 4 BRAÇOS (estudo + prévia aprovados): UM único corpo
 // opaco por quadro. Removidos o crossfade entre poses, andar+correr simultâneos,
@@ -4819,30 +5152,56 @@ function drawHeroFrames(x, groundY, w, o) {
   const dirSX = player._dSX === undefined ? 1 : player._dSX;
   const dirSY = player._dSY === undefined ? 1 : player._dSY;
   const flipSign = (o.flip === undefined || o.flip >= 0) ? 1 : -1;
+  const idleS = heroIdleState();
+  const antic = idleS.anticT > 0 ? Math.sin((1 - idleS.anticT / 0.22) * Math.PI) : 0; // v0.40.0: agacha/inclina antes de arrancar
   const mk = (tr) => {
     _animCopy(o, baseA);
     _animO.squashX = (o.squashX || 1) * dirSX;
     _animO.squashY = (o.squashY || 1) * dirSY * (tr && tr.sy ? tr.sy : 1);
-    _animO.bobY = (o.bobY || 0) + (tr && tr.bob ? tr.bob : 0);
-    _animO.tilt = (o.tilt || 0) + (tr && tr.tilt ? tr.tilt * flipSign : 0);
+    _animO.bobY = (o.bobY || 0) + (tr && tr.bob ? tr.bob : 0) + antic * 2.0;
+    _animO.tilt = (o.tilt || 0) + (tr && tr.tilt ? tr.tilt * flipSign : 0)
+      + (idleS.weight * 0.011 * idleS.amt + antic * 0.035) * flipSign; // v0.40.0: contrapposto inclina o conjunto
     _animO.backShade = player._dShade || 0;
     return _animO;
   };
+  const heroCols = gfxQuality === "low" ? 5 : 7, heroRows = gfxQuality === "low" ? 8 : 11; // v0.40.0: malha leve no modo Leve
   const gait = player._gaitState || ((o.blend || 0) > 0.45 ? "walk" : "idle");
   if (gait === "idle") {
-    // parado: UMA pose — tiro substitui o idle (nunca soma); respiração é
-    // troca seca e lenta entre postura/mira + squash do drawSoldier.
-    if ((player._fireA || 0) > 0.35) return drawSprite34("heroI2", x, groundY, w, mk(null));
-    const pose = Math.floor(fxTime * 0.5) % 2 ? "heroI1" : "heroI0";
-    return drawSprite34(pose, x, groundY, w, mk(null));
+    // v0.40.0: parado = idle orgânico sobre UMA pose opaca (heroI0/heroI1 eram
+    // a mesma imagem: o "idle" antigo só balançava 0,7px). Tiro substitui a
+    // pose, nunca soma — e a respiração continua por baixo da mira.
+    const firing = (player._fireA || 0) > 0.35;
+    const pose = firing ? "heroI2" : "heroI1";
+    const drew = drawSpriteOrganic(pose, x, groundY, w, mk(null), heroCols, heroRows, heroIdleWarp);
+    // visor âmbar respira no relógio próprio (~3,7s); na varredura, o brilho varre junto
+    const shade = player._dShade || 0;
+    if (drew && shade < 0.15 && idleS.amt > 0.25) {
+      const rec = SPRITES[pose];
+      const sprW = (o.fixedH || 82) * (rec.img.naturalWidth / rec.img.naturalHeight);
+      const vu = firing ? 0.31 : 0.335, vv = firing ? 0.12 : 0.135;
+      const vx = x + flipSign * (vu - 0.5) * sprW * dirSX + idleS.scanSweep * 3 * flipSign;
+      const vy = groundY - (o.fixedH || 82) * (1 - vv) + (o.bobY || 0);
+      const va = (0.10 + 0.11 * breathCurve(idleS.visorPh, 0.4) + Math.abs(idleS.scan) * 0.16) * idleS.amt;
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      drawGlow(vx, vy, 13, va);
+      ctx.restore();
+    }
+    return drew;
   }
   const phase = (((player._fPhase || 0) % 2) + 2) % 2; // 0..2 = um ciclo completo
+  // v0.40.0: transição idle↔andar — a deformação do idle desvanece por
+  // amplitude nos primeiros passos (e volta no assentamento), sem corte seco
+  const warpOn = idleS.amt > 0.04 || idleS.settleT > 0 || idleS.anticT > 0;
   if (gait === "run") {
     const idx = Math.floor(phase * 4) % 8; // 8 poses por ciclo de corrida
-    return drawSprite34(HERO_RUN_SEQ[idx], x, groundY, w, mk(HERO_RUN_TR[idx]));
+    return warpOn
+      ? drawSpriteOrganic(HERO_RUN_SEQ[idx], x, groundY, w, mk(HERO_RUN_TR[idx]), heroCols, heroRows, heroIdleWarp)
+      : drawSprite34(HERO_RUN_SEQ[idx], x, groundY, w, mk(HERO_RUN_TR[idx]));
   }
   const idx = Math.floor(phase * 3) % 6; // 6 poses por ciclo de caminhada
-  return drawSprite34(HERO_WALK_SEQ[idx], x, groundY, w, mk(HERO_WALK_TR[idx]));
+  return warpOn
+    ? drawSpriteOrganic(HERO_WALK_SEQ[idx], x, groundY, w, mk(HERO_WALK_TR[idx]), heroCols, heroRows, heroIdleWarp)
+    : drawSprite34(HERO_WALK_SEQ[idx], x, groundY, w, mk(HERO_WALK_TR[idx]));
 }
 
 function buildVignette() {
@@ -9005,6 +9364,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     if (player._wasMoving && !player.moving) player._landT = 0.18;
     player._wasMoving = player.moving;
     if (player._landT > 0) player._landT -= dt;
+    updateHeroIdle(dt, heroSpeed); // v0.40.0: relógios do idle orgânico (respiração/peso/visor/micro-ações)
   }
 
   // v0.22: o zoom desliza até o alvo (~300ms) e a câmera enquadra a área de mundo visível
@@ -9807,6 +10167,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
       en._moveSpeed = (en._moveSpeed || 0) + (instSpeed - (en._moveSpeed || 0)) * (1 - Math.exp(-dt / 0.18));
       const gaitTgt = Math.max(0, Math.min(1, en._moveSpeed / Math.max(1, (en.baseSpeed || en.speed || 60) * 0.75)));
       en._gaitBlend = (en._gaitBlend || 0) + (gaitTgt - (en._gaitBlend || 0)) * (1 - Math.exp(-dt / 0.16));
+      updateBossIdle(en, dt); // v0.40.0: idle orgânico do chefão (respiração/onda/micro-ações por estado)
     } else if (_ab) en._fPhase += _moved / (en.r * ANIM_CYCLE_K[_ab]) * 6;
     en._far = distP > 640;
     en._ppx = en.x; en._ppy = en.y;
@@ -10067,15 +10428,18 @@ function drawSoldier() {
     const wPh = (player._fPhase || 0) * Math.PI; // 1 ciclo = 2 poses = 2 apoios
     const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
     const step = Math.abs(Math.sin(wPh));
-    const bobY = -step * (0.7 + 1.5 * runBlend) * blend + Math.sin(fxTime * 2.2) * 0.7 * (1 - blend);
-    drawGroundShadow(player.x, groundY, 64 * (0.80 + 0.20 * (player._dSX === undefined ? 1 : player._dSX)), -bobY, 0.45); // v0.33.1: sombra estreita de frente/costas
+    const bobY = -step * (0.7 + 1.5 * runBlend) * blend; // v0.40.0: respiração saiu do bloco rígido — mora na malha
+    const idleS = heroIdleState();
+    drawGroundShadow(player.x + idleS.weight * 1.3 * idleS.amt, groundY,
+      64 * (0.80 + 0.20 * (player._dSX === undefined ? 1 : player._dSX)) * (1 + idleS.breath * 0.03 * idleS.amt),
+      -bobY, 0.45); // v0.33.1: sombra estreita de frente/costas · v0.40.0: acompanha peso e respiração
 if (armorDef().id === "lendaria") { // v0.33.0: armadura lendária incandescente respira brasa
   ctx.save(); ctx.globalCompositeOperation = "lighter";
   drawGlow(player.x, groundY - 38, 62 + Math.sin(fxTime * 2.6) * 7, 0.16 + 0.05 * Math.sin(fxTime * 3.1));
   ctx.restore();
   if (gfxQuality === "high" && Math.random() < 0.10 && particles.length < 390) particles.push({ x: player.x + (Math.random() - 0.5) * 30, y: groundY - Math.random() * 46, vx: (Math.random() - 0.5) * 12, vy: -22 - Math.random() * 18, life: 0.7, maxLife: 0.7, color: "#ff922b", r: 1.7 });
 }
-    let squashY = 1 - Math.cos(wPh * 2) * (0.010 + 0.012 * runBlend) * blend + Math.sin(fxTime * 2.2) * 0.012 * (1 - blend);
+    let squashY = 1 - Math.cos(wPh * 2) * (0.010 + 0.012 * runBlend) * blend; // v0.40.0: sem squash de bloco no idle
     if (player._landT > 0) { const lk = Math.sin((player._landT / 0.18) * Math.PI); squashY -= 0.07 * lk; }
     const squashX = 1 - (squashY - 1) * 0.65;
     let lean = Math.max(-0.055, Math.min(0.055, (player.vx || 0) * 0.00022)) * blend + Math.sin(wPh) * (0.012 + 0.014 * runBlend) * blend
@@ -10527,11 +10891,33 @@ function drawBoss(en) {
     const gaitPh = (en._fPhase || 0) * Math.PI / 3;
     const gaitBlend = Math.max(0, Math.min(1, en._gaitBlend || 0));
     const rock = Math.sin(gaitPh) * (en.isFinal ? 0.022 : 0.017) * gaitBlend;
-    const bBobY = -Math.abs(Math.sin(gaitPh)) * (en.isFinal ? 4.2 : 3.2) * gaitBlend + Math.sin(fxTime * 1.7) * 0.8 * (1 - gaitBlend) + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
-    drawGroundShadow(0, bGroundY, en.r * 4.9 * (0.45 + 0.55 * eEase), -bBobY, 0.5);
-    const breathe = Math.sin(fxTime * 1.7) * 0.014;
-    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB + turnLean(en, 0.045); // v0.33.1: antecipação ao virar
-    drawEpicBoss34(en, 0, bGroundY, en.r * 4.6 * (0.62 + 0.38 * eEase), { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 + breathe * (1 - gaitBlend * 0.6) - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (en._dSY === undefined ? 1 : en._dSY), squashX: (1 - breathe * 0.6) * (winding ? 1.05 : dashing ? 1.07 : 1) * (en._dSX === undefined ? 1 : en._dSX), backShade: en._dShade || 0, flash }); // v0.33.1: 8 vias no corpo inteiro
+    const idleS = bossIdleState(en); // v0.40.0: idle orgânico (mini nervoso · final majestoso · Neo mecânica)
+    const bBobY = -Math.abs(Math.sin(gaitPh)) * (en.isFinal ? 4.2 : 3.2) * gaitBlend + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
+    drawGroundShadow(idleS.weight * en.r * 0.05 * idleS.amt, bGroundY,
+      en.r * 4.9 * (0.45 + 0.55 * eEase) * (1 + idleS.breath * 0.03 * idleS.amt), -bBobY, 0.5); // sombra respira e acompanha o peso
+    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB + turnLean(en, 0.045)
+      + idleS.weight * (en.isFinal ? 0.008 : 0.012) * idleS.amt * flipB
+      + (en.bossState === "stagger" ? Math.sin(idleS.t * 2.2) * 0.02 * flipB : 0); // v0.33.1: antecipação ao virar · v0.40.0: peso + tontura do stagger
+    const bossW = en.r * 4.6 * (0.62 + 0.38 * eEase);
+    const bossO = { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (en._dSY === undefined ? 1 : en._dSY), squashX: (winding ? 1.05 : dashing ? 1.07 : 1) * (en._dSX === undefined ? 1 : en._dSX), backShade: en._dShade || 0, flash }; // v0.33.1: 8 vias · v0.40.0: respiração saiu do bloco rígido
+    if (epicReady(en)) {
+      const frameI = ((Math.floor(en._fPhase || 0) % 6) + 6) % 6;
+      const bCols = gfxQuality === "low" ? 6 : (en.isFinal ? 9 : 8);
+      const bRows = gfxQuality === "low" ? 8 : (en.isFinal ? 12 : 11);
+      drawSpriteOrganic(epicBase(en) + frameI, 0, bGroundY, bossW, bossO, bCols, bRows, bossIdleWarp(en));
+    } else drawEpicBoss34(en, 0, bGroundY, bossW, bossO);
+    // v0.40.0: presença respirando — aura do final / núcleo da Neo no ritmo do idle
+    ctx.globalCompositeOperation = "lighter";
+    if (planetKey === "future") {
+      const corePulse = 0.5 + 0.5 * Math.sin(idleS.t * (en.isFinal ? 2.2 : 3.1));
+      const coreEnv = idleS.microKind === "core" ? Math.max(0, idleS.microEnvVal) : 0;
+      drawGlow(flipB * 0.02 * bossW * (en._dSX || 1), bGroundY - bossW * 0.64, en.r * (1.35 + 0.35 * corePulse),
+        (0.13 + 0.20 * corePulse) * Math.max(idleS.amt, 0.35) + coreEnv * 0.25);
+    } else if (en.isFinal) {
+      const flareEnv = idleS.microKind === "flare" ? Math.max(0, idleS.microEnvVal) : 0;
+      drawGlow(0, -en.r * 0.55, en.r * 4.6, (0.05 + 0.07 * idleS.breath) * idleS.amt + flareEnv * 0.09);
+    }
+    ctx.globalCompositeOperation = "source-over";
     // v0.13: aura do boss por planeta + telegrafia da nova glacial do Monarca
     ctx.globalCompositeOperation = "lighter";
     if (planetKey === "mars") drawGlow(0, 0, en.r * 6.4, 0.15 + 0.05 * Math.sin(fxTime * 4));
@@ -12095,6 +12481,19 @@ if (/[?&]debug\b/.test(location.search)) {
       soro: { need: SORO_NEED.slice(), cap: lifestealCap(), stacks: soroStacks() },
       campaignEnd: document.getElementById("campaignEndBox").classList.contains("show"),
       victoryTitle: document.getElementById("victoryTitle").textContent }),
+    // v0.40.0: idle orgânico — estado dos relógios/micro-ações (só ?debug)
+    v400: () => { const b = window.__ghBossTest.boss(); const hs = heroIdleState(); const bs = b ? bossIdleState(b) : null;
+      return { version: VERSION, gfx: gfxQuality,
+        hero: { amt: Math.round(hs.amt * 100) / 100, breath: Math.round(hs.breath * 100) / 100, breathPer: Math.round(hs.breathPer * 100) / 100,
+          weight: Math.round(hs.weight * 100) / 100, micro: hs.microKind, gait: player._gaitState || "idle",
+          antic: hs.anticT > 0, settle: hs.settleT > 0 },
+        boss: bs ? { amt: Math.round(bs.amt * 100) / 100, breath: Math.round(bs.breath * 100) / 100, breathPer: Math.round(bs.breathPer * 100) / 100,
+          weight: Math.round(bs.weight * 100) / 100, micro: bs.microKind, state: b.bossState, isFinal: !!b.isFinal,
+          gaitBlend: Math.round((b._gaitBlend || 0) * 100) / 100 } : null }; },
+    forceHeroMicro: (kind) => { const hs = heroIdleState(); hs.microKind = kind || "scan"; hs.microK = 0; hs.microDur = hs.microKind === "scan" ? 1.7 : 1.15; hs.amt = 1; return hs.microKind; },
+    forceBossMicro: (kind) => { const b = window.__ghBossTest.boss(); if (!b) return null; const bs = bossIdleState(b);
+      bs.microKind = kind; bs.microK = 0; bs.dustDone = false;
+      bs.microDur = { sniff: 1.5, scrape: 1.3, flare: 2.0, head: 2.2, cannon: 1.4, core: 1.6 }[kind] || 1.5; return bs.microKind; },
     fireStrat: (key, rank) => { meta.strat[key] = rank || 5; kills = Math.max(kills, 1500); STRATAGEMS[key].timer = 0; activateStratagem(key); return window.__ghBossTest.v380(); },
     setGfx: (q) => { gfxQuality = q === "low" ? "low" : "high"; return gfxQuality; },
     showCampaignEnd: () => { planetKey = PLANET_ORDER[PLANET_ORDER.length - 1]; showVictory(); return window.__ghBossTest.v380(); },
