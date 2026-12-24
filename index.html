@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Helldiver Survivor v0.40.1 — Idle leve: performance de volta</title>
+  <title>Helldiver Survivor v0.41.0 — Virada híbrida: fim da folha de papel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1189,7 +1189,7 @@
           <div class="logo-title">Helldiver<span>Survivor</span></div>
           <div class="logo-sub">Criado por Gordinho Gamer</div>
         </div>
-        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.40.1</div>
+        <div class="version-badge" id="versionBadge">Helldiver Survivor v0.41.0</div>
       </div>
       <div class="menu-view show" id="viewMain">
       <div class="menu-topbar">
@@ -1209,7 +1209,7 @@
       <button class="secondary-btn menu-wide" id="btnGoRank" type="button">🌐 Rank Online <span id="rankMenuState" style="color:#ffd60a;">· ao vivo</span></button>
       <div class="rec-line" id="startRecords">🏆 Sem recordes ainda</div>
       <button class="news-btn" id="btnGoNews" type="button">📋 Novidades <span class="news-badge" id="newsBadge" style="display:none;">NOVO</span></button>
-      <p class="menu-foot">v0.40.1 · Criado por Gordinho Gamer</p>
+      <p class="menu-foot">v0.41.0 · Criado por Gordinho Gamer</p>
       </div>
       <div class="menu-view" id="viewSetup">
       <h3>🪐 Selecionar planeta</h3>
@@ -1352,6 +1352,7 @@
       </div>
       <div class="menu-view" id="viewNews">
       <h3>📋 Novidades</h3>
+      <div class="changelog"><b>Novidades da v0.41.0 — VIRADA HÍBRIDA: FIM DA FOLHA DE PAPEL:</b> 🪖 <b>O PAPEL MORREU</b> — ao virar pra direita/esquerda o soldado <b>estreitava até virar uma linha</b>: o jogo interpolava a largura do sprite de +100% até −100%, <b>passando pelo zero</b>. Estudo nos jogos parecidos (Vampire Survivors, Brotato, Survivor.io, Halls of Torment, Deep Rock Survivor): <b>nenhum deles faz isso</b> — ou espelha seco num frame, ou tem ângulos desenhados, ou gira modelo 3D. 🔄 <b>O HÍBRIDO</b> — agora o flip é <b>seco e instantâneo</b> (padrão do gênero, largura sempre 100%, custo zero) vestido com <b>peso de corpo</b>: <b>inclinação breve</b> na direção da virada com overshoot ao assentar, <b>dip</b> (afunda uns pixels e volta, como passo de pivô), <b>poeira/skid nos pés</b> e a <b>arma assentando um instante depois</b> do corpo. Vale <b>parado, andando, correndo e atirando</b>. 👹 <b>CHEFÕES COM MASSA</b> — mini-boss e boss final ganham o mesmo híbrido, <b>mais lento e com dip mais fundo</b> (a Neo-Cidadela inclusa); <b>inimigos pequenos e a sentinela</b> espelham seco puro, igual ao gênero. ⚡ <b>SEM CUSTO</b> — só transformações que já existiam: sem malha por frame, idle em cache e governador de FPS da v0.40.1 intactos. Se o híbrido não convencer no playtest, o próximo passo estudado é <b>3D</b>. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.40.1 — IDLE LEVE: PERFORMANCE DE VOLTA:</b> ⚡ <b>CORREÇÃO DO IDLE</b> — a v0.40 deformava a malha do soldado e dos chefões <b>todo frame</b> e pesou no celular (principalmente o <b>flash branco do chefão</b>). Agora o ciclo de respiração é <b>pré-renderizado uma vez e guardado em cache</b>: em jogo é só um <b>drawImage</b> por personagem, igual ao sprite comum. 🪖 <b>MOVIMENTO CONTIDO</b> — amplitude <b>pela metade ou menos</b>, sem torção visível na escala do jogo: o soldado só respira <b>parado</b> (andando, correndo ou atirando volta o sprite limpo) e os chefões só ganham presença nos <b>estados calmos</b> (recuperando, telegrafando, trocando de fase) — investida, perseguição e flash usam o desenho simples, sem deformação. 📉 <b>GOVERNADOR DE FPS</b> — se o aparelho cair de FPS, o jogo <b>reduz e depois desliga</b> o idle sozinho até o desempenho voltar. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.40.0 — IDLE ORGÂNICO: SOLDADO E CHEFÕES VIVOS:</b> 🪖 <b>SOLDADO EM ALERTA</b> — parado, ele agora <b>respira pelo peito com os pés plantados</b>, alterna o <b>peso entre os apoios</b> (quadril desliza, ombros contra-inclinam, cabeça atrasa), a <b>arma segue o corpo com atraso e overshoot</b>, o <b>visor âmbar</b> respira num relógio próprio e, a cada vários segundos, ele faz uma <b>micro-ação</b>: varre o perímetro ou ajusta a arma. Sair do idle tem <b>antecipação</b> e parar tem <b>assentamento</b> — nada de corte seco, e continua <b>um corpo opaco só</b> (sem fantasma, sem 4 braços). 👹 <b>MINI-BOSS NERVOSO</b> — respiração pesada e assimétrica (~2,9s: inspira rápido, segura, expira devagar), abdômen respondendo atrasado, <b>onda viajando pela espinha</b>, tremor contido, <b>farejada de ameaça</b> e <b>garra riscando o chão com poeira</b> antes do bote. 👑 <b>BOSS FINAL MAJESTOSO</b> — o mesmo tratamento em câmera lenta (~4,9s): a <b>carapaça expande em camadas</b>, a cabeça ergue com peso e a <b>aura respira junto</b>; hierarquia de ameaça visível sem ler um número. 🤖 <b>NEO-CIDADELA</b> — a gramática vira máquina: <b>núcleo pulsando</b>, <b>canhões assentando atrasados</b> e ombros de aço com inércia. Tudo por <b>deformação contínua do sprite real</b> (nenhuma pose nova, nenhum fantasma), com malha simplificada no modo <b>Leve</b> pra segurar o FPS no celular. Saves, rank e contador intactos.</div>
       <div class="changelog"><b>Novidades da v0.39.0 — ARCO TESLA DE VERDADE + ITENS CORRIGIDOS:</b> ⚡ <b>TESLA NOVO</b> — o arco virou <b>raio fractal ramificado</b> com núcleo branco, halo azul-violeta, faíscas, luz no chão e <b>bobina carregando</b> na arma entre descargas; fino no Nv1, grosso no Nv6 e mais grosso ainda evoluído/Tempestade. <b>Dano, cadência e saltos não mudam</b> — é só o efeito (modo Leve com versão simplificada). 🦅 <b>CHIP PREDADOR DE VERDADE</b> — agora crita em <b>todas as armas</b> como a carta prometia (Tesla, Martelo, Nanitas, Drones, Granada, JokerM e queimadura inclusos) e subiu pra <b>+5%/Nv</b>; o HP dos chefões passou a contar esse crítico que agora acontece. 🔥 <b>ORDEM OVERCLOCK COM CUSTO REAL</b> — o “+30% fogo amigo” não existia no jogo (buff de graça); o custo virou <b>−15% HP máx</b>, como as outras Ordens. 🩸 <b>SORO VAMPÍRICO</b> — <b>8→3 abates/HP</b> (era 10→4; teto de 3,0 HP/s e trava de 85% mantidos), proc bloqueado <b>não se perde mais</b> e o meta <b>Vampirismo Controlado soma</b> com o Soro (−2 abates/HP e cura até 100%) em vez de ser anulado. ⚖️ <b>REBALANCEAMENTO HONESTO</b> — Seringa de DPS <b>+12% cadência/+4% dano</b> (era +18%/+6%, e a carta nem contava o dano), Regen <b>+1,0 HP/s/Nv</b> (era 1,6), Núcleo de Sorte 💜 <b>0,1%/Nv/abate</b> (era 0,4% — quebrava a economia), Neural <b>+10% XP/Nv</b> (era 7%) e Lente ampliando também <b>cone da Breaker/Incinerador e órbita dos Drones</b>. Descrições das cartas corrigidas pra dizer exatamente o que fazem. Saves, rank online e contador preservados.</div>
@@ -1625,7 +1626,7 @@
 </div>
 
 <script>
-const VERSION = "v0.40.1"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
+const VERSION = "v0.41.0"; // Numeração das atualizações: incremente a cada nova versão (v0.21, v0.22...)
 
 // v0.29.4: utilitários de estabilidade/desempenho
 let _cdAt = -1; // v0.32.2: última remontagem do texto de recargas do HUD
@@ -4648,8 +4649,8 @@ function drawSpriteRot(name, x, y, w, ang, scale = 1, flash = false) {
 
 // ============================================================
 // v0.24.0 (TESTE): VISTA 3/4 CARTOON — sprites de corpo inteiro virados p/ direita,
-// SEM rotação 360°. A direção vira por ESPELHAMENTO animado (flip suave que passa
-// por zero, com leve esticada no meio da virada — nada de salto seco), o corpo é
+// SEM rotação 360°. A direção vira por ESPELHAMENTO (v0.41.0: flip seco +
+// envelope de peso — o flip suave que passava por zero virava folha de papel), o corpo é
 // ancorado nos PÉS (groundY) e a sombra fica no chão, separada do balanço.
 // Movimento fluido: bob vertical sincronizado com a passada, inclinação do corpo,
 // squash & stretch sutil e poeira nos pés. Hitboxes e gameplay NÃO mudam.
@@ -4690,12 +4691,54 @@ function turnLean(ent, mag) { // antecipação: inclina pro lado da virada e vol
   const dur = ent.type === "boss" ? 0.30 : 0.20;
   return Math.sin(Math.PI * (1 - ent._turnT / dur)) * mag * (ent._turnSign || 1);
 }
-function stepFlip(ent, ang, dt, rate = 15) {
+// v0.41.0 — VIRADA HÍBRIDA (estudo em jogos parecidos, aprovado): nenhum
+// survivors-like interpola a largura do sprite — ou espelha seco num frame
+// (Vampire Survivors, Brotato, Survivor.io), ou tem ângulos desenhados, ou
+// gira modelo 3D. O nosso interpolava scaleX de +1 a -1 PASSANDO PELO ZERO:
+// era a folha de papel. Agora o flip é SECO e instantâneo (nunca passa pelo
+// zero, custo zero) e o peso vem do corpo: inclinação breve na direção da
+// virada com overshoot, dip (afunda e volta), poeira/skid nos pés e a arma
+// assentando atrasada (settle). Soldado ~170ms; bosses mais lento e pesado
+// (mini 300ms, final 380ms, dip maior); inimigos pequenos e sentinela =
+// flip seco puro, igual ao gênero. Só transformações: sem malha, sem cache
+// novo — não repete o custo da v0.40.0.
+function stepFlip(ent, ang, dt, kind = "mob") {
+  const prev = ent._face;
   ent._face = faceTargetFromAng(ent, ang);
-  if (ent._flip === undefined) ent._flip = ent._face;
-  ent._flip += (ent._face - ent._flip) * Math.min(1, dt * rate);
-  if (Math.abs(ent._face - ent._flip) < 0.01) ent._flip = ent._face;
+  if (ent._flip === undefined) { ent._flip = ent._face; ent._turnFxT = 0; ent._turnFxDur = 0.17; ent._turnFxDir = ent._face; ent._turnFxKind = kind; return ent._flip; }
+  if (prev !== undefined && ent._face !== prev && (kind === "hero" || kind === "mini" || kind === "final")) {
+    ent._turnFxKind = kind;
+    ent._turnFxDur = kind === "final" ? 0.38 : kind === "mini" ? 0.30 : 0.17;
+    ent._turnFxT = ent._turnFxDur;
+    ent._turnFxDir = ent._face;
+    // poeira de pivô/skid nos pés (só no instante da virada, teto de partículas respeitado)
+    const gy = ent.y + (kind === "hero" ? 15 : (ent.r || 30) * 0.72);
+    const spd = kind === "hero" ? hyp(ent.vx || 0, ent.vy || 0) : 999;
+    const n = kind === "hero" ? (spd > 60 ? 4 : 1) : kind === "final" ? 7 : 5;
+    for (let i = 0; i < n && particles.length < 380; i++) {
+      const side = i % 2 ? 1 : -1;
+      particles.push({ x: ent.x + side * (kind === "hero" ? 6 : (ent.r || 30) * 0.55) + (Math.random() - 0.5) * 8, y: gy,
+        vx: side * (14 + Math.random() * 22) - (kind === "hero" ? (ent.vx || 0) * 0.14 : ent._face * 10),
+        vy: -5 - Math.random() * 9, life: 0.42, maxLife: 0.42, color: "#57503f",
+        r: kind === "hero" ? 3 : 4.2, smoke: true });
+    }
+  }
+  ent._flip = ent._face; // SECO: largura sempre 100%, papel nunca mais
+  if (ent._turnFxT > 0) ent._turnFxT = Math.max(0, ent._turnFxT - dt);
   return ent._flip;
+}
+// Envelope da virada p/ o desenho: lean (rad, com sinal), dip (px p/ baixo).
+// lean sobe rápido, assenta com overshoot leve; o settle atrasado é a arma
+// chegando depois do corpo (o sprite é um corpo só: lê como inércia do cano).
+function turnFx(ent) {
+  if (!ent || !(ent._turnFxT > 0) || !ent._turnFxDur) return null;
+  const p = 1 - ent._turnFxT / ent._turnFxDur, dir = ent._turnFxDir || 1, kind = ent._turnFxKind || "hero";
+  const leanMag = kind === "final" ? 0.062 : kind === "mini" ? 0.075 : 0.100; // pico c/ settle: ~4,2° / 5,1° / 6,8°
+  const dipMag = kind === "final" ? 9 : kind === "mini" ? 6.5 : 3.2;
+  const leanK = Math.sin(p * Math.PI * 1.6) * Math.pow(1 - p, 0.7) / 0.77;
+  const settleK = p > 0.16 ? Math.sin((p - 0.16) / 0.84 * Math.PI * 2) * (1 - p) * 0.30 : 0;
+  const dipK = Math.sin(Math.PI * Math.min(1, p * 1.12));
+  return { lean: dir * leanMag * (leanK + settleK), dip: dipMag * dipK, dipK, p, dir };
 }
 // Sombra elíptica no chão: fica parada enquanto o corpo sobe/desce no bob;
 // quanto mais alto o corpo, menor e mais clara a sombra (sensação de salto/passo).
@@ -4726,9 +4769,8 @@ function drawSprite34(name, x, groundY, w, o = {}) {
     const armored = getArmorSprite(name);
     if (armored) drawImg = armored;
   }
-  const midTurn = 1 - Math.min(1, Math.abs(flip));
-  const sx = flip * (o.squashX || 1);
-  const sy = (o.squashY || 1) * (1 + midTurn * 0.06);
+  const sx = flip * (o.squashX || 1); // v0.41.0: flip é sempre ±1 (seco) — sem meio-de-virada
+  const sy = o.squashY || 1;
   ctx.save(); ctx.translate(x, groundY + (o.bobY || 0)); ctx.rotate(o.tilt || 0); ctx.scale(sx, sy);
   if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
   ctx.drawImage(drawImg, -w / 2, -h, w, h);
@@ -4906,13 +4948,12 @@ function drawIdleCached(name, x, groundY, w, o, kind, phase, amt) {
   const rec = SPRITES[name], iw = rec.img.naturalWidth, ih = rec.img.naturalHeight;
   let h = w * (ih / iw);
   if (o.fixedH) { h = o.fixedH; w = h * (iw / ih); }
-  const flip = o.flip === undefined ? 1 : o.flip;
-  const midTurn = 1 - Math.min(1, Math.abs(flip));
+  const flip = o.flip === undefined ? 1 : o.flip; // v0.41.0: sempre ±1
   const baseA = o.alpha === undefined ? 1 : o.alpha;
   const ff = (((phase % 1) + 1) % 1) * e.frames, i0 = Math.floor(ff) % e.frames, frac = ff - Math.floor(ff);
   const destW = w * e.fw / e.fw0, destH = h * e.fh / e.th;
   ctx.save(); ctx.translate(x, groundY + (o.bobY || 0)); ctx.rotate(o.tilt || 0);
-  ctx.scale(flip * (o.squashX || 1), (o.squashY || 1) * (1 + midTurn * 0.06));
+  ctx.scale(flip * (o.squashX || 1), o.squashY || 1);
   if (amt < 0.98) { // transição: sprite simples embaixo, cache entra por cima
     let baseImg = rec.img;
     if (HERO_SPRITE_NAMES[name]) { const armored = getArmorSprite(name); if (armored) baseImg = armored; }
@@ -9210,7 +9251,7 @@ updateCraters(dt);
   // entrar/sair sem tranco, e pouso (squash) ao parar de correr.
   {
     if (player._flip === undefined) { player._face = 1; player._flip = 1; player._blend = 0; player._landT = 0; player._wasMoving = false; }
-    if (player._fPhase === undefined) { player._fPhase = 0; player._fireA = 0; player._skidT = 0; player._skidLean = 1; player._faceTgt = 1; player._runBlend = 0; player._speedRatio = 0; }
+    if (player._fPhase === undefined) { player._fPhase = 0; player._fireA = 0; player._runBlend = 0; player._speedRatio = 0; }
     // v0.32.4: fim do Papa-Léguas. Antes a fase girava 6 quadros a cada 58px
     // (~23 trocas de pose/s na velocidade cheia). Agora 1 ciclo completo
     // (2 poses) cobre ~88px andando e ~132px correndo: a 225px/s são
@@ -9239,18 +9280,10 @@ if (player._runBlend > 0.5 && particles.length < 380) particles.push({ x: player
     let faceAng = player.aimAngle;
     const nearTarget = enemies.some(e => hyp(e.x - player.x, e.y - player.y) < 470);
     if (player.moving && mLen > 0.08 && !nearTarget) faceAng = Math.atan2(my, mx);
-    // v0.24.1: derrapagem — trocou o lado do alvo de repente: o corpo segura a
-    // direção antiga por um instante (inclinação no desenho) e os pés levantam poeira
-    const tgt = faceTargetFromAng(player, faceAng);
-    if (tgt !== player._faceTgt) {
-      if (player.moving || Math.abs(player._flip) > 0.4) {
-        player._skidT = 0.22; player._skidLean = player._faceTgt;
-        if (particles.length < 380) for (let i = 0; i < 2; i++) particles.push({ x: player.x + (Math.random() - 0.5) * 12, y: player.y + 15, vx: (Math.random() - 0.5) * 20 - (player.vx || 0) * 0.12, vy: -6 - Math.random() * 8, life: 0.4, maxLife: 0.4, color: "#57503f", r: 3, smoke: true });
-      }
-      player._faceTgt = tgt;
-    }
-    if (player._skidT > 0) player._skidT -= dt;
-    stepFlip(player, faceAng, dt, 11 + speedRatio * 4); // virada com peso; correndo vira mais rápido
+    // v0.41.0: a derrapagem antiga (corpo segurando a direção velha enquanto o
+    // sprite atravessava o zero) saiu junto com o papel — poeira de pivô e
+    // inclinação agora nascem no stepFlip/turnFx, no instante do flip seco.
+    stepFlip(player, faceAng, dt, "hero"); // v0.41.0: flip seco + envelope de peso (turnFx)
     updateDir8(player, faceAng, dt, false); // v0.33.1: frente/costas/diagonais pela mira (ou pelo movimento sem alvo)
 { // v0.33.0: inclinação por aceleração (antecipação ao arrancar/frear)
 const _acc = dt > 0 ? (heroSpeed - (player._prevHeroSpeed || 0)) / dt : 0;
@@ -9988,7 +10021,7 @@ player._accelLean = (player._accelLean || 0) + (_accTgt - (player._accelLean || 
     if (en.type !== "boss") for (const mt of mapTurrets) { if (mt.state === "active") { const dT = hyp(mt.x - en.x, mt.y - en.y); if (dT < 300 && dT < distP) { aimX = mt.x; aimY = mt.y; break; } } }
     const ang = Math.atan2(aimY - en.y, aimX - en.x);
     en.faceAng = en.type === "boss" ? (en.heading !== undefined ? en.heading : ang) : ((en.type === "runner" && en.state === "dash") || (en.type === "digger" && en.state === "charge")) ? Math.atan2(en.dashVy, en.dashVx) : ang;
-    stepFlip(en, en.faceAng, dt, en.type === "boss" ? (en.isFinal ? 5.2 : 6) : 12); // v0.32.4: boss vira com ainda mais peso
+    stepFlip(en, en.faceAng, dt, en.type === "boss" ? (en.isFinal ? "final" : "mini") : "mob"); // v0.41.0: boss híbrido lento/pesado, pequeno seco puro
     if (en.type === "boss") updateDir8(en, en.faceAng, dt, true); // v0.33.1: mini e final nas 8 vias, sem fantasma
     let mvx = Math.cos(ang) * en.speed, mvy = Math.sin(ang) * en.speed;
     if (en.type === "digger") {
@@ -10338,7 +10371,9 @@ function drawSoldier() {
     const wPh = (player._fPhase || 0) * Math.PI; // 1 ciclo = 2 poses = 2 apoios
     const runBlend = Math.max(0, Math.min(1, player._runBlend || 0));
     const step = Math.abs(Math.sin(wPh));
-    const bobY = -step * (0.7 + 1.5 * runBlend) * blend; // v0.40.0: respiração saiu do bloco rígido — mora na malha
+    let bobY = -step * (0.7 + 1.5 * runBlend) * blend; // v0.40.0: respiração saiu do bloco rígido — mora na malha
+    const tFx = turnFx(player); // v0.41.0: virada híbrida (inclinação + dip + arma atrasada)
+    if (tFx) bobY += tFx.dip;
     const idleS = heroIdleState();
     drawGroundShadow(player.x + idleS.weight * 0.65 * idleS.amt, groundY,
       64 * (0.80 + 0.20 * (player._dSX === undefined ? 1 : player._dSX)) * (1 + idleS.breath * 0.015 * idleS.amt),
@@ -10351,14 +10386,15 @@ if (armorDef().id === "lendaria") { // v0.33.0: armadura lendária incandescente
 }
     let squashY = 1 - Math.cos(wPh * 2) * (0.010 + 0.012 * runBlend) * blend; // v0.40.0: sem squash de bloco no idle
     if (player._landT > 0) { const lk = Math.sin((player._landT / 0.18) * Math.PI); squashY -= 0.07 * lk; }
+    if (tFx) squashY -= 0.028 * tFx.dipK; // v0.41.0: dip da virada comprime de leve
     const squashX = 1 - (squashY - 1) * 0.65;
     let lean = Math.max(-0.055, Math.min(0.055, (player.vx || 0) * 0.00022)) * blend + Math.sin(wPh) * (0.012 + 0.014 * runBlend) * blend
 + flip * ((player._speedRatio || 0) * 0.045 * blend + (player._accelLean || 0) * 0.05); // v0.33.0: inclina pra frente correndo/arrancando
-    if (player._skidT > 0) lean += Math.sin((player._skidT / 0.22) * Math.PI) * 0.085 * (player._skidLean || 1); // derrapagem: corpo segura a direção antiga
-    lean += turnLean(player, 0.055); // v0.33.1: antecipação do tronco ao trocar de direção (8 vias)
+    if (tFx) lean += tFx.lean; // v0.41.0: inclinação da virada (~6,6°, overshoot + settle da arma)
+    lean += turnLean(player, 0.030); // v0.33.1: antecipação do tronco (8 vias) — reduzida p/ não somar demais com o híbrido
     lean += Math.sin(aim) * 0.028 * flip * blend; // arma/mira pra cima ou pra baixo inclina o conjunto tronco+rifle
     const swayX = Math.sin(wPh) * 1.7 * blend; // v0.33.0: balanço lateral do tronco a cada passo
-const recX = -Math.cos(aim) * player.recoil * 0.35 + swayX, recY = -Math.sin(aim) * player.recoil * 0.2;
+const recX = -Math.cos(aim) * player.recoil * 0.35 + swayX + (tFx ? -tFx.dir * 2.2 * Math.sin(Math.PI * tFx.p) : 0), recY = -Math.sin(aim) * player.recoil * 0.2; // v0.41.0: corpo pivota, arma/mochila chegam um instante depois
     const anim = heroFramesReady();
     // v0.29.2: ALTURA ÚNICA do soldado (82) em idle/walk/tiro — o modelo de
     // referência é o heroI1 (o mesmo do sprite "player": 66 de largura ≈ 82 de
@@ -10805,11 +10841,16 @@ function drawBoss(en) {
     const bBobY = -Math.abs(Math.sin(gaitPh)) * (en.isFinal ? 4.2 : 3.2) * gaitBlend + (winding ? en.r * 0.05 : 0) + (1 - eEase) * en.r * 0.5;
     drawGroundShadow(idleS.weight * en.r * 0.025 * idleS.amt, bGroundY,
       en.r * 4.9 * (0.45 + 0.55 * eEase) * (1 + idleS.breath * 0.015 * idleS.amt), -bBobY, 0.5); // sombra acompanha de leve
-    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB + turnLean(en, 0.045)
+    const bTilt = Math.sin(gaitPh) * 0.016 * gaitBlend + rock + (winding ? -0.09 : dashing ? 0.13 : en.bossState === "stagger" ? 0.17 : en.bossState === "phase" ? -0.07 : en.bossState === "recover" ? 0.06 : 0) * flipB + turnLean(en, 0.028)
       + idleS.weight * (en.isFinal ? 0.004 : 0.006) * idleS.amt * flipB
       + (en.bossState === "stagger" ? Math.sin(idleS.t * 2.2) * 0.02 * flipB : 0); // v0.33.1: antecipação ao virar · v0.40.0: peso + tontura do stagger
     const bossW = en.r * 4.6 * (0.62 + 0.38 * eEase);
     const bossO = { flip: flipB, bobY: bBobY + (winding ? (Math.random() - 0.5) * 2.4 : 0), tilt: bTilt, squashY: (1 - Math.cos(gaitPh * 2) * 0.014 * gaitBlend) * (winding ? 0.93 : dashing ? 0.97 : en.bossState === "stagger" ? 0.88 : en.bossState === "recover" ? 0.94 : 1) * (0.72 + 0.28 * eEase) * (en._dSY === undefined ? 1 : en._dSY), squashX: (winding ? 1.05 : dashing ? 1.07 : 1) * (en._dSX === undefined ? 1 : en._dSX), backShade: en._dShade || 0, flash }; // v0.33.1: 8 vias · v0.40.0: respiração saiu do bloco rígido
+    // v0.41.0: virada híbrida do chefão — flip seco, inclinação contida e dip
+    // fundo (massa): mini 300ms, final 380ms. Vale também sobre o frame do
+    // cache do idle (é só transformação do drawImage).
+    const tFxB = turnFx(en);
+    if (tFxB) { bossO.tilt += tFxB.lean; bossO.bobY += tFxB.dip; bossO.squashY *= 1 - 0.03 * tFxB.dipK; bossO.squashX *= 1 + 0.02 * tFxB.dipK; }
     // micro-ações como transformação do corpo inteiro (sem malha)
     const mEnv = (idleS.microEnvVal || 0) * idleS.amt;
     if (mEnv) {
@@ -11175,8 +11216,8 @@ function drawTurret(t) {
 function drawTurretBody(t) {
   if (spriteReady("sentry")) {
     // v0.24.0: sentinela 3/4 de perfil — os canos apontam p/ direita; ela VIRA por
-    // espelhamento animado conforme o lado do alvo (sem girar de cabeça p/ baixo)
-    stepFlip(t, t.angle || 0, drawDt, 13);
+    // espelhamento seco conforme o lado do alvo (sem girar de cabeça p/ baixo)
+    stepFlip(t, t.angle || 0, drawDt, "sentry"); // v0.41.0: sentinela também espelha seco (era papel)
     // v0.38.0: Sentinela Ultimate ~1,3x a altura do soldado (82 -> 107); torreta do mapa mantém o tamanho dela
     const sentryH = t.big ? 107 : 60;
     drawGroundShadow(t.x, t.y + 9, t.big ? 96 : 58, 0, 0.42);
@@ -12422,6 +12463,17 @@ if (/[?&]debug\b/.test(location.search)) {
     rankSubmit: (nick) => submitRank(nick || "Gordinho", null, null),
     rankView: () => { renderRankView(false); return rankFilteredLocal().length; },
     setRunStats: (o) => { if (!o) return; if (o.kills !== undefined) kills = o.kills; if (o.elapsed !== undefined) elapsed = o.elapsed; if (o.level !== undefined) player.level = o.level; if (o.samples !== undefined) runSamples = o.samples; if (o.rare !== undefined) runRare = o.rare; if (o.nestsDown !== undefined) nestsDown = o.nestsDown; if (o.mini !== undefined) bossDefeated = !!o.mini; if (o.final !== undefined) finalBossDefeated = !!o.final; },
+    // v0.41.0: virada híbrida — flip sempre ±1 (nunca fracionário/papel) + envelope
+    v410: () => { const b = window.__ghBossTest.boss(); const hf = turnFx(player), bf = b ? turnFx(b) : null;
+      const frac = enemies.filter(e => e._flip !== undefined && Math.abs(e._flip) !== 1).length;
+      return { version: VERSION,
+        hero: { flip: player._flip, face: player._face, gait: player._gaitState || "idle",
+          turnT: Math.round((player._turnFxT || 0) * 1000) / 1000, turnDur: player._turnFxDur || 0,
+          lean: hf ? Math.round(hf.lean * 1000) / 1000 : 0, dip: hf ? Math.round(hf.dip * 10) / 10 : 0 },
+        boss: b ? { flip: b._flip, face: b._face, isFinal: !!b.isFinal,
+          turnT: Math.round((b._turnFxT || 0) * 1000) / 1000, turnDur: b._turnFxDur || 0,
+          lean: bf ? Math.round(bf.lean * 1000) / 1000 : 0, dip: bf ? Math.round(bf.dip * 10) / 10 : 0 } : null,
+        enemiesFracFlip: frac, particles: particles.length }; },
     start: () => { resetGame(); beginMission(); return started; },
     drawOnce: () => { draw(); return true; },
     setElapsed: (s) => { elapsed = s; },
