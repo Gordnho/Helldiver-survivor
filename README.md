@@ -73,3 +73,4 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages, quando publicado). 
 - v0.40.0 — Idle organico do soldado, mini-boss e boss final (estudo de idle indie, deformacao continua, micro-acoes).
 - v0.40.1 — Idle leve: performance de volta (cache de frames do idle, sem deformar malha todo frame).
 - v0.41.0 — Virada hibrida: flip seco sem efeito papel, inclinacao, dip de peso, poeira e arma atrasada (soldado e bosses).
+- v0.42.0 — Soldado em 16 direcoes pre-renderizadas: giro de verdade sem efeito papel, idle/andar/atirar direcionais.
